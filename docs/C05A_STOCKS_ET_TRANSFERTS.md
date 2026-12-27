@@ -4,6 +4,8 @@
 
 Le module [`noyau.stocks`](../noyau/stocks.py) utilise uniquement la bibliothèque standard. Il fonctionne sans carte, horloge, interface graphique ou simulation physique. Il réalise une première tranche des réserves de [F03](families/F03-matiere.md), fournit une opération locale utile au transport de [F05](families/F05-reseaux.md) et prépare les futurs moyens d'action de [F06](families/F06-processus.md).
 
+[C05c — réservations locales](C05C_RESERVATIONS_LOCALES.md) compose désormais ce registre avec des engagements et une disponibilité contrôlée. C05a reste utilisable seul ; un client qui active les réservations publie les résultats du registre composé, sans écrire directement dans une seconde copie courante de ces stocks.
+
 ## 1. Une quantité et un propriétaire explicites
 
 | Valeur | Champs | Sens |

@@ -1,0 +1,562 @@
+{
+  "increment": "C05c",
+  "generated_at_utc": "2026-12-27T08:28:29.691744+00:00",
+  "source_sha256": {
+    "noyau/stocks.py": "4f520a204f72a32925ae6a9688c90dd30b88f83eb2e369b7a7bce87d480e0f01",
+    "noyau/reservations.py": "ba49ee80dff1fc1585cad6de428e91a72a1ce09224651d879d92856200fb1c39",
+    "benchmarks/c05c_reservations.py": "5c5222df9ac82825bdede372b0c38701e7fa847f6b35fa64d627829d22ce92f3"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "shared_host": true,
+    "gpu_used": false,
+    "chromebook_measured": false,
+    "arm64_measured": false
+  },
+  "resource": "counted-resource/v1",
+  "unit": "unit",
+  "scenarios": [
+    {
+      "background_reservations": 0,
+      "source_bins": 1000,
+      "availability_read": {
+        "active_reservations": 0,
+        "bin": "bin-0000",
+        "result": 1000,
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 3000,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              2.162661666564721e-06,
+              2.3313566659150337e-06,
+              5.776823333386953e-07
+            ],
+            "median_seconds": 2.162661666564721e-06,
+            "min_seconds": 5.776823333386953e-07,
+            "max_seconds": 2.3313566659150337e-06
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              6.488153333333302e-07,
+              7.464939999999957e-07,
+              5.749056666666623e-07
+            ],
+            "median_seconds": 6.488153333333302e-07,
+            "min_seconds": 5.749056666666623e-07,
+            "max_seconds": 7.464939999999957e-07
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "prepare_reserve": {
+        "active_reservations_before": 0,
+        "active_reservations_after": 1,
+        "claims_in_request": 1,
+        "preconstructed_claim_value": true,
+        "work_counts": {
+          "stock_snapshot_shared": true,
+          "unchanged_reservation_values_reused": 0,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "reservation_references_after": 1,
+          "held_entries_after": 1,
+          "composition_revision_increment": 1
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              5.4605140006363704e-05,
+              3.772862666664878e-05,
+              3.65202100025878e-05
+            ],
+            "median_seconds": 3.772862666664878e-05,
+            "min_seconds": 3.65202100025878e-05,
+            "max_seconds": 5.4605140006363704e-05
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              1.4756263333333316e-05,
+              1.5612189999999934e-05,
+              1.9241656666666624e-05
+            ],
+            "median_seconds": 1.5612189999999934e-05,
+            "min_seconds": 1.4756263333333316e-05,
+            "max_seconds": 1.9241656666666624e-05
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 1712,
+          "peak_increment_bytes": 2224,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      },
+      "prepare_ticket_transfer": {
+        "active_reservations_before": 1,
+        "active_reservations_after": 1,
+        "transfers": 1,
+        "units_transferred": 1,
+        "preconstructed_transfer_value": true,
+        "work_counts": {
+          "changed_stock_values": 2,
+          "unchanged_stock_values_reused": 998,
+          "bin_reference_mapping_copied": true,
+          "bin_references_after": 1000,
+          "resource_definition_mapping_shared": true,
+          "total_cache_mapping_shared": true,
+          "changed_reservation_values": 1,
+          "unchanged_reservation_values_reused": 0,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "composition_revision_increment": 1,
+          "stock_revision_increment": 1,
+          "source_snapshots_preserved": true,
+          "exact_total_conserved": true
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              9.521787999498581e-05,
+              0.00011066954333121733,
+              8.987078999780351e-05
+            ],
+            "median_seconds": 9.521787999498581e-05,
+            "min_seconds": 8.987078999780351e-05,
+            "max_seconds": 0.00011066954333121733
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              9.518381000000002e-05,
+              8.846123333333344e-05,
+              8.983870666666652e-05
+            ],
+            "median_seconds": 8.983870666666652e-05,
+            "min_seconds": 8.846123333333344e-05,
+            "max_seconds": 9.518381000000002e-05
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 28688,
+          "peak_increment_bytes": 48392,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      }
+    },
+    {
+      "background_reservations": 64,
+      "source_bins": 1000,
+      "availability_read": {
+        "active_reservations": 64,
+        "bin": "bin-0000",
+        "result": 1000,
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 3000,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              7.662000001194731e-07,
+              5.909563333261758e-07,
+              8.065160000114701e-07
+            ],
+            "median_seconds": 7.662000001194731e-07,
+            "min_seconds": 5.909563333261758e-07,
+            "max_seconds": 8.065160000114701e-07
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              7.630690000000051e-07,
+              5.887823333333338e-07,
+              8.038989999999968e-07
+            ],
+            "median_seconds": 7.630690000000051e-07,
+            "min_seconds": 5.887823333333338e-07,
+            "max_seconds": 8.038989999999968e-07
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "prepare_reserve": {
+        "active_reservations_before": 64,
+        "active_reservations_after": 65,
+        "claims_in_request": 1,
+        "preconstructed_claim_value": true,
+        "work_counts": {
+          "stock_snapshot_shared": true,
+          "unchanged_reservation_values_reused": 64,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "reservation_references_after": 65,
+          "held_entries_after": 65,
+          "composition_revision_increment": 1
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              6.112605333328248e-05,
+              2.326837666866292e-05,
+              1.9129006662600053e-05
+            ],
+            "median_seconds": 2.326837666866292e-05,
+            "min_seconds": 1.9129006662600053e-05,
+            "max_seconds": 6.112605333328248e-05
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              2.3414486666666716e-05,
+              2.3230623333333293e-05,
+              1.9098039999999965e-05
+            ],
+            "median_seconds": 2.3230623333333293e-05,
+            "min_seconds": 1.9098039999999965e-05,
+            "max_seconds": 2.3414486666666716e-05
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 4512,
+          "peak_increment_bytes": 5120,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      },
+      "prepare_ticket_transfer": {
+        "active_reservations_before": 65,
+        "active_reservations_after": 65,
+        "transfers": 1,
+        "units_transferred": 1,
+        "preconstructed_transfer_value": true,
+        "work_counts": {
+          "changed_stock_values": 2,
+          "unchanged_stock_values_reused": 998,
+          "bin_reference_mapping_copied": true,
+          "bin_references_after": 1000,
+          "resource_definition_mapping_shared": true,
+          "total_cache_mapping_shared": true,
+          "changed_reservation_values": 1,
+          "unchanged_reservation_values_reused": 64,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "composition_revision_increment": 1,
+          "stock_revision_increment": 1,
+          "source_snapshots_preserved": true,
+          "exact_total_conserved": true
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              9.838466665920956e-05,
+              0.00012612708333714789,
+              9.909402000630507e-05
+            ],
+            "median_seconds": 9.909402000630507e-05,
+            "min_seconds": 9.838466665920956e-05,
+            "max_seconds": 0.00012612708333714789
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              9.806142e-05,
+              0.00010075918333333323,
+              9.905922333333335e-05
+            ],
+            "median_seconds": 9.905922333333335e-05,
+            "min_seconds": 9.806142e-05,
+            "max_seconds": 0.00010075918333333323
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 31488,
+          "peak_increment_bytes": 48392,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      }
+    },
+    {
+      "background_reservations": 512,
+      "source_bins": 1000,
+      "availability_read": {
+        "active_reservations": 512,
+        "bin": "bin-0000",
+        "result": 1000,
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 3000,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              5.754646663262974e-07,
+              6.164769996151639e-07,
+              5.175413328591579e-07
+            ],
+            "median_seconds": 5.754646663262974e-07,
+            "min_seconds": 5.175413328591579e-07,
+            "max_seconds": 6.164769996151639e-07
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              5.723930000000044e-07,
+              6.139889999999815e-07,
+              5.147276666666774e-07
+            ],
+            "median_seconds": 5.723930000000044e-07,
+            "min_seconds": 5.147276666666774e-07,
+            "max_seconds": 6.139889999999815e-07
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        }
+      },
+      "prepare_reserve": {
+        "active_reservations_before": 512,
+        "active_reservations_after": 513,
+        "claims_in_request": 1,
+        "preconstructed_claim_value": true,
+        "work_counts": {
+          "stock_snapshot_shared": true,
+          "unchanged_reservation_values_reused": 512,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "reservation_references_after": 513,
+          "held_entries_after": 513,
+          "composition_revision_increment": 1
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0001169390633367584,
+              7.542181334429188e-05,
+              7.412149333201038e-05
+            ],
+            "median_seconds": 7.542181334429188e-05,
+            "min_seconds": 7.412149333201038e-05,
+            "max_seconds": 0.0001169390633367584
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              7.751422333333368e-05,
+              7.539400333333334e-05,
+              7.408554666666677e-05
+            ],
+            "median_seconds": 7.539400333333334e-05,
+            "min_seconds": 7.408554666666677e-05,
+            "max_seconds": 7.751422333333368e-05
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 27520,
+          "peak_increment_bytes": 37392,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      },
+      "prepare_ticket_transfer": {
+        "active_reservations_before": 513,
+        "active_reservations_after": 513,
+        "transfers": 1,
+        "units_transferred": 1,
+        "preconstructed_transfer_value": true,
+        "work_counts": {
+          "changed_stock_values": 2,
+          "unchanged_stock_values_reused": 998,
+          "bin_reference_mapping_copied": true,
+          "bin_references_after": 1000,
+          "resource_definition_mapping_shared": true,
+          "total_cache_mapping_shared": true,
+          "changed_reservation_values": 1,
+          "unchanged_reservation_values_reused": 512,
+          "reservation_reference_mapping_copied": true,
+          "held_mapping_copied": true,
+          "composition_revision_increment": 1,
+          "stock_revision_increment": 1,
+          "source_snapshots_preserved": true,
+          "exact_total_conserved": true
+        },
+        "timing": {
+          "rounds": 3,
+          "operations_per_round": 300,
+          "aggregation": "median of per-round mean durations, not individual latency percentiles",
+          "elapsed_time": {
+            "clock": "time.perf_counter",
+            "seconds_per_operation": [
+              0.0001869877400046486,
+              0.00021460778666854214,
+              0.0001727258066603099
+            ],
+            "median_seconds": 0.0001869877400046486,
+            "min_seconds": 0.0001727258066603099,
+            "max_seconds": 0.00021460778666854214
+          },
+          "process_cpu_time": {
+            "clock": "time.process_time",
+            "seconds_per_operation": [
+              0.0001647351266666667,
+              0.00017862872999999964,
+              0.0001726884500000003
+            ],
+            "median_seconds": 0.0001726884500000003,
+            "min_seconds": 0.0001647351266666667,
+            "max_seconds": 0.00017862872999999964
+          },
+          "gc_enabled_during_measurement": true,
+          "construction_included": false,
+          "commit_included": false,
+          "oracle_included": false,
+          "rendering_or_persistence_included": false,
+          "tracemalloc_enabled_during_timing": false
+        },
+        "python_allocation": {
+          "scope": "one returned preparation retained; source already exists",
+          "retained_increment_bytes": 54496,
+          "peak_increment_bytes": 64536,
+          "separate_from_timing": true,
+          "process_rss_or_native_memory": false
+        }
+      }
+    }
+  ],
+  "finished_reservation_churn": [
+    {
+      "cycles": 100,
+      "operations": 200,
+      "active_reservations_after": 0,
+      "active_claims_after": 0,
+      "composition_revision_after": 200,
+      "stock_snapshot_shared": true,
+      "old_snapshots_plans_and_tickets_retained": false,
+      "measurement": {
+        "retained_increment_bytes_after_gc": 568,
+        "peak_increment_bytes": 13240,
+        "source_and_initial_book_excluded": true,
+        "process_rss_or_native_memory": false,
+        "separate_from_timing": true
+      }
+    },
+    {
+      "cycles": 1000,
+      "operations": 2000,
+      "active_reservations_after": 0,
+      "active_claims_after": 0,
+      "composition_revision_after": 2000,
+      "stock_snapshot_shared": true,
+      "old_snapshots_plans_and_tickets_retained": false,
+      "measurement": {
+        "retained_increment_bytes_after_gc": 632,
+        "peak_increment_bytes": 56568,
+        "source_and_initial_book_excluded": true,
+        "process_rss_or_native_memory": false,
+        "separate_from_timing": true
+      }
+    },
+    {
+      "cycles": 5000,
+      "operations": 10000,
+      "active_reservations_after": 0,
+      "active_claims_after": 0,
+      "composition_revision_after": 10000,
+      "stock_snapshot_shared": true,
+      "old_snapshots_plans_and_tickets_retained": false,
+      "measurement": {
+        "retained_increment_bytes_after_gc": 632,
+        "peak_increment_bytes": 104520,
+        "source_and_initial_book_excluded": true,
+        "process_rss_or_native_memory": false,
+        "separate_from_timing": true
+      }
+    }
+  ],
+  "limits": [
+    "Only one claim and one transfer per preparation; no network, manufacturing, threads or persistent replay measured.",
+    "Background counts are 0, 64 and 512; ticket-transfer cases add one active operational reservation, explicitly reported.",
+    "Availability uses the existing per-bin cache; finite timing samples do not prove asymptotic complexity or a latency guarantee.",
+    "Unchanged values are shared, but affected reference dictionaries are copied. The 1000-bin stock copy remains in transfer preparation.",
+    "Medians summarize round means on a shared host, not individual latency percentiles, real-time guarantees or device qualification.",
+    "Tracemalloc measures Python allocations separately from timing, not total process RSS or native memory.",
+    "Churn drops every old snapshot, plan and ticket. Its observations do not cover a client deliberately retaining history or claim universal bounded memory.",
+    "Composition revisions keep increasing; exact counter storage is not a fixed-size history guarantee."
+  ]
+}

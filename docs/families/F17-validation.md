@@ -20,6 +20,10 @@ Les tranches [C04a](../C04A_MECANIQUE_ELEMENTAIRE.md), [C04b](../C04B_APPUI_ET_D
 
 La référence est confrontée à une énumération indépendante de flux entiers et de vecteurs de service sur 500 petits graphes, plus 300 graphes du témoin PR #20 et 200 compositions réseau/stocks. Les scénarios contrôlent la conservation, la priorité, les sens et fermetures, l’attribution de chaque transfert à un chemin positif et l’épuisement exact du budget partagé. Les nombres de cas sont distincts du nombre de méthodes unittest. Les résultats, le périmètre et les limites sont consignés dans le [reçu C05b](../../receipts/c05b-2026-12-27.json). La comparaison au Vaisseau annoncée dans la PR source n’est pas reproduite ni certifiée par cette livraison.
 
+## Réservations C05c
+
+Un oracle à dictionnaires simples recalcule les allocations, les disponibilités et les bilans après 8 192 opérations (256 séquences de 32). Les tests de contrat couvrent les conflits, cycles intermédiaires, tickets d'anciennes occurrences, annulations sans remboursement et budgets actifs. Le raccord réseau est testé sans second propriétaire des quantités, et les trois exemples du guide sont exécutés. Le [reçu C05c](../../receipts/c05c-2026-12-27.json) distingue méthodes unittest, sous-cas, paquet isolé et coûts observés ; aucun test sur ARM64 n'est revendiqué.
+
 ## 1. Responsabilité et sous-familles
 
 - **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.

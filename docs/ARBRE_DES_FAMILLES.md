@@ -1,6 +1,6 @@
 # Arbre des familles de briques
 
-**Version documentaire 0.12 — 27 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
+**Version documentaire 0.13 — 27 décembre 2026.** Cet arbre couvre les familles retenues pour le cadrage initial. Il reste extensible ; « complet » signifie ici que chaque responsabilité du périmètre a une place, une primitive et une fiche, sans prétendre inventorier toutes les sciences ou tous les genres de jeu.
 
 ## Comment lire l’arbre
 
@@ -10,7 +10,7 @@ La structure ci-dessous et le [catalogue JSON](../catalogue/familles.json) dési
 
 La tranche [C04a](C04A_MECANIQUE_ELEMENTAIRE.md) fournit maintenant une partie de F04 : état de masse/vitesse, forces, impulsions et accélérations uniformes, intégration bornée. [C04b](C04B_APPUI_ET_DEPLACEMENT.md) y ajoute un appui horizontal infini explicitement déclaré et le raccord au déplacement contrôlé, avec adaptateur graphique facultatif. Contacts généraux, appuis finis et rotations restent des capacités distinctes ; la présence de leurs noms ne vaut pas implémentation.
 
-[C05a](C05A_STOCKS_ET_TRANSFERTS.md) ajoute les réserves à capacité et les transferts locaux exacts, au croisement de F03 et du transport discret F05. [C05b](F05_1_RESEAUX_A_CAPACITE.md) ajoute séparément les réseaux à capacité bornée et leur pont de transfert. Les conversions de F06 et les réservations temporelles restent distinctes.
+[C05a](C05A_STOCKS_ET_TRANSFERTS.md) ajoute les réserves à capacité et les transferts locaux exacts, au croisement de F03 et du transport discret F05. [C05b](F05_1_RESEAUX_A_CAPACITE.md) ajoute séparément les réseaux à capacité bornée et leur pont de transfert. [C05c](C05C_RESERVATIONS_LOCALES.md) ajoute les réservations locales de quantités et leur libération, sans horloge obligatoire. Les conversions de F06, réservations d’emplacements et créneaux restent distinctes.
 
 Le chantier **C04c — Déplacements prescrits dans le temps** suit C03b : [C04c.1](C04C1_DEPLACEMENTS_DATES.md) fournit le segment daté, [C04c.2](C04C2_PARCOURS_ET_ATTENTES.md) les parcours avec attentes et [C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md) leur exécution interruptible. Ces capacités appartiennent à la cinématique F04 et au temps F01. Le contrôleur facultatif possède une position, une date et un temps de parcours consommé ; pause et reprise réutilisent le même parcours. [C04c.4](C04C4_ADMISSION_SPATIALE.md) raccorde les portions parcourues au contrôle continu, avec projection de l’objet entier et refus atomique. F02/C02d et les demandeurs F06/F09 se raccordent selon le profil. La conservation est choisie par le jeu : exécution en mémoire, seule position conservée ou export de reprise local ; aucun journal imposé et caches reconstruits.
 

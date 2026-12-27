@@ -282,3 +282,20 @@ modifier la concurrence ou les arrondis. Aucun solveur de fluide, scheduler,
 service réseau informatique ni GPU n'est requis. L'oracle de petits graphes et
 les scénarios du [contrat C05b](F05_1_RESEAUX_A_CAPACITE.md) constituent des points
 de départ pour un second langage ; aucun port n'est encore qualifié.
+
+
+## Profil C05c — réservations en mémoire
+
+`noyau.reservations` importe seulement `noyau.stocks`. Le réseau, les dates,
+l'ordonnanceur, l'affichage et les codecs de sauvegarde sont des raccords
+facultatifs. Le stock, les allocations et la révision composée sont publiés
+ensemble par remplacement d'un instantané. Le nom réutilisable d'une réservation
+ne suffit pas à autoriser une opération : un ticket distingue chaque occurrence.
+Un portage peut employer un handle avec génération, avec refus explicite à
+l'épuisement de sa plage ; il ne doit pas confondre deux occurrences.
+
+Les quantités et limites C05a restent exactes. Les révisions locales Python ne
+sont pas de nouveaux champs filaires bornés ; un format de reprise futur devra
+choisir ses bornes et régénérer les tickets locaux. Les tests de séquences et les
+exemples du [guide C05c](C05C_RESERVATIONS_LOCALES.md) fixent les refus, l'ordre de
+contrôle et les états utiles sans imposer les classes Python aux autres langages.

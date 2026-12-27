@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : réseaux à capacité et transport local disponibles (C05b).** Le [guide C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) décrit un graphe autonome, des priorités explicites et une proposition de transfert conservatif sur les stocks C05a. Les transferts suivent les connexions admissibles ; la source, la place en destination et le budget de calcul sont vérifiés. Les autres briques, dont les parcours contrôlés C04c.4, restent utilisables séparément. L’API `0.1.0a20` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État : stocks réservables et réseaux composables disponibles (C05b–c).** Le [guide C05c](docs/C05C_RESERVATIONS_LOCALES.md) distingue quantité, disponibilité, réservation, transfert et libération. Une opération échouée ne publie aucun préfixe ; un ancien ticket ne peut agir sur un nouveau travail portant le même nom. Le [réseau C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) reste facultatif, comme les horloges, les parcours, les agents et l'affichage. L'API `0.1.0a21` est expérimentale, sans dépendance d'exécution externe ni GPU. Les coûts sont mesurés sur hôte partagé x86-64 ; la performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -60,6 +60,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Besoin | Document |
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
+| Réserver, transférer et libérer des ressources sans double utilisation | [C05c : réservations locales](docs/C05C_RESERVATIONS_LOCALES.md) |
 | Répartir une ressource sur des connexions de capacité limitée | [C05b : réseaux et transferts](docs/F05_1_RESEAUX_A_CAPACITE.md) |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
@@ -189,9 +190,9 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps** est livré jusqu’à C04c.4. Poursuivre les réservations locales et l’engagement commun du coût et de son effet, en composant les stocks C05a et les réseaux C05b lorsqu’ils sont utiles. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
-3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. Les réservations C05c sont livrées ; poursuivre les modèles de consommation/conversion et leurs effets coordonnés à partir de la recette locale documentée. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
+3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
@@ -208,3 +209,20 @@ Le [profil facultatif de contrôle des parcours](docs/C04C4_ADMISSION_SPATIALE.m
 Le module `noyau.networks` sert les demandes dans leur ordre déclaré, avec capacité de liaison, sens, fermeture et quantités entières. Il ne contient pas d’horloge et ne déduit ni pression ni tension électrique. Chaque appel couvre l’intervalle choisi par l’hôte ; répéter un calcul ne réserve aucune capacité pour la suite.
 
 `noyau.network_stocks` prépare les transferts d’un unique `StockBook`, en décomposant les flux finaux pour relier chaque source à une destination atteignable. Il distingue le manque dû à la place disponible de celui dû aux sources ou au transport. Le calcul entier reste sans publication en cas de budget insuffisant. Voir le [contrat](docs/F05_1_RESEAUX_A_CAPACITE.md), le [reçu](receipts/c05b-2026-12-27.json) et le [plan](docs/PLAN_AVANCEMENT.md).
+
+
+### C05c — Réservations locales
+
+`ReservationBook` possède un `StockBook` et ses allocations actives dans un même
+instantané immuable. Réserver six unités les rend indisponibles pour une autre
+action ; cela ne les déplace pas. Utiliser quatre unités puis libérer le reliquat
+rend seulement les deux restantes disponibles. Une opération libre respecte les
+engagements, et un ticket utilise strictement sa propre allocation.
+
+La capacité de destination reste à vérifier au transfert. Une expiration est une
+libération explicite demandée par l'hôte ; aucune lecture ne fait avancer le temps.
+Les réservations terminées ne sont pas conservées par défaut. Le [guide](docs/C05C_RESERVATIONS_LOCALES.md)
+fournit trois exemples exécutables : usage autonome, composition avec réseau et
+publication d'un coût comptable avec un effet immuable. Il distingue cette recette
+locale d'un futur moteur de transformations et d'une transaction entre propriétaires.
+Voir le [reçu](receipts/c05c-2026-12-27.json) pour les vérifications et mesures.

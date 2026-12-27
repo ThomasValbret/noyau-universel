@@ -25,7 +25,10 @@ def main():
         for index,code in enumerate(blocks,1):
             capture=io.StringIO()
             with contextlib.redirect_stdout(capture):
-                exec(compile(code,f'{name}:example-{index}','exec'),{'__name__':'__doc_example__'})
+                # Each standalone block has its own language flags. Do not
+                # inherit this runner's postponed annotations into the guide.
+                exec(compile(code,f'{name}:example-{index}','exec',dont_inherit=True),
+                     {'__name__':'__doc_example__'})
             examples.append({'document':name,'example':index,'executed':True,
                              'stdout':capture.getvalue()})
     links=0

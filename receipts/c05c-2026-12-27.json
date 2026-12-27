@@ -1,0 +1,68 @@
+{
+  "increment": "C05c",
+  "date": "2026-12-27",
+  "version": "0.1.0a21",
+  "base_commit": "565c237730f707a28ceef48734114080fc7fe510",
+  "base_tree": "7c8966e7d0d9e197f9d9f086263d33791c6d4207",
+  "validation_base_candidate": "565c237730f707a28ceef48734114080fc7fe510",
+  "validation_base_note": "Final full suite run on merged C05b after the standalone-documentation-runner correction.",
+  "branch": "codex/c05c-reservations-locales",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "count": 884,
+    "new_over_c05b": 45,
+    "contract_methods": 34,
+    "oracle_methods": 7,
+    "network_and_guide_methods": 4,
+    "seconds_reported": 78.473,
+    "exit_code": 0,
+    "log": "receipts/c05c-tests-2026-12-27.txt",
+    "independent_sequence_cases": {
+      "sequences": 256,
+      "operations_per_sequence": 32,
+      "operations_total": 8192
+    },
+    "count_note": "Sequence operations and documentation examples are subcases, not additional unittest methods."
+  },
+  "documentation": "receipts/c05c-docs-2026-12-27.json",
+  "package": "receipts/c05c-package-2026-12-27.json",
+  "costs": "receipts/c05c-costs-2026-12-27.json",
+  "source_sha256": {
+    "noyau/reservations.py": "ba49ee80dff1fc1585cad6de428e91a72a1ce09224651d879d92856200fb1c39",
+    "tests/test_reservations.py": "b6db304ad1ff5e02345f1fdbc45fb33c77ccf90bee1171167eeab106622cdce6",
+    "tests/test_reservations_oracle.py": "4292d8f4fb44315f4fdc062b84831d823b2e480a7ccecf0814dd1558278e651c",
+    "tests/test_reserved_network.py": "20e2d26a87869ff7203c02bd0e61d2fa24bc00e763c14ea0397bbddd1921087c",
+    "benchmarks/c05c_reservations.py": "5c5222df9ac82825bdede372b0c38701e7fa847f6b35fa64d627829d22ce92f3",
+    "scripts/check_c05c_distribution.py": "28f0f45adb2266c9d1b2778ee571dbed423344291e4f0478dab75be3be2b0f5c",
+    "scripts/check_doc_examples.py": "010329ce439caa582ce522ca070c4705607052f3be0a474dd7bf002b36f8b023"
+  },
+  "scope": [
+    "quantity, reserved and available are distinct; no quantity removed by reserving",
+    "whole multiresource reservations, partial use/release, no automatic refund",
+    "each transfer prefix respects free units or only the supplied ticket allocation",
+    "local ticket occurrence prevents an old release or spend from affecting a reused ID",
+    "one immutable aggregate owns StockBook and active claims; unchanged values shared",
+    "optional network composition uses source limits then revalidates the reserved aggregate",
+    "three executable guide recipes including host-only publication of cost and immutable effect"
+  ],
+  "limits": [
+    "No physical conversion, consumption sink, production recipe, tool/space/time-slot reservation or permission system.",
+    "Source reservation does not reserve destination capacity or network links; topology must be checked by the host.",
+    "No automatic time, expiry, persistent receipt history or reservation save codec.",
+    "Ticket and plan seals are local API invariants, not a security sandbox.",
+    "Commit returns a value; the host serializes adoption and may intentionally branch old immutable snapshots.",
+    "Host cost/effect example is not a generic transaction engine for two mutable owners.",
+    "Updates copy reference dictionaries; no constant-time update or ARM64 qualification."
+  ],
+  "ci": {
+    "status_at_receipt": "not_yet_published",
+    "validation_policy": "PR and post-merge checks verified separately; no anticipated green result."
+  },
+  "documentation_runner_fix": "Compile standalone snippets without inheriting the runner future annotations; CLI regression included."
+}

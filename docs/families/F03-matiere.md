@@ -9,6 +9,8 @@ La [livraison C02b](../C02B_NOMENCLATURE_STATIQUE.md) fournit `noyau.assemblies`
 
 C05a associe un type de ressource et son unité indivisible à des contenants de capacité explicite. `StockBook` possède leurs quantités exactes ; un transfert ou lot ordonné de transferts conserve les totaux et refuse tout effet partiel. Aucun poids de contenant, volume géométrique, débit, conversion, consommation ou création de matière n’est déduit. Le code est autonome sans F00, horloge ou espace.
 
+[C05c](../C05C_RESERVATIONS_LOCALES.md) ajoute une composition facultative de C05a : quantité réservée distincte du contenu, disponibilité et transferts validés contre les engagements. Les allocations peuvent couvrir plusieurs natures de ressource ; aucune conversion ni propriété de contenant physique n'est inférée. Les stocks restent l'unique source de quantité.
+
 ## 1. Rôle et frontières
 
 F03 décrit **ce qui existe matériellement**, en quelle quantité, dans quel état et dans quelle composition. Elle distingue une définition réutilisable, une instance persistante, un lot divisible et un assemblage. Un mur, un caisson, une cruche et une machine peuvent partager cette structure sans avoir les mêmes capacités.
