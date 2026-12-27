@@ -299,3 +299,13 @@ sont pas de nouveaux champs filaires bornés ; un format de reprise futur devra
 choisir ses bornes et régénérer les tickets locaux. Les tests de séquences et les
 exemples du [guide C05c](C05C_RESERVATIONS_LOCALES.md) fixent les refus, l'ordre de
 contrôle et les états utiles sans imposer les classes Python aux autres langages.
+
+## Profil C05d — recettes instantanées et publication locale
+
+Le noyau `transformations` importe seulement `stocks`. Le raccord `reserved_transformations` ajoute `reservations`. Le coordinateur facultatif `resource_actions` réutilise les charges exactes du codec et Accept/Reject ; aucun ordonnanceur, réseau, affichage ni base de données n’est nécessaire.
+
+Chaque recette contient au plus 128 ports et 16 lois de bilan ; une loi fournit au plus 128 coefficients entiers non négatifs. Quantités par port, multiplicateur et coefficients individuels sont bornés par `2**63-1`. Le produit quantité × multiplicateur est calculé exactement, puis refusé s’il ne tient pas cette borne par port. Les débits agrégés atteignent au plus `128 * MAX_QUANTITY` ; chaque somme pondérée exécutée au plus `128 * MAX_QUANTITY**2`. Un port doit conserver ces domaines dérivés avec des intermédiaires assez larges ou un calcul vérifié. Les quantités de types différents ne s’additionnent que via une contribution explicitement déclarée.
+
+Les charges d’effet conservent le profil JSON exact existant : nombres entiers jusqu’à `2**53-1` en valeur absolue, absence de flottants et documents bornés. Une grande quantité de stock est encodée en chaîne décimale par une règle qui en a besoin ; aucune conversion silencieuse n’est fournie. Le callback et ses paramètres déclarés ne sont pas un programme portable sérialisé.
+
+Les [vecteurs C05d](../tests/fixtures/c05d-vectors.json), oracles et exemples du [guide](C05D_TRANSFORMATIONS_ET_EFFETS.md) peuvent servir de référence à une implantation Nim/C/Rust. Les identités locales de plans et tickets nécessitent une convention équivalente propre au portage. Aucun second langage, export global de recette ou codec de reprise composé n’est encore qualifié.

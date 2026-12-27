@@ -1,12 +1,18 @@
 # F06 — Processus, travail, transformations et capacités d'action
 
-**Statut : transitions géométriques C02d et réservations locales C05c disponibles ; transformations et processus de travail encore proposés, 27 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
+**Statut : transitions géométriques C02d, réservations C05c et transformations/effets locaux C05d disponibles ; activités prolongées encore proposées, 27 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) livre une première convergence entre capacités, règle et effets : une demande de translation peut déplacer une cible, la remplacer explicitement ou la pénétrer. Les changements géométriques sont préparés ensemble ; tout refus laisse l'état courant intact. Le protocole est local, sans travail écoulé, énergie consommée ni reprise durable. Fragmentation, contenance, dommage et processus biologiques peuvent réutiliser cette séparation des responsabilités, avec leurs propres états et contrats.
 
 **Déplacement après C03b.** C04c.1–2 fournissent segments et parcours datés avec attentes planifiées ; [C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) ajoute l’exécution interruptible. F06 peut suivre ce déplacement comme une activité avec demande, attente, interruption et résultat, sans refaire le calcul de trajectoire. Ce raccord reste à développer et demeure facultatif : le mobile daté répond déjà directement à l’hôte. Voir le [plan C04c](../PLAN_AVANCEMENT.md).
 
-[C05c](../C05C_RESERVATIONS_LOCALES.md) livre la première partie de F06.3 sans dépendre d'une activité temporelle : réserver, utiliser une allocation, libérer son reliquat et refuser un ticket ancien. Une recette hôte prépare coût comptable et effet immuable puis adopte une référence unique. Le moteur de transformation, les outils/créneaux, la reprise et la coordination de contrôleurs externes ne sont pas livrés par cette tranche.
+[C05c](../C05C_RESERVATIONS_LOCALES.md) livre la première partie de F06.3 sans dépendre d'une activité temporelle : réserver, utiliser une allocation, libérer son reliquat et refuser un ticket ancien. Une recette hôte prépare coût comptable et effet immuable puis adopte une référence unique. [C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) livre maintenant les recettes instantanées, bilans déclarés et publication commune des ressources et d’un effet détaché. Les outils/créneaux, activités prolongées, reprise et coordination de contrôleurs externes restent distincts.
+
+### Portée livrée de C05d
+
+`noyau.transformations` importe seulement les stocks et la bibliothèque standard. `noyau.reserved_transformations` raccorde les engagements existants sans les réinitialiser. `noyau.resource_actions` réutilise le codec et les réponses Accept/Reject de F00, sans imposer CommandOwner ni historique. L’effet peut être purement abstrait avec `resources=None`. Le callback vérifie ses préconditions dans la charge courante et reste pur ; son temps de calcul n’est pas borné par le codec. Un résultat refusé ne publie aucun coût.
+
+Les étapes ci-dessous décrivent la famille complète et ses suites : C05d ne livre ni progression temporelle, ni reprise durable, ni déduplication d’identités de commandes. C05e devra relier une progression et les étapes productives de C05d.
 
 ## 1. Rôle et frontières
 

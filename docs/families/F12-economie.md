@@ -98,3 +98,7 @@ Les tests couvrent deux réservations concurrentes, un stock détruit après ré
 Un habitat spatial réserve matériaux et énergie pour un chantier. Un atelier médiéval gère des commandes, du troc ou une unité monétaire selon le scénario. Une simulation abstraite traite créances, comptes et échanges entre organisations sans géométrie.
 
 Ces usages partagent des transactions et des registres. Ils peuvent remplacer progressivement le mécanisme de prix, le transport ou la représentation matérielle, tout en conservant les identifiants, reçus et obligations. Les décisions économiques du client continuent ainsi de fonctionner pendant l'introduction d'un moteur plus détaillé.
+
+## Raccord local disponible — C05d
+
+[C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) peut publier un changement de ressources et une charge d’effet dans le même instantané. Une règle économique peut y vérifier des préconditions locales et proposer une écriture ; la signification monétaire, les droits et la contrepartie restent à déclarer. Une frontière nommée ne règle aucun compte extérieur. Le moteur économique de cette fiche reste à développer.

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.22",
+  "schema_version": "0.23",
   "kind": "documentation_catalogue",
   "date": "2026-12-27",
   "project": "Noyau Universel Indépendant",
@@ -156,28 +156,34 @@
         "C02b: F00 contracts, quantities and codec",
         "C02d profiles: occupancy, motion and stdlib",
         "C05a stocks: stdlib only",
-        "C05c reservations: stocks and stdlib only"
+        "C05c reservations: stocks and stdlib only",
+        "C05d transformations: stocks and stdlib only",
+        "C05d reserved_transformations: transformations, reservations and stdlib"
       ],
       "implementation": {
         "increments": [
           "C02b",
           "C02d",
           "C05a",
-          "C05c"
+          "C05c",
+          "C05d"
         ],
-        "version": "0.1.0a21",
+        "version": "0.1.0a22",
         "paths": [
           "noyau/assemblies.py",
           "noyau/interactions.py",
           "noyau/stocks.py",
-          "noyau/reservations.py"
+          "noyau/reservations.py",
+          "noyau/transformations.py",
+          "noyau/reserved_transformations.py"
         ],
-        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté. C02d ajoute les profils individuels : capacités émises, réponses acceptées et paramètres facultatifs, sans modifier la nomenclature ni ses quantités. C05a : stocks entiers exacts, capacités et transferts locaux conservatifs ; aucun débit, réservation ou conversion. C05c : réservations locales de quantités, disponibilité, tickets par occurrence et transferts/libérations dans un instantané composé ; sans horloge ni historique imposés. Pas de transformation, droit, créneau ou sauvegarde automatique.",
+        "scope": "Nomenclature immuable d’instances déclarées, propriétés additives, composition exclusive sans cycles et références de vues. Bilan pur exact sur l’union des sélections, contributions manquantes explicites et formats v1 bornés. Aucun stock, fabrication, placement, droit ni transaction ajouté. C02d ajoute les profils individuels : capacités émises, réponses acceptées et paramètres facultatifs, sans modifier la nomenclature ni ses quantités. C05a : stocks entiers exacts, capacités et transferts locaux conservatifs ; aucun débit, réservation ou conversion. C05c : réservations locales de quantités, disponibilité, tickets par occurrence et transferts/libérations dans un instantané composé ; sans horloge ni historique imposés. C05d : transformations locales de comptes typés, recettes réutilisables, entrées brutes agrégées, capacités finales et bilans pondérés sélectionnés ; frontières extérieures nommées sans engagement chez un autre propriétaire. Raccord facultatif conservant les tickets et allocations restantes. Aucun type de contenant modifié implicitement, aucune instance géométrique de produit créée, ni activité prolongée ou sauvegarde automatique.",
         "contracts": [
           "docs/C02B_NOMENCLATURE_STATIQUE.md",
           "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
           "docs/C05A_STOCKS_ET_TRANSFERTS.md",
-          "docs/C05C_RESERVATIONS_LOCALES.md"
+          "docs/C05C_RESERVATIONS_LOCALES.md",
+          "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md"
         ]
       },
       "dependencies_by_increment": {
@@ -189,7 +195,9 @@
           "F04"
         ],
         "C05a": [],
-        "C05c": []
+        "C05c": [],
+        "C05d_transformations": [],
+        "C05d_reserved_transformations": []
       }
     },
     {
@@ -366,7 +374,10 @@
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
         "C02d interactions: occupancy, motion and stdlib",
-        "C05c reservations: stocks and stdlib only"
+        "C05c reservations: stocks and stdlib only",
+        "C05d transformations: stocks and stdlib only",
+        "C05d reserved_transformations: transformations, reservations and stdlib",
+        "C05d resource_actions: stocks, reservations, F00 commands.Accept/Reject and codec; transformation adapters loaded when used; no CommandOwner instance or history"
       ],
       "dependencies_by_increment": {
         "C02d": [
@@ -375,22 +386,37 @@
         ],
         "C05c": [
           "F03"
+        ],
+        "C05d_transformations": [
+          "F03"
+        ],
+        "C05d_reserved_transformations": [
+          "F03"
+        ],
+        "C05d_resource_actions": [
+          "F00",
+          "F03"
         ]
       },
       "implementation": {
         "increments": [
           "C02d",
-          "C05c"
+          "C05c",
+          "C05d"
         ],
-        "version": "0.1.0a21",
+        "version": "0.1.0a22",
         "paths": [
           "noyau/interactions.py",
-          "noyau/reservations.py"
+          "noyau/reservations.py",
+          "noyau/transformations.py",
+          "noyau/reserved_transformations.py",
+          "noyau/resource_actions.py"
         ],
-        "scope": "Demande et effets géométriques préparés : capacités par objet, règle effort/résistance remplaçable, déplacement coordonné, remplacement explicite et pénétration. Publication locale par instantané ; aucun stock, travail écoulé, dommage, absorption ou reprise durable implicite. C05c : réservations locales de quantités, disponibilité, tickets par occurrence et transferts/libérations dans un instantané composé ; sans horloge ni historique imposés. Pas de transformation, droit, créneau ou sauvegarde automatique.",
+        "scope": "Demande et effets géométriques préparés : capacités par objet, règle effort/résistance remplaçable, déplacement coordonné, remplacement explicite et pénétration. Publication locale par instantané ; aucun stock, travail écoulé, dommage, absorption ou reprise durable implicite. C05c : réservations locales de quantités, disponibilité, tickets par occurrence et transferts/libérations dans un instantané composé ; sans horloge ni historique imposés. C05d : recettes instantanées, bilans déclarés, consommation des seules allocations autorisées, et préparation/publication de ressources avec un effet sur des données détachées bornées. Effet pur possible sans stock ; règle pure avec préconditions dans le même instantané. Pas de transaction multipropriétaire, déduplication permanente, horloge ou historique imposés. C05e activités/progression/interruptions reste proposé, non implémenté.",
         "contracts": [
           "docs/C02D_INTERACTIONS_ET_MOUVEMENT.md",
-          "docs/C05C_RESERVATIONS_LOCALES.md"
+          "docs/C05C_RESERVATIONS_LOCALES.md",
+          "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md"
         ]
       }
     },

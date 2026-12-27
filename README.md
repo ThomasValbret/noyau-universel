@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : stocks réservables et réseaux composables disponibles (C05b–c).** Le [guide C05c](docs/C05C_RESERVATIONS_LOCALES.md) distingue quantité, disponibilité, réservation, transfert et libération. Une opération échouée ne publie aucun préfixe ; un ancien ticket ne peut agir sur un nouveau travail portant le même nom. Le [réseau C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) reste facultatif, comme les horloges, les parcours, les agents et l'affichage. L'API `0.1.0a21` est expérimentale, sans dépendance d'exécution externe ni GPU. Les coûts sont mesurés sur hôte partagé x86-64 ; la performance Chromebook reste à mesurer.
+**État : transformations locales et effets coordonnés disponibles (C05d).** Le [guide C05d](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) fournit des recettes réutilisables, des bilans explicitement choisis et une publication commune des ressources et de leur effet. Toutes les entrées brutes sont exigées avant les sorties ; un refus conserve l'état initial. Les [réservations C05c](docs/C05C_RESERVATIONS_LOCALES.md) et le [réseau C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) se composent selon le besoin. Un effet peut aussi fonctionner sans stock, horloge ou carte. L'API `0.1.0a22` reste expérimentale, sans dépendance d'exécution externe ni GPU. Les mesures sur hôte partagé x86-64 ne qualifient pas encore la performance Chromebook.
 
 ## Finalité
 
@@ -60,6 +60,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Besoin | Document |
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
+| Transformer des ressources et publier leur coût avec un effet local | [C05d : transformations et effets](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) |
 | Réserver, transférer et libérer des ressources sans double utilisation | [C05c : réservations locales](docs/C05C_RESERVATIONS_LOCALES.md) |
 | Répartir une ressource sur des connexions de capacité limitée | [C05b : réseaux et transferts](docs/F05_1_RESEAUX_A_CAPACITE.md) |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
@@ -127,7 +128,7 @@ C04a fournit une masse et une vitesse sans créer une seconde position. Forces e
 
 C04b associe explicitement un état mécanique et une occupation. Un plan horizontal infini peut servir de condition d’appui ; il n’est pas déduit d’une plateforme finie. Le pas est partagé entre arrivée au contact et mouvement tangentiel, tous deux contrôlés. Un refus ne publie ni la première translation ni la prochaine vitesse. Le repos validé réutilise sa preuve géométrique tant que son instantané reste inchangé. `GraphicMechanics` fournit le même raccord aux instances de la scène ; les exemples du [guide C04b](docs/C04B_APPUI_ET_DEPLACEMENT.md) sont directement utilisables en Python. Un corps est avancé par opération, les autres servant d’obstacles fixes ; frottement, rebond, rotation et résolution simultanée restent des capacités futures.
 
-C05a possède des réserves locales dans des contenants identifiés, chacun avec une ressource, une quantité entière et une capacité. Une unité indivisible nommée peut représenter un objet, un millilitre ou tout autre quantum choisi par le profil. Le transfert conserve exactement le total de chaque ressource et ne convertit pas deux ressources ayant le même libellé d’unité. Plusieurs transferts sont vérifiés dans l’ordre puis publiés ensemble ; une insuffisance ou un dépassement tardif conserve toutes les réserves précédentes. Le [guide C05a](docs/C05A_STOCKS_ET_TRANSFERTS.md) explique la distinction avec les réseaux, réservations, conversions et consommations qui restent à composer.
+C05a possède des réserves locales dans des contenants identifiés, chacun avec une ressource, une quantité entière et une capacité. Une unité indivisible nommée peut représenter un objet, un millilitre ou tout autre quantum choisi par le profil. Le transfert conserve exactement le total de chaque ressource et ne convertit pas deux ressources ayant le même libellé d’unité. Plusieurs transferts sont vérifiés dans l’ordre puis publiés ensemble ; une insuffisance ou un dépassement tardif conserve toutes les réserves précédentes. Le [guide C05a](docs/C05A_STOCKS_ET_TRANSFERTS.md) délimite les transferts conservatifs ; réseaux, réservations et conversions disposent désormais de leurs contrats C05b–d.
 
 C03a fournit un index immuable de liens dirigés, typés et contextualisés. Les dimensions utilisent des échelles rationnelles définies par l’application ; lien absent, dimension non déclarée, valeur inconnue et valeur connue zéro restent distincts. Plusieurs liens identifiés peuvent relier les mêmes participants. Aucun lien inverse, avis reçu, droit ou changement temporel n’est inventé. Le [contrat et l’exemple autonome C03a](docs/C03A_LIENS_CONTEXTUALISES.md) précisent les formats, limites et ports d’intégration futurs.
 
@@ -190,9 +191,9 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. Les réservations C05c sont livrées ; poursuivre les modèles de consommation/conversion et leurs effets coordonnés à partir de la recette locale documentée. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
-3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. Les réservations C05c et les transformations instantanées C05d sont livrées ; C05e doit ensuite définir les activités, la progression et les interruptions explicites, sans imposer de tic global. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
+3. Poursuivre les capacités délimitées selon les besoins : travail interrompable C05e, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
@@ -224,5 +225,29 @@ libération explicite demandée par l'hôte ; aucune lecture ne fait avancer le 
 Les réservations terminées ne sont pas conservées par défaut. Le [guide](docs/C05C_RESERVATIONS_LOCALES.md)
 fournit trois exemples exécutables : usage autonome, composition avec réseau et
 publication d'un coût comptable avec un effet immuable. Il distingue cette recette
-locale d'un futur moteur de transformations et d'une transaction entre propriétaires.
+locale des capacités de conversion C05d désormais disponibles et d'une transaction entre propriétaires.
 Voir le [reçu](receipts/c05c-2026-12-27.json) pour les vérifications et mesures.
+
+
+### C05d — Transformations et effets coordonnés
+
+Une `Recipe` décrit ses entrées, sorties, produits, résidus et frontières
+extérieures. Ses ports sont associés à des contenants existants au moment de
+l'utilisation. Les lois de bilan activées comparent des contributions nommées ;
+elles n'additionnent pas implicitement des ressources hétérogènes. Un lot exige
+toutes ses entrées brutes avant ses sorties, même lorsque son bilan net est nul.
+Le raccord réservé consomme seulement les allocations autorisées et conserve
+les autres tickets, leurs reliquats et leur lignée.
+
+`ResourceState` prépare puis publie un candidat de ressources avec l'effet d'une
+règle pure sur des données détachées. Les préconditions utiles, dont un choix de
+recette, doivent être vérifiées sur ce même instantané. Un refus ne publie ni
+coût ni effet. Cette composition locale reste sans historique obligatoire ;
+elle ne coordonne pas des écritures chez des propriétaires extérieurs.
+
+Le [guide et ses exemples](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) décrivent les
+profils, limites et diagnostics. Les [cas fixes de conformité](tests/fixtures/c05d-vectors.json)
+préparent un futur portage sans constituer un codec public ni une seconde
+implémentation. Le [reçu du lot](receipts/c05d-2026-12-27.json) porte les preuves
+et mesures. **C05e — activités, progression et interruptions** reste la prochaine
+tranche proposée, distincte de ces transformations instantanées.

@@ -198,3 +198,7 @@ Un transfert local peut devenir un moyen d'action : une opération déplace une 
 Ce lot ne convertit pas une quantité de ressource en force, durée, énergie ou masse mécanique. Il ne consomme rien : une transformation avec produits, déchets ou frontière externe demande son propre bilan. Un futur fournisseur devra aussi choisir quand les ressources sont disponibles, réservées, déplacées ou effectivement consommées.
 
 Les réservations, débits, délais, connexions, priorités concurrentes, recettes et pertes restent des capacités séparées. Cette frontière permet d'utiliser dès maintenant le registre exact, puis d'ajouter les mécanismes nécessaires à un jeu sans imposer une simulation complète à chaque stock.
+
+## Extension distincte : transformations C05d
+
+[C05d](C05D_TRANSFORMATIONS_ET_EFFETS.md) fournit un plan propre aux conversions. Il conserve les définitions de contenants et actualise les totaux des ressources touchées. `StockPlan` et les transferts C05a conservent toujours leurs totaux ; ils ne sont pas détournés pour représenter une production. Le raccord réservé et la publication d’un effet local sont facultatifs.

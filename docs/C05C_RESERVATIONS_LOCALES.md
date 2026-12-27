@@ -291,3 +291,7 @@ Les preuves et limites sont dans le [reçu C05c](../receipts/c05c-2026-12-27.jso
 Le banc [c05c_reservations.py](../benchmarks/c05c_reservations.py) distingue lecture,
 préparation, nombre d'engagements actifs et mémoire après abandon des anciens
 instantanés. Il ne certifie pas les performances sur Chromebook ARM64.
+
+## Extension livrée : transformations et effets C05d
+
+Le [guide C05d](C05D_TRANSFORMATIONS_ET_EFFETS.md) fournit maintenant une conversion qui utilise les entrées couvertes par un ticket et conserve son reliquat, ainsi qu’un coordinateur facultatif ressources/effet. Les exemples hôtes de ce guide restent valides. Une transformation ne recrée pas le registre à partir de son stock : cela effacerait les engagements. Activités prolongées, outils, créneaux et reprise restent à développer.

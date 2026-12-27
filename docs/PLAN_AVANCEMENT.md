@@ -1,6 +1,6 @@
 # Plan d’avancement et critères de passage
 
-**Version documentaire 0.22 — 27 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
+**Version documentaire 0.23 — 27 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
 ## État présent
 
@@ -29,8 +29,9 @@
 | Stocks et transferts C05a | Prototype `0.1.0a14` : réserves entières, capacités, transferts ordonnés et conservation par ressource ; [contrat et exemples](C05A_STOCKS_ET_TRANSFERTS.md) |
 | Réseaux à capacité C05b | Prototype `0.1.0a20` : graphe autonome, ordre de service, budget partagé et transferts suivant les flux ; [contrat](F05_1_RESEAUX_A_CAPACITE.md) |
 | Réservations locales C05c | Prototype `0.1.0a21` : quantité/disponibilité, allocations bornées, tickets locaux et transferts contrôlés ; [contrat](C05C_RESERVATIONS_LOCALES.md) |
-| Moteurs de domaine et API stables | Tranches F02/F03/F08/F10, cinématique/actions C02d, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4 et stocks locaux C05a ; contacts généraux, processus durables, réseaux complets et API stables restent à développer |
-| Tests de conformité exécutables | Les preuves des lots précédents sont conservées ; C04c.4 ajoute les vérifications de trajet, de publication locale et de projection rationnelle, ainsi qu’un oracle de parcours. Voir le [reçu C04c.4](../receipts/c04c4-2026-12-26.json) et les contrôles du commit de PR ; recette native dans le job CI `graphics-native` |
+| Transformations et effets C05d | Prototype `0.1.0a22` : recettes, bilans sélectionnés, entrées brutes, frontières nommées et publication locale coût/effet ; [contrat](C05D_TRANSFORMATIONS_ET_EFFETS.md) |
+| Moteurs de domaine et API stables | Tranches F02/F03/F08/F10, cinématique/actions C02d, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4 et ressources locales C05a–d ; contacts généraux, processus durables, réseaux complets et API stables restent à développer |
+| Tests de conformité exécutables | Preuves historiques conservées ; C05d contrôle les entrées brutes, les bilans sélectionnés, les engagements et la publication commune. Voir le [reçu C05d](../receipts/c05d-2026-12-27.json), les [cas fixes de portage](../tests/fixtures/c05d-vectors.json) et les contrôles du commit de PR ; recette native dans le job CI `graphics-native` |
 | Mesures CPU | Banc comparatif C01d/C01e, historique 0/8/32/128 sur hôte Linux x86-64 partagé ; temps, appels et allocations séparés ; aucune qualification ARM64 |
 | Conformité multilangage | Non réalisée |
 | Mesure sur le Chromebook de Quentin | Non réalisée |
@@ -84,7 +85,9 @@ Les numéros C désignent des objectifs de convergence. Les numéros Fxx.n des f
 | **C05a — Stocks et transferts locaux** | Réserves typées, capacités et lot de transferts exacts chez un propriétaire | Unités indivisibles nommées ; bibliothèque standard seule | Conservation par ressource, refus tardif sans effets, bornes exactes, instantanés périmés et partage des contenants inchangés |
 | **C05b — Réseaux à capacité bornée** | Ports, liaisons, demandes ordonnées et transport local | Autonome ; C05a seulement pour le pont de stocks | Bilans, optimum lexicographique sur petits cas, provenance par chemin, budget sans résultat partiel et limites de destination explicites |
 | **C05c — Réservations locales** | Quantité retenue, disponibilité, utilisation exacte et libération | C05a uniquement ; réseau et temps facultatifs | Rivalité, refus sans préfixe, ancien ticket inactif, annulation sans remboursement et lecture passive ; recette hôte coût/effet |
-| **C05 — Travail et ressources** | Stock, transfert, travail interrompable et produit | F03, F05.1–3, F06.1–4, protocoles C01 ; réservations et coordination métier à établir dans ce lot | Réservation unique, bilan, interruption, panne et reprise sans création de matière |
+| **C05d — Transformations et effets coordonnés** | Recettes instantanées, bilans choisis, frontières explicites et coût/effet dans un instantané | Stocks C05a ; raccord C05c et effet F00 facultatifs, sans temps ni réseau requis | Entrées brutes agrégées, capacité finale, tickets préservés, préconditions courantes et refus sans effet partiel |
+| **C05e — Activités et progression (proposé)** | Exécution prolongée, étapes utiles, pauses et interruptions | Transformations C05d ; dates F01 selon le profil, réseaux et agents facultatifs | Progrès explicite, moments de prélèvement/production déclarés, interruption et reprise cohérentes sans tic global obligatoire |
+| **C05 — Travail et ressources** | Stocks, réseaux, réservations et transformations locales C05a–d ; travail interrompable à construire en C05e | F03, F05.1–3, F06.1–4 et protocoles choisis selon le profil | Engagement unique, bilans explicitement activés, interruption et reprise sans création implicite de matière |
 | **C06 — Compositions sociales et vivantes** | Agent simple, groupe/institution, besoin et échange abstrait | Sous-ensembles F07–F12, C03 ; C05 seulement si logistique matérielle active | Société sans carte ; droits distincts des opinions ; effectifs et comptes uniques |
 | **C07 — Génération réalisable** | Patron matériel et patron social validés puis réalisés | F13.1–3, capacités cibles disponibles | Candidat distinct de réalisation ; coût borné ; impossible distinct d’inexploré |
 | **C08 — Résolutions contrôlées** | Agrégation/raffinement dans un domaine borné | F14, F15 ; au moins deux modèles établis du domaine | Bilans, identités protégées, engagements et erreurs vérifiés ; caméra neutre |
@@ -132,6 +135,9 @@ Une branche et une PR portent une capacité vérifiable, ses tests, son contrat 
 | C04a — Mécanique élémentaire | `codex/c04a-mecanique-elementaire` | Calcul autonome en SI, références analytiques, vecteurs et domaine numérique explicite |
 | C04b — Appui et déplacement | `codex/c04b-appui-et-deplacement` | Appui plan, deux segments contrôlés, réaction et publication commune avec la présentation facultative |
 | C05a — Stocks et transferts locaux | `codex/c05a-stocks-et-transferts` | Unités exactes, capacités, conservation et préparation de transferts ordonnés |
+| C05b — Réseaux à capacité bornée | `codex/c05b-reseaux-bornes` | Graphe autonome, provenance des transferts et budgets partagés |
+| C05c — Réservations locales | `codex/c05c-reservations-locales` | Disponibilité, tickets par occurrence, utilisation et libération sans remboursement |
+| C05d — Transformations et effets coordonnés | `codex/c05d-transformations-et-effets` | Recettes réutilisables, bilans, respect des réservations et publication composée locale ; API expérimentale |
 
 **C02 et C03 restent techniquement parallélisables ; C03b puis C04c.1–4 ont suivi l’ordre demandé.** Leurs sous-tranches sont des livraisons distinctes : le lien statique de C03a n’attend pas C03b ; l’adresse de C02a n’attend pas la construction. Le profil graphique C10a devient une capacité disponible par défaut pour les usages spatiaux. Les autres familles restent utilisables sans interface ; le graphique ne doit pas attendre une horloge ou un moteur relationnel. C09 est un chantier progressif : migrer un service de géométrie n’attend pas une économie ou une écologie complète. C08 n’est pas requis pour faire fonctionner un petit monde à résolution fixe.
 
@@ -233,7 +239,7 @@ Les performances sont comparées à une base identifiée, sur une machine identi
 
 **À différer tant qu’aucun besoin concret ne le demande :** serveur distribué, ABI exhaustive, moteur graphique GPU, éditeur universel, portage de toutes les familles, modélisation détaillée de tous les domaines scientifiques.
 
-C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b, les segments C04c.1, les parcours avec attentes C04c.2 et leur exécution interruptible C04c.3 sont livrés ; le contrôle facultatif de trajet C04c.4 est livré. C05c livre les réservations de quantités locales. Contenance, dommages, transformations matérielles et autres extensions des stocks se développent selon leurs contrats propres.
+C01e est vérifié dans son périmètre et traite les reconversions historiques. La prochaine mesure du socle doit couvrir la mémoire, les échéances actives et les contenus du profil client, puis la cible ARM64 ; elle ne bloque pas une fonction autonome sans ordonnanceur. **C02a, C02b et C03a sont disponibles** : adresses et interfaces, nomenclature statique, puis liens contextualisés sans carte. C10a donne la convention graphique, C02c le placement et C02d les interactions par objet sur trajet linéaire. C04a fournit désormais les forces, impulsions et accélérations explicites. C04b raccorde ces résultats au trajet contrôlé et à un appui plan déclaré, avec publication commune de la pose et de la vitesse. Les suites utiles sont les appuis finis avec sortie de bord, les réponses aux obstacles et les réserves explicites alimentant une action. Chaque suite devra fixer sa propre loi, ses invariants et son coût ; rotation, frottement, corps multiples et stocks conservent leurs preuves propres. Les mesures sur cible restent nécessaires. L’avis différé C03b, les segments C04c.1, les parcours avec attentes C04c.2 et leur exécution interruptible C04c.3 sont livrés ; le contrôle facultatif de trajet C04c.4 est livré. C05c livre les réservations de quantités locales et C05d leurs transformations instantanées avec bilans sélectionnés et effets coordonnés. C05e doit établir les activités, leur progression et leurs interruptions. Contenance, dommages et lois matérielles spécialisées se développent selon leurs contrats propres.
 
 ## Ordre retenu et autres capacités délimitées
 
@@ -246,7 +252,7 @@ C01e est vérifié dans son périmètre et traite les reconversions historiques.
 | **Admission C04c.4 livrée** | Contrôle spatial des portions parcourues, raccordé à l’exécution | Une seule position ; obstacle intermédiaire détecté ; inconnu et budget explicites ; aucun effet partiel si tout le pas est refusé |
 | Appuis finis | Dessus d’un volume ou surface bornée, sortie de bord et perte d’appui | Ne pas transformer un plan infini en plateforme finie par son seul affichage ; passage de bord testé et nouvelle chute cohérente |
 | Réponse aux obstacles | Arrêt à l’impact, puis éventuel glissement ou rebond selon un modèle nommé | Temps réellement atteint, normale et réponse déclarés ; jamais conserver une vitesse incohérente avec une pose refusée |
-| Ressources C05a–c livrées ; transformations suivantes | Réserves, transferts, réseaux facultatifs et engagements disponibles ; conversions à développer | Disponibilité et bilan exact ; une consommation ou une force exige son modèle et son engagement commun, pas deux appels indépendants |
+| Ressources C05a–d livrées ; activités C05e proposées | Réserves, transferts, réseaux facultatifs, engagements et transformations instantanées disponibles ; progression à développer | Bilans déclarés et publication locale coût/effet ; une activité prolongée doit fixer ses moments de consommation et production |
 | Qualification client | Mesures du petit monde réellement utilisé sur ARM64 | Environnement identifié, temps CPU et mémoire distincts de l’affichage ; portage seulement après mesure |
 
 L’ordre C03b puis C04c est conservé ; les autres lignes restent des suites possibles sans passer devant C04c. Ces travaux restent des microprojets séparés. Le plan ne revendique pas un moteur de corps rigides achevé et ne nécessite aucun constituant spécifique au Vaisseau ou au village.
@@ -255,4 +261,23 @@ L’ordre C03b puis C04c est conservé ; les autres lignes restent des suites po
 
 Le profil bloquant est disponible. **C05b reprend et complète la proposition PR #20 de Claude** : réseaux à capacité bornée, priorité ordonnée et pont conservatif vers C05a. La reprise préserve le commit original et corrige l’attribution des transferts par décomposition des flux, borne le travail, explicite les manques et prévoit des limites de prélèvement fournies par le client.
 
-**C05c — réservations locales est livré** : quantité disponible, ticket d’occurrence, libération et transferts contrôlés sous une autorité unique, sans réseau ni temps obligatoires. Le guide vérifie une recette hôte qui publie un coût comptable et un effet immuable ensemble. **C05d — transformations et effets coordonnés reste à développer** : modèle explicite d’entrées/sorties, produits, frontières ou déchets, dépendances de l’effet dans un même état, refus avant publication et reprise choisie. Le futur moteur ne devra ni appeler successivement deux propriétaires mutables, ni effacer une quantité sans bilan. La fiche d’équipement F03 reste distincte et ne passe pas devant cette convergence commune. Les appuis finis, réponses mécaniques, partage proportionnel de réseau et lois continues restent des microprojets séparés.
+**C05c — réservations locales est livré** : quantité disponible, ticket d’occurrence, libération et transferts contrôlés sous une autorité unique, sans réseau ni temps obligatoires. **C05d — transformations et effets coordonnés est livré en profil expérimental** : recettes réutilisables, entrées/sorties brutes, produits ou déchets, frontières nommées, bilans explicitement choisis et publication locale des ressources avec un effet sur des données détachées. Le [guide C05d](C05D_TRANSFORMATIONS_ET_EFFETS.md) délimite les garanties, la pureté nécessaire des règles et les préconditions de coût/effet ; aucune transaction entre propriétaires mutables indépendants ni loi physique générale n'est implicite.
+
+
+### Prochaine tranche proposée : C05e — activités, progression et interruptions
+
+C05e n'est pas encore implémenté. Il devra ajouter un état d'activité explicite
+aux transitions instantanées de C05d : progression utile, échéances ou demandes
+d'avance, pause, reprise, arrêt et résultat. Le profil annoncera quand les
+entrées sont engagées, prélevées ou transformées et quand les sorties deviennent
+disponibles. Une interruption libérera seulement le reliquat admissible ; elle
+ne recréera pas les quantités déjà transformées.
+
+Le temps d'activité sera distinct de la cadence d'animation et de l'échelle
+narrative. Le modèle devra permettre un calcul à l'échéance ou au changement
+d'une dépendance, sans parcourir tous les tics intermédiaires lorsqu'ils ne
+portent aucun changement. Conservation et reprise resteront des choix explicites
+avec leurs invariants. Les équipements F03, outils/créneaux, appuis finis,
+réponses mécaniques, partage proportionnel de réseau et lois continues restent
+des microprojets distincts ; les clients Vaisseau et village n'imposent pas de
+spécialisation préalable du noyau.

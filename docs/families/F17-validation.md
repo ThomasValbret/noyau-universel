@@ -119,3 +119,9 @@ Les [tests de reprise](../../tests/test_route_execution_state.py) contrôlent le
 ## Admission spatiale — C04c.4
 
 Les [tests](../../tests/test_route_admission.py) vérifient les portions traversées et non la corde d’un parcours, les refus intégraux, le budget partagé, l’absence de dérive des projections et la réutilisation des couvertures. Le [contrôle indépendant](../../tests/test_route_admission_oracle.py) compare l’admission à des recouvrements échantillonnés aux temps critiques et entre ceux-ci, avec avances denses et espacées en 2D/3D ; coordonnées dyadiques pour séparer géométrie et élargissement conservatif flottant. Il vérifie également la disparition de l’acteur et une rencontre tardive fractionnaire. Le [reçu](../../receipts/c04c4-2026-12-26.json) conserve le premier résultat CI ; les contrôles finaux sont attachés à la PR. Aucun temps CPU sur Chromebook ni raccord Tk de l’admission n’est revendiqué.
+
+## Transformations et effets C05d
+
+L’oracle indépendant compare 512 conversions fermées, 128 cas de frontières, 128 admissions de bilans et 128 séquences de 16 opérations de réservation/libération/conversion. Il recalcule les totaux et engagements depuis des dictionnaires, sans utiliser les préparateurs ni caches de production pour l’attendu. Les cas de contrat couvrent les entrées brutes, alias de ports, bilans nommés, grandes valeurs exactes, tickets, erreurs d’effet, alias mutables et publication sur le seul instantané courant.
+
+Les [vecteurs lisibles par un autre langage](../../tests/fixtures/c05d-vectors.json) sont des cas de conformité, pas un format de sauvegarde. Le [reçu C05d](../../receipts/c05d-2026-12-27.json) distingue méthodes, sous-cas, exemples, paquet installé isolément et mesures CPU/mémoire. Un callback fourni par un client n’est ni sandboxé ni borné en temps par la validation de ses documents.

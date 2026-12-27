@@ -1,0 +1,86 @@
+{
+  "increment": "C05d",
+  "date": "2026-12-27",
+  "generated_at_utc": "2026-12-27T18:25:34.518216+00:00",
+  "version": "0.1.0a22",
+  "base_commit": "edebd1480e355d50d247b4b4e7f186a3fcba1330",
+  "base_tree": "d9dfe57940db0aa665812aebec4854095e68e08a",
+  "branch": "codex/c05d-transformations-et-effets",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "count": 961,
+    "new_over_c05c": 77,
+    "seconds_reported": 26.018,
+    "exit_code": 0,
+    "log": "receipts/c05d-tests-2026-12-27.txt",
+    "transformation_contract_methods": 42,
+    "oracle_methods": 4,
+    "resource_action_methods": 31,
+    "independent_cases": {
+      "closed_conversions": 512,
+      "boundary_conversions": 128,
+      "balance_definition_admission": 128,
+      "sequences": 128,
+      "operations_per_sequence": 16,
+      "sequence_operations": 2048
+    },
+    "portable_vectors": 8,
+    "new_standalone_guide_examples": 4,
+    "count_note": "Oracle subcases, vector cases and guide examples are not extra unittest methods."
+  },
+  "baseline_tests": {
+    "count": 884,
+    "seconds_reported": 28.975,
+    "exit_code": 0,
+    "source_commit": "edebd1480e355d50d247b4b4e7f186a3fcba1330"
+  },
+  "documentation": "receipts/c05d-docs-2026-12-27.json",
+  "package": "receipts/c05d-package-2026-12-27.json",
+  "costs": "receipts/c05d-costs-2026-12-27.json",
+  "source_sha256": {
+    "noyau/stocks.py": "d171668d1c5648bdefdc077e708a8cefcb010a9cab1e7c34660c3d8fd243fb69",
+    "noyau/transformations.py": "5a991e07fb38e5b74e125acb3741f81474579d23c6897639b399855186ebd8ac",
+    "noyau/reserved_transformations.py": "16e091be2324e567fcd255adfff105cb642b2289fda713a8ef5a1cbf9df44869",
+    "noyau/resource_actions.py": "2751cccf3d2c8d47d0d5f6a41d130c5f97bb8b2c19af986cdba6879c97395b07",
+    "tests/test_transformations.py": "5bb5d06f955ecf2bdf3ea9304980814a015d464241690aa239d0cbb84b3e66a6",
+    "tests/test_transformations_oracle.py": "7d7f5640b00d0a535e172a441b82a9cd6f1c9b16bb71bca904fe05546f81ed58",
+    "tests/test_resource_actions.py": "f7e82f3e2fcd10362965e991aaa9129bf08d9e2afe81022649f0bb117dfeef98",
+    "tests/fixtures/c05d-vectors.json": "bb64eac5f300a4b4a3fd7c26aa0271ff23bba0992795df7173d32b524413e698",
+    "benchmarks/c05d_transformations.py": "f2fa62982dccf1eeb760d614e74dc65d9fc6fc922ca960bba4273b75b8c84155",
+    "scripts/check_c05d_distribution.py": "7440f7ffaae9db1979af1770bb3ebfc851d567a26b2658653a0f582569460344"
+  },
+  "scope": [
+    "Reusable immutable recipes declare gross internal and external resource ports; no implicit source or sink.",
+    "Optional named nonnegative integer contribution laws are checked exactly at recipe admission; absent is not zero.",
+    "All gross bin debits precede simultaneous output-capacity admission; aliased ports aggregate.",
+    "Stock identities/capacities stay fixed; changed per-resource totals and untouched values remain correct.",
+    "Optional reserved transformation spends only free units or exactly its ticket, preserving lineage and all other claims.",
+    "Optional ResourceState publishes the resource snapshot and detached effect data together with no mandatory receipt history.",
+    "Resource refusals skip the effect callback; refused effects and exceptions expose no composed result or accepted cost subplan.",
+    "Whole-state provenance rejects obsolete plans after resource-only or data-only changes; same-source commit never reruns an effect.",
+    "Pure effects may own no resources; standalone core conversion imports only stocks and the standard library."
+  ],
+  "limits": [
+    "No activity duration, work progress, scheduler, automatic expiry, rendering or client-game specialization.",
+    "Balance coefficients and recipe choice are declared model assumptions, not a physical validation; no balance law means no conservation claim.",
+    "Named boundaries are descriptive assumptions, not debit/delivery guarantees at another owner; commit performs no external I/O.",
+    "Callbacks must be pure and their preconditions must use current owned data or immutable definitions; codec budgets do not bound callback computation.",
+    "The callback can inspect the accepted resource plan; publishing or retaining it elsewhere violates single-owner/purity assumptions and is not sandboxed.",
+    "EffectRule.parameters is descriptive, not executable configuration or an injected fourth callback argument.",
+    "No durable command deduplication, recipe export or resource-state save codec. The host chooses coherent persistence and serializes adoption.",
+    "Plans/tickets use local identities; old snapshots can deliberately branch. A no-op keeps its source even with a descriptive effect result or boundary exchanges.",
+    "Counts per port fit int64; weighted sums need wider exact intermediates. Effect documents retain the existing exact JSON integer range and explicit string encoding for larger counts.",
+    "Updates copy reference dictionaries; rejected stale tickets may construct and discard a stock candidate first. No constant update cost claimed.",
+    "CPU observations are for a shared Linux x86_64 host; no Chromebook/ARM64 timing or second-language qualification."
+  ],
+  "ci": {
+    "status_at_receipt": "not_yet_published",
+    "validation_policy": "PR and post-merge CI are verified separately and recorded in the PR; no anticipated result."
+  }
+}
