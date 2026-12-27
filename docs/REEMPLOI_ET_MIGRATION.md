@@ -24,6 +24,24 @@ Chaque candidat est examiné selon : responsabilité isolable ; dépendances d�
 
 Les lectures nouvelles de cette intervention portent notamment sur les relations, le réseau social, les premières parties de populations et la documentation recherche/société. L’inventaire complète l’examen spatial antérieur ; il ne revendique pas un audit intégral actuel de chaque sous-module social.
 
+### Relevé complémentaire du 26 décembre
+
+Ce relevé porte sur les imports et la lecture ciblée du [Vaisseau au commit 499c5f4](https://github.com/ThomasValbret/Le-vaisseau/tree/499c5f4ce931f7363c389863659674418258f25b) et de nimGen_pyGen au commit 9307df9. Il ne transfère aucun code : la licence du noyau n’est pas choisie.
+
+Deux modules du Vaisseau retiennent presque tout le reste. `chantier/histoire.py` est importé par 60 modules et mêle des outils généraux (tirage reproductible, dates) au récit de 2155. `chantier/contenu.py`, le catalogue, est importé par 55 modules. Le premier levier proposé : séparer les outils du premier et passer les fiches du second en paramètre.
+
+| État | Source | Ce qui est général | Ce qui reste au jeu |
+| --- | --- | --- | --- |
+| Presque prêt | [reseaux.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/reseaux.py) | Ports, liaisons, vannes, connexité | Seuil d’usure, matériaux ; débit à remplacer, voir ci-dessous |
+| Presque prêt | [transferts.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/transferts.py), [spatial3d.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/spatial3d.py) | Orbites, poussées, repères | Masse du Soleil, année de 360 jours, cellules de 2 m |
+| Presque prêt | [kernels.py](https://github.com/ThomasValbret/nimGen_pyGen/blob/9307df9/worldfit/kernels.py) | Retour progressif vers une cible, seuil à deux bornes, choix pondéré | Recettes et données empiriques |
+| À séparer | [technologies/catalogue.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/technologies/catalogue.py), [conditions.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/technologies/conditions.py) | Graphe de prérequis, conditions, effets sur des grandeurs | Les technologies, les lois, les lieux |
+| À séparer | [sante.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/sante.py) | Lésions, fonctions, évolution ; n’importe que le tirage | Le corps humain décrit, ses seuils |
+| À séparer | [equite.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/equite.py), [relations.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/relations.py), [besoins.py](https://github.com/ThomasValbret/Le-vaisseau/blob/499c5f4ce931f7363c389863659674418258f25b/chantier/besoins.py) | Part comparée à celle des autres, réaction des témoins à un acte, besoin qui monte | Grades, couchettes, actes du capitaine, textes |
+| Propre au jeu | `carriere.py`, `histoire.py` (récit), `societe/`, écrans | Rien à extraire maintenant | Univers, missions, factions, équilibrage |
+
+**Constat sur les débits du Vaisseau.** `Reseau.transferer` n’applique la limite d’une conduite que si elle relie directement les deux ports. Deux conduites en série limitées à 1 kg laissent passer 50 kg, et deux conduites parallèles n’en laissent passer qu’une. La boucle de jeu n’appelle pas cette fonction : elle demande seulement si deux ports sont reliés. `Simulation3D._alimente` compte alors tout autre port électrique comme une source ; une pompe reliée à une lampe, sans générateur, passe pour alimentée. [F05.1](F05_1_RESEAUX_A_CAPACITE.md) propose une répartition qui traite ces cas. Sur 9 052 paires de ports tirées au hasard, sa connexité est identique à celle du Vaisseau.
+
 ## 3. Gravité à préserver et limites à conserver
 
 L’instantané du Vaisseau comprend un champ central newtonien, une translation relativiste spécialisée, des rotations/quaternions et une pesanteur effective tenant compte du référentiel. La fonction de champ apparent comporte des termes de rotation et une vitesse relative ; cette entrée doit réellement être alimentée pour représenter l’effet de Coriolis lors d’un mouvement local. La présence d’une formule ne prouve pas une intégration de tous les corps libres.

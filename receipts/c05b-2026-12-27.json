@@ -1,0 +1,65 @@
+{
+  "increment": "C05b",
+  "date": "2026-12-27",
+  "version": "0.1.0a20",
+  "base_commit": "01235aab07091a8a76324274e35e3a0d3bbe294e",
+  "base_tree": "0aaede30d5179ffd067f0a275853ecd4ea9c8ad6",
+  "branch": "codex/c05b-reseaux-bornes",
+  "proposal_source": {
+    "pr": 20,
+    "commit": "76cec991c1414d3afb34438748210cadfb6f654e",
+    "author_preserved": true,
+    "scope": "Original graph solver and reuse inventory; corrected stock attribution and added work budgets and validation."
+  },
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "gpu_required": false
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "count": 839,
+    "new_over_main": 31,
+    "network_methods": 31,
+    "seconds_reported": 55.488,
+    "exit_code": 0,
+    "log": "receipts/c05b-tests-2026-12-27.txt",
+    "independent_cases": {
+      "integer_flow_enumeration": 500,
+      "existing_cut_oracle": 300,
+      "network_stock_compositions": 200
+    }
+  },
+  "documentation": "receipts/c05b-docs-2026-12-27.json",
+  "package": "receipts/c05b-package-2026-12-27.json",
+  "costs": "receipts/c05b-costs-2026-12-27.json",
+  "source_sha256": {
+    "noyau/networks.py": "f1d3f50143a6d3ce9d3cfc3f04b2d52726e3f6a0dee0ee8696c08c04b6bc89c1",
+    "noyau/network_stocks.py": "a09d4dd229f7b1c53217773cde9495ebe8883025b275093ca7d93fd90b6105d2",
+    "tests/test_networks.py": "4b7685d814c64600a368b2ae460285dd795ad1849e6bcc76d429e286344e1715",
+    "tests/test_networks_oracle.py": "f0d83a59ecea2cb2612a9059845e25e1f63bde1ef18cb231cdb81226a453ca62",
+    "benchmarks/c05b_networks.py": "8798ae291a74c35d0f69abd824143e01725679a72fadbbb7c17c652baf55b831",
+    "scripts/check_c05b_distribution.py": "be144585b9d7ccb45edcfd21971e70dcb93508318954f57e46e4ec12cb879b4e"
+  },
+  "scope": [
+    "ordered lexicographic demand service on a single-resource capacity graph",
+    "directed and bidirectional net flows, closures, no implied physical law",
+    "stock transfers decomposed along final positive flow, including disconnected components",
+    "shared exact link-inspection budget for allocation and stock bridge; no partial result on exhaustion",
+    "original-request shortfalls distinguish destination room from source or transport limits",
+    "optional source limits for composition with reservations; no new quantity owner"
+  ],
+  "limits": [
+    "No per-interval capacity reservation, propagation delay, continuous fluid/electric law, conversion or automatic clock.",
+    "Stock commit does not validate changed topology; host serializes checking and publishing its composite state.",
+    "Budget counts selected graph work, not a deadline or full CPU instruction count.",
+    "Original Vaisseau connectivity comparison in PR20 was not reproduced in this delivery.",
+    "CPU timings are shared x86_64 observations; no ARM64 or Chromebook qualification.",
+    "No durable replay/history or global save format."
+  ],
+  "ci": {
+    "status_at_receipt": "not_yet_published",
+    "validation_policy": "PR and post-merge checks must be verified separately; no anticipated green result."
+  }
+}

@@ -263,3 +263,22 @@ La restauration vérifie l’état courant, reconstruit le parcours actif sous l
 L’exécution courante n’effectue pas d’export global automatique. La validation locale des petits segments C04c.1 demeure à leur construction ; le budget JSON de l’exécution complète intervient seulement lors de l’échange demandé. Un export refusé n’arrête pas un parcours utilisable en mémoire. Le jeu peut aussi conserver seulement la position et la date, avec une horloge connue, et recréer un contrôleur `idle` : il choisit alors d’abandonner l’intention.
 
 Le [guide C04c.3](C04C3_EXECUTION_ET_INTERRUPTION.md) donne quatre exemples Python autonomes. Cette tranche ne qualifie ni une implantation Nim, ni ARM64, ni le Chromebook de Quentin. Le contrôle spatial C04c.4 et le raccord de ce contrôleur à l’atelier graphique restent à développer.
+
+
+## Profil C05b — quantités distribuées sur un graphe
+
+`noyau.networks` est autonome (bibliothèque standard). `noyau.network_stocks`
+importe seulement le réseau et C05a. Une quantité et une capacité individuelles
+sont des entiers dans `0..2**63-1`. Les sommes de plusieurs ports, et la capacité
+résiduelle d'une liaison bidirectionnelle, peuvent dépasser cette borne : un port
+Nim/C/Rust doit utiliser des intermédiaires assez larges ou un calcul vérifié,
+sans rétrécissement silencieux. L'ordre des demandes est sémantique ; le tri des
+identités de liaisons et des sources rend les parcours reproductibles.
+
+Une capacité couvre un appel d'allocation. Le choix de sa durée et la conversion
+d'un débit en quantité appartiennent à l'hôte. Cette tranche ne garantit pas
+l'équivalence d'une grande période et de plusieurs petites périodes, qui peuvent
+modifier la concurrence ou les arrondis. Aucun solveur de fluide, scheduler,
+service réseau informatique ni GPU n'est requis. L'oracle de petits graphes et
+les scénarios du [contrat C05b](F05_1_RESEAUX_A_CAPACITE.md) constituent des points
+de départ pour un second langage ; aucun port n'est encore qualifié.

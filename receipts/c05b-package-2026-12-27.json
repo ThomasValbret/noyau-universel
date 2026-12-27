@@ -1,0 +1,81 @@
+{
+  "wheel": "noyau_universel-0.1.0a20-py3-none-any.whl",
+  "version": "0.1.0a20",
+  "size_bytes": 153307,
+  "sha256": "4d63476ed1ea0b9a7bff410687ebe509be705987110e3eae5b09bac14d6a6f2c",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_stocks",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_source": true,
+      "exact_conserved_total": true,
+      "derived_total_beyond_int64": true
+    },
+    {
+      "case": "independent_network",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.networks"
+      ],
+      "priority_and_budget": true
+    },
+    {
+      "case": "network_stock_bridge",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.network_stocks",
+        "noyau.networks",
+        "noyau.stocks"
+      ],
+      "no_disconnected_transfer": true,
+      "exact_conserved_total": true
+    }
+  ]
+}
