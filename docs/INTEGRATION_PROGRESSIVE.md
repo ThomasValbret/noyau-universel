@@ -149,7 +149,7 @@ Un bus d'événements transporte des informations. Il ne résout ni la simultan�
 
 Le profil de commandes C01 utilise un identifiant, une origine déclarée, une date logique, des cibles, des paramètres et les révisions attendues des états lus. Un calcul pur ou un appel local sans les garanties de ce protocole n’est pas obligé de devenir une commande C01. Le propriétaire vérifie les préconditions avant tout engagement. Le résultat est soit un refus structuré, soit une mutation validée et les événements qui en découlent.
 
-Pour une opération touchant plusieurs propriétaires, le coordinateur local prépare un ensemble de changements sans les exposer, vérifie les contraintes communes, puis les valide à une frontière unique. Les réservations ont une identité, un propriétaire et une expiration ; les répétitions d'une même commande ne consomment pas deux fois les mêmes ressources. La préparation propose les réservations ; leur effet métier n'est publié qu'à l'engagement. Si la préparation échoue, ses propositions et verrous internes sont abandonnés sans disponibilité fantôme. Les réservations d'une activité déjà engagée sont libérées seulement selon le contrat d'annulation de cette activité.
+Pour une opération touchant plusieurs propriétaires, le coordinateur local prépare un ensemble de changements sans les exposer, vérifie les contraintes communes, puis les valide à une frontière unique. Les réservations ont une identité, un propriétaire et des conditions de libération ; une expiration est facultative et doit avoir un exécutant explicite. Dans le protocole de commandes qui conserve des reçus, les répétitions d'une même commande ne consomment pas deux fois les mêmes ressources. La préparation propose les réservations ; leur effet métier n'est publié qu'à l'engagement. Si la préparation échoue, ses propositions et verrous internes sont abandonnés sans disponibilité fantôme. Les réservations d'une activité déjà engagée sont libérées seulement selon le contrat d'annulation de cette activité.
 
 Si le profil conserve un journal de commandes et des événements à diffuser, ils doivent correspondre à la même validation que l’état publié. Une **boîte de sortie** durable peut conserver les événements encore à livrer ; chaque destinataire déduplique leur identifiant. Cela vise une seule application des effets, sans prétendre qu'un transport délivre physiquement chaque message exactement une fois. SQLite est un candidat de stockage transactionnel pour ce regroupement local [S1], sans devenir une dépendance obligatoire des familles.
 
@@ -294,3 +294,33 @@ La reprise est un choix de l’hôte. S’il abandonne la consigne à la fermetu
 Le critère de passage de cette intégration est observable : une lecture graphique laisse l’état intact ; une pause ne consomme aucun temps du parcours ; un remplacement utilise la position atteinte ; une préparation périmée ne déplace rien ; un choix explicite de reprise retrouve soit l’exécution, soit une position sans intention. Ces scénarios se vérifient sans GPU. Aucun adaptateur C04c.3 pour l’atelier existant n’est livré dans ce lot.
 
 C04c.4 fournit maintenant le contrôle bloquant des portions parcourues, y compris entre deux dates éloignées. Attacher explicitement le contrôleur au monde d’occupation via `SpatialRouteExecution` ; la position exacte possède une enceinte métrique dérivée d’une ancre, non une seconde pose librement modifiable. Préparer puis publier son résultat cohérent, ou conserver tout l’état précédent. Les obstacles sont fixes pendant l’opération ; l’hôte synchronise les changements de monde à la frontière atteinte. Pour un profil qui exige l’évitement de foule, des réservations de passage ou des effets intermédiaires consommant une ressource, ce profil reste insuffisant. Voir le [guide](C04C4_ADMISSION_SPATIALE.md).
+
+
+## Ressources : trois capacités utilisables séparément
+
+[C05a](C05A_STOCKS_ET_TRANSFERTS.md) conserve les quantités ;
+[C05b](F05_1_RESEAUX_A_CAPACITE.md) calcule un transport sous capacités ;
+[C05c](C05C_RESERVATIONS_LOCALES.md) ajoute les engagements et la disponibilité.
+Un client qui réserve choisit `ReservationBook` comme état courant et soumet tous
+ses transferts à ce registre. Son `StockBook` est une vue immuable, pas une seconde
+autorité modifiable. Le réseau reçoit des limites d'offre, propose des transferts,
+puis le registre vérifie les engagements avant publication.
+
+Le modèle minimal peut être un compte abstrait. La géométrie des contenants,
+les équipements, les droits économiques et les activités ne sont ajoutés que
+lorsque le jeu utilise leurs effets. Un objet conservé en une pièce peut référencer
+un seul stock ; ni les quanta de ressource ni la grille de placement ne l'obligent
+à devenir une collection de cellules simulées.
+
+Pour un coût et un effet, le guide C05c propose un exemple exécutable d'état hôte
+composé. La construction du résultat est entièrement privée ; l'hôte vérifie
+l'instantané d'origine et adopte une référence unique. Un callback ne doit pas
+modifier un moteur externe au milieu de cette préparation. Ce schéma ne rend pas
+atomiques deux appels `commit` successifs à des contrôleurs déjà propriétaires.
+
+Choisir une sauvegarde exige de décider ensemble du sort des stocks, des
+réservations et des activités. Abandonner l'intention et son reliquat est un choix
+valide ; oublier l'allocation tout en conservant une activité supposée garantie
+ne l'est pas. Les tickets C05c sont locaux, à reconstruire et à rattacher aux
+activités lors d'une reprise propre au client ; aucun format de reprise C05c
+ou mécanisme d'échéance automatique n'est encore fourni.

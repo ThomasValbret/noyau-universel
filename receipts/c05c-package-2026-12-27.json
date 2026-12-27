@@ -1,0 +1,110 @@
+{
+  "wheel": "noyau_universel-0.1.0a21-py3-none-any.whl",
+  "version": "0.1.0a21",
+  "size_bytes": 158231,
+  "sha256": "9017832c2133aeeca9b25d2efcd10bbf67417768c084c9ea56594da5bcb9892e",
+  "runtime_dependencies": [],
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_stocks",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_source": true,
+      "exact_conserved_total": true,
+      "derived_total_beyond_int64": true
+    },
+    {
+      "case": "independent_network",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.networks"
+      ],
+      "priority_and_budget": true
+    },
+    {
+      "case": "network_stock_bridge",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.network_stocks",
+        "noyau.networks",
+        "noyau.stocks"
+      ],
+      "no_disconnected_transfer": true,
+      "exact_conserved_total": true
+    },
+    {
+      "case": "independent_reservations",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.reservations",
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_entire_source": true,
+      "stock_and_remaining_claims_published_together": true,
+      "release_does_not_refund_transferred_units": true
+    },
+    {
+      "case": "reservation_ticket_occurrences",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "loaded_modules": [
+        "noyau.reservations",
+        "noyau.stocks"
+      ],
+      "same_source_commit_repeats_same_result": true,
+      "stale_plan_refused": true,
+      "reused_id_does_not_revalidate_old_ticket": true,
+      "foreign_lineage_refused": true
+    }
+  ],
+  "module_count": 34,
+  "readme_matches_repository": true
+}

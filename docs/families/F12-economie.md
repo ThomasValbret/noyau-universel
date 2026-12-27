@@ -2,6 +2,8 @@
 
 **Statut : proposition de conception et plan de développement.** La famille fournit des registres, mécanismes d'allocation et modèles d'échange configurables. Elle ne pose ni marché monétaire obligatoire ni théorie économique universelle.
 
+[C05c](../C05C_RESERVATIONS_LOCALES.md) offre une réservation de quantité réutilisable pour l'échange. Elle ne constitue ni droit de propriété, ni monnaie, ni autorisation de débit. Une couche économique référence la même quantité autoritaire et ajoute ses règles ; elle n'entretient pas un second stock concurrent.
+
 ## 1. Responsabilité et arbre des sous-familles
 
 F12 représente qui dispose de quoi, ce qui est promis, réservé, échangé ou dû, et les conditions de ces opérations. Elle doit convenir à une réserve commune, au troc, à une production planifiée, à une simulation de marché ou à un registre abstrait de créances.

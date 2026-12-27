@@ -6,6 +6,8 @@
 
 [C05b](../F05_1_RESEAUX_A_CAPACITE.md) fournit une tranche de F05.1–2 : graphe d’une ressource, liaisons orientées ou bidirectionnelles, fermeture, demandes par priorité, allocation bornée et raccord aux stocks. Une capacité est une quantité par allocation, pas un débit implicite. La topologie ne possède aucun stock. Le partage proportionnel, les délais, les réservations de capacité et les lois de milieu restent à développer.
 
+[C05c](../C05C_RESERVATIONS_LOCALES.md) peut limiter les offres C05b à la quantité libre ou à l'allocation d'un ticket. Le résultat réseau est ensuite soumis au registre réservé ; publier directement le plan C05a contournerait les engagements. Réservation de quantité source, capacité de liaison et place en destination restent trois contraintes différentes.
+
 ## 1. Rôle et frontières
 
 F05 calcule ce qui peut passer d'un endroit ou d'un équipement à un autre, à quel débit, avec quel délai, quelles pertes et quelles contraintes. Le premier usage peut être un circuit d'eau, un réseau énergétique abstrait, une ventilation, un échange thermique ou un acheminement de lots entre lieux.
