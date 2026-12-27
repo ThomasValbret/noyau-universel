@@ -33,6 +33,7 @@ Le choix de modèle est explicite : trajectoire prescrite, point matériel, corp
 - **F04.F1 — Appui plan livré par C04b** : condition de bord infinie déclarée ; contact et glissement sans frottement ; réaction normale explicite ; refus intégral devant les autres obstacles ; preuve de repos réutilisable sur le même instantané.
 - **F04.G — Contraintes et liaisons** : fixation ; articulation ; liaison déformable simplifiée ; limite ; rupture déclarée ; résolution des contraintes.
 - **F04.H — Extensions spécialisées** : orbites ; propulsion ; mécanique relativiste limitée ; déformation ; modèles fluides détaillés. Chaque extension est facultative et annonce ses hypothèses.
+- **F04.H1 — Orbites et trajets simplifiés** : ellipse fixe autour d'un seul parent, position lue à toute date ; trajet autour d'un seul astre à la fois ; aucun problème à N corps ; [contrat](../F04H_ORBITES_ET_TRAJETS.md).
 
 Ces capacités peuvent être livrées séparément. La présence d'un catalogue de champs n'oblige pas à installer un moteur de contacts complexes.
 

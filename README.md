@@ -61,6 +61,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
 | Réserver, transférer et libérer des ressources sans double utilisation | [C05c : réservations locales](docs/C05C_RESERVATIONS_LOCALES.md) |
+| Situer des astres et chiffrer un trajet, sans problème à N corps | [F04.H : orbites et trajets](docs/F04H_ORBITES_ET_TRAJETS.md) |
 | Répartir une ressource sur des connexions de capacité limitée | [C05b : réseaux et transferts](docs/F05_1_RESEAUX_A_CAPACITE.md) |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
