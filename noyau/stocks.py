@@ -179,7 +179,9 @@ class StockBook:
 
     All initial bins and resource definitions are explicit. A nontrivial commit
     creates one new snapshot with one revision increment, reusing untouched
-    StockBin values and the conserved per-resource totals. Copying the mapping
+    StockBin values. Transfers share the conserved per-resource totals;
+    explicit transformation profiles update only the affected totals.
+    Copying the mapping
     of bin references still costs O(number of bins); only changed bin values
     are reconstructed. No constant total update cost is claimed.
 
@@ -220,7 +222,11 @@ class StockBook:
         return self.bins[_name(identity, "bin id")]
 
     def total(self, resource):
-        """Exact conserved count, including zero for a declared empty kind."""
+        """Exact current count, including zero for a declared empty kind.
+
+        Transfers conserve this count. Explicit transformation profiles may
+        change it; they use the same snapshot-owned cache construction below.
+        """
         return self._totals[_name(resource, "resource id")]
 
     def prepare_transfer(self, source_id, target_id, quantity):
@@ -291,6 +297,49 @@ class StockBook:
             }.items():
                 object.__setattr__(result, name, value)
         return _plan(self, transfers, result=result, reason="allowed", changes=changes)
+
+    def _after_changes(self, changes):
+        """Private construction port for validated sibling resource profiles.
+
+        This is not a public quantity-setting command. The caller admits its
+        own operation, including gross inputs and its declared balance laws.
+        The stock owner alone constructs its successor and exact total cache.
+        No bin identity, resource or capacity can change through this port.
+        """
+        if not changes:
+            return self
+        bins = dict(self.bins)
+        deltas = {}
+        seen = set()
+        for change in changes:
+            if type(change) is not StockChange:
+                raise TypeError("changes require exact StockChange values")
+            before, after = change.before, change.after
+            if type(before) is not StockBin or type(after) is not StockBin:
+                raise TypeError("changes require exact StockBin values")
+            if (self.bins.get(before.id) is not before or before.id in seen
+                    or (after.id, after.resource, after.capacity)
+                    != (before.id, before.resource, before.capacity)):
+                raise ValueError("a stock change must preserve its source and bin definition")
+            seen.add(before.id)
+            bins[after.id] = after
+            deltas[after.resource] = deltas.get(after.resource, 0) + after.quantity - before.quantity
+        effective = {resource: delta for resource, delta in deltas.items() if delta}
+        totals = self._totals
+        if effective:
+            values = dict(totals)
+            for resource, delta in effective.items():
+                values[resource] += delta
+                if not 0 <= values[resource] <= MAX_TOTAL_QUANTITY:
+                    raise ValueError("total quantity exceeds the declared derived range")
+            totals = MappingProxyType(values)
+        result = object.__new__(StockBook)
+        for name, value in {
+            "kinds": self.kinds, "bins": MappingProxyType(bins),
+            "revision": self.revision + 1, "_totals": totals, "_seal": object(),
+        }.items():
+            object.__setattr__(result, name, value)
+        return result
 
     def commit(self, plan):
         """Return a successful result prepared from this exact source snapshot.

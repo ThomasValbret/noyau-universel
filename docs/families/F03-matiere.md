@@ -1,6 +1,6 @@
 # F03 — Matière, objets, stocks et assemblages
 
-**Statut : nomenclature C02b, profils d'interaction C02d et stocks locaux C05a implémentés, API expérimentale ; extensions proposées.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
+**Statut : nomenclature C02b, profils d'interaction C02d et stocks C05a, réservations C05c et transformations locales C05d implémentés, API expérimentale ; extensions proposées.** Cette famille fournit des objets configurables et des quantités conservées. Elle ne contient pas un catalogue obligatoire d'équipements, de technologies ou d'époques. Un matériau spécialisé est une configuration justifiée de propriétés et de lois disponibles, pas une nouvelle branche de code portant le nom d'un jeu.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) associe aux identités d'occupation des capacités individuelles : effets provoqués et réponses acceptées sont distincts. Les paramètres et résistances ne viennent ni du nom ni de la couleur. Un remplacement exige des substituts fournis et préserve leur provenance, mais ne transfère pas automatiquement les contributions C02b, stocks ou autres propriétés matérielles. Ces propriétaires doivent participer explicitement à une transformation matérielle complète.
 
@@ -102,7 +102,7 @@ Les contrats sérialisés n'exposent ni pointeur Python ni représentation inter
 
 **Première preuve C02b.** Deux vues d’une interface référencent une même pièce, puis un assemblage référence cette pièce et une seconde. Le calcul pur retrouve la masse et la composition déclarées sans double compte ; une référence cyclique est rejetée. Cette preuve ne dépend ni de F03.2 ni d’une file d’événements. Elle distingue une pièce partagée par plusieurs vues d’une pièce possédée plusieurs fois.
 
-**Magasin local livré en C05a, engagements ultérieurs.** Le magasin regroupe les emplacements dont le transfert doit rester indivisible. Réservation, prélèvement, transit et livraison seront ensuite testés à leurs frontières : la réservation réduit la disponibilité, le transit conserve une autorité unique et une reprise ne répète pas le débit. Deux commandes acceptées successivement par des propriétaires différents ne constituent pas une garantie d’atomicité. C05 doit établir la coordination qu’exige effectivement son exemple avant de revendiquer une construction transactionnelle distribuée.
+**Magasin local C05a et engagements C05c livrés.** Le magasin regroupe les emplacements dont le transfert doit rester indivisible ; le registre réservé conserve leurs allocations. [C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) transforme des quantités typées et actualise leurs totaux selon une recette, sans modifier le type ou la capacité des contenants. Ses lois de bilan nomment les contributions contrôlées ; aucun total physique n’est inféré des libellés. Coût et effet peuvent appartenir à un même état local. Transit durable, reprise et transaction entre propriétaires indépendants demandent encore leurs preuves propres.
 
 ## 9. Scènes et limites
 

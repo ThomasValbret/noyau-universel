@@ -296,7 +296,7 @@ Le critère de passage de cette intégration est observable : une lecture graphi
 C04c.4 fournit maintenant le contrôle bloquant des portions parcourues, y compris entre deux dates éloignées. Attacher explicitement le contrôleur au monde d’occupation via `SpatialRouteExecution` ; la position exacte possède une enceinte métrique dérivée d’une ancre, non une seconde pose librement modifiable. Préparer puis publier son résultat cohérent, ou conserver tout l’état précédent. Les obstacles sont fixes pendant l’opération ; l’hôte synchronise les changements de monde à la frontière atteinte. Pour un profil qui exige l’évitement de foule, des réservations de passage ou des effets intermédiaires consommant une ressource, ce profil reste insuffisant. Voir le [guide](C04C4_ADMISSION_SPATIALE.md).
 
 
-## Ressources : trois capacités utilisables séparément
+## Ressources : capacités utilisables séparément
 
 [C05a](C05A_STOCKS_ET_TRANSFERTS.md) conserve les quantités ;
 [C05b](F05_1_RESEAUX_A_CAPACITE.md) calcule un transport sous capacités ;
@@ -324,3 +324,13 @@ valide ; oublier l'allocation tout en conservant une activité supposée garanti
 ne l'est pas. Les tickets C05c sont locaux, à reconstruire et à rattacher aux
 activités lors d'une reprise propre au client ; aucun format de reprise C05c
 ou mécanisme d'échéance automatique n'est encore fourni.
+
+## Transformer et relier le coût à son effet — C05d
+
+Adopter progressivement les trois couches du [guide C05d](C05D_TRANSFORMATIONS_ET_EFFETS.md) : d’abord comparer les résultats de recettes pures avec le calcul existant, ensuite raccorder les allocations si elles existent, puis transférer l’autorité du coût et de l’effet dans un `ResourceState` lorsque le client peut publier cet ensemble d’un seul geste.
+
+Le catalogue fournit des définitions immuables de recettes et de règles. Une occurrence choisit ses ports, ses frontières et son multiplicateur. Toute donnée qui décide de la validité de l’effet appartient à la charge courante, ou à une définition immuable explicitement liée. Si le choix de recette dépend de la charge, la règle revalide cette condition ; le sceau d’un plan de stock ne protège pas une condition extérieure.
+
+Une commande prépare le plan de ressources depuis `current.resources`, puis `current.prepare(plan, rule=..., payload=...)`. En succès, l’hôte remplace `current` par `current.commit(proposal)`. Les vues lisent ensuite cet état. La règle reçoit des copies des charges et ne publie rien ailleurs. Une mutation concurrente invalide le plan composé ; l’hôte sérialise la vérification et l’adoption, sans déduire une synchronisation de la seule immuabilité.
+
+Pour un client dont la mécanique ou l’économie demeure un propriétaire mutable indépendant, conserver ses frontières actuelles et utiliser d’abord la préparation comme comparaison. Deux engagements successifs ne deviennent pas atomiques. Une adaptation spécifique devra réunir les faits effectivement couplés ; elle ne bloque pas les autres briques du jeu. Les échanges extérieurs décrits par une recette ne déclenchent aucun envoi et n’autorisent aucun débit distant.

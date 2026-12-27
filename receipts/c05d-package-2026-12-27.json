@@ -1,0 +1,239 @@
+{
+  "wheel": "noyau_universel-0.1.0a22-py3-none-any.whl",
+  "version": "0.1.0a22",
+  "size_bytes": 169029,
+  "sha256": "4c58e2769ced0c40d4ac214b09b312a5044fbd01f3eb680d978bfa1f4ad2f1c5",
+  "runtime_dependencies": [],
+  "module_count": 37,
+  "modules": [
+    "noyau/__init__.py",
+    "noyau/_wire.py",
+    "noyau/assemblies.py",
+    "noyau/codec.py",
+    "noyau/commands.py",
+    "noyau/contracts.py",
+    "noyau/delivery.py",
+    "noyau/graphics.py",
+    "noyau/graphics_interactions.py",
+    "noyau/graphics_mechanics.py",
+    "noyau/graphics_placement.py",
+    "noyau/graphics_tk.py",
+    "noyau/graphics_view.py",
+    "noyau/information.py",
+    "noyau/information_delivery.py",
+    "noyau/information_relations.py",
+    "noyau/interactions.py",
+    "noyau/locomotion.py",
+    "noyau/mechanics.py",
+    "noyau/mechanics_motion.py",
+    "noyau/motion.py",
+    "noyau/network_stocks.py",
+    "noyau/networks.py",
+    "noyau/occupancy.py",
+    "noyau/relations.py",
+    "noyau/reservations.py",
+    "noyau/reserved_transformations.py",
+    "noyau/resource_actions.py",
+    "noyau/route_admission.py",
+    "noyau/route_execution.py",
+    "noyau/route_execution_state.py",
+    "noyau/routes.py",
+    "noyau/spatial.py",
+    "noyau/stocks.py",
+    "noyau/temporal.py",
+    "noyau/transformations.py",
+    "noyau/values.py"
+  ],
+  "readme_matches_repository": true,
+  "build_command": "python3 -m pip wheel . --no-deps --no-build-isolation --no-index --wheel-dir dist",
+  "install_command": "python3 -m pip --isolated install --no-index --no-deps --no-compile --disable-pip-version-check --target <temporary-target> <wheel>",
+  "installation_exit_code": 0,
+  "cases": [
+    {
+      "case": "independent_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.mechanics"
+      ],
+      "no_position_owner": true,
+      "explicit_sources": 3
+    },
+    {
+      "case": "legacy_interactions_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.interactions",
+        "noyau.motion",
+        "noyau.occupancy"
+      ],
+      "legacy_independence": true
+    },
+    {
+      "case": "svg_without_mechanics",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.graphics",
+        "noyau.graphics_tk",
+        "noyau.graphics_view"
+      ],
+      "svg_generated": true,
+      "tkinter_loaded": false
+    },
+    {
+      "case": "independent_stocks",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_source": true,
+      "exact_conserved_total": true,
+      "derived_total_beyond_int64": true
+    },
+    {
+      "case": "independent_network",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.networks"
+      ],
+      "priority_and_budget": true
+    },
+    {
+      "case": "network_stock_bridge",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.network_stocks",
+        "noyau.networks",
+        "noyau.stocks"
+      ],
+      "no_disconnected_transfer": true,
+      "exact_conserved_total": true
+    },
+    {
+      "case": "independent_reservations",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.reservations",
+        "noyau.stocks"
+      ],
+      "late_refusal_preserves_entire_source": true,
+      "stock_and_remaining_claims_published_together": true,
+      "release_does_not_refund_transferred_units": true
+    },
+    {
+      "case": "reservation_ticket_occurrences",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.reservations",
+        "noyau.stocks"
+      ],
+      "same_source_commit_repeats_same_result": true,
+      "stale_plan_refused": true,
+      "reused_id_does_not_revalidate_old_ticket": true,
+      "foreign_lineage_refused": true
+    },
+    {
+      "case": "independent_transformations",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.stocks",
+        "noyau.transformations"
+      ],
+      "typed_totals_updated": true,
+      "declared_balance_checked": true,
+      "refusal_preserves_source": true
+    },
+    {
+      "case": "transformation_boundaries_and_balance",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau.stocks",
+        "noyau.transformations"
+      ],
+      "named_import_and_export": true,
+      "missing_owned_boundary_stock_not_invented": true,
+      "unbalanced_definition_refused": true
+    },
+    {
+      "case": "reserved_cost_and_effect_publication",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.commands",
+        "noyau.contracts",
+        "noyau.reservations",
+        "noyau.reserved_transformations",
+        "noyau.resource_actions",
+        "noyau.stocks",
+        "noyau.transformations"
+      ],
+      "rejected_effect_leaves_cost_unpublished": true,
+      "accepted_cost_claims_and_effect_published_together": true,
+      "stale_action_refused": true
+    },
+    {
+      "case": "pure_effect_without_resources",
+      "exit_code": 0,
+      "isolated": true,
+      "no_site": true,
+      "installed_target": true,
+      "empty_working_directory": true,
+      "loaded_modules": [
+        "noyau._wire",
+        "noyau.codec",
+        "noyau.commands",
+        "noyau.contracts",
+        "noyau.reservations",
+        "noyau.resource_actions",
+        "noyau.stocks"
+      ],
+      "resources_optional": true,
+      "input_and_result_aliases_detached": true,
+      "conversion_modules_not_loaded": true
+    }
+  ]
+}

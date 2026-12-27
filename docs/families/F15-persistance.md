@@ -102,3 +102,9 @@ Les données sont limitées en taille et profondeur avant import. Une vérificat
 | **F15.4** | Adaptateurs, compactage et recettes d'interruption | F15.3 ; F17 | Point cohérent après interruption injectée ; rétention bornée ; original préservé |
 
 Les cas d'épreuve comprennent un réseau matériel, une relation avec événement futur et une population partiellement agrégée. Ils vérifient la reprise réelle du fonctionnement, au-delà d'une égalité superficielle des écrans.
+
+## Ressources et effets C05d : conservation choisie
+
+Le [coordinateur C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) garde seulement les ressources et la charge d’effet courantes. Les plans, tickets, callbacks et identités d’instantanés sont locaux ; aucun codec de reprise de cette composition n’est fourni. Le JSON utilisé pour détacher les charges n’oblige pas le jeu à les sauvegarder.
+
+Si le client choisit une reprise, il conserve ensemble les quantités, allocations et faits d’activité nécessaires, les versions de recettes/règles et les hypothèses de frontière encore pertinentes. Les tickets sont reconstruits et rattachés aux activités ; les anciennes propositions sont abandonnées. Un résultat descriptif dans un plan ne remplace pas un engagement durable envers un propriétaire extérieur.

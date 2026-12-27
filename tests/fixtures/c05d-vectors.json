@@ -1,0 +1,100 @@
+{
+  "profile": "integer-resource-transformation/v1",
+  "description": "Handwritten portable cases. Every quantity and weight is a decimal string. This fixture layout is not a recipe export or persistence format.",
+  "kinds": [["raw", "count"], ["product", "count"], ["waste", "count"], ["aux", "count"]],
+  "cases": [
+    {
+      "name": "two-batch-products-and-waste",
+      "bins": [["a", "raw", "10", "10"], ["b", "product", "0", "10"], ["c", "waste", "0", "10"]],
+      "recipe": {
+        "inputs": [["in", "raw", "5"]],
+        "outputs": [["product", "product", "1"], ["waste", "waste", "2"]],
+        "balances": [{"id": "mass", "unit": "g", "weights": {"raw": "1", "product": "3", "waste": "1"}}]
+      },
+      "bindings": {"in": "a", "product": "b", "waste": "c"},
+      "batches": "2",
+      "expected": {"accepted": true, "reason": "allowed", "quantities": {"a": "0", "b": "2", "c": "4"}, "balances": {"mass": "10"}}
+    },
+    {
+      "name": "gross-input-alias-cannot-borrow-net-zero",
+      "bins": [["a", "raw", "5", "5"]],
+      "recipe": {
+        "inputs": [["i1", "raw", "3"], ["i2", "raw", "3"]],
+        "outputs": [["out", "raw", "6"]],
+        "balances": [{"id": "count", "unit": "unit", "weights": {"raw": "1"}}]
+      },
+      "bindings": {"i1": "a", "i2": "a", "out": "a"},
+      "expected": {"accepted": false, "reason": "insufficient_stock", "quantities": {"a": "5"}}
+    },
+    {
+      "name": "same-bin-simultaneous-space-and-noop",
+      "bins": [["a", "raw", "5", "5"]],
+      "recipe": {
+        "inputs": [["in", "raw", "5"]],
+        "outputs": [["out", "raw", "5"]],
+        "balances": [{"id": "count", "unit": "unit", "weights": {"raw": "1"}}]
+      },
+      "bindings": {"in": "a", "out": "a"},
+      "expected": {"accepted": true, "reason": "allowed", "quantities": {"a": "5"}, "balances": {"count": "5"}, "same_snapshot": true}
+    },
+    {
+      "name": "aggregated-output-capacity-refusal",
+      "bins": [["a", "raw", "8", "8"], ["b", "product", "0", "7"]],
+      "recipe": {
+        "inputs": [["in", "raw", "8"]],
+        "outputs": [["o1", "product", "4"], ["o2", "product", "4"]],
+        "balances": [{"id": "count", "unit": "unit", "weights": {"raw": "1", "product": "1"}}]
+      },
+      "bindings": {"in": "a", "o1": "b", "o2": "b"},
+      "expected": {"accepted": false, "reason": "capacity_exceeded", "quantities": {"a": "8", "b": "0"}}
+    },
+    {
+      "name": "named-open-boundaries",
+      "bins": [["a", "raw", "6", "6"], ["b", "product", "0", "6"]],
+      "recipe": {
+        "inputs": [["in", "raw", "3"]],
+        "outputs": [["out", "product", "1"]],
+        "imports": [["supply", "aux", "2"]],
+        "exports": [["release", "waste", "2"]],
+        "balances": [{"id": "mass", "unit": "g", "weights": {"raw": "1", "product": "3", "waste": "1", "aux": "1"}}]
+      },
+      "bindings": {"in": "a", "out": "b"},
+      "boundaries": {"supply": "environment", "release": "outside"},
+      "expected": {"accepted": true, "reason": "allowed", "quantities": {"a": "3", "b": "1"}, "balances": {"mass": "5"}, "exchanges": [["supply", "environment", "aux", "2", "import"], ["release", "outside", "waste", "2", "export"]]}
+    },
+    {
+      "name": "scaled-port-overflow-is-explicit",
+      "bins": [["a", "raw", "9223372036854775807", "9223372036854775807"], ["b", "product", "0", "9223372036854775807"]],
+      "recipe": {
+        "inputs": [["in", "raw", "2"]],
+        "outputs": [["out", "product", "2"]]
+      },
+      "bindings": {"in": "a", "out": "b"},
+      "batches": "9223372036854775807",
+      "expected": {"accepted": false, "reason": "quantity_out_of_range", "quantities": {"a": "9223372036854775807", "b": "0"}}
+    },
+    {
+      "name": "weighted-balance-exceeds-int64-exactly",
+      "bins": [["a", "raw", "9223372036854775807", "9223372036854775807"], ["b", "product", "0", "9223372036854775807"]],
+      "recipe": {
+        "inputs": [["in", "raw", "1"]],
+        "outputs": [["out", "product", "1"]],
+        "balances": [{"id": "weighted", "unit": "quanta", "weights": {"raw": "9223372036854775807", "product": "9223372036854775807"}}]
+      },
+      "bindings": {"in": "a", "out": "b"},
+      "batches": "9223372036854775807",
+      "expected": {"accepted": true, "reason": "allowed", "quantities": {"a": "0", "b": "9223372036854775807"}, "balances": {"weighted": "85070591730234615847396907784232501249"}}
+    },
+    {
+      "name": "unaccounted-waste-invalidates-definition",
+      "bins": [["a", "raw", "10", "10"], ["b", "product", "0", "10"]],
+      "recipe": {
+        "inputs": [["in", "raw", "5"]],
+        "outputs": [["out", "product", "1"]],
+        "balances": [{"id": "mass", "unit": "g", "weights": {"raw": "1", "product": "3"}}]
+      },
+      "bindings": {"in": "a", "out": "b"},
+      "expected": {"definition_error": "unbalanced"}
+    }
+  ]
+}

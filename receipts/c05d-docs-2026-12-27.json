@@ -1,0 +1,95 @@
+{
+  "examples": [
+    {
+      "document": "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+      "example": 4,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/F05_1_RESEAUX_A_CAPACITE.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/F05_1_RESEAUX_A_CAPACITE.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/F05_1_RESEAUX_A_CAPACITE.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05C_RESERVATIONS_LOCALES.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05C_RESERVATIONS_LOCALES.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05C_RESERVATIONS_LOCALES.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md",
+      "example": 1,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md",
+      "example": 2,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md",
+      "example": 3,
+      "executed": true,
+      "stdout": ""
+    },
+    {
+      "document": "docs/C05D_TRANSFORMATIONS_ET_EFFETS.md",
+      "example": 4,
+      "executed": true,
+      "stdout": ""
+    }
+  ],
+  "executed_python_examples": 14,
+  "relative_link_targets_checked": 609,
+  "family_documents_checked": 18,
+  "catalogue_implementation_paths_checked": true,
+  "limits": [
+    "external links and in-page anchors are not fetched by this script"
+  ]
+}
