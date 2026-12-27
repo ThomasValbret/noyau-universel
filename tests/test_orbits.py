@@ -6,7 +6,7 @@ import sys
 import unittest
 
 from noyau.orbits import MAX_DEPTH, Body, Orbit, OrbitalSystem, State
-from noyau.trips import coast, fastest_trip, plan_trip, propellant, trip_state
+from noyau.trips import NoTrip, coast, fastest_trip, plan_trip, propellant, trip_state
 
 
 DAY = 86_400.0
@@ -199,6 +199,56 @@ class TripTests(unittest.TestCase):
         end, goal = trip_state(system, trip, trip.arrival), system.state("mars", trip.arrival)
         self.assertLess(math.dist(end.position, goal.position), 1000)
         self.assertLess(math.dist(end.velocity, goal.velocity), 1e-3)
+
+    def test_continuous_push_is_close_to_the_best_possible_flight(self):
+        # Oracle: minimum-time flights solved apart by optimal control (2026-12-27),
+        # circular orbits, engine always on, best date: (days, acceleration in m/s²).
+        for days, best in ((257.94, 0.0005), (189.16, 0.001), (89.46, 0.005), (63.95, 0.01)):
+            needs = []
+            for step in range(30):
+                system = OrbitalSystem((Body("s", SUN), Body("a", 0, "s", Orbit(AU)),
+                                        Body("b", 0, "s", Orbit(1.523679 * AU, step / 20))))
+                try:
+                    trip = plan_trip(system, "a", "b", 0, days * DAY, 1.0, model="continuous")
+                except NoTrip:  # allowed only for badly placed targets
+                    continue
+                needs.append(max(trip.departure_speed, trip.arrival_speed) / (days * DAY / 2))
+            self.assertGreater(len(needs), 25)
+            self.assertGreaterEqual(min(needs), best * 0.999)
+            self.assertLess(min(needs), best * 1.05)
+
+    def test_continuous_trip_arrives_by_independent_integration(self):
+        system = OrbitalSystem((Body("s", 1.0), Body("a", 0, "s", Orbit(1, .3, .1, .2, 1)),
+                                Body("b", 0, "s", Orbit(1.6, 1.9, .1, .1, 2))))
+        trip = plan_trip(system, "a", "b", 0.5, 3.0, 9.0, model="continuous")
+        y, h = [*trip.start.position, *trip.start.velocity], 3.0 / 20_000
+        for step in range(20_000):  # leapfrog, unlike the brick
+            push = trip.departure_push if step < 10_000 else trip.arrival_push
+            y[:3] = [p + h / 2 * v for p, v in zip(y, y[3:])]
+            pull = math.hypot(*y[:3]) ** -3
+            y[3:] = [v + h * (a / 1.5 - pull * p) for p, v, a in zip(y, y[3:], push)]
+            y[:3] = [p + h / 2 * v for p, v in zip(y, y[3:])]
+            if step == 6_999:
+                self.near(trip_state(system, trip, 0.5 + 1.05).position, y[:3], 1e-4)
+        goal = system.state("b", trip.arrival)
+        self.near(y[:3], goal.position, 1e-4)
+        self.near(y[3:], goal.velocity, 1e-4)
+        self.near(trip_state(system, trip, trip.arrival).position, goal.position, 1e-8)
+        self.assertEqual(trip.push_seconds, trip.duration)
+
+    def test_continuous_matches_straight_when_the_star_hardly_matters(self):
+        straight, steady = (fastest_trip(solar(), "earth", "mars", 0, 1.0, 1e9, shortest=2 * DAY,
+                                         longest=20 * DAY, trials=20, model=model)
+                            for model in ("straight", "continuous"))
+        self.assertAlmostEqual(steady.duration / straight.duration, 1, delta=0.03)
+
+    def test_continuous_weak_engine_needs_more_time(self):
+        quick, slow = (fastest_trip(solar(), "earth", "mars", 0, push, 1e9, shortest=50 * DAY,
+                                    longest=500 * DAY, trials=30, model="continuous")
+                       for push in (0.005, 0.002))
+        self.assertLess(quick.duration, slow.duration)
+        self.assertFalse(plan_trip(solar(), "earth", "mars", 0, 60 * DAY, 0.001,
+                                   model="continuous").feasible)
 
     def test_weak_engine_is_reported_not_hidden(self):
         for model in ("arc", "straight"):

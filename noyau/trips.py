@@ -1,14 +1,17 @@
 """Simplified trips between orbiting bodies: push, coast, push.
 
-Two models answer "how much push for this duration?":
+Three models answer "how much push for this duration?":
 
 ``arc``       The ship coasts on a conic around the one body that both ends
               orbit. Pushes are instantaneous. Leaving or reaching a body that
               itself orbits a planet or moon adds the cost of that well.
+``continuous`` The engine never stops: one steady push for the first half of the
+              trip, another for the second half, under the attraction of the
+              one body that both ends orbit. Suited to weak, lasting engines.
 ``straight``  Attraction is ignored. Pushes have their real duration at a
               constant acceleration. Suited to strong, long pushes.
 
-Neither integrates a trajectory. A Trip is a proposal: it moves no ship and
+Only one body ever attracts the ship: this is not an n-body problem. A Trip is a proposal: it moves no ship and
 uses no propellant. Units and dates are those of ``noyau.orbits``.
 """
 
@@ -20,7 +23,7 @@ import math
 from .orbits import OrbitalSystem, State, _number
 
 
-MODELS = ("arc", "straight")
+MODELS = ("arc", "continuous", "straight")
 MAX_TRIALS = 10_000
 
 
@@ -40,12 +43,16 @@ def _scaled(a, scale):
     return tuple(x * scale for x in a)
 
 
+class NoTrip(ValueError):
+    """The continuous model found no pair of pushes for this duration."""
+
+
 @dataclass(frozen=True, slots=True)
 class Trip:
     """One proposed trip. Speeds are changes of velocity, in m/s.
 
-    ``feasible`` says only that both pushes fit in the trip at the supplied
-    acceleration. Propellant, crew and permission belong to the host.
+    ``feasible`` says only that the supplied acceleration is enough: both pushes
+    fit in the trip or, for ``continuous``, neither half needs a stronger one. Propellant, crew and permission belong to the host.
     ``start`` and the two vectors are relative to ``around``.
     """
 
@@ -99,10 +106,13 @@ def plan_trip(system, origin, destination, departure, duration, acceleration, *,
     if around in (origin, destination):
         raise ValueError(f"a trip needs two bodies orbiting a common one; "
                          f"use a body in orbit around {around}")
-    if model == "straight":
+    if model != "arc":
         start = system.state(origin, departure, around=around)
         end = system.state(destination, departure + duration, around=around)
-        first, second = _straight(start, end, duration, acceleration)
+        if model == "straight":
+            first, second = _straight(start, end, duration, acceleration)
+        else:
+            first, second = _halves(start, end, duration, system.bodies[around].mu)
         costs = (math.hypot(*first), math.hypot(*second))
     else:
         leaving, reaching = near[near.index(around) - 1], far[far.index(around) - 1]
@@ -115,8 +125,12 @@ def plan_trip(system, origin, destination, departure, duration, acceleration, *,
     seconds = sum(costs) / acceleration
     if not math.isfinite(seconds):
         raise ValueError("the trip leaves the finite numeric domain")
+    feasible = seconds <= duration * (1 + 1e-9)
+    if model == "continuous":
+        feasible = max(costs) / acceleration <= duration / 2 * (1 + 1e-9)
+        seconds = duration
     return Trip(model, origin, destination, around, departure, duration, *costs, seconds,
-                seconds <= duration * (1 + 1e-9), start, first, second, acceleration)
+                feasible, start, first, second, acceleration)
 
 
 def fastest_trip(system, origin, destination, departure, acceleration, max_speed, *,
@@ -136,7 +150,10 @@ def fastest_trip(system, origin, destination, departure, acceleration, max_speed
         raise ValueError(f"trials must be an integer in 2..{MAX_TRIALS}")
 
     def attempt(duration):
-        trip = plan_trip(system, origin, destination, departure, duration, acceleration, model=model)
+        try:
+            trip = plan_trip(system, origin, destination, departure, duration, acceleration, model=model)
+        except NoTrip:
+            return None
         return trip if trip.feasible and trip.total_speed <= max_speed else None
 
     failed = None
@@ -166,6 +183,9 @@ def trip_state(system, trip, date):
     if trip.model == "arc":
         local = coast(State(trip.start.position, _add(trip.start.velocity, trip.departure_push)),
                       elapsed, system.bodies[trip.around].mu)
+    elif trip.model == "continuous":
+        local = _pushed(trip.start, trip.departure_push, trip.arrival_push, trip.duration,
+                        system.bodies[trip.around].mu, elapsed)
     else:
         position = _add(trip.start.position, trip.start.velocity, elapsed)
         velocity = trip.start.velocity
@@ -267,6 +287,113 @@ def _straight(start, end, duration, acceleration):
             return found
         lengths = following
     return found
+
+
+def _pushed(start, first, second, duration, mu, elapsed):
+    """State after ``elapsed``, each change of velocity being spread over one half."""
+    half = duration / 2
+    turn = half * math.sqrt(mu / math.hypot(*start.position)) / math.hypot(*start.position)
+    if not turn < 1_000:
+        raise NoTrip("a continuous trip cannot last hundreds of turns")
+    steps = max(16, math.ceil(turn * 12))
+    position, velocity = start.position, start.velocity
+    for push, length in ((first, min(elapsed, half)), (second, elapsed - half)):
+        if length <= 0:
+            break
+        pull, h = _scaled(push, 1 / half), length / steps
+
+        def slope(place):
+            distance = math.hypot(*place)
+            if not distance:
+                raise NoTrip("the ship meets the centre of the attracting body")
+            return _add(pull, place, -mu / distance ** 3)
+
+        for _ in range(steps):  # classic fourth-order step for position and velocity
+            a = slope(position)
+            b = slope(_add(position, velocity, h / 2))
+            v2, v3 = _add(velocity, a, h / 2), _add(velocity, b, h / 2)
+            c = slope(_add(position, v2, h / 2))
+            v4 = _add(velocity, c, h)
+            d = slope(_add(position, v3, h))
+            position = tuple(p + h / 6 * (q + 2 * r + 2 * s + t)
+                             for p, q, r, s, t in zip(position, velocity, v2, v3, v4))
+            velocity = tuple(p + h / 6 * (q + 2 * r + 2 * s + t)
+                             for p, q, r, s, t in zip(velocity, a, b, c, d))
+    return State(position, velocity)
+
+
+def _halves(start, end, duration, mu):
+    """Two steady pushes, one per half, that reach the end place and velocity.
+
+    Newton's method on six numbers. Lengths are counted in ``size`` and times
+    in ``duration`` so that no unit dominates.
+    """
+    size = math.hypot(*start.position)
+    if not size:
+        raise ValueError("a continuous trip cannot start from the centre of the attracting body")
+    pace = size / duration
+    begin = State(_scaled(start.position, 1 / size), _scaled(start.velocity, 1 / pace))
+    goal = _scaled(end.position, 1 / size) + _scaled(end.velocity, 1 / pace)
+    strength = mu / size / pace / pace
+
+    def miss(pushes):
+        found = _pushed(begin, pushes[:3], pushes[3:], 1.0, strength, 1.0)
+        return _add(found.position + found.velocity, goal, -1)
+
+    gap = _add(_add(goal[:3], begin.position, -1), begin.velocity, -1)
+    turn = _add(goal[3:], begin.velocity, -1)
+    unattracted = _add(_scaled(gap, 2), turn, -0.5) + _add(_scaled(turn, 1.5), gap, -2)
+    best = None
+    for pushes in ((0.0,) * 6, unattracted):
+        try:
+            found = _newton(miss, pushes)
+        except NoTrip:
+            continue
+        cost = max(math.hypot(*found[:3]), math.hypot(*found[3:]))
+        if best is None or cost < best[0]:
+            best = cost, found
+    if best is None:
+        raise NoTrip("no continuous trip was found for this duration")
+    return _scaled(best[1][:3], pace), _scaled(best[1][3:], pace)
+
+
+def _newton(miss, guess):
+    error = miss(guess)
+    for _ in range(40):
+        size = math.hypot(*error)
+        if size < 1e-10:
+            return guess
+        columns = []
+        for index in range(6):
+            moved = list(guess)
+            moved[index] += 1e-6
+            columns.append(_scaled(_add(miss(moved), error, -1), 1e6))
+        change = _solve([[column[row] for column in columns] + [-error[row]] for row in range(6)])
+        part = 1.0
+        while True:
+            following = _add(guess, change, part)
+            closer = miss(following)
+            if math.hypot(*closer) < size:
+                break
+            part /= 2
+            if part < 1e-3:
+                raise NoTrip("the search does not converge")
+        guess, error = following, closer
+    raise NoTrip("the search does not converge")
+
+
+def _solve(rows):
+    """Solve six linear equations by elimination with the largest pivot."""
+    count = len(rows)
+    for index in range(count):
+        pivot = max(range(index, count), key=lambda row: abs(rows[row][index]))
+        rows[index], rows[pivot] = rows[pivot], rows[index]
+        if not rows[index][index] or not math.isfinite(rows[index][index]):
+            raise NoTrip("the pushes cannot be separated")
+        for row in range(count):
+            if row != index:
+                rows[row] = _add(rows[row], rows[index], -rows[row][index] / rows[index][index])
+    return tuple(rows[index][-1] / rows[index][index] for index in range(count))
 
 
 def _arc(start, end, duration, mu):

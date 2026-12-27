@@ -41,11 +41,12 @@ La position d’une lune est celle de sa planète plus la sienne autour d’elle
 
 ## 3. Prévoir un trajet
 
-`plan_trip` reçoit la date de départ, la durée voulue et l’accélération du vaisseau. Deux modèles sont proposés :
+`plan_trip` reçoit la date de départ, la durée voulue et l’accélération du vaisseau. Trois modèles sont proposés :
 
 | Modèle | Ce qu’il calcule | Quand l’utiliser |
 | --- | --- | --- |
 | `arc` (par défaut) | Un vol sans moteur autour du seul astre commun, entre deux poussées instantanées. Sortir d’un puits de gravité ou y entrer est ajouté au prix. | Poussées courtes devant le trajet |
+| `continuous` | Moteur allumé **tout le voyage** : une poussée constante pendant la première moitié, une autre pendant la seconde, sous l’attraction du seul astre commun. | Moteur faible et endurant, comme un ionique |
 | `straight` | Poussée constante, élan conservé, puis poussée d’arrivée. **L’attraction est ignorée.** | Accélération bien plus forte que l’attraction de l’astre commun |
 
 ```python
@@ -69,13 +70,17 @@ slow = plan_trip(system, "home", "red", 0, 259 * DAY, 0.01)
 assert 5_500 < slow.total_speed < 5_700
 assert not plan_trip(system, "home", "red", 0, 30 * DAY, 0.001).feasible
 
+ion = fastest_trip(system, "home", "red", 0, 0.005, 60_000, shortest=50 * DAY,
+                   longest=300 * DAY, trials=40, model="continuous")
+assert 110 < ion.duration / DAY < 113 and ion.push_seconds == ion.duration
+
 quick = fastest_trip(system, "home", "red", 0, 0.01, 12_000, shortest=20 * DAY, longest=400 * DAY)
 assert quick.duration < slow.duration
 assert 90 < propellant(100, 12_000, 18_000) < 100
 ```
 
 - `departure_speed` et `arrival_speed` sont les changements de vitesse à fournir, en m/s.
-- `push_seconds` est le temps de poussée à l’accélération donnée. `feasible` indique seulement qu’il tient dans la durée du trajet. Le carburant, l’équipage et l’autorisation de partir appartiennent à l’hôte.
+- `push_seconds` est le temps de poussée à l’accélération donnée. `feasible` indique seulement qu’il tient dans la durée du trajet. En `continuous`, le moteur pousse pendant toute la durée, à la puissance juste nécessaire dans chaque moitié ; `feasible` indique qu’aucune moitié ne demande plus que l’accélération donnée. Le carburant, l’équipage et l’autorisation de partir appartiennent à l’hôte.
 - `fastest_trip` essaie des durées dans l’intervalle fourni et rend la plus courte trouvée, ou `None`. Une fenêtre plus étroite que l’écart entre deux essais peut lui échapper ; `trials` resserre cet écart.
 - `trip_state` donne la place du vaisseau pendant le trajet, pour l’afficher sur une carte. `coast` prolonge un vol sans moteur autour d’un astre.
 - Un trajet relie deux corps qui tournent autour d’un astre commun. Pour partir d’une planète vers sa lune, il faut partir d’un corps placé en orbite autour de cette planète.
@@ -85,6 +90,7 @@ assert 90 < propellant(100, 12_000, 18_000) < 100
 - Pas de perturbation, de marée, de résonance, de point de Lagrange ni d’élan pris au passage d’une planète.
 - En `arc`, moins d’un tour autour de l’astre commun, toujours dans le sens de déplacement du départ. Une destination qui tourne à l’envers coûte donc très cher.
 - En `arc`, une orbite basse est comptée comme un cercle, et l’orientation de son plan est ignorée. Le passage de la planète à l’espace libre se fait en un point : `trip_state` part du centre de la planète, pas du port.
+- En `continuous`, la direction de poussée est fixe dans chaque moitié. L’accélération demandée dépasse de moins de 5 % celle du meilleur vol dans les cas vérifiés. L’attraction de la planète de départ ou d’arrivée est ignorée : ce modèle convient à un vaisseau déjà dans l’espace, loin de sa planète. Pour certaines dates très défavorables, le calcul ne trouve rien et lève `NoTrip`.
 - En `arc`, un moteur faible est jugé avec optimisme : une longue spirale coûte plus cher que deux poussées brèves. Plus `push_seconds` approche la durée, moins le prix est fiable.
 - Aucun contrôle ne vérifie que le vol évite l’étoile ou une planète. L’hôte peut le faire avec `trip_state`.
 - En face exacte de l’astre commun (demi-tour), un écart d’inclinaison entre les deux orbites rend l’`arc` très cher. C’est une propriété réelle d’un trajet en deux poussées ; quelques jours d’écart suffisent à l’éviter.
@@ -99,4 +105,5 @@ assert 90 < propellant(100, 12_000, 18_000) < 100
 - orbite terrestre basse vers orbite lunaire basse : environ 3,1 puis 0,8 km/s ;
 - orbites et 40 trajets tirés au hasard, en trois dimensions, face à une intégration numérique écrite dans les tests ; les passages très proches de l’astre n’y sont vérifiés que par la formule ;
 - énergie conservée, y compris pour des ellipses très allongées ;
+- poussée continue : Terre-Mars de 64 à 258 jours, comparé au vol le plus rapide possible calculé à part, et arrivée vérifiée par une autre méthode d’intégration ;
 - poussée constante : vitesse = accélération × temps, et arrivée à la vitesse de l’astre visé.
