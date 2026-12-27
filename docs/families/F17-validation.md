@@ -16,6 +16,10 @@ Les tranches [C04a](../C04A_MECANIQUE_ELEMENTAIRE.md), [C04b](../C04B_APPUI_ET_D
 
 [C04c.1](../C04C1_DEPLACEMENTS_DATES.md) ajoute les règles de segment daté, les échantillons exacts et leurs limites : durée, vitesse plafonnée, horloges, repères, absence de dérive accumulée et refus des valeurs non représentables. Le [reçu C04c.1](../../receipts/c04c1-2026-12-26.json) conserve les preuves de cette tranche.
 
+## Réseaux C05b
+
+La référence est confrontée à une énumération indépendante de flux entiers et de vecteurs de service sur 500 petits graphes, plus 300 graphes du témoin PR #20 et 200 compositions réseau/stocks. Les scénarios contrôlent la conservation, la priorité, les sens et fermetures, l’attribution de chaque transfert à un chemin positif et l’épuisement exact du budget partagé. Les nombres de cas sont distincts du nombre de méthodes unittest. Les résultats, le périmètre et les limites sont consignés dans le [reçu C05b](../../receipts/c05b-2026-12-27.json). La comparaison au Vaisseau annoncée dans la PR source n’est pas reproduite ni certifiée par cette livraison.
+
 ## 1. Responsabilité et sous-familles
 
 - **Conformité de contrat** : unités, domaines, erreurs, capacités et propriété des états.

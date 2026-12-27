@@ -1,0 +1,223 @@
+{
+  "increment": "C05b",
+  "generated_at_utc": "2026-12-27T08:28:59.041297+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "shared_host": true,
+    "gpu_used": false,
+    "chromebook_measured": false
+  },
+  "source_sha256": {
+    "noyau/networks.py": "f1d3f50143a6d3ce9d3cfc3f04b2d52726e3f6a0dee0ee8696c08c04b6bc89c1",
+    "noyau/network_stocks.py": "a09d4dd229f7b1c53217773cde9495ebe8883025b275093ca7d93fd90b6105d2",
+    "benchmarks/c05b_networks.py": "8798ae291a74c35d0f69abd824143e01725679a72fadbbb7c17c652baf55b831"
+  },
+  "cases": [
+    {
+      "ports": 16,
+      "links": 15,
+      "quantity": 40,
+      "allocate": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.00015240957996866201,
+        "median_round_mean_cpu_seconds": 0.0001523123100000001,
+        "round_mean_wall_seconds": [
+          0.00017836470000474945,
+          0.00013174732001061784,
+          6.487432001449634e-05,
+          0.00024988088000100106,
+          0.00015240957996866201
+        ],
+        "round_mean_cpu_seconds": [
+          0.00017825568999999987,
+          0.00013162853999999945,
+          6.479432000000007e-05,
+          0.00019842607999999927,
+          0.0001523123100000001
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 4464,
+          "peak_increment_bytes": 5176
+        },
+        "link_checks": 29
+      },
+      "prepare_delivery": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.0002865954500157386,
+        "median_round_mean_cpu_seconds": 0.0002864953099999989,
+        "round_mean_wall_seconds": [
+          0.0003434473400193383,
+          0.00024321814998984337,
+          0.0002865954500157386,
+          0.0002848942299897317,
+          0.00037446193000505444
+        ],
+        "round_mean_cpu_seconds": [
+          0.0003433422999999991,
+          0.00024313103000000002,
+          0.0002864953099999989,
+          0.00025849285999999914,
+          0.0003743690700000002
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 6712,
+          "peak_increment_bytes": 8824
+        },
+        "link_checks": 59
+      },
+      "one_transfer": true,
+      "budget_exact_boundary_checked": true
+    },
+    {
+      "ports": 128,
+      "links": 127,
+      "quantity": 40,
+      "allocate": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.0006678276999809896,
+        "median_round_mean_cpu_seconds": 0.0006442075000000002,
+        "round_mean_wall_seconds": [
+          0.0007131826600016211,
+          0.000691207130003022,
+          0.000558240160025889,
+          0.0006584766900050454,
+          0.0006678276999809896
+        ],
+        "round_mean_cpu_seconds": [
+          0.0007129890299999997,
+          0.0006442075000000002,
+          0.0005358029399999986,
+          0.0006128443100000003,
+          0.0006677487599999998
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 19696,
+          "peak_increment_bytes": 26280
+        },
+        "link_checks": 253
+      },
+      "prepare_delivery": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.0015483274399957737,
+        "median_round_mean_cpu_seconds": 0.0014894120500000007,
+        "round_mean_wall_seconds": [
+          0.0015920243500295327,
+          0.0015483274399957737,
+          0.0013959161800084984,
+          0.002047435909989872,
+          0.0015225339600146981
+        ],
+        "round_mean_cpu_seconds": [
+          0.0014894120500000007,
+          0.0015019986100000015,
+          0.0013461077799999987,
+          0.00204732049,
+          0.0014561779699999988
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 25392,
+          "peak_increment_bytes": 43848
+        },
+        "link_checks": 507
+      },
+      "one_transfer": true,
+      "budget_exact_boundary_checked": true
+    },
+    {
+      "ports": 1024,
+      "links": 1023,
+      "quantity": 40,
+      "allocate": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.0059015816499959324,
+        "median_round_mean_cpu_seconds": 0.005822108639999999,
+        "round_mean_wall_seconds": [
+          0.0059015816499959324,
+          0.006311749289998261,
+          0.005754477259979467,
+          0.005822477510009776,
+          0.006094346870013396
+        ],
+        "round_mean_cpu_seconds": [
+          0.0059013728,
+          0.00615180525,
+          0.00575434032,
+          0.005822108639999999,
+          0.005795053010000002
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 140152,
+          "peak_increment_bytes": 198488
+        },
+        "link_checks": 2045
+      },
+      "prepare_delivery": {
+        "repeats_per_round": 100,
+        "rounds": 5,
+        "median_round_mean_wall_seconds": 0.0022053608400165103,
+        "median_round_mean_cpu_seconds": 0.0020918655100000015,
+        "round_mean_wall_seconds": [
+          0.012586488929991901,
+          0.011353866380013643,
+          0.0022053608400165103,
+          0.00183531265000056,
+          0.0018199563600137482
+        ],
+        "round_mean_cpu_seconds": [
+          0.012257104509999995,
+          0.010713317399999998,
+          0.0020918655100000015,
+          0.0018343535600000038,
+          0.0018198930600000019
+        ],
+        "separate_python_allocation": {
+          "one_result_retained_increment_bytes": 145848,
+          "peak_increment_bytes": 322736
+        },
+        "link_checks": 4091
+      },
+      "one_transfer": true,
+      "budget_exact_boundary_checked": true
+    }
+  ],
+  "no_supply_1024_ports_1000_demands": {
+    "repeats_per_round": 100,
+    "rounds": 5,
+    "median_round_mean_wall_seconds": 0.000319758149998961,
+    "median_round_mean_cpu_seconds": 0.0003196645099999884,
+    "round_mean_wall_seconds": [
+      0.000319758149998961,
+      0.00031229142001393484,
+      0.00030673777000629344,
+      0.0003459235499758506,
+      0.0003298450899819727
+    ],
+    "round_mean_cpu_seconds": [
+      0.0003196645099999884,
+      0.0003122253599999958,
+      0.0003066612199999952,
+      0.000345856590000011,
+      0.0003297772099999996
+    ],
+    "separate_python_allocation": {
+      "one_result_retained_increment_bytes": 53352,
+      "peak_increment_bytes": 66200
+    },
+    "link_checks": 0
+  },
+  "limits": [
+    "Graph and stock construction excluded; repeated computation on immutable sources.",
+    "No rendering, persistence, real-time cadence, network delay or actual continuous flow.",
+    "Medians of round means, not latency percentiles. Shared x86_64 host, no ARM qualification.",
+    "Tracemalloc is separate from timings and excludes preexisting inputs; not RSS.",
+    "Link checks bound selected graph work; validation, dictionary copies and path updates also cost CPU.",
+    "Empty supply avoids graph traversal but still validates and reports all demands."
+  ]
+}

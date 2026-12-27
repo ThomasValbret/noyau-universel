@@ -1,7 +1,7 @@
 {
-  "schema_version": "0.20",
+  "schema_version": "0.21",
   "kind": "documentation_catalogue",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "project": "Noyau Universel Indépendant",
   "scope": "Arbre du cadrage et avancement par tranche ; pas de manifeste de plugins exécutables.",
   "families": [
@@ -312,23 +312,31 @@
       ],
       "temporal_contract": "F01 when time-dependent; host scheduler permitted",
       "runtime_import_dependencies": [
-        "C05a stocks: stdlib only"
+        "C05b networks: stdlib only",
+        "C05b network_stocks: networks and stocks"
       ],
       "dependencies_by_increment": {
-        "C05a": []
+        "C05b_networks": [],
+        "C05b_network_stocks": [
+          "F03"
+        ]
       },
       "implementation": {
         "increments": [
-          "C05a"
+          "C05a",
+          "C05b"
         ],
-        "version": "0.1.0a14",
+        "version": "0.1.0a20",
         "paths": [
-          "noyau/stocks.py"
+          "noyau/stocks.py",
+          "noyau/networks.py",
+          "noyau/network_stocks.py"
         ],
         "contracts": [
-          "docs/C05A_STOCKS_ET_TRANSFERTS.md"
+          "docs/C05A_STOCKS_ET_TRANSFERTS.md",
+          "docs/F05_1_RESEAUX_A_CAPACITE.md"
         ],
-        "scope": "Transfert discret local conservatif entre contenants connus, sous un propriétaire unique ; pas de réseau, connexion, débit, délai, pertes ou conversion."
+        "scope": "Transferts locaux conservatifs C05a ; graphe monoressource, capacités, ordre de demandes et allocation pure C05b. Pont facultatif vers stocks avec décomposition des flux, manques explicites et budget partagé. Pas de temps, pression, pertes, réservations ou conversion implicites."
       }
     },
     {
@@ -750,9 +758,10 @@
           "C04c.1",
           "C04c.2",
           "C04c.3",
-          "C04c.4"
+          "C04c.4",
+          "C05b"
         ],
-        "version": "0.1.0a19",
+        "version": "0.1.0a20",
         "paths": [
           "tests/",
           ".github/workflows/ci.yml",
@@ -779,9 +788,13 @@
           "tests/fixtures/c04c3-vectors.json",
           "tests/test_route_admission.py",
           "tests/test_route_admission_oracle.py",
-          "receipts/c04c4-2026-12-26.json"
+          "receipts/c04c4-2026-12-26.json",
+          "tests/test_networks.py",
+          "tests/test_networks_oracle.py",
+          "benchmarks/c05b_networks.py",
+          "receipts/c05b-2026-12-27.json"
         ],
-        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément. C04c.1 vérifie dates, plafond de vitesse, arrivée exacte, échantillonnage indépendant des lectures antérieures et domaine rationnel des positions. C04c.2 vérifie parcours à coins, attentes, bornes temporelles, règles partagées, choix de conservation facultative, budgets distincts et consultations indépendantes de leur ordre ; coût des préparations et de la seule étape consultée mesuré séparément. C04c.3 confronte les commandes datées à un oracle cumulatif indépendant : pauses dans les mouvements et attentes, arrivée réelle, remplacement, refus sans publication, propositions locales périmées, reprise facultative et absence de journal. Le banc distingue lectures passives, avance active, pause/reprise et export explicite ; les parcours sont préparés hors chronométrage, leur construction étant mesurée séparément en C04c.2. C04c.4 vérifie les portions réellement traversées, ancre sans dérive, budget partagé, invalidation de plan, refus intégral et réutilisation des couvertures ; oracle dyadique par temps critiques, CI et non-régression native.",
+        "scope": "Conformité abstraite des fondations, commandes et composition ; reprise après traitement avant acquittement, contrôles croisés et saturation. Aucun benchmark Chromebook ni portage validé. C01d ajoute régressions de critique, oracle de parcours et mesure de coût x86-64. C01e réutilise les valeurs et fragments immuables, conserve les validations d’import et compare les budgets à la référence ; surcoût mémoire mesuré. C03a ajoute 27 tests : liens abstraits sans autres familles, filtre comparé à un oracle exhaustif, états inconnus, limites, versions et immutabilité. C02a ajoute 32 tests : transformations comparées à des matrices indépendantes, interfaces, grille facultative, reprise et unités contradictoires. C02b ajoute 30 tests : bilan sans double compte, propriétés manquantes, forêt exclusive, chaîne profonde, unités, rapports cohérents et limites de matérialisation. C10a ajoute la preuve d’usage graphique : grand objet unique, cache ciblé, sélection et recette native sous affichage logiciel ; aucune qualification Chromebook. C02c ajoute un oracle exhaustif rationnel sur plusieurs tailles de blocs, neuf vecteurs de conformité, des compteurs de stockage/travail et les refus atomiques de l’atelier. Les images par seconde sur Chromebook restent non mesurées. C02d vérifie les trajets par oracle de temps critiques, les capacités et formules par objet, les remplacements, les plans périmés et les refus multiobjet ; mesure de préparation et allocations Python sur hôte partagé, sans qualification Chromebook. C04a/b, C05a et C03b ajoutent mécanique bornée, appui, stocks exacts et information reçue : oracles, vecteurs, refus atomiques, reprises et coûts mesurés séparément. C04c.1 vérifie dates, plafond de vitesse, arrivée exacte, échantillonnage indépendant des lectures antérieures et domaine rationnel des positions. C04c.2 vérifie parcours à coins, attentes, bornes temporelles, règles partagées, choix de conservation facultative, budgets distincts et consultations indépendantes de leur ordre ; coût des préparations et de la seule étape consultée mesuré séparément. C04c.3 confronte les commandes datées à un oracle cumulatif indépendant : pauses dans les mouvements et attentes, arrivée réelle, remplacement, refus sans publication, propositions locales périmées, reprise facultative et absence de journal. Le banc distingue lectures passives, avance active, pause/reprise et export explicite ; les parcours sont préparés hors chronométrage, leur construction étant mesurée séparément en C04c.2. C04c.4 vérifie les portions réellement traversées, ancre sans dérive, budget partagé, invalidation de plan, refus intégral et réutilisation des couvertures ; oracle dyadique par temps critiques, CI et non-régression native. C05b : oracle exhaustif de petits graphes, bilans et provenance des transferts, budget partagé sans préfixe et manques de capacité séparés.",
         "contracts": [
           "docs/C01A_FONDATIONS.md",
           "docs/C01B_COMMANDES.md",
@@ -801,7 +814,8 @@
           "docs/C04C1_DEPLACEMENTS_DATES.md",
           "docs/C04C2_PARCOURS_ET_ATTENTES.md",
           "docs/C04C3_EXECUTION_ET_INTERRUPTION.md",
-          "docs/C04C4_ADMISSION_SPATIALE.md"
+          "docs/C04C4_ADMISSION_SPATIALE.md",
+          "docs/F05_1_RESEAUX_A_CAPACITE.md"
         ]
       }
     }

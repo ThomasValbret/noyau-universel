@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : contrôle spatial facultatif des parcours disponible (C04c.4).** C04c.3 ajoute démarrage, pause, reprise, arrêt et changement de consigne aux parcours fournis C04c.2. Un état immuable réunit position, date et progression ; sa lecture reste passive. Le [guide C04c.3](docs/C04C3_EXECUTION_ET_INTERRUPTION.md) explique l’autorité de position et les commandes préparées. Le contrôleur fonctionne en mémoire sans journal ; son export de reprise est facultatif, et un jeu peut choisir de ne garder que la position atteinte. Le [profil C04c.4](docs/C04C4_ADMISSION_SPATIALE.md) ajoute la vérification des portions réellement traversées et la publication commune de la pose et de l’occupation. Les autres briques restent utilisables séparément. L’API `0.1.0a19` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
+**État : réseaux à capacité et transport local disponibles (C05b).** Le [guide C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) décrit un graphe autonome, des priorités explicites et une proposition de transfert conservatif sur les stocks C05a. Les transferts suivent les connexions admissibles ; la source, la place en destination et le budget de calcul sont vérifiés. Les autres briques, dont les parcours contrôlés C04c.4, restent utilisables séparément. L’API `0.1.0a20` est expérimentale, sans dépendance d’exécution externe ni GPU. La performance Chromebook reste à mesurer.
 
 ## Finalité
 
@@ -60,6 +60,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Besoin | Document |
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
+| Répartir une ressource sur des connexions de capacité limitée | [C05b : réseaux et transferts](docs/F05_1_RESEAUX_A_CAPACITE.md) |
 | Comprendre toutes les familles et leurs sous-familles | [Arbre des familles](docs/ARBRE_DES_FAMILLES.md) |
 | Comprendre ce qu’est une brique et comment elle expose ses services | [Architecture et contrats](docs/ARCHITECTURE_ET_CONTRATS.md) |
 | Utiliser les premières fondations et connaître leurs limites exactes | [API C01a](docs/C01A_FONDATIONS.md) |
@@ -188,8 +189,8 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps** est livré jusqu’à C04c.4. Poursuivre les réservations locales et l’engagement commun du coût et de son effet, après examen des travaux de réseaux indépendants. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps** est livré jusqu’à C04c.4. Poursuivre les réservations locales et l’engagement commun du coût et de son effet, en composant les stocks C05a et les réseaux C05b lorsqu’ils sont utiles. F04/F01 portent cette convention ; contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
 3. Poursuivre les capacités délimitées selon les besoins : appuis finis, réponses aux obstacles, réservations, conversions et travail interrompable, avec leurs bilans et une publication commune des coûts et effets.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
@@ -200,3 +201,10 @@ Les lots précis, dépendances et critères de passage sont dans le [plan d’av
 ### C04c.4 — Admission spatiale
 
 Le [profil facultatif de contrôle des parcours](docs/C04C4_ADMISSION_SPATIALE.md) relie les dates à l'occupation : contrôle des portions et des coins, budget partagé, refus intégral, projection de la forme entière depuis une ancre stable. Le contrôleur sans admission reste utilisable seul. Pas de recherche de chemin ni de simulation simultanée de corps.
+
+
+### C05b — Réseaux à capacité bornée
+
+Le module `noyau.networks` sert les demandes dans leur ordre déclaré, avec capacité de liaison, sens, fermeture et quantités entières. Il ne contient pas d’horloge et ne déduit ni pression ni tension électrique. Chaque appel couvre l’intervalle choisi par l’hôte ; répéter un calcul ne réserve aucune capacité pour la suite.
+
+`noyau.network_stocks` prépare les transferts d’un unique `StockBook`, en décomposant les flux finaux pour relier chaque source à une destination atteignable. Il distingue le manque dû à la place disponible de celui dû aux sources ou au transport. Le calcul entier reste sans publication en cas de budget insuffisant. Voir le [contrat](docs/F05_1_RESEAUX_A_CAPACITE.md), le [reçu](receipts/c05b-2026-12-27.json) et le [plan](docs/PLAN_AVANCEMENT.md).
