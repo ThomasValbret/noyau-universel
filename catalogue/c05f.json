@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "kind": "documentation_increment",
+  "date": "2026-12-28",
+  "increment": "C05f",
+  "version": "0.1.0a24",
+  "introduced_in": "0.1.0a24",
+  "extends": "catalogue/familles.json",
+  "status": "experimental_implementation",
+  "families": ["F01", "F05", "F06", "F14", "F16", "F17"],
+  "capabilities": {
+    "activity_group": {
+      "module": "noyau/activity_group.py",
+      "scope": "one resource authority, occurrence handles, admission ranks, dated deadlines, shared event budget, individual controls, atomic whole-request refusal",
+      "required": ["C05e activity and stage action contracts", "C05d resource state", "stdlib"],
+      "optional": ["C05c reservations", "C05d recipes", "C05b network supply", "graphic client"],
+      "not_covered": ["automatic task arbitration or retry", "combined durable checkpoint", "variable work rate", "exclusive tools", "external multi-owner transaction"]
+    }
+  },
+  "contracts": ["docs/C05F_COORDINATION_ACTIVITES.md", "docs/PLAN_C05E_ET_SUITES.md", "docs/families/F14-resolution.md"],
+  "tests": ["tests/test_activity_group.py", "tests/test_activity_group_oracle.py", "tests/test_activity_group_compositions.py", "tests/test_activity_group_docs.py"],
+  "evidence": ["receipts/c05f-2026-12-28.json"],
+  "granularity": "heterogeneous visible and simulation granularities coexist; no automatic refinement or uniform subdivision",
+  "retention": "current state and shared definitions; reports ephemeral; explicit forgetting of ready or terminal work; no mandatory journal",
+  "next_proposed": "optional coherent resource and activity restart, without making persistence mandatory"
+}

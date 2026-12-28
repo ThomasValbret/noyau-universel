@@ -2,6 +2,10 @@
 
 **Statut : proposition de conception et plan.** Cette famille organise les représentations d'un même domaine et leurs transformations. Elle ne promet pas une reconstruction exacte de détails perdus. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [le temps](../TEMPS_ET_CAUSALITE.md) et [l'intégration progressive](../INTEGRATION_PROGRESSIVE.md).
 
+**Précision de Quentin, 28 décembre 2026 — granularités hétérogènes, y compris visibles.** Un même jeu peut conserver côte à côte un objet monobloc, un assemblage détaillé et un élément fin, tous visibles. La résolution graphique, la collision, la composition matérielle, le temps de calcul et la conservation ne doivent pas être uniformisés par défaut. La visibilité ne force pas l'activation d'une simulation détaillée. Les interactions exigent des interfaces compatibles et des bilans explicites, pas un découpage identique de tous les objets.
+
+La coexistence de représentations différentes est distincte de leur conversion en cours de jeu. [C05f](../C05F_COORDINATION_ACTIVITES.md) exerce des activités de granularités différentes et leur association à des objets graphiques grossiers/fins existants ; il ne livre pas le moteur de raffinement F14 décrit ci-dessous. Une représentation agrégée n'est pas nécessairement invisible, et un détail visible n'est pas nécessairement un objet autonome simulé.
+
 ## 1. Responsabilité et sous-familles
 
 - **Partitions et niveaux** : zone, cohorte, sous-ensemble suivi, frontière entre représentations.

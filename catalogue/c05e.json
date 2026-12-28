@@ -3,7 +3,8 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05e",
-  "version": "0.1.0a23",
+  "version": "0.1.0a24",
+  "introduced_in": "0.1.0a23",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
   "families": ["F01", "F05", "F06", "F15", "F17"],
@@ -16,6 +17,6 @@
   "tests": ["tests/test_activities.py", "tests/test_resource_activities.py", "tests/test_activity_compositions.py", "tests/test_activity_docs.py", "tests/test_c05e_distribution.py"],
   "evidence": ["receipts/c05e-2026-12-28.json"],
   "retention": "current state only by default; reports ephemeral; definitions shared; autonomous checkpoint explicitly requested",
-  "limits": ["No mandatory GPU or browser", "No variable work rate", "No tool/worker/destination slot reservations", "No multi-activity scheduler or simultaneous owner transaction", "No measured Chromebook throughput"],
-  "next_proposed": "C05f local coordination of multiple activities sharing one resource authority"
+  "limits": ["No mandatory GPU or browser", "No variable work rate", "No tool/worker/destination slot reservations", "Standalone C05e does not coordinate multiple activities; see C05f", "No simultaneous external-owner transaction", "No measured Chromebook throughput"],
+  "next_proposed": "C05f is now available separately; optional coherent resource/activity restart remains proposed"
 }
