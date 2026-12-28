@@ -3,20 +3,81 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05e",
-  "version": "0.1.0a26",
+  "version": "0.1.0a27",
   "introduced_in": "0.1.0a23",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
-  "families": ["F01", "F05", "F06", "F15", "F17"],
+  "families": [
+    "F01",
+    "F05",
+    "F06",
+    "F15",
+    "F17"
+  ],
   "capabilities": {
-    "active_time": {"module": "noyau/activities.py", "scope": "finite stages, actual milestone dates, pause/resume/cancel, bounded crossed events", "required": ["F00 contracts", "F01 clock values", "stdlib"], "optional": ["resources", "effects", "storage", "scheduler"]},
-    "resource_activity": {"module": "noyau/resource_activities.py", "scope": "source reservations at start; explicit funding per milestone; all-or-nothing resource/effect/time adoption", "required": ["C05e active_time", "C05d resource_actions"], "optional": ["C05c reservations", "C05d recipes"]},
-    "timeline_checkpoint": {"module": "noyau/activity_state.py", "scope": "current autonomous activity and definition, derived schedule rebuilt, no past milestone replay", "required": ["C05e active_time", "F00 codec"], "not_covered": ["combined stock/reservation/effect persistence", "durable reservation capabilities"]}
+    "active_time": {
+      "module": "noyau/activities.py",
+      "scope": "finite stages, actual milestone dates, pause/resume/cancel, bounded crossed events",
+      "required": [
+        "F00 contracts",
+        "F01 clock values",
+        "stdlib"
+      ],
+      "optional": [
+        "resources",
+        "effects",
+        "storage",
+        "scheduler"
+      ]
+    },
+    "resource_activity": {
+      "module": "noyau/resource_activities.py",
+      "scope": "source reservations at start; explicit funding per milestone; all-or-nothing resource/effect/time adoption",
+      "required": [
+        "C05e active_time",
+        "C05d resource_actions"
+      ],
+      "optional": [
+        "C05c reservations",
+        "C05d recipes"
+      ]
+    },
+    "timeline_checkpoint": {
+      "module": "noyau/activity_state.py",
+      "scope": "current autonomous activity and definition, derived schedule rebuilt, no past milestone replay",
+      "required": [
+        "C05e active_time",
+        "F00 codec"
+      ],
+      "not_covered": [
+        "combined stock/reservation/effect persistence",
+        "durable reservation capabilities"
+      ]
+    }
   },
-  "contracts": ["docs/C05E_ACTIVITES_DANS_LE_TEMPS.md", "docs/PLAN_C05E_ET_SUITES.md", "docs/families/F06-processus.md"],
-  "tests": ["tests/test_activities.py", "tests/test_resource_activities.py", "tests/test_activity_compositions.py", "tests/test_activity_docs.py", "tests/test_c05e_distribution.py"],
-  "evidence": ["receipts/c05e-2026-12-28.json"],
+  "contracts": [
+    "docs/C05E_ACTIVITES_DANS_LE_TEMPS.md",
+    "docs/PLAN_C05E_ET_SUITES.md",
+    "docs/families/F06-processus.md"
+  ],
+  "tests": [
+    "tests/test_activities.py",
+    "tests/test_resource_activities.py",
+    "tests/test_activity_compositions.py",
+    "tests/test_activity_docs.py",
+    "tests/test_c05e_distribution.py"
+  ],
+  "evidence": [
+    "receipts/c05e-2026-12-28.json"
+  ],
   "retention": "current state only by default; reports ephemeral; definitions shared; autonomous checkpoint explicitly requested",
-  "limits": ["No mandatory GPU or browser", "Fixed-duration Activity has no variable rate; ResourceActivity supports the separate WorkActivity profile (C05h.3)", "No tool/worker/destination slot reservations", "Standalone C05e does not coordinate multiple activities; see C05f", "No simultaneous external-owner transaction", "No measured Chromebook throughput"],
-  "next_proposed": "C05f coordination and C05g optional closed-group restart are available separately; variable-work profile is available for standalone resource activities (C05h.1–3); mixed-group support remains C05h.4"
+  "limits": [
+    "No mandatory GPU or browser",
+    "Fixed-duration Activity has no variable rate; ResourceActivity supports the separate WorkActivity profile (C05h.3)",
+    "No tool/worker/destination slot reservations",
+    "Standalone C05e does not coordinate multiple activities; see C05f",
+    "No simultaneous external-owner transaction",
+    "No measured Chromebook throughput"
+  ],
+  "next_proposed": "C05h mixed group and optional checkpoint available; exclusive reusable means remain proposed"
 }

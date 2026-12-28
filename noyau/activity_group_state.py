@@ -25,6 +25,8 @@ from .activity_group import (
     MODEL as GROUP_MODEL, _new, _plan, _deadline,
 )
 from .activity_state import export_activity, restore_activity
+from .work import WorkActivity, WorkDefinition
+from .work_state import export_work, restore_work, work_definition, SCHEMA as WORK_SCHEMA
 from .contracts import ContractError, checked_int, parse_integer, require_fields
 from .reservations import Claim, ReservationBook, MAX_CLAIMS
 from .resource_actions import EffectRule
@@ -39,6 +41,8 @@ from .transformations import BalanceLaw, Recipe, ResourcePort, MAX_BALANCES, MAX
 
 SCHEMA = "noyau.activity-group"
 VERSION = 1
+MIXED_VERSION = 2
+MIXED_MODEL = "local-activity-group-mixed/v2"
 MAX_TABLE_ITEMS = 4096
 
 
@@ -167,7 +171,8 @@ def export_activity_group(group: ActivityGroup, *, keep_intentions: bool = True)
         group = group.commit(prepare_abandon_activity_group(group))
     tables, entries = _Tables(), []
     for entry in sorted(group.entries.values(), key=lambda e: e.rank):
-        activity = export_activity(entry.activity)
+        activity = (export_work(entry.activity) if type(entry.activity) is WorkActivity
+                    else export_activity(entry.activity))
         definition = activity.pop("definition")
         activity["definition"] = tables.intern("definitions", definition)
         entries.append({
@@ -177,8 +182,10 @@ def export_activity_group(group: ActivityGroup, *, keep_intentions: bool = True)
             "reservation_id": entry.reservation_id,
             "ticket": None if entry.ticket is None else entry.ticket.id,
         })
+    mixed = any(type(entry.activity) is WorkActivity for entry in group.entries.values())
     result = {
-        "schema": SCHEMA, "version": VERSION, "model": GROUP_MODEL,
+        "schema": SCHEMA, "version": MIXED_VERSION if mixed else VERSION,
+        "model": MIXED_MODEL if mixed else GROUP_MODEL,
         "clock": group.clock.to_wire(), "now": _decimal(group.now.ticks),
         "revision": _decimal(group.revision), "next_rank": _decimal(group.next_rank),
         "state": export_resource_state(group.state), **tables.values, "entries": entries,
@@ -304,9 +311,16 @@ def _remaining(entry, state):
 
 
 def _restore(value, supplied, limits):
-    row = _schema(value, {"schema", "version", "model", "clock", "now", "revision", "next_rank",
-                          "state", "definitions", "recipes", "rules", "actions", "entries"},
-                  SCHEMA, GROUP_MODEL)
+    fields = {"schema", "version", "model", "clock", "now", "revision", "next_rank",
+              "state", "definitions", "recipes", "rules", "actions", "entries"}
+    if type(value) is dict and type(value.get("version")) is int and value["version"] == MIXED_VERSION:
+        row = require_fields(value, fields, "mixed group")
+        if row["schema"] != SCHEMA or row["model"] != MIXED_MODEL:
+            raise ContractError("model_mismatch", "Mixed group requires its declared profile")
+        mixed = True
+    else:
+        row = _schema(value, fields, SCHEMA, GROUP_MODEL)
+        mixed = False
     clock = Clock.from_wire(row["clock"])
     now = clock.instant(parse_integer(row["now"], "group frontier", 0))
     revision = parse_integer(row["revision"], "group revision", 0)
@@ -315,7 +329,17 @@ def _restore(value, supplied, limits):
         raise ContractError("invalid_state", "Group revision precedes its admissions")
     records = _sequence(row["entries"], limits.max_activities, "entries")
     raw_defs = _unique_table(row["definitions"], limits.max_definitions, "definitions")
-    definitions = [_definition(v, clock, limits.max_stages) for v in raw_defs]
+    definitions = []
+    for v in raw_defs:
+        if mixed and type(v) is dict and "unit" in v:
+            definition = work_definition(v, max_stages=limits.max_stages)
+            if definition.clock != clock:
+                raise ContractError("clock_mismatch", "Full definition and group clocks must agree")
+        else:
+            definition = _definition(v, clock, limits.max_stages)
+        definitions.append(definition)
+    if mixed and not any(type(d) is WorkDefinition for d in definitions):
+        raise ContractError("model_mismatch", "Mixed checkpoint must retain a work definition")
     recipes = [_recipe(v) for v in _unique_table(row["recipes"], limits.max_recipes, "recipes")]
     rules = _rules(_unique_table(row["rules"], limits.max_rules, "rules"), supplied)
     used = {name: set() for name in ("definitions", "recipes", "rules", "actions")}
@@ -341,11 +365,17 @@ def _restore(value, supplied, limits):
         if rank >= next_rank or ranks and rank <= ranks[-1]:
             raise ContractError("invalid_order", "Ranks must be unique, increasing and below next_rank")
         ranks.append(rank)
-        timeline = require_fields(item["activity"], {"schema", "version", "definition", "now", "mode", "elapsed",
-                                                      "cursor", "started_at", "finished_at", "revision"}, "activity")
+        raw_timeline = item["activity"]
+        variable = mixed and type(raw_timeline) is dict and raw_timeline.get("schema") == WORK_SCHEMA
+        fields = {"schema", "version", "definition", "now", "mode", "cursor", "started_at", "finished_at", "revision"}
+        fields |= {"acquired", "rate"} if variable else {"elapsed"}
+        timeline = require_fields(raw_timeline, fields, "activity")
         definition = _reference(timeline["definition"], definitions, used["definitions"], "definition")
+        if variable != (type(definition) is WorkDefinition):
+            raise ContractError("model_mismatch", "Timeline and definition profiles differ")
         definition_wire = raw_defs[parse_integer(timeline["definition"], "definition reference", 0)]
-        activity = restore_activity({**timeline, "definition": definition_wire}, max_stages=limits.max_stages)
+        restore = restore_work if variable else restore_activity
+        activity = restore({**timeline, "definition": definition_wire}, max_stages=limits.max_stages)
         object.__setattr__(activity, "definition", definition)
         if activity.now.ticks > now.ticks or (
                 activity.next_event_at is not None and activity.next_event_at.ticks <= now.ticks):
@@ -360,7 +390,9 @@ def _restore(value, supplied, limits):
             claims.append(Claim(claim["bin"], parse_integer(claim["quantity"], "initial claim", 1)))
         _ordered([c.bin for c in claims], "initial claims")
         # Validate configuration without starting, paying, or executing anything.
-        configured = ResourceActivity(Activity(definition, now=activity.now), restored.state, selected,
+        ready = (WorkActivity(definition, now=activity.now, rate=activity.rate) if variable
+                 else Activity(definition, now=activity.now))
+        configured = ResourceActivity(ready, restored.state, selected,
                                       claims=claims, reservation_id=item["reservation_id"])
         handle = _new(ActivityHandle, id=item["id"], _lineage=group._lineage)
         ticket = None
