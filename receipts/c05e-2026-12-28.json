@@ -4,9 +4,25 @@
   "date": "2026-12-28",
   "base_commit": "883758c95f4780a21fe414bd04a5a3dbe4f34f11",
   "base_tree": "c82ea2b0b58fc7e59bf674fa471135d4280804d2",
-  "status": "IMPLEMENTED_AWAITING_EXECUTION",
   "branch": "codex/c05e-activites-dans-le-temps",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/26",
+  "first_verified_execution": {
+    "head": "6812146ae773f0e5bc593e22fe343ee57a0cdf98",
+    "tree": "220056d06c9133b0030696e92839cbdfdf572d81",
+    "run": 52226620434,
+    "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52226620434",
+    "jobs": [
+      {"name": "contracts (3.12)", "id": 161504610344, "conclusion": "success", "tests": 1019, "log_summary": "Ran 1019 tests in 48.952s; OK"},
+      {"name": "contracts (3.13)", "id": 161504610040, "conclusion": "success"},
+      {"name": "graphics-native", "id": 161504610310, "conclusion": "success"}
+    ],
+    "note": "Première exécution du lot, avant ajout des cas de composition et des vérifications de distribution/documentation. Ne pas confondre avec la validation du dernier SHA."
+  },
+  "latest_validation": {
+    "source": "https://github.com/ThomasValbret/noyau-universel/pull/26/checks",
+    "policy": "Le dernier commit doit réussir sa CI avant fusion. Son SHA, ses jobs et la vérification après fusion sont consignés dans la conversation de la PR pour éviter une référence circulaire dans ce reçu."
+  },
+  "oracle_scope": ["128 chronologies de 24 opérations, avec budgets et checkpoints temporels", "64 chronologies de 24 opérations avec ressources, capacités et interruptions"],
   "scope": "Activités finies à jalons, temps actif, interruptions, réservations et publication commune du coût et de l'effet. Reprise temporelle facultative séparée.",
-  "validation": "La première CI sera déclenchée par la PR. Aucun résultat anticipé.",
-  "limits": ["Clone local impossible par DNS ; tests complets exécutés à distance avant fusion.", "Pas de sauvegarde autonome des réservations et effets de ResourceActivity.", "Pas de qualification Chromebook, de vitesse variable, d'ordonnanceur multi-activités ou de rendement empirique."]
+  "limits": ["Clone local impossible par DNS ; tests complets exécutés dans GitHub Actions avant fusion.", "Pas de sauvegarde autonome des réservations et effets de ResourceActivity.", "Pas de qualification Chromebook, de vitesse variable, d'ordonnanceur multi-activités ou de rendement empirique.", "Les nouvelles vérifications de distribution copient le paquet source dans un répertoire isolé : ce n'est pas une nouvelle construction de wheel.", "La recette native est une non-régression, pas une interface de pilotage C05e."]
 }

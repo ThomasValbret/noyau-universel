@@ -1,18 +1,18 @@
 # F06 — Processus, travail, transformations et capacités d'action
 
-**Statut : transitions géométriques C02d, réservations C05c et transformations/effets locaux C05d disponibles ; activités prolongées encore proposées, 27 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
+**Statut : transitions géométriques C02d, réservations C05c, transformations/effets locaux C05d et activités à jalons C05e disponibles ; extensions de travail variable et coordination multi-activités proposées, 28 décembre 2026.** Cette famille décrit comment une intention devient une activité vérifiable et comment cette activité transforme un état. Elle peut faire fonctionner un atelier, une réparation, une construction, une livraison ou une démarche institutionnelle. Elle ne contient pas une économie, une intelligence artificielle ou un calendrier obligatoires.
 
 [C02d](../C02D_INTERACTIONS_ET_MOUVEMENT.md) livre une première convergence entre capacités, règle et effets : une demande de translation peut déplacer une cible, la remplacer explicitement ou la pénétrer. Les changements géométriques sont préparés ensemble ; tout refus laisse l'état courant intact. Le protocole est local, sans travail écoulé, énergie consommée ni reprise durable. Fragmentation, contenance, dommage et processus biologiques peuvent réutiliser cette séparation des responsabilités, avec leurs propres états et contrats.
 
 **Déplacement après C03b.** C04c.1–2 fournissent segments et parcours datés avec attentes planifiées ; [C04c.3](../C04C3_EXECUTION_ET_INTERRUPTION.md) ajoute l’exécution interruptible. F06 peut suivre ce déplacement comme une activité avec demande, attente, interruption et résultat, sans refaire le calcul de trajectoire. Ce raccord reste à développer et demeure facultatif : le mobile daté répond déjà directement à l’hôte. Voir le [plan C04c](../PLAN_AVANCEMENT.md).
 
-[C05c](../C05C_RESERVATIONS_LOCALES.md) livre la première partie de F06.3 sans dépendre d'une activité temporelle : réserver, utiliser une allocation, libérer son reliquat et refuser un ticket ancien. Une recette hôte prépare coût comptable et effet immuable puis adopte une référence unique. [C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) livre maintenant les recettes instantanées, bilans déclarés et publication commune des ressources et d’un effet détaché. Les outils/créneaux, activités prolongées, reprise et coordination de contrôleurs externes restent distincts.
+[C05c](../C05C_RESERVATIONS_LOCALES.md) livre la première partie de F06.3 sans dépendre d'une activité temporelle : réserver, utiliser une allocation, libérer son reliquat et refuser un ticket ancien. Une recette hôte prépare coût comptable et effet immuable puis adopte une référence unique. [C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) livre maintenant les recettes instantanées, bilans déclarés et publication commune des ressources et d’un effet détaché. [C05e](../C05E_ACTIVITES_DANS_LE_TEMPS.md) les applique aux jalons d’une activité interruptible. Les outils/créneaux, la reprise durable composée et la coordination de contrôleurs externes restent distincts.
 
-### Portée livrée de C05d
+### Portée livrée de C05d et C05e
 
 `noyau.transformations` importe seulement les stocks et la bibliothèque standard. `noyau.reserved_transformations` raccorde les engagements existants sans les réinitialiser. `noyau.resource_actions` réutilise le codec et les réponses Accept/Reject de F00, sans imposer CommandOwner ni historique. L’effet peut être purement abstrait avec `resources=None`. Le callback vérifie ses préconditions dans la charge courante et reste pur ; son temps de calcul n’est pas borné par le codec. Un résultat refusé ne publie aucun coût.
 
-Les étapes ci-dessous décrivent la famille complète et ses suites : C05d ne livre ni progression temporelle, ni reprise durable, ni déduplication d’identités de commandes. C05e devra relier une progression et les étapes productives de C05d.
+`noyau.activities` fournit une occurrence à temps actif et des étapes finies, sans ressources, scène ni agent. L’hôte peut s’arrêter à `next_event_at`. `noyau.resource_activities` ajoute la réservation au démarrage et le coût/effet aux jalons, dans un état courant composé. Le checkpoint autonome de `noyau.activity_state` est facultatif ; il ne restaure pas les tickets et ressources de la composition. Les étapes ci-dessous décrivent la famille complète et ses suites, pas des capacités toutes achevées. C05e ne livre pas un ordonnanceur multi-activités, une productivité variable, une reprise durable composée ou une déduplication réseau.
 
 ## 1. Rôle et frontières
 
@@ -47,9 +47,9 @@ Une tâche peut être détaillée par étapes ou représentée par un progrès a
 | --- | --- | --- |
 | Capacité | Identifiant et version, participants admissibles, préconditions, résultats possibles | Géométrie d'accès, compétence, outil, droit, risque de jeu |
 | Recette | Entrées, sorties, règles de transformation, progression et critère de fin | Étapes, variantes, déchets, température, qualité, calendrier |
-| Activité | Identifiant, recette/version, état, progrès, participants, révision, provenance de commande | Échéance, priorité, client, coût, reprise automatique autorisée |
+| Activité | Définition/version, état courant, progrès, horloge si temporelle et autorité locale | Identité durable, participants, provenance de commande, échéance, priorité, client, coût et reprise selon le profil |
 | Réservation | Ressource, quantité ou créneau, détenteur, validité et politique de libération | Expiration, renouvellement, partage ou exclusivité |
-| Effet proposé | Cible, opération, unité, précondition de version et clé d'idempotence | Compensabilité, résultat partiel et causalité |
+| Effet proposé | Cible, opération, unité et précondition de l'état source | Clé d'idempotence durable si requise, compensabilité, résultat partiel et causalité |
 | Résultat | État final ou intermédiaire, effets appliqués, ressources consommées et cause | Mesure de qualité, provenance, observations publiables |
 
 Un prérequis optionnel devient obligatoire lorsque la recette l'active. L'absence de moteur de compétences ne doit pas imposer une compétence cachée de niveau zéro. Le profil peut fournir un facteur constant déclaré, ou refuser la recette si l'information est nécessaire.
@@ -58,7 +58,7 @@ Les dimensions sont explicites : secondes de service, joules, kilogrammes ou uni
 
 ## 5. Cycle de vie et protocole d'effet
 
-Le cycle minimal est `proposée → validée → active → terminée`, avec des états explicites de refus, suspension, annulation et échec. La préparation propose les réservations et vérifie leur admissibilité sur la vue choisie. Leur acquisition, leur effet sur la disponibilité et le démarrage de l'activité sont engagés ensemble. Une activité durable déjà engagée conserve ensuite ses réservations dans son état sauvegardable. Les éventuels verrous temporaires internes sont distincts des réservations métier et libérés en cas d'échec. Aucun module ne doit écrire directement dans l'état interne d'un autre.
+Le cycle minimal est `proposée → validée → active → terminée`, avec des états explicites de refus, suspension, annulation et échec. La préparation propose les réservations et vérifie leur admissibilité sur la vue choisie. Leur acquisition, leur effet sur la disponibilité et le démarrage de l'activité sont engagés ensemble. Une activité dont la reprise durable est activée doit conserver ses réservations dans un point de reprise cohérent ; cette reprise composée reste future pour C05e. Les éventuels verrous temporaires internes sont distincts des réservations métier et libérés en cas d'échec. Aucun module ne doit écrire directement dans l'état interne d'un autre.
 
 Une étape d'exécution suit une séquence définie :
 
@@ -68,9 +68,11 @@ Une étape d'exécution suit une séquence définie :
 4. Valider les versions et les contraintes de tous les fournisseurs concernés.
 5. Publier l'ensemble accepté une fois, puis les événements correspondants.
 
-Cette transaction peut être locale en mémoire ; elle n'impose ni serveur, ni protocole distribué. Si une contrainte a changé, l'activité recalcule ou se suspend sans produire une moitié invisible de son effet. Les commandes répétées avec la même identité d'opération ne fabriquent pas deux objets.
+Cette transaction peut être locale en mémoire ; elle n'impose ni serveur, ni protocole distribué. Si une contrainte a changé, l'activité recalcule ou se suspend sans produire une moitié invisible de son effet. Les commandes répétées avec la même identité d'opération ne doivent pas fabriquer deux objets dans un profil de déduplication durable ; C05e fournit seulement des propositions locales liées à leur état source et un curseur de jalons déjà engagés.
 
 La réservation ne signifie pas consommation. Les ressources peuvent être consommées progressivement, au début ou à une étape précise : la recette le déclare. Une annulation libère ce qui est encore réservé ; elle ne recrée pas ce qui a déjà été brûlé, usé ou transformé. Des matériaux récupérables, un objet incomplet et des déchets sont des sorties possibles documentées. Une compensation est une nouvelle action, pas un effacement arbitraire du passé.
+
+C05e applique cette convention avec des jalons ordonnés et des actions C05d. Une grande avance ne publie aucun de ses jalons si un jalon ultérieur de la même avance échoue ; les opérations déjà engagées auparavant restent acquises. La pause garde les allocations, l'annulation et la fin libèrent leur reliquat. Les produits intermédiaires sont des ressources explicites, utilisables par les étapes suivantes selon leur mode de financement.
 
 ## 6. Temps, concurrence et interactions
 
@@ -89,28 +91,30 @@ Les tâches concurrentes peuvent partager des ressources divisibles, mais un out
 | F09 — Agents | Choix, affectation et changement d'intention | Un agent peut être remplacé par une commande directe ou un script |
 | F10/F11 — Relations et société | Engagements, droits, obligations et procédures | Conditions locales explicites ; les faits d'exécution ne déterminent pas seuls une confiance ou une sanction |
 | F12 — Économie | Contrats, coût, salaire et livraison | Règlement et production sont deux effets coordonnés, pas un crédit automatique à chaque animation |
-| F13/F14/F15 | Plans, résolution, sauvegarde et reprise | Les activités, réservations, quantités consommées et échéances sont conservées |
+| F13/F14/F15 | Plans, résolution, sauvegarde et reprise | Les activités, réservations, quantités consommées et échéances conservées doivent être reprises ensemble |
 
 F00 et F01 constituent les dépendances de base pour une activité temporelle. Une transformation pure validée peut être utilisée sans ordonnanceur actif. Tous les services de domaine sont des ports optionnels, requis uniquement par les capacités déclarées de la recette choisie.
 
 ## 7. Mise en œuvre CPU et robustesse
 
-Le moteur conserve une file d'activités actives ou en attente d'événement. Il ne parcourt pas chaque citoyen et chaque recette à chaque image. Les définitions sont partagées, les états d'instance compacts, et les prédictions invalidées seulement par leurs dépendances.
+Un hôte peut conserver une file d'activités actives ou en attente d'événement. Il ne doit pas parcourir chaque citoyen et chaque recette à chaque image. C05e fournit une occurrence autonome et sa prochaine échéance, pas cette file globale. Les définitions sont partagées, les états d'instance compacts, et les prédictions invalidées seulement par leurs dépendances.
 
-Les transitions instantanées sont autorisées, mais les chaînes sans progrès temporel ou sans consommation d'une ressource bornée doivent être détectées. Une boucle de recettes produisant gratuitement leur propre entrée est un problème de configuration à signaler. Le profil fixe une limite d'événements à un même instant et renvoie un diagnostic au lieu de bloquer le système.
+Les transitions instantanées sont autorisées, mais les chaînes sans progrès temporel ou sans consommation d'une ressource bornée doivent être détectées. Une boucle de recettes produisant gratuitement leur propre entrée est un problème de configuration à signaler. Le profil fixe une limite d'événements à un même instant et renvoie un diagnostic au lieu de bloquer le système. C05e borne le nombre total d'étapes et les jalons par avance, avant tout effet.
 
-Les fournisseurs doivent pouvoir être remplacés à un point sûr : aucune étape ne reste à moitié publiée, les réservations sont exportables, et une reprise vérifie les versions des recettes. Une migration qui change les rendements d'une recette en cours requiert une politique explicite ; elle n'altère pas rétroactivement les produits déjà livrés.
+Les fournisseurs doivent pouvoir être remplacés à un point sûr : aucune étape ne reste à moitié publiée, les réservations conservées sont exportables selon un format choisi, et une reprise vérifie les versions des recettes. Une migration qui change les rendements d'une recette en cours requiert une politique explicite ; elle n'altère pas rétroactivement les produits déjà livrés. Les capacités locales de C05c ne sont pas encore des tickets durables exportables ; ce raccord reste un chantier distinct.
 
 ## 8. Plan de développement
 
 | Lot | Livrable | Dépendances | Critères d'acceptation |
 | --- | --- | --- | --- |
-| **F06.1 — Capacités et transitions** | Schémas d'action, états et résultats ; exécution pure | F00 | Précondition échouée sans effet ; capacités manquantes nommées ; application idempotente |
-| **F06.2 — Activités et temps** | Progression, rendez-vous, pause et reprise | F06.1 ; F01 | Même résultat avec découpage temporel équivalent ; pause ne produit rien ; calendrier distinct de la durée de recette |
+| **F06.1 — Capacités et transitions** | Schémas d'action, états et résultats ; exécution pure. Tranche locale C05d livrée | F00 | Précondition échouée sans effet ; capacités manquantes nommées ; application idempotente selon le profil |
+| **F06.2 — Activités et temps** | Tranche C05e livrée : temps actif, jalons, prochaine échéance, pause/reprise et annulation | F00/F01 ; C05d seulement pour l'adaptateur productif | Même résultat avec découpage temporel équivalent lorsque toutes les avances sont admises ; dates réelles et pause sans progrès ; calendrier distinct de la durée |
 | **F06.2a — Raccord au déplacement C04c (prévu)** | Suivi d’une consigne, attente, pause/reprise et résultat d’arrivée | Port d’exécution C04c et dates F01 ; F09 facultatif | Acceptation distincte d’arrivée ; pause sans chemin parcouru ; changement de consigne sans double exécution ; aucune seconde pose chez F06 |
-| **F06.3 — Réservations et effets coordonnés** | Stocks, outils et emplacements réservés ; publication atomique | F06.2 ; port transactionnel de ressources (F03.2 ou hôte) ; port spatial uniquement pour les tâches situées | Deux tâches ne dépensent pas le même stock ; annulation conserve consommations et déchets ; conflit de révision sans effet partiel |
-| **F06.4 — Plans et alimentation variable** | Étapes, dépendances, service réseau et interruption | F06.3 ; F05 si activé | Machine suspendue en panne ; reprise correcte ; parallélisme sans double utilisation d'outil ; boucle instantanée détectée |
+| **F06.3 — Réservations et effets coordonnés** | Stocks locaux C05c, coût/effet C05d et jalons C05e livrés ; outils et emplacements réservés futurs | Port transactionnel de ressources (F03.2 ou hôte) ; port spatial uniquement pour les tâches situées | Deux tâches ne dépensent pas le même stock ; annulation conserve consommations et déchets ; conflit de révision sans effet partiel |
+| **F06.4 — Plans et alimentation variable** | Étapes séquentielles C05e livrées ; dépendances, service réseau variable et coordination multi-activités futurs | F06.3 ; F05 si activé | Machine suspendue en panne ; reprise correcte ; parallélisme sans double utilisation d'outil ; boucle instantanée détectée |
 | **F06.5 — Recettes réutilisables et migration** | Atelier médiéval, maintenance SF, service abstrait et transfert d'activité | F06.1–4 ; F15 pour reprise persistante | Même contrat utilisé dans les trois contextes ; sauvegarde au milieu d'une étape ; changement de fournisseur sans duplication de produit |
+
+Le [point d’avancement C05e](../PLAN_C05E_ET_SUITES.md) fixe le périmètre actuel et les critères des prochaines convergences, sans modifier la taxonomie des familles.
 
 ## 9. Scènes et limites
 

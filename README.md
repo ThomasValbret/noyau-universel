@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : transformations locales et effets coordonnés disponibles (C05d).** Le [guide C05d](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) fournit des recettes réutilisables, des bilans explicitement choisis et une publication commune des ressources et de leur effet. Toutes les entrées brutes sont exigées avant les sorties ; un refus conserve l'état initial. Les [réservations C05c](docs/C05C_RESERVATIONS_LOCALES.md) et le [réseau C05b](docs/F05_1_RESEAUX_A_CAPACITE.md) se composent selon le besoin. Un effet peut aussi fonctionner sans stock, horloge ou carte. L'API `0.1.0a22` reste expérimentale, sans dépendance d'exécution externe ni GPU. Les mesures sur hôte partagé x86-64 ne qualifient pas encore la performance Chromebook.
+**État : activités dans le temps disponibles (C05e).** Le [guide C05e](docs/C05E_ACTIVITES_DANS_LE_TEMPS.md) fournit des étapes à durée active, des jalons datés, la pause, la reprise, l’annulation et un raccord facultatif aux réservations, transformations et effets de C05c–d. Chaque avance est préparée puis adoptée entièrement ; un refus tardif conserve l’état précédent. Les résultats déjà acquis ne sont pas remboursés à l’annulation. Le checkpoint temporel autonome est facultatif et ne remplace pas une sauvegarde composée des ressources. L’API `0.1.0a23` reste expérimentale, sans dépendance d’exécution externe ni GPU. Les performances Chromebook restent à mesurer. Le [point d’avancement C05e et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
 
 ## Finalité
 
@@ -60,6 +60,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Besoin | Document |
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
+| Organiser un travail en étapes, l’interrompre et coordonner ses ressources | [C05e : activités dans le temps](docs/C05E_ACTIVITES_DANS_LE_TEMPS.md) |
 | Transformer des ressources et publier leur coût avec un effet local | [C05d : transformations et effets](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) |
 | Réserver, transférer et libérer des ressources sans double utilisation | [C05c : réservations locales](docs/C05C_RESERVATIONS_LOCALES.md) |
 | Répartir une ressource sur des connexions de capacité limitée | [C05b : réseaux et transferts](docs/F05_1_RESEAUX_A_CAPACITE.md) |
@@ -88,13 +89,13 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
 | Construire dès maintenant un jeu qui recevra les futurs moteurs | [Intégration progressive](docs/INTEGRATION_PROGRESSIVE.md) |
 | Préparer Python, Nim, les autres langages et les dépendances | [Portabilité et dépendances](docs/PORTABILITE_ET_DEPENDANCES.md) |
-| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) |
+| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) et [point C05e](docs/PLAN_C05E_ET_SUITES.md) |
 | Mesurer la justesse, l’autonomie et le coût sur CPU | [Validation et performance](docs/VALIDATION_ET_PERFORMANCE.md) |
 | Reprendre le Vaisseau et le Germe sans imposer leur architecture | [Réemploi et migration](docs/REEMPLOI_ET_MIGRATION.md) |
 | Ajouter concrètement une nouvelle brique | [Marche à suivre](docs/CONTRIBUER_UNE_BRIQUE.md) et [fiche type](docs/templates/FICHE_BRIQUE.md) |
 | Distinguer décisions, hypothèses et points ouverts | [Décisions](docs/DECISIONS.md) et [sources](docs/SOURCES.md) |
 
-Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins.
+Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins. Le [complément C05e](catalogue/c05e.json) précise l’avancement de F01/F05/F06/F15/F17 pour cette livraison sans changer leur taxonomie.
 
 ## Essayer les fondations
 
@@ -105,6 +106,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `noyau.temporal`, `noyau.codec`, `noyau.commands`, `noyau.delivery`, `noyau.spatial`, `noyau.assemblies`, `noyau.occupancy`, `noyau.motion`, `noyau.interactions`, `noyau.mechanics`, `noyau.mechanics_motion`, `noyau.stocks`, `noyau.relations`, `noyau.information`, `noyau.information_delivery`, `noyau.information_relations` et `noyau.locomotion`. Ils utilisent la bibliothèque standard, sans fenêtre, navigateur, GPU, base de données ou service distant. Les instructions d’installation facultative, les formats et les limites sont décrits dans [C01a](docs/C01A_FONDATIONS.md), [C01b](docs/C01B_COMMANDES.md) et [C01c](docs/C01C_LIVRAISON_ET_REPRISE.md).
+
+C05e ajoute `noyau.activities` pour le temps actif, `noyau.resource_activities` pour le raccord aux ressources et effets, et `noyau.activity_state` pour le checkpoint temporel facultatif. Ces capacités n’importent ni scène, ni agent, ni interface. Le checkpoint temporel seul ne restaure pas l’état composé des stocks, tickets et effets.
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -191,14 +194,14 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. Les réservations C05c et les transformations instantanées C05d sont livrées ; C05e doit ensuite définir les activités, la progression et les interruptions explicites, sans imposer de tic global. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) distingue les capacités disponibles des étapes encore à développer.
-3. Poursuivre les capacités délimitées selon les besoins : travail interrompable C05e, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, activités à jalons C05e, et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. C05e ajoute les activités finies à temps actif et leurs résultats aux jalons, après les réservations C05c et transformations instantanées C05d. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) et son [point C05e](docs/PLAN_C05E_ET_SUITES.md) distinguent les capacités disponibles des étapes encore à développer.
+3. Poursuivre les capacités délimitées selon les besoins : coordination de plusieurs activités partageant des ressources, alimentation ou travail variable, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés. Le checkpoint temporel seul n’est pas une reprise durable composée.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
 
-Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
+Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md), complété par le [point C05e](docs/PLAN_C05E_ET_SUITES.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
 
 ### C04c.4 — Admission spatiale
 
@@ -249,5 +252,18 @@ Le [guide et ses exemples](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) décrivent le
 profils, limites et diagnostics. Les [cas fixes de conformité](tests/fixtures/c05d-vectors.json)
 préparent un futur portage sans constituer un codec public ni une seconde
 implémentation. Le [reçu du lot](receipts/c05d-2026-12-27.json) porte les preuves
-et mesures. **C05e — activités, progression et interruptions** reste la prochaine
-tranche proposée, distincte de ces transformations instantanées.
+et mesures. **C05e — activités, progression et interruptions** compose maintenant
+ces transformations à des jalons temporels explicites.
+
+### C05e — Activités dans le temps
+
+Une activité avance seulement pendant son temps actif. Les jalons peuvent fournir
+un produit intermédiaire, payer une étape ou produire un effet abstrait. Les
+ressources, leur réservation restante, les données d’effet et la progression sont
+adoptées ensemble. Pause et annulation ont des sens différents : la première
+garde le reliquat engagé, la seconde le libère sans effacer les résultats acquis.
+Une avance refusée ne publie aucun préfixe de cette avance.
+
+Le [guide C05e](docs/C05E_ACTIVITES_DANS_LE_TEMPS.md) contient trois exemples
+exécutables et les limites de conservation. Le [reçu](receipts/c05e-2026-12-28.json)
+relie les preuves à la [PR nº 26](https://github.com/ThomasValbret/noyau-universel/pull/26).
