@@ -1,8 +1,27 @@
-# Point d’avancement C05e–g et convergences suivantes
+# Point d’avancement C05e–i et convergences suivantes
 
-28 décembre 2026 — complément du [plan général](PLAN_AVANCEMENT.md), limité à la suite C05/F06/F15. Les descriptions antérieures de C05e, C05f ou C05g comme « prochain lot » désignent les états avant ces livraisons ; le présent point et les guides fixent le périmètre actuel. Aucun autre lot n’est déclaré achevé par ce document.
+28 décembre 2026 — complément du [plan général](PLAN_AVANCEMENT.md), limité à la suite C05/F06/F15. Les descriptions antérieures d’un lot comme « prochain lot » désignent les états avant sa livraison ; le présent point et les guides fixent le périmètre actuel. Aucun autre lot n’est déclaré achevé par ce document.
 
-## État courant : reprise facultative C05g, profil expérimental 0.1.0a25
+## État courant : moyens exclusifs réutilisables C05i, profil expérimental 0.1.0a28
+
+Le [guide C05i](C05I_MOYENS_EXCLUSIFS.md) et le [complément machine-lisible](../catalogue/c05i.json) ajoutent un registre autonome d’usage exclusif et sa composition facultative avec les activités fixes ou variables. Une identité de moyen n’est ni une quantité consommée, ni un corps physique obligatoire. L’acquisition d’un ensemble est entière ou refusée. L’état partagé publie progression, ressources, effets et détention des moyens ensemble. Les moteurs précédents restent utilisables sans ce raccord.
+
+| Partie C05i | État disponible | Limite |
+| --- | --- | --- |
+| Registre autonome | Moyens nommés, disponibilité explicite, acquisitions atomiques, tickets d’occurrence locaux | Une place par identité ; pas de créneau futur ni de capacité partagée |
+| Composition d’activités | Acquisition au démarrage, libération à la fin ou à l’annulation ; échec sans consommation ni détention partielle | Un seul groupe local ; règles d’effet pures et adoption sérialisée |
+| Pause | Politique explicite conserver ou libérer les moyens ; reprise après acquisition complète | La réservation de matière reste distincte ; rendement nul n’est pas pause |
+| Changement d’environnement | Désactivation ou retrait refusé tant que le moyen est détenu | Le jeu règle d’abord l’activité concernée ; pas de révocation implicite |
+| Conservation | État courant seulement ; aucune sauvegarde ou histoire obligatoire | Les checkpoints C05g/h de l’intérieur du groupe ne reprennent pas la composition exclusive complète |
+| Arbitrage | Motifs d’indisponibilité et identités en conflit exposés | Pas d’affectation automatique, de file d’attente, de priorité ou de réessai caché |
+
+**Décisions techniques déléguées C05i :** prendre l’ensemble des moyens avant tout traitement de démarrage ; préserver le contrat des moteurs fixes et variables ; conserver par défaut pendant une pause, avec libération explicitement choisie ; réacquérir intégralement avant la reprise ; libérer seulement les tickets de l’occurrence terminée ; refuser les tickets étrangers, périmés et les propositions préparées sur un autre état. Une disponibilité inchangée conserve le même instantané. Le protocole est local, pas un verrou distribué ni une preuve de droit.
+
+**Suite proposée : reprise commune facultative des moyens et de leurs propriétaires.** Définir un format de composition fermé qui garde exigences, politiques de pause et relations de détention avec les activités, reconstruit les index et réémet les références locales sans rejouer les effets. Permettre l’abandon explicite des intentions en libérant matière et moyens sans remboursement des acquis. Tester la concurrence d’attribution et la poursuite après reprise. Cette capacité reste optionnelle : un jeu peut garder les moyens, abandonner les intentions et les réaffecter explicitement. Les files d’attente, capacités partagées, créneaux futurs, déplacements, compétences et droits restent des raccords distincts.
+
+Les [tests C05i](../tests/test_exclusive.py), ceux de [composition](../tests/test_exclusive_activities.py), l’[oracle indépendant](../tests/test_exclusive_oracle.py) et la [distribution source isolée](../tests/test_exclusive_distribution.py) accompagnent le [reçu](../receipts/c05i-2026-12-28.json). Il ne s’agit pas d’une qualification de performance sur Chromebook ni d’une seconde implémentation dans un autre langage.
+
+## Référence C05g : reprise facultative, livrée initialement en 0.1.0a25
 
 Le [guide C05g](C05G_REPRISE_RESSOURCES_ACTIVITES.md) et le [complément machine-lisible](../catalogue/c05g.json) ajoutent deux adaptateurs optionnels : ressources seules et groupe local fermé d’activités. Les moteurs C05a–f restent inchangés. Aucun export, stockage ou historique ne devient obligatoire.
 
@@ -41,7 +60,7 @@ Le [guide C05g](C05G_REPRISE_RESSOURCES_ACTIVITES.md) et le [complément machine
 
 À examiner avant production : profils numériques exacts ou approximatifs adaptés, convention aux égalités de date, quantités nulles, bornes de travail et effets d’une alimentation insuffisante. Le taux fourni peut être un simple paramètre ludique. Une décision d’agent, un réseau physique ou une simulation biologique ne sont pas des prérequis.
 
-Les outils exclusifs, le raccord au déplacement C04c, les appuis finis, la résistance du stockage aux arrêts brutaux et les migrations restent des tranches distinctes proposées. Le déplacement conserve son propre propriétaire de position. Aucun constituant du Vaisseau ou d’un village n’est requis avant ces contrats génériques.
+Les moyens exclusifs sont disponibles séparément dans C05i. Le raccord au déplacement C04c, les appuis finis, la résistance du stockage aux arrêts brutaux et les migrations restent des tranches distinctes proposées. Le déplacement conserve son propre propriétaire de position. Aucun constituant du Vaisseau ou d’un village n’est requis avant ces contrats génériques.
 
 ## Référence C05f : coordination locale livrée en 0.1.0a24
 
@@ -106,6 +125,6 @@ Les preuves historiques restent inchangées. Le [reçu C05e](../receipts/c05e-20
 
 Voir le [guide](C05H_TRAVAIL_VARIABLE.md) et le [complément au catalogue](../catalogue/c05h.json). Le raccord à ResourceActivity réutilise le traitement existant des jalons et des tickets. L'adoption de la progression, du taux et des ressources est commune. C05h.4 étend le groupe et le checkpoint : v1 conservé pour le profil fixe, v2 pour le mixte.
 
-## Suite proposée après C05h
+## Suite après C05h
 
-C05i : moyens exclusifs réutilisables (outil, poste, personne, emplacement selon le profil), attribution et libération sans les confondre avec des matières consommées. Définir d'abord un contrat local autonome ; l'attribution automatique, les déplacements et les compétences restent des raccords. C05h n'impose pas de modèle de productivité ou de granularité uniforme.
+C05i est maintenant disponible pour les moyens exclusifs réutilisables, sans les confondre avec des matières consommées. Son registre fonctionne seul ; sa composition fixe/variable adopte le travail et la détention ensemble. Le prochain raccord proposé est la reprise commune facultative des moyens et de leurs propriétaires, selon le périmètre décrit en tête de ce document. L’attribution automatique, les déplacements et les compétences restent séparés. Aucune granularité uniforme n’est imposée.

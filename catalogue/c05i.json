@@ -24,7 +24,7 @@
     }
   },
   "contracts": ["docs/C05I_MOYENS_EXCLUSIFS.md", "docs/PLAN_C05E_ET_SUITES.md"],
-  "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py"],
+  "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py", "tests/test_exclusive_distribution.py"],
   "evidence": ["receipts/c05i-2026-12-28.json"],
   "retention": "live state and local occurrence tickets; no mandatory history or automatic export",
   "next_proposed": "optional joint checkpoint for reusable means and their activity owners"
