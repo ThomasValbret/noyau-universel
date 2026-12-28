@@ -18,5 +18,17 @@
     "C05h.4 pending",
     "no automatic rate, continuous consumption, or persistence",
     "no performance measurements"
-  ]
+  ],
+  "first_validation": {
+    "head": "182615e560fd5c0fb8ea17c8cb489949ec5c3a6a",
+    "run": 52350236180,
+    "python_313": {
+      "tests": 1151,
+      "failures": 3,
+      "new_work_resource_tests": "9 passed",
+      "failure_scope": "catalogue c05e/c05f/c05g current release version mismatches"
+    },
+    "graphics_native": "success",
+    "fix": "Align version metadata and update outdated scope statements, retain introduced_in and all tests."
+  }
 }
