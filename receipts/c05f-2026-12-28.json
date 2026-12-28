@@ -1,12 +1,53 @@
 {
   "lot": "C05f",
   "date": "2026-12-28",
+  "version": "0.1.0a24",
   "base_commit": "57c8e2f8ad35e75ffc7e8bf9caa1873597ea5a75",
   "base_tree": "a4960c60f48058e7024347983d05371fb664a32f",
-  "status": "candidate_pending_execution",
+  "status": "validated_candidate_before_final_receipt_commit",
   "mandate": "Quentin requests the next lot and its merge after validation; simulation and visible granularity may be heterogeneous.",
+  "branch": "codex/c05f-coordination-activites",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/27",
+  "tested_head": "d5d19eccdf5d45f450f596015c433c9f505d1715",
+  "tested_preview_commit": "c58819c42baa466cd327c9364bded698320a3fee",
+  "tested_tree": "009940dfcd6c19f416a1497d79bf478a54cbd787",
+  "tree_equality": "The GitHub preview commit references the same tree as the branch head.",
+  "source_blobs": {
+    "noyau/activity_group.py": "a922891541055a3a35f3813eec5cf366da086394",
+    "tests/test_activity_group.py": "6bf847afabc848cf126fae1841b32abdb4074f30",
+    "tests/test_activity_group_oracle.py": "b480ce860b8f9c07570dc920f734fe2229e36d51",
+    "tests/test_activity_group_compositions.py": "faa79472a0cd28b0576f2a16ebd814c6ee4cb902",
+    "tests/test_activity_group_docs.py": "ee078ef18c94fcc70ee28e6d831e4911b6b87113"
+  },
   "scope": ["one resource authority", "explicit occurrence rank", "dated heap deadlines", "pause resume cancellation", "whole-request refusal", "optional network supply", "heterogeneous visible and temporal granularity"],
-  "validation": {"results": null, "execution": "GitHub Actions required before merge"},
-  "limits": ["no durable group checkpoint", "no automatic retry or waiting policy", "no variable work rate", "no exclusive tools", "no multi-owner external transaction", "no CPU benchmark or Chromebook qualification claimed"],
-  "keep": "Existing runtime modules, tests and historical receipts unchanged in initial candidate."
+  "validation": {
+    "execution": "GitHub Actions; direct local Git access failed DNS, so no complete local execution is claimed.",
+    "command": "python -m unittest discover -s tests -v",
+    "initial_run": {"id": 52241348313, "head": "26b38599e7facc25f3461d4daab9f1879abcb277", "all_three_jobs": "success"},
+    "documented_candidate_run": {
+      "id": 52242212801,
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52242212801",
+      "jobs": [
+        {"id": 161554060921, "name": "contracts (3.12)", "status": "completed", "conclusion": "success", "observed_tests": 1077, "count_source": "Full job log read; Ran 1077 tests; OK"},
+        {"id": 161554060947, "name": "contracts (3.13)", "status": "completed", "conclusion": "success"},
+        {"id": 161554060625, "name": "graphics-native", "status": "completed", "conclusion": "success", "scope": "Existing software-rendered native interactions and SVG export; no new C05f UI claimed"}
+      ]
+    },
+    "historical_baseline_tests": 1028,
+    "new_test_methods": 49,
+    "breakdown": {"contracts": 40, "compositions": 3, "documentation_and_isolation": 4, "independent_oracle_and_cadence": 2},
+    "independent_oracle": {"histories": 96, "operations_per_history": 40, "operations_exercised": 3840, "reference": "Scalar tick-by-tick model, independent of production heap and activity projection; subcases are not additional unittest methods"},
+    "standalone_guide_examples": 3,
+    "isolated_source_copy": "Passed in a separate directory and interpreter with -I -S, without site-packages or checkout; this is not a wheel build/install",
+    "fixtures": "Durations, quantities and balance coefficients are test conventions, not empirical or causal findings."
+  },
+  "decisions": [
+    {"status": "D", "basis": "AUTHOR_EXPLICIT", "choice": "Allow heterogeneous visible, temporal, material and retained detail; visibility does not force finer simulation."},
+    {"status": "D", "basis": "LOGICAL_DELEGATION", "choice": "Date/admission-rank/stage order, explicit settled frontier and whole-request refusal; no implicit winner or retry policy."},
+    {"status": "D", "basis": "LOGICAL_DELEGATION", "choice": "Reuse C05e timing and configuration validation with C05c-d public resource operations, but retain no independent resource owner per task."}
+  ],
+  "limits": ["no durable group checkpoint", "no automatic retry or waiting policy", "no variable work rate", "no exclusive tools", "no movement-controller transaction", "no multi-owner external transaction", "no CPU benchmark or Chromebook qualification claimed", "no automatic F14 refinement or new renderer", "host serializes adoption and keeps callbacks pure"],
+  "keep": "Existing simulation modules, existing tests and historical receipts unchanged; package version metadata updated. C05e catalogue keeps its first-release version in introduced_in while its current version follows the package.",
+  "final_gate": "This receipt records the tested candidate before its own publication commit. The resulting branch head must pass CI before merge. Final head, merge SHA, tree equality and post-merge CI are recorded in the PR discussion without rewriting historical receipts.",
+  "next_proposed": "C05g: optional coherent restart of resources and activities, with explicit intent abandonment and reservation release when selected by the game."
 }
