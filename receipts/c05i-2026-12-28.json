@@ -1,13 +1,11 @@
 {
   "lot": "C05i",
-  "status": "IN_REVIEW_NOT_MERGED",
-  "base_sha": "e1b89d5e565ef23f7fbf067e081730a5b9705ccb",
-  "base_tree": "12b5451ee91de3afce1ad4f51c2dd3a8d0234377",
   "date": "2026-12-28",
-  "scope": ["exclusive reusable means", "optional local ActivityGroup adapter"],
-  "local": {"python": "3.13.5", "core_tests": 18, "result": "PASS", "oracle_operations": 4096, "contracts_blob_verified": "ee4f491f1df79229fe14419bd30692d1a3aa75ef", "full_repository": "UNAVAILABLE_DNS", "adapter": "SYNTAX_ONLY"},
-  "ci": "NOT_YET_RUN",
-  "performance": "NOT_MEASURED",
-  "hardware_target": "NOT_QUALIFIED",
-  "limits": ["local sequential immutable authority, not distributed locks", "no scheduling, productivity or physical access inference", "no exclusive-state persistence in this lot", "requirements fixed at admission"]
+  "base_commit": "e1b89d5e565ef23f7fbf067e081730a5b9705ccb",
+  "status": "IMPLEMENTATION_PENDING_VALIDATION",
+  "scope": ["exclusive reusable means", "optional fixed/variable activity composition"],
+  "guide": "docs/C05I_MOYENS_EXCLUSIFS.md",
+  "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py"],
+  "execution": "Pending CI; no new successful test result claimed yet",
+  "limits": ["no persistence of exclusive composition", "no automatic allocation or waiting queue", "no time slots, capacities greater than one or movement coupling", "no CPU or Chromebook benchmark", "full repository cannot be cloned locally: DNS access unavailable"]
 }

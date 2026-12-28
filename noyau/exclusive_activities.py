@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
-from .activity_group import ActivityGroup, ActivityGroupPlan, ActivityHandle, DEFAULT_MAX_EVENTS
+from .activity_group import ActivityGroup, ActivityGroupPlan, ActivityHandle, DEFAULT_MAX_EVENTS, MAX_EVENTS
 from .contracts import ContractError, checked_int
 from .exclusive import ExclusiveBook, ExclusivePlan, LeaseTicket, _bundle, _new
 
@@ -49,6 +49,10 @@ class ExclusiveGroupPlan:
     @property
     def effects(self):
         return () if self.group_plan is None or not self.accepted else self.group_plan.effects
+
+    @property
+    def failed_event(self):
+        return None if self.group_plan is None else self.group_plan.failed_event
 
 
 def _plan(source, operation, *, result=None, reason="allowed", handle=None,
@@ -147,7 +151,7 @@ class ExclusiveActivityGroup:
                     claims=(), reservation_id=None, rate=None):
         required = MeansRequirement(means, pause_policy)
         for key in required.means:
-            self.means.read(key)  # Unknown is not free; disabled/busy is allowed until start.
+            self.means.read(key)
         plan = self.group.prepare_add(identity, definition, actions, claims=claims,
                                       reservation_id=reservation_id, rate=rate)
         if not plan.accepted:
@@ -157,7 +161,7 @@ class ExclusiveActivityGroup:
         return self._adopt_group(plan, requirements=MappingProxyType(requirements))
 
     def _control(self, operation, handle, max_events, *, rate=None):
-        checked_int(max_events, "max_events", 0, 65536)
+        checked_int(max_events, "max_events", 0, MAX_EVENTS)
         try:
             status = self.group.read(handle)
         except ContractError as error:
@@ -225,8 +229,6 @@ class ExclusiveActivityGroup:
         if not plan.accepted:
             return _plan(self, "means", reason=plan.reason, conflicts=plan.conflicts)
         book = self.means.commit(plan)
-        # Removing a free means may invalidate ready/paused requirements. Starting
-        # or resuming then refuses explicitly; nothing is silently substituted.
         return _plan(self, "means", result=self._next(self.group, book, self.requirements, self.leases))
 
     def commit(self, plan):
