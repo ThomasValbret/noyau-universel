@@ -1,0 +1,22 @@
+{
+  "lot": "C05h.3",
+  "base": "8eb3425d66bdb7ebc34c8eaebf51189497a564d5",
+  "version": "0.1.0a26",
+  "prior_validation": {
+    "lot": "C05h.1–2",
+    "pr": 29,
+    "run": 52334138232,
+    "conclusion": "success"
+  },
+  "validation": "candidate; inspect exact PR head CI before merging; no local execution claimed",
+  "scope": [
+    "reuse ResourceActivity and StageAction for WorkActivity",
+    "settle rate change together with due effects",
+    "fixed profile retains existing semantics"
+  ],
+  "limits": [
+    "C05h.4 pending",
+    "no automatic rate, continuous consumption, or persistence",
+    "no performance measurements"
+  ]
+}

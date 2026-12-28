@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : reprise commune facultative des ressources et activités disponible (C05g).** Le [guide C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) fournit des instantanés versionnés, la reprise des engagements et progressions sans rejouer les effets acquis, et l’abandon explicite des intentions sans remboursement. Les règles d’effet sont fournies par l’hôte, jamais chargées comme code depuis le fichier. Les moteurs C05e–f restent utilisables sans persistance ; les granularités temporelles et visibles peuvent coexister sans être uniformisées. L’API `0.1.0a25` reste expérimentale, sans dépendance d’exécution externe ni GPU. La reprise couvre un groupe local fermé, pas le stockage résistant aux pannes ; les performances Chromebook restent à mesurer. Le [point d’avancement C05e–g et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
+**État : travail à rendement variable et raccord local aux ressources disponibles (C05h.1–3).** Voir le [guide C05h](docs/C05H_TRAVAIL_VARIABLE.md). C05h.4 (groupe mixte et reprise) reste à développer. Le [guide C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) fournit des instantanés versionnés, la reprise des engagements et progressions sans rejouer les effets acquis, et l’abandon explicite des intentions sans remboursement. Les règles d’effet sont fournies par l’hôte, jamais chargées comme code depuis le fichier. Les moteurs C05e–f restent utilisables sans persistance ; les granularités temporelles et visibles peuvent coexister sans être uniformisées. L’API `0.1.0a26` reste expérimentale, sans dépendance d’exécution externe ni GPU. La reprise couvre un groupe local fermé, pas le stockage résistant aux pannes ; les performances Chromebook restent à mesurer. Le [point d’avancement C05e–g et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
 
 ## Finalité
 
@@ -303,3 +303,7 @@ Le [guide C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) donne trois exemples
 exécutables et les frontières du profil local fermé. Le [reçu](receipts/c05g-2026-12-28.json)
 et la [PR nº 28](https://github.com/ThomasValbret/noyau-universel/pull/28) regroupent
 les validations. La conservation reste indépendante de la granularité graphique.
+
+### C05h.1–3 — Travail variable et ressources
+
+`noyau.work` fournit des seuils de travail et changements de taux datés. `ResourceActivity` accepte ce profil sans dupliquer les règles de consommation. Le [guide](docs/C05H_TRAVAIL_VARIABLE.md), le [catalogue](catalogue/c05h.json) et le [reçu](receipts/c05h3-2026-12-28.json) délimitent le raccord. C05h.4 reste ouvert.

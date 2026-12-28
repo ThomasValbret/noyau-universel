@@ -20,6 +20,7 @@ from .resource_actions import EffectRule, ResourceState
 from .reserved_transformations import prepare_reserved_transformation
 from .stocks import StockBook, _quantity
 from .transformations import Recipe, _bindings, prepare_transformation
+from .work import WorkActivity
 
 MODEL = "staged-resource-activity/v1"
 
@@ -101,14 +102,14 @@ def _plan(source, operation, *, result=None, reason="allowed", failed_event=None
 class ResourceActivity:
     """One current immutable owner of activity, resources and effect data.
 
-    Attach only a ready Activity. Start may reserve explicit source claims;
+    Attach only a ready Activity or WorkActivity. Start may reserve explicit source claims;
     it does not reserve destination capacity, workers, tools or network slots.
     Pausing retains claims. Completion/cancellation releases the live remainder.
     The host adopts commit's complete result; contained states are not separate
     writers. ResourceActivity does not serialize local reservation capabilities.
     """
 
-    activity: Activity
+    activity: Activity | WorkActivity
     state: ResourceState
     actions: Mapping[str, StageAction]
     claims: tuple[Claim, ...]
@@ -118,8 +119,8 @@ class ResourceActivity:
     _seal: object = field(repr=False)
 
     def __init__(self, activity, state, actions=None, *, claims=(), reservation_id="activity"):
-        if type(self) is not ResourceActivity or type(activity) is not Activity:
-            raise TypeError("Expected exact ResourceActivity and Activity values")
+        if type(self) is not ResourceActivity or type(activity) not in (Activity, WorkActivity):
+            raise TypeError("Expected exact ResourceActivity and Activity or WorkActivity values")
         if type(state) is not ResourceState:
             raise TypeError("state must be an exact ResourceState")
         if activity.mode != "ready":
@@ -172,9 +173,14 @@ class ResourceActivity:
                 raise ValueError("reservation_mismatch: preserve this activity's remaining claims")
         return self._next(self.activity, state, self.ticket)
 
-    def _prepare(self, operation, at=None, *, max_events=DEFAULT_MAX_EVENTS):
-        method = getattr(self.activity, "prepare_" + operation)
-        temporal = method(at, max_events=max_events) if operation == "advance" else method(at=at, max_events=max_events)
+    def _prepare(self, operation, at=None, *, rate=None, max_events=DEFAULT_MAX_EVENTS):
+        if operation == "rate":
+            if type(self.activity) is not WorkActivity:
+                raise ContractError("fixed_duration", "A fixed-duration activity has no work rate")
+            temporal = self.activity.prepare_rate(rate, at=at, max_events=max_events)
+        else:
+            method = getattr(self.activity, "prepare_" + operation)
+            temporal = method(at, max_events=max_events) if operation == "advance" else method(at=at, max_events=max_events)
         if not temporal.accepted:
             return _plan(self, operation, reason=temporal.reason)
         state, ticket, effects = self.state, self.ticket, []
@@ -231,6 +237,10 @@ class ResourceActivity:
 
     def prepare_advance(self, at, *, max_events=DEFAULT_MAX_EVENTS):
         return self._prepare("advance", at, max_events=max_events)
+
+    def prepare_rate(self, rate, *, at=None, max_events=DEFAULT_MAX_EVENTS):
+        """Settle prior work and its effects before changing the future rate."""
+        return self._prepare("rate", at, rate=rate, max_events=max_events)
 
     def prepare_pause(self, *, at=None, max_events=DEFAULT_MAX_EVENTS):
         return self._prepare("pause", at, max_events=max_events)
