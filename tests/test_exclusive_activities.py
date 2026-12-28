@@ -225,13 +225,17 @@ class ExclusiveActivityContracts(unittest.TestCase):
         self.assertEqual(g.read(b).mode, "ready")
         self.assertTrue(g.means.read(mid(0)).available)
 
-    def test_start_again_is_noop_without_extra_ticket(self):
+    def test_start_again_preserves_base_invalid_transition_without_extra_ticket(self):
         g, h = add(equipped(), "A")
         g, _ = apply(g, "start", h)
-        p = g.prepare_start(h)
-        self.assertTrue(p.accepted)
-        self.assertIs(g.commit(p), g)
-        self.assertIsNone(p.acquired)
+        old_means, old_state, old_group = g.means, g.state, g.group
+        with self.assertRaises(ContractError) as failure:
+            g.prepare_start(h)
+        self.assertEqual(failure.exception.code, "invalid_transition")
+        self.assertIs(g.means, old_means)
+        self.assertIs(g.state, old_state)
+        self.assertIs(g.group, old_group)
+        self.assertEqual(len(g.means.leases), 1)
 
     def test_forget_reused_name_does_not_reuse_handle_or_lease(self):
         g, old = add(equipped(), "A", (0,), reserve=5)
