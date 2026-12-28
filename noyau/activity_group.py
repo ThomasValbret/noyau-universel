@@ -25,6 +25,7 @@ from .reserved_transformations import prepare_reserved_transformation
 from .stocks import StockBook
 from .temporal import Clock, Instant
 from .transformations import prepare_transformation
+from .work import WorkActivity, WorkDefinition
 
 MAX_ACTIVITIES = 4096
 MAX_EVENTS = 65536
@@ -63,7 +64,7 @@ class ActivityEntry:
 
     handle: ActivityHandle
     rank: int
-    activity: Activity
+    activity: Activity | WorkActivity
     actions: Mapping[str, StageAction]
     claims: tuple[Claim, ...]
     reservation_id: str
@@ -74,15 +75,17 @@ class ActivityEntry:
 class ActivityRead:
     handle: ActivityHandle
     rank: int
-    definition: ActivityDefinition
+    definition: ActivityDefinition | WorkDefinition
     now: Instant
     mode: str
-    elapsed: int
+    elapsed: int | None
     cursor: int
     progress: Fraction
     next_event_at: Instant | None
     started_at: Instant | None
     finished_at: Instant | None
+    acquired: int | None = None
+    rate: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -268,6 +271,15 @@ class ActivityGroup:
         if reason:
             raise ContractError(reason, "Activity occurrence is not present")
         activity = entry.activity
+        if type(activity) is WorkActivity:
+            acquired = activity.acquired
+            if activity.mode == "running":
+                acquired += (self.now.ticks - activity.now.ticks) * activity.rate
+            total = activity.definition.total
+            progress = Fraction(acquired, total) if total else Fraction(activity.mode == "completed")
+            return ActivityRead(handle, entry.rank, activity.definition, self.now, activity.mode,
+                                None, activity.cursor, progress, activity.next_event_at,
+                                activity.started_at, activity.finished_at, acquired, activity.rate)
         elapsed = activity.elapsed
         if activity.mode == "running":
             elapsed += self.now.ticks - activity.now.ticks
@@ -277,10 +289,15 @@ class ActivityGroup:
                             elapsed, activity.cursor, progress, activity.next_event_at,
                             activity.started_at, activity.finished_at)
 
-    def prepare_add(self, identity, definition, actions=None, *, claims=(), reservation_id=None):
+    def prepare_add(self, identity, definition, actions=None, *, claims=(), reservation_id=None, rate=None):
         """Admit ready work only. Request order assigns a stable, visible rank."""
         _name(identity, "activity occurrence id")
-        activity = Activity(definition, now=self.now)
+        if type(definition) is WorkDefinition:
+            activity = WorkActivity(definition, now=self.now, rate=1 if rate is None else rate)
+        else:
+            if rate is not None:
+                raise ContractError("fixed_duration", "A fixed-duration activity has no work rate")
+            activity = Activity(definition, now=self.now)
         if definition.clock != self.clock:
             raise ContractError("clock_mismatch", "Full clock definitions must agree")
         # Reuse C05e configuration validation, but do not retain its resource owner.
@@ -299,13 +316,18 @@ class ActivityGroup:
         return _plan(self, "add", handle=handle,
                      result=self._next(entries=MappingProxyType(entries), next_rank=next_rank))
 
-    def _control(self, operation, handle, max_events):
+    def _control(self, operation, handle, max_events, *, rate=None):
         checked_int(max_events, "max_events", 0, MAX_EVENTS)
         entry, reason = self._entry(handle)
         if reason:
             return _plan(self, operation, reason=reason, handle=handle)
-        temporal = getattr(entry.activity, "prepare_" + operation)(
-            at=self.now, max_events=min(max_events, MAX_STAGES))
+        if operation == "rate":
+            if type(entry.activity) is not WorkActivity:
+                raise ContractError("fixed_duration", "A fixed-duration activity has no work rate")
+            temporal = entry.activity.prepare_rate(rate, at=self.now, max_events=min(max_events, MAX_STAGES))
+        else:
+            temporal = getattr(entry.activity, "prepare_" + operation)(
+                at=self.now, max_events=min(max_events, MAX_STAGES))
         if not temporal.accepted:
             return _plan(self, operation, reason=temporal.reason, handle=handle)
         updated, state, events, effects, reason, failed = _apply(entry, temporal, self.state)
@@ -325,6 +347,10 @@ class ActivityGroup:
 
     def prepare_start(self, handle, *, max_events=DEFAULT_MAX_EVENTS):
         return self._control("start", handle, max_events)
+
+    def prepare_rate(self, handle, rate, *, max_events=DEFAULT_MAX_EVENTS):
+        """Change one work rate at the already settled group frontier."""
+        return self._control("rate", handle, max_events, rate=rate)
 
     def prepare_pause(self, handle, *, max_events=DEFAULT_MAX_EVENTS):
         return self._control("pause", handle, max_events)
@@ -368,8 +394,12 @@ class ActivityGroup:
         while preflight and preflight[0][0] <= at.ticks:
             _, _, identity = heappop(preflight)
             activity = self.entries[identity].activity
-            elapsed = activity.elapsed + at.ticks - activity.now.ticks
-            count += bisect_right(activity.definition._ends, elapsed) - activity.cursor
+            if type(activity) is WorkActivity:
+                amount = activity.acquired + (at.ticks - activity.now.ticks) * activity.rate
+                count += bisect_right(activity.definition.ends, amount) - activity.cursor
+            else:
+                elapsed = activity.elapsed + at.ticks - activity.now.ticks
+                count += bisect_right(activity.definition._ends, elapsed) - activity.cursor
             if count > max_events:
                 return _plan(self, "advance", reason="event_budget_exhausted")
         due, entries = list(self._due), dict(self.entries)

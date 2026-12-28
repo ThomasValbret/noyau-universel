@@ -1,0 +1,17 @@
+{
+  "lot": "C05h.4",
+  "base": "e3d1df8b8c6414c1773d0a4db1b9e9a3ee5ff4cf",
+  "version": "0.1.0a27",
+  "scope": [
+    "mixed fixed and variable work group",
+    "settled frontier rate changes",
+    "v1 fixed checkpoint unchanged; v2 mixed checkpoint",
+    "fresh handles and reservation reconciliation"
+  ],
+  "validation": "candidate; exact head CI required before merge",
+  "limits": [
+    "no performance claim",
+    "no historical rate proof",
+    "no automatic allocation or disk durability"
+  ]
+}

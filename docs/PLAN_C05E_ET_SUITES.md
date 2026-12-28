@@ -28,7 +28,7 @@ Le [guide C05g](C05G_REPRISE_RESSOURCES_ACTIVITES.md) et le [complément machine
 | C05g.3 : reprendre ou abandonner | Deux choix explicites livrés ; produits et données acquis conservés, reliquats libérés seulement en cas d’abandon |
 | C05g.4 : corruption et minimum cohérent | Import préparé isolément, caches reconstruits, refus bornés ; aucune écriture de stockage durable fournie |
 
-## C05h.1–3 : travail variable et ressources ; C05h.4 reste à développer
+## C05h : travail variable, ressources, groupe mixte et reprise
 
 **C05h — progression par quantité de travail**, indépendante d’un univers ou d’un type de machine. C05e à durée fixe reste un profil utile, pas un modèle à remplacer partout.
 
@@ -37,7 +37,7 @@ Le [guide C05g](C05G_REPRISE_RESSOURCES_ACTIVITES.md) et le [complément machine
 | C05h.1 (livré) | Quantité de travail et taux déclaré, distincts du temps affiché | Même état atteint à une date donnée, quelle que soit la fréquence de lecture ; aucun rendement physique implicite |
 | C05h.2 (livré) | Modification datée du taux, arrêt et reprise | Le travail acquis avant un changement est conservé ; le nouveau taux n’est jamais appliqué rétroactivement |
 | C05h.3 (livré) | Jalons et moyens matériels facultatifs | Conditions, prélèvements et produits aux frontières réellement franchies ; pas de consommation déduite d’une animation |
-| C05h.4 (proposé) | Coexistence et reprise choisie | Profils fixes et variables peuvent coexister ; un ancien checkpoint ne reçoit pas une nouvelle loi silencieusement |
+| C05h.4 (livré) | Coexistence et reprise choisie | Profils fixes et variables peuvent coexister ; un ancien checkpoint ne reçoit pas une nouvelle loi silencieusement |
 
 À examiner avant production : profils numériques exacts ou approximatifs adaptés, convention aux égalités de date, quantités nulles, bornes de travail et effets d’une alimentation insuffisante. Le taux fourni peut être un simple paramètre ludique. Une décision d’agent, un réseau physique ou une simulation biologique ne sont pas des prérequis.
 
@@ -102,6 +102,10 @@ Les preuves historiques restent inchangées. Le [reçu C05e](../receipts/c05e-20
 
 À qualifier séparément : coût CPU/mémoire sous charge sur matériel cible, second langage, durabilité du stockage et migrations, concurrence d’exécution réelle et effets extérieurs. Le test graphique reste une non-régression de l’atelier existant ; les tests de granularité démontrent une coexistence, pas un moteur de raffinement automatique. Aucune fusion n’est autorisée par le seul nombre de tests écrits ; leurs exécutions et leurs limites doivent être vérifiées.
 
-## État C05h.1–3
+## État C05h
 
-Voir le [guide](C05H_TRAVAIL_VARIABLE.md) et le [complément au catalogue](../catalogue/c05h.json). Le raccord à ResourceActivity réutilise le traitement existant des jalons et des tickets. L'adoption de la progression, du taux et des ressources est commune. Groupe mixte et checkpoint de travail variable restent C05h.4 ; aucun changement silencieux du format C05g.
+Voir le [guide](C05H_TRAVAIL_VARIABLE.md) et le [complément au catalogue](../catalogue/c05h.json). Le raccord à ResourceActivity réutilise le traitement existant des jalons et des tickets. L'adoption de la progression, du taux et des ressources est commune. C05h.4 étend le groupe et le checkpoint : v1 conservé pour le profil fixe, v2 pour le mixte.
+
+## Suite proposée après C05h
+
+C05i : moyens exclusifs réutilisables (outil, poste, personne, emplacement selon le profil), attribution et libération sans les confondre avec des matières consommées. Définir d'abord un contrat local autonome ; l'attribution automatique, les déplacements et les compétences restent des raccords. C05h n'impose pas de modèle de productivité ou de granularité uniforme.
