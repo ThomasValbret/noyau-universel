@@ -1,0 +1,61 @@
+{
+  "lot": "C05i",
+  "date": "2026-12-28",
+  "version": "0.1.0a28",
+  "base_commit": "e1b89d5e565ef23f7fbf067e081730a5b9705ccb",
+  "validated_source_commit": "d26174824a1821c0251c7fff863bd3ca62760405",
+  "validated_source_tree": "a52732e2affceed51b1234ae5d6534ac7290f6f2",
+  "status": "CI_VALIDATED_BEFORE_FINAL_DOCUMENTATION_AND_MERGE",
+  "scope": ["autonomous exclusive reusable means", "optional fixed/variable activity composition"],
+  "guide": "docs/C05I_MOYENS_EXCLUSIFS.md",
+  "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py", "tests/test_exclusive_distribution.py"],
+  "execution": {
+    "environment": "GitHub Actions; complete suite not run locally because repository DNS access was unavailable",
+    "workflow_run_id": 52400428109,
+    "workflow_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52400428109",
+    "python_versions": ["3.12", "3.13"],
+    "suite_tests": 1216,
+    "baseline_tests": 1161,
+    "new_test_methods": 55,
+    "contracts_312_job": 162087163926,
+    "contracts_313_job": 162087163950,
+    "graphics_regression_job": 162087163470,
+    "conclusions": {"contracts_312": "success", "contracts_313": "success", "graphics_native_regression": "success"},
+    "autonomous_oracle": {"sequences": 64, "operations_per_sequence": 64, "operations": 4096},
+    "composition_oracle": {"sequences": 32, "operations_per_sequence": 48, "operations": 1536},
+    "oracle_count_note": "Generated operations are subcases, not additional test methods",
+    "documentation_examples": 3,
+    "isolated_source_distribution": "Copied noyau outside checkout; fresh interpreter -I -S runs the three guide examples without graphics, Tk or checkpoint imports",
+    "built_wheel": "NOT_RUN",
+    "cpu_benchmark": "NOT_RUN",
+    "chromebook_arm64": "NOT_RUN"
+  },
+  "verified_behaviors": [
+    "atomic bundle acquisition and distinct unknown/disabled/busy refusals",
+    "no quantity consumption or geometric subdivision implied by leasing",
+    "foreign, stale and fork-occurrence tickets rejected",
+    "hold/release pause policy; whole-bundle reacquisition before resume",
+    "zero work rate is not a pause; active ownership retained",
+    "completion and cancellation release only their own means",
+    "start failure, pure-effect exception and late advance refusal preserve all published state",
+    "zero-duration stages can acquire and release once in one accepted start",
+    "no-op availability changes preserve a valid prepared operation",
+    "material reservations and means ownership remain separate",
+    "source-copy import independence and bounded inputs"
+  ],
+  "corrections_during_validation": [
+    "Aligned the existing current catalogue version fields with 0.1.0a28",
+    "Corrected the new repeated-start expectation to preserve the existing fixed activity invalid_transition contract; did not change that motor or its historical tests"
+  ],
+  "limits": [
+    "No checkpoint of the exclusive activity composition; saving its inner group alone is incomplete",
+    "No automatic allocation, waiting queue, fairness or preemption",
+    "No future time slots or shared capacity greater than one",
+    "No movement, physical access, qualification, consent or productivity inference",
+    "Pure effect callbacks and serialized local adoption required; no distributed locking or external-side-effect transaction",
+    "Writes copy reference tables; no constant-time mutation or CPU/Chromebook throughput claim",
+    "Graphics job is regression of the existing workshop, not a new exclusive-means UI"
+  ],
+  "finalization": "The final documentation commit and merge evidence are to be pinned in PR 32 without rewriting historical measurements",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/32"
+}
