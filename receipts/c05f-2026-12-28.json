@@ -1,0 +1,12 @@
+{
+  "lot": "C05f",
+  "date": "2026-12-28",
+  "base_commit": "57c8e2f8ad35e75ffc7e8bf9caa1873597ea5a75",
+  "base_tree": "a4960c60f48058e7024347983d05371fb664a32f",
+  "status": "candidate_pending_execution",
+  "mandate": "Quentin requests the next lot and its merge after validation; simulation and visible granularity may be heterogeneous.",
+  "scope": ["one resource authority", "explicit occurrence rank", "dated heap deadlines", "pause resume cancellation", "whole-request refusal", "optional network supply", "heterogeneous visible and temporal granularity"],
+  "validation": {"results": null, "execution": "GitHub Actions required before merge"},
+  "limits": ["no durable group checkpoint", "no automatic retry or waiting policy", "no variable work rate", "no exclusive tools", "no multi-owner external transaction", "no CPU benchmark or Chromebook qualification claimed"],
+  "keep": "Existing runtime modules, tests and historical receipts unchanged in initial candidate."
+}
