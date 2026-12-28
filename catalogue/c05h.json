@@ -1,0 +1,32 @@
+{
+  "increment": "C05h",
+  "version": "0.1.0a26",
+  "implemented": [
+    "C05h.1",
+    "C05h.2",
+    "C05h.3"
+  ],
+  "remaining": [
+    "C05h.4"
+  ],
+  "families": [
+    "F01",
+    "F06",
+    "F05"
+  ],
+  "paths": [
+    "noyau/work.py",
+    "noyau/resource_activities.py"
+  ],
+  "contract": "docs/C05H_TRAVAIL_VARIABLE.md",
+  "tests": [
+    "tests/test_work.py",
+    "tests/test_work_resources.py"
+  ],
+  "limits": [
+    "integer work quanta per logical tick",
+    "host-supplied rate",
+    "one standalone resource activity; no mixed group or checkpoint",
+    "pure effects and serialized adoption"
+  ]
+}
