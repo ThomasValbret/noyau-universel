@@ -1,0 +1,12 @@
+{
+  "lot": "C05g",
+  "date": "2026-12-28",
+  "base_commit": "b89154b3360f138b2ff72341822d834144e4d4a4",
+  "base_tree": "64230e970d5222e263d4e3a2f528a7d278578b99",
+  "status": "candidate_pending_execution",
+  "mandate": "Continue the next generic-library lot; merge after executed validation. Retention and heterogeneous granularity remain choices of the game.",
+  "scope": ["optional resource snapshots", "coherent local group restoration", "trusted host effect registry", "fresh local capabilities", "explicit abandonment without refund", "host-owned import budgets"],
+  "validation": {"results": null, "execution": "GitHub Actions required before merge; direct local clone failed DNS"},
+  "limits": ["closed local group boundary", "no code deserialization", "no disk crash durability", "no automatic migration", "no historical authenticity claim", "no Chromebook or CPU measurements"],
+  "keep": "Existing runtime modules, tests and historical receipts unchanged in initial candidate."
+}
