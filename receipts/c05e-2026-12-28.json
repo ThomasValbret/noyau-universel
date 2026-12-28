@@ -1,0 +1,12 @@
+{
+  "lot": "C05e",
+  "version": "0.1.0a23",
+  "date": "2026-12-28",
+  "base_commit": "883758c95f4780a21fe414bd04a5a3dbe4f34f11",
+  "base_tree": "c82ea2b0b58fc7e59bf674fa471135d4280804d2",
+  "status": "IMPLEMENTED_AWAITING_EXECUTION",
+  "branch": "codex/c05e-activites-dans-le-temps",
+  "scope": "Activités finies à jalons, temps actif, interruptions, réservations et publication commune du coût et de l'effet. Reprise temporelle facultative séparée.",
+  "validation": "La première CI sera déclenchée par la PR. Aucun résultat anticipé.",
+  "limits": ["Clone local impossible par DNS ; tests complets exécutés à distance avant fusion.", "Pas de sauvegarde autonome des réservations et effets de ResourceActivity.", "Pas de qualification Chromebook, de vitesse variable, d'ordonnanceur multi-activités ou de rendement empirique."]
+}
