@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : coordination locale de plusieurs activités disponible (C05f).** Le [guide C05f](docs/C05F_COORDINATION_ACTIVITES.md) fournit une autorité de ressources partagée, des occurrences distinctes, un ordre explicite des jalons, des échéances sans boucle par tic et des interruptions individuelles. Une avance refusée ne publie aucun préfixe ; l’hôte décide des corrections ou suspensions. C05e reste utilisable seul. Les granularités temporelles et visibles peuvent coexister sans être uniformisées. L’API `0.1.0a24` reste expérimentale, sans dépendance d’exécution externe ni GPU. Le groupe ne possède pas encore de sauvegarde durable composée ; les performances Chromebook restent à mesurer. Le [point d’avancement C05e–f et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
+**État : reprise commune facultative des ressources et activités disponible (C05g).** Le [guide C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) fournit des instantanés versionnés, la reprise des engagements et progressions sans rejouer les effets acquis, et l’abandon explicite des intentions sans remboursement. Les règles d’effet sont fournies par l’hôte, jamais chargées comme code depuis le fichier. Les moteurs C05e–f restent utilisables sans persistance ; les granularités temporelles et visibles peuvent coexister sans être uniformisées. L’API `0.1.0a25` reste expérimentale, sans dépendance d’exécution externe ni GPU. La reprise couvre un groupe local fermé, pas le stockage résistant aux pannes ; les performances Chromebook restent à mesurer. Le [point d’avancement C05e–g et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
 
 ## Finalité
 
@@ -61,6 +61,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Besoin | Document |
 | --- | --- |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
+| Reprendre ressources et activités, ou ne garder que leurs acquis | [C05g : reprise facultative](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) |
 | Coordonner plusieurs activités et conserver des granularités différentes | [C05f : coordination locale](docs/C05F_COORDINATION_ACTIVITES.md) |
 | Organiser un travail en étapes, l’interrompre et coordonner ses ressources | [C05e : activités dans le temps](docs/C05E_ACTIVITES_DANS_LE_TEMPS.md) |
 | Transformer des ressources et publier leur coût avec un effet local | [C05d : transformations et effets](docs/C05D_TRANSFORMATIONS_ET_EFFETS.md) |
@@ -91,13 +92,13 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
 | Construire dès maintenant un jeu qui recevra les futurs moteurs | [Intégration progressive](docs/INTEGRATION_PROGRESSIVE.md) |
 | Préparer Python, Nim, les autres langages et les dépendances | [Portabilité et dépendances](docs/PORTABILITE_ET_DEPENDANCES.md) |
-| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) et [point C05e–f](docs/PLAN_C05E_ET_SUITES.md) |
+| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) et [point C05e–g](docs/PLAN_C05E_ET_SUITES.md) |
 | Mesurer la justesse, l’autonomie et le coût sur CPU | [Validation et performance](docs/VALIDATION_ET_PERFORMANCE.md) |
 | Reprendre le Vaisseau et le Germe sans imposer leur architecture | [Réemploi et migration](docs/REEMPLOI_ET_MIGRATION.md) |
 | Ajouter concrètement une nouvelle brique | [Marche à suivre](docs/CONTRIBUER_UNE_BRIQUE.md) et [fiche type](docs/templates/FICHE_BRIQUE.md) |
 | Distinguer décisions, hypothèses et points ouverts | [Décisions](docs/DECISIONS.md) et [sources](docs/SOURCES.md) |
 
-Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins. Le [complément C05e](catalogue/c05e.json) précise l’avancement de F01/F05/F06/F15/F17 ; le [complément C05f](catalogue/c05f.json) ajoute la coordination locale sans changer la taxonomie.
+Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins. Le [complément C05e](catalogue/c05e.json) précise l’avancement de F01/F05/F06/F15/F17 ; le [complément C05f](catalogue/c05f.json) ajoute la coordination locale et le [complément C05g](catalogue/c05g.json) sa reprise facultative, sans changer la taxonomie.
 
 ## Essayer les fondations
 
@@ -112,6 +113,8 @@ Les fondations s’importent séparément : `noyau.contracts`, `noyau.values`, `
 C05e ajoute `noyau.activities` pour le temps actif, `noyau.resource_activities` pour le raccord aux ressources et effets, et `noyau.activity_state` pour le checkpoint temporel facultatif. Ces capacités n’importent ni scène, ni agent, ni interface. Le checkpoint temporel seul ne restaure pas l’état composé des stocks, tickets et effets.
 
 C05f ajoute `noyau.activity_group` pour partager ces ressources entre occurrences, ordonner leurs jalons et contrôler chacune à la frontière courante. Les lectures projettent le progrès sans exécuter d’effet ; les changements n’imposent pas de réévaluer les tâches sans échéance. Le [guide](docs/C05F_COORDINATION_ACTIVITES.md) précise l’atomicité, le coût des copies de références et la conservation facultative.
+
+C05g ajoute `noyau.resource_checkpoint` et `noyau.activity_group_state` comme adaptateurs explicitement importés. Ils conservent les faits choisis, vérifient les correspondances et reconstruisent les données dérivées, sans callback au chargement. L’export peut abandonner les intentions dans sa copie sans annuler la partie vivante. Les anciens tickets et plans ne sont pas réutilisés ; le [guide](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) précise l’adoption de la nouvelle autorité et les limites du format local fermé.
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -198,14 +201,14 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, activités à jalons C05e, coordination locale C05f, et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. C05e ajoute les activités finies à temps actif et leurs résultats aux jalons, après les réservations C05c et transformations instantanées C05d. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) et son [point C05e–f](docs/PLAN_C05E_ET_SUITES.md) distinguent les capacités disponibles des étapes encore à développer.
-3. Poursuivre les capacités délimitées selon les besoins : reprise commune facultative des activités et ressources, alimentation ou travail variable, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés. Le checkpoint temporel seul n’est pas une reprise durable composée.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, activités à jalons C05e, coordination locale C05f, reprise facultative C05g, et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. C05e ajoute les activités finies à temps actif et leurs résultats aux jalons, après les réservations C05c et transformations instantanées C05d. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) et son [point C05e–g](docs/PLAN_C05E_ET_SUITES.md) distinguent les capacités disponibles des étapes encore à développer.
+3. Poursuivre les capacités délimitées selon les besoins : quantité de travail et taux variable à changements datés, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés. La reprise locale C05g ne constitue ni une écriture résistante aux pannes ni une sauvegarde de tous les propriétaires du jeu.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
 
-Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md), complété par le [point C05e–f](docs/PLAN_C05E_ET_SUITES.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
+Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md), complété par le [point C05e–g](docs/PLAN_C05E_ET_SUITES.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
 
 ### C04c.4 — Admission spatiale
 
@@ -286,3 +289,17 @@ ressources communes, granularités temporelles et visibles hétérogènes, rése
 facultatif. La [fiche F14](docs/families/F14-resolution.md) distingue cette
 coexistence des futures conversions de représentation. Voir le
 [reçu](receipts/c05f-2026-12-28.json) et la [PR nº 27](https://github.com/ThomasValbret/noyau-universel/pull/27).
+
+### C05g — Reprise facultative des ressources et activités
+
+Le jeu choisit de conserver le groupe ou de n’en garder que les acquis.
+L’instantané commun vérifie quantités, allocations, occurrences, règles déclarées
+et dates sans exécuter les jalons passés. Les totaux, disponibilités et échéances
+sont reconstruits ; les nouveaux handles et tickets remplacent les anciennes
+capacités locales. Les fonctions restent fournies par l’application et aucun
+code n’est désérialisé depuis le fichier.
+
+Le [guide C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md) donne trois exemples
+exécutables et les frontières du profil local fermé. Le [reçu](receipts/c05g-2026-12-28.json)
+et la [PR nº 28](https://github.com/ThomasValbret/noyau-universel/pull/28) regroupent
+les validations. La conservation reste indépendante de la granularité graphique.

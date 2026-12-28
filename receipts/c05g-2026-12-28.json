@@ -1,0 +1,52 @@
+{
+  "lot": "C05g",
+  "version": "0.1.0a25",
+  "date": "2026-12-28",
+  "base_commit": "b89154b3360f138b2ff72341822d834144e4d4a4",
+  "base_tree": "64230e970d5222e263d4e3a2f528a7d278578b99",
+  "status": "executed_candidate_final_receipt_commit_requires_ci",
+  "mandate": "Continue the next generic-library lot and merge after executed validation. Retention and heterogeneous granularity remain choices of the game.",
+  "scope": ["optional resource snapshots", "coherent closed local group restoration", "trusted host effect registry", "fresh local capabilities", "explicit abandonment without refund", "host-owned import budgets"],
+  "validated_candidate": {
+    "head_commit": "14489176fa6e75cbe5084e35078755fe8225ea29",
+    "tree": "f8ab1a044e510fc764941cfbb6fea5e51e8f0a60",
+    "tested_pull_request_merge": "6907bfc9199ccfd253df6f8dd9dfd08e5770446a",
+    "tested_tree": "f8ab1a044e510fc764941cfbb6fea5e51e8f0a60",
+    "run_id": 52251942125,
+    "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52251942125",
+    "jobs": [
+      {"name": "contracts (3.12)", "id": 161585028598, "conclusion": "success", "reported_tests": 1135, "log_summary": "Ran 1135 tests in 62.954s; OK"},
+      {"name": "contracts (3.13)", "id": 161585028707, "conclusion": "success"},
+      {"name": "graphics-native", "id": 161585028364, "conclusion": "success"}
+    ],
+    "baseline_tests": 1077,
+    "new_test_methods": 58,
+    "test_wall_time_is_not_a_performance_benchmark": true
+  },
+  "earlier_execution": {
+    "head_commit": "7819ea798a94c6d2ba2148cd4307ebd4c333d21d",
+    "run_id": 52250274689,
+    "conclusion": "all three jobs succeeded before the additional boundary and documentation tests"
+  },
+  "exercised_evidence": {
+    "restart_histories": 64,
+    "operations_per_history": 32,
+    "compared_restart_operations": 2048,
+    "oracle": "Independent scalar tick reference from test_activity_group_oracle.reference; every operation followed by JSON export/import and fresh-handle rebinding. Counts are subcases, not unittest methods.",
+    "mixed_granularity_restart_cut_dates": 13,
+    "standalone_guide_examples": 3,
+    "isolated_restart": "Two separate Python interpreters with -I -S, copied package sources outside checkout, temporary JSON handoff, first milestone not replayed; only future milestone invokes the host-supplied rule.",
+    "optional_imports": "Importing activity_group does not import the new persistence adapters. Checkpoint adapters load no graphics, occupancy, network or pickle implementation.",
+    "contracts": ["partial and surplus allocations", "gross aliased inputs and batches", "spent ticket followed by inputless boundary stage", "acquired work-in-progress retained on abandonment", "all activity modes and exact clocks", "foreign old handles tickets and plans", "missing changed or ambiguous effect manifests", "corruption and incomplete ownership refusal", "host and whole-codec budgets", "export failure leaves runtime and pending plans usable"],
+    "documentation": "README, new guide, plan and F15 references plus the C05g catalogue paths checked by the executed tests; no new global link-count claim.",
+    "native_graphics": "Existing software-rendered window exercise and SVG export are non-regression checks, not a new C05g graphical interface."
+  },
+  "final_validation": {
+    "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/28",
+    "checks": "https://github.com/ThomasValbret/noyau-universel/pull/28/checks",
+    "policy": "The receipt-only commit still requires its own CI before merge. Final head, merge SHA, tree equality and post-merge CI are to be recorded in the PR discussion after actual verification; no anticipated success is asserted here."
+  },
+  "execution_environment": "GitHub Actions. Direct local Git access failed DNS; no complete local checkout, local full test run, wheel build or installation claimed in this lot.",
+  "keep": "Existing runtime modules, previous tests and historical receipts unchanged. Package version metadata and the relevant documentation/catalogue records are updated. The two optional adapters do not alter C05a-f runtime behavior.",
+  "limits": ["closed local group boundary; outside reservation owners require a larger host composition", "no code deserialization; manifest matching does not authenticate code", "no disk crash durability or automatic migrations", "no historical authenticity claim", "no persistent command deduplication or distributed ownership guarantee", "new authority and fresh local handles must be adopted together", "reservation-map reconstruction may be quadratic", "no new CPU, memory, Chromebook or ARM64 measurements"]
+}

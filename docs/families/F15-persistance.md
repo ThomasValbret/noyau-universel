@@ -1,6 +1,6 @@
 # F15 — Persistance, versions et reprise
 
-**Statut : codec et reprises bornées C01/C03b disponibles ; exports facultatifs de parcours C04c.2 et d’exécution C04c.3 ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
+**Statut : codec et reprises bornées C01/C03b disponibles ; exports facultatifs de parcours C04c.2 et d’exécution C04c.3 ; reprise locale des ressources et activités C05g ; migrations et stockage durable à développer.** F15 permet de conserver et restaurer une composition sans imposer un stockage unique aux familles. Voir [les contrats](../ARCHITECTURE_ET_CONTRATS.md), [l'intégration](../INTEGRATION_PROGRESSIVE.md) et [les formats portables](../PORTABILITE_ET_DEPENDANCES.md).
 
 **Tranches disponibles :** codec JSON exact borné et export/import versionné d’une file d’échéances dans [C01a](../C01A_FONDATIONS.md), puis état et reçus de commandes d’un propriétaire dans [C01b](../C01B_COMMANDES.md). [C01c](../C01C_LIVRAISON_ET_REPRISE.md) ajoute un point de reprise commun, y compris entre traitement et acquittement, avec contrôles des correspondances entre file et résultats. Cela couvre des parties de F15.1–2 ; la composition de plusieurs propriétaires métier, un journal durable, les migrations et la résistance aux interruptions de stockage restent à développer.
 
@@ -105,6 +105,16 @@ Les cas d'épreuve comprennent un réseau matériel, une relation avec événeme
 
 ## Ressources et effets C05d : conservation choisie
 
-Le [coordinateur C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) garde seulement les ressources et la charge d’effet courantes. Les plans, tickets, callbacks et identités d’instantanés sont locaux ; aucun codec de reprise de cette composition n’est fourni. Le JSON utilisé pour détacher les charges n’oblige pas le jeu à les sauvegarder.
+Le [coordinateur C05d](../C05D_TRANSFORMATIONS_ET_EFFETS.md) garde seulement les ressources et la charge d’effet courantes. Les plans, tickets, callbacks et identités d’instantanés sont locaux ; C05d seul n’impose aucun codec de reprise. Les adaptateurs facultatifs C05g décrits ci-dessous fournissent cette capacité séparément. Le JSON utilisé pour détacher les charges n’oblige pas le jeu à les sauvegarder.
 
 Si le client choisit une reprise, il conserve ensemble les quantités, allocations et faits d’activité nécessaires, les versions de recettes/règles et les hypothèses de frontière encore pertinentes. Les tickets sont reconstruits et rattachés aux activités ; les anciennes propositions sont abandonnées. Un résultat descriptif dans un plan ne remplace pas un engagement durable envers un propriétaire extérieur.
+
+## Reprise facultative des ressources et groupes d’activités — C05g
+
+Le [guide C05g](../C05G_REPRISE_RESSOURCES_ACTIVITES.md) fournit les schémas versionnés `noyau.resource-state` et `noyau.activity-group`. Le premier restaure quantités, capacités, données et allocations et retourne les nouveaux tickets. Le second y rattache les occurrences et actions d’un groupe local fermé, vérifie les reliquats et la frontière réglée, puis reconstruit les échéances. Aucun jalon passé ni callback n’est rejoué.
+
+Les définitions et recettes sont des données. Les callbacks restent dans un registre de confiance fourni par l’hôte, avec comparaison exacte de leur identifiant, version et paramètres. Aucune fonction ni chemin d’import n’est extrait de la sauvegarde. Ces contrôles ne prouvent ni l’authenticité du fichier ni l’identité du code correspondant au manifeste.
+
+Le choix `keep_intentions=False` abandonne les intentions dans la copie exportée, libère les engagements correspondants et conserve les acquis. L’export ne modifie pas l’exécution vivante. Une réservation dont le propriétaire n’est pas inclus empêche l’export composé ; une reprise partielle ne peut pas faire disparaître silencieusement les engagements d’un autre système.
+
+Le format ne garde ni historique exhaustif, ni plans préparés, ni caches, ni représentations graphiques. Les nouveaux handles et tickets sont locaux à la reprise ; l’hôte remplace son autorité courante avec leurs correspondances. Les budgets viennent du receveur et le codec contrôle le document complet. L’écriture résistante aux pannes, les migrations et la composition de propriétaires extérieurs restent à développer séparément. Le [reçu](../../receipts/c05g-2026-12-28.json) distingue les preuves exécutées et les limites.
