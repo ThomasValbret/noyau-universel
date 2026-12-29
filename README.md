@@ -4,7 +4,7 @@
 
 Une *brique* peut être une cellule d’espace, un matériau, un événement, une relation, une règle de décision ou un processus de fabrication. Elle expose une fonction, des données et des limites explicites. Le projet cherche des composants simples à configurer et à spécialiser, sans prétendre reproduire intégralement le monde réel.
 
-**État : reprise commune facultative des moyens exclusifs et activités disponible (C05j).** Le [guide C05j](docs/C05J_REPRISE_MOYENS_ACTIVITES.md) reprend ensemble exigences, politiques de pause, moyens, ressources et progressions, avec de nouveaux tickets locaux et sans rejouer les effets. L’abandon explicite libère les engagements sans rembourser les acquis. Le [guide C05i](docs/C05I_MOYENS_EXCLUSIFS.md) fournit le registre autonome et sa composition d’activités ; ces moyens ne sont pas des matières consommées. Les formats fixes v1 et mixtes v2 de [C05g](docs/C05G_REPRISE_RESSOURCES_ACTIVITES.md)/[C05h](docs/C05H_TRAVAIL_VARIABLE.md) restent inchangés à l’intérieur de la nouvelle enveloppe. Les moteurs restent utilisables sans persistance ; les granularités temporelles et visibles peuvent coexister sans être uniformisées. L’API `0.1.0a29` reste expérimentale, sans dépendance d’exécution externe ni GPU. La reprise couvre un groupe local fermé, pas le stockage résistant aux pannes ; les performances Chromebook restent à mesurer. Le [point d’avancement C05e–j et ses suites](docs/PLAN_C05E_ET_SUITES.md) complète le plan général.
+**État : affectation explicite, attentes et situations de scénario disponibles (C05k).** Le [guide C05k](docs/C05K_AFFECTATION_ET_ATTENTE.md) ajoute des demandes de démarrage/reprise, des politiques choisies (FIFO, priorité, date limite), des prérequis, des conditions déclarées et des fenêtres de démarrage. Une passe explicite publie ses décisions avec les acquisitions réussies ; aucune lecture active, préemption ou exécution rétroactive n'est cachée. Trois [profils exécutables](examples/c05k_scenarios.py) confrontent des choix et leurs conséquences calculées. La reprise facultative conserve la file et le groupe [C05j](docs/C05J_REPRISE_MOYENS_ACTIVITES.md), sans changer ses formats ni rejouer les effets. Les moteurs restent utilisables séparément, sans persistance ou granularité uniforme imposée. L’API `0.1.0a30` reste expérimentale, sans dépendance d’exécution externe ni GPU. Aucun planificateur optimal, générateur de récit ou intérêt ludique humain n'est revendiqué ; le choix entre moyens interchangeables reste proposé. Le [point C05k et ses suites](docs/PLAN_C05K_ET_SUITES.md) complète le [point C05e–j](docs/PLAN_C05E_ET_SUITES.md). Les performances Chromebook et la durabilité du stockage restent à qualifier.
 
 ## Finalité
 
@@ -60,6 +60,7 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 
 | Besoin | Document |
 | --- | --- |
+| Arbitrer des attentes et des priorités, inspecter les blocages et éprouver des choix de scénario | [C05k : affectation et attente](docs/C05K_AFFECTATION_ET_ATTENTE.md) |
 | Reprendre ensemble les moyens, activités et ressources, ou abandonner leurs engagements | [C05j : reprise commune facultative](docs/C05J_REPRISE_MOYENS_ACTIVITES.md) |
 | Mobiliser un moyen réutilisable sans le consommer ni le prêter deux fois | [C05i : moyens exclusifs](docs/C05I_MOYENS_EXCLUSIFS.md) |
 | Prendre une brique graphique, la placer et la manipuler | [C10a : convention et outils graphiques](docs/C10A_BRIQUES_GRAPHIQUES.md) |
@@ -94,13 +95,13 @@ Le [guide C10a](docs/C10A_BRIQUES_GRAPHIQUES.md) présente la façade Python et 
 | Choisir les composants et les conditions de leurs échanges | [Couplages et profils](docs/COUPLAGES_ET_PROFILS.md) |
 | Construire dès maintenant un jeu qui recevra les futurs moteurs | [Intégration progressive](docs/INTEGRATION_PROGRESSIVE.md) |
 | Préparer Python, Nim, les autres langages et les dépendances | [Portabilité et dépendances](docs/PORTABILITE_ET_DEPENDANCES.md) |
-| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md) et [point C05e–j](docs/PLAN_C05E_ET_SUITES.md) |
+| Savoir quoi développer et dans quel ordre | [Plan d’avancement](docs/PLAN_AVANCEMENT.md), [point C05e–j](docs/PLAN_C05E_ET_SUITES.md) et [point C05k](docs/PLAN_C05K_ET_SUITES.md) |
 | Mesurer la justesse, l’autonomie et le coût sur CPU | [Validation et performance](docs/VALIDATION_ET_PERFORMANCE.md) |
 | Reprendre le Vaisseau et le Germe sans imposer leur architecture | [Réemploi et migration](docs/REEMPLOI_ET_MIGRATION.md) |
 | Ajouter concrètement une nouvelle brique | [Marche à suivre](docs/CONTRIBUER_UNE_BRIQUE.md) et [fiche type](docs/templates/FICHE_BRIQUE.md) |
 | Distinguer décisions, hypothèses et points ouverts | [Décisions](docs/DECISIONS.md) et [sources](docs/SOURCES.md) |
 
-Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins. Le [complément C05e](catalogue/c05e.json) précise l’avancement de F01/F05/F06/F15/F17 ; le [complément C05f](catalogue/c05f.json) ajoute la coordination locale et le [complément C05g](catalogue/c05g.json) sa reprise facultative, sans changer la taxonomie. Le [complément C05i](catalogue/c05i.json) décrit les moyens exclusifs et leur raccord optionnel aux activités ; le [complément C05j](catalogue/c05j.json) ajoute leur reprise commune facultative.
+Le [catalogue JSON](catalogue/familles.json) inventorie les mêmes familles pour les outils. Il décrit le plan documentaire ; ce n’est pas encore un manifeste exécutable de plugins. Le [complément C05e](catalogue/c05e.json) précise l’avancement de F01/F05/F06/F15/F17 ; le [complément C05f](catalogue/c05f.json) ajoute la coordination locale et le [complément C05g](catalogue/c05g.json) sa reprise facultative, sans changer la taxonomie. Le [complément C05i](catalogue/c05i.json) décrit les moyens exclusifs et leur raccord optionnel aux activités ; le [complément C05j](catalogue/c05j.json) ajoute leur reprise commune facultative. Le [complément C05k](catalogue/c05k.json) ajoute l'arbitrage explicite et sa file d'attente, sans les rendre obligatoires.
 
 ## Essayer les fondations
 
@@ -121,6 +122,12 @@ C05g ajoute `noyau.resource_checkpoint` et `noyau.activity_group_state` comme ad
 C05i ajoute `noyau.exclusive`, autonome sans horloge ni stock, et `noyau.exclusive_activities`, composition optionnelle qui publie moyens, ressources et travail ensemble. La pause peut conserver ou libérer les moyens ; la reprise réacquiert alors l’ensemble avant de progresser. Il n’y a ni acquisition partielle ni affectation automatique. Le [guide](docs/C05I_MOYENS_EXCLUSIFS.md) décrit l’état vivant ; sa reprise commune est fournie séparément par C05j.
 
 C05j ajoute `noyau.exclusive_state` pour le registre seul et `noyau.exclusive_activity_state` pour la composition fermée. Le chargement vérifie les détenteurs et les politiques de pause, reconstruit les index et réémet les références sans exécuter de règle. Le choix de ne garder que les acquis libère matière et moyens sans remboursement. Le [guide](docs/C05J_REPRISE_MOYENS_ACTIVITES.md) précise les budgets hôtes et l’adoption unique du résultat.
+
+C05k ajoute `noyau.activity_dispatch` et son checkpoint optionnel `noyau.activity_dispatch_state`. La priorité, les attentes, fenêtres et prérequis sont explicites ; les conflits indiquent le détenteur du moyen. Une demande expirée ou retirée n'annule pas l'activité sous-jacente. Le [guide](docs/C05K_AFFECTATION_ET_ATTENTE.md) distingue l'inspection passive, l'éligibilité partielle, l'arbitrage et l'adoption commune. Le même mécanisme sert aux trois profils de démonstration :
+
+```bash
+python -m examples.c05k_scenarios --case all --restart
+```
 
 La file temporelle prépare et confirme des **livraisons d’échéances**. Elle n’exécute aucun callback et ne garantit pas encore l’engagement atomique d’effets chez plusieurs propriétaires. Cette frontière évite de confondre une date distribuée avec une action réellement accomplie.
 
@@ -207,14 +214,14 @@ Le modèle, l’export SVG et les tests sans fenêtre utilisent seulement la bib
 
 ## Ordre de réalisation
 
-1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, activités à jalons C05e, coordination locale C05f, reprise facultative C05g, travail variable C05h, moyens exclusifs C05i, reprise commune C05j et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
-2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. C05e ajoute les activités finies à temps actif et leurs résultats aux jalons, après les réservations C05c et transformations instantanées C05d. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md) et son [point C05e–j](docs/PLAN_C05E_ET_SUITES.md) distinguent les capacités disponibles des étapes encore à développer.
-3. Poursuivre les capacités délimitées selon les besoins : politique facultative d’affectation et d’attente explicites C05k, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés. La reprise locale C05g/j ne constitue ni une écriture résistante aux pannes ni une sauvegarde de tous les propriétaires du jeu.
+1. Partir des tranches livrées : socle C01, adresses/assemblages/occupation/interactions C02, liens/avis C03, mécanique/appui C04a–b, segments/parcours/exécution/admission C04c.1–4, stocks C05a, réseaux C05b, réservations C05c, transformations et effets C05d, activités à jalons C05e, coordination locale C05f, reprise facultative C05g, travail variable C05h, moyens exclusifs C05i, reprise commune C05j, arbitrage et attente C05k et présentation C10a. Leurs numéros décrivent des convergences ; ils n’imposent pas de dépendances globales.
+2. Le profil bloquant **C04c — déplacements prescrits dans le temps**, porté par F04/F01, est livré jusqu’à C04c.4. C05e ajoute les activités finies à temps actif et leurs résultats aux jalons, après les réservations C05c et transformations instantanées C05d. Le réseau C05b reste facultatif. Contrôles spatiaux C02d, activités F06, décisions F09 et présentation restent des raccords choisis. Le [plan détaillé](docs/PLAN_AVANCEMENT.md), le [point C05e–j](docs/PLAN_C05E_ET_SUITES.md) et le [point C05k](docs/PLAN_C05K_ET_SUITES.md) distinguent les capacités disponibles des étapes encore à développer.
+3. Poursuivre les capacités délimitées selon les besoins : choix entre affectations alternatives compatibles C05l, appuis finis et réponses aux obstacles. Leurs modèles propres doivent préciser les bilans, les moments de prélèvement et de production, et les effets réellement publiés. La reprise locale C05g/j/k ne constitue ni une écriture résistante aux pannes ni une sauvegarde de tous les propriétaires du jeu.
 4. Relier des familles par des profils explicites : laboratoire, relations abstraites ou société agrégée, avant les composants propres aux jeux clients.
 5. Prouver la reprise, les changements de résolution et le coût CPU ; mesurer sur la cible puis établir une seconde implémentation d’un contrat réduit.
 6. Migrer une fonction à la fois dans les jeux clients, après comparaison et avec retour possible au dernier état compatible.
 
-Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md), complété par le [point C05e–j](docs/PLAN_C05E_ET_SUITES.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
+Les lots précis, dépendances et critères de passage sont dans le [plan d’avancement](docs/PLAN_AVANCEMENT.md), complété par le [point C05e–j](docs/PLAN_C05E_ET_SUITES.md) et le [point C05k](docs/PLAN_C05K_ET_SUITES.md). L’extension de l’arbre ne doit jamais retarder la livraison d’une brique utile et autonome.
 
 ### C04c.4 — Admission spatiale
 
@@ -322,10 +329,16 @@ Un groupe local combine activités fixes et travaux à taux variable avec une se
 
 Une activité peut exiger un ensemble de moyens identifiés. L’ensemble est acquis ou refusé, sans consommer les objets ni immobiliser un sous-ensemble après un échec. La fin et l’annulation libèrent leurs propres moyens ; une pause applique la politique déclarée. Le composant autonome ignore le temps, les stocks et les représentations visibles. La composition optionnelle garde une seule autorité sur travail, matière et moyens.
 
-Le [guide C05i](docs/C05I_MOYENS_EXCLUSIFS.md) fournit trois exemples exécutables. Le [reçu](receipts/c05i-2026-12-28.json) conserve les preuves et limites. Aucune file d’attente, productivité, proximité, compétence ou droit d’usage n’est déduit. La reprise de ce propriétaire composé est fournie séparément par C05j.
+Le [guide C05i](docs/C05I_MOYENS_EXCLUSIFS.md) fournit trois exemples exécutables. Le [reçu](receipts/c05i-2026-12-28.json) conserve les preuves et limites. Aucune file d’attente, productivité, proximité, compétence ou droit d’usage n’est déduit. La reprise de ce propriétaire composé est fournie séparément par C05j ; l'arbitrage facultatif est fourni séparément par C05k.
 
 ### C05j — Reprise commune des moyens et activités
 
 Le jeu peut conserver une activité avec ses moyens occupés, ses matières engagées et ses produits acquis. La politique de pause survit au chargement ; une reprise indisponible reste refusée. Les nouveaux tickets et handles empêchent les anciennes références d’agir sur l’état restauré. L’abandon choisi ne conserve que les acquis et le catalogue des moyens, en libérant les engagements sans remboursement.
 
 Le [guide C05j](docs/C05J_REPRISE_MOYENS_ACTIVITES.md) fournit trois exemples exécutables. Le [catalogue](catalogue/c05j.json) et le [reçu](receipts/c05j-2026-12-29.json) distinguent reprise locale, limites du codec et validation. L’hôte fournit les règles d’effet et adopte le résultat complet ; aucun code n’est chargé depuis les données et aucune écriture de stockage durable n’est imposée.
+
+### C05k — Affectation explicite et attentes
+
+Une demande attend sans acquérir de nouveau moyen. L'hôte choisit l'ordre, les prérequis, les conditions déclarées et les fenêtres de démarrage, puis demande une passe à la frontière courante. Les succès et les décisions sont adoptés ensemble ; un refus métier reste explicable et une exception ne publie aucun préfixe. Retirer ou laisser expirer la demande ne signifie pas annuler l'activité. La reprise commune conserve ces distinctions, sans rejouer les choix.
+
+Le [guide C05k](docs/C05K_AFFECTATION_ET_ATTENTE.md), le [plan](docs/PLAN_C05K_ET_SUITES.md), le [catalogue](catalogue/c05k.json) et le [reçu](receipts/c05k-2026-12-29.json) délimitent les garanties. Les trois [profils de démonstration](examples/c05k_scenarios.py) comparent une urgence sur un outil rare, des politiques concurrentes et une chaîne conditionnée par une information. Ils produisent de vrais états calculés, sans prétendre livrer un jeu complet, une narration automatique ou un arbitrage universellement juste.

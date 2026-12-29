@@ -1,0 +1,53 @@
+{
+  "increment": "C05k",
+  "date": "2026-12-29",
+  "source_head": "f1d8e7013f649b82cac18569f2bf1f891c45a0a5",
+  "source_tree": "2ef04adf7ee2bb4754da4340a677cd59e29f397d",
+  "tested_merge_commit": "14b33a0c5b8434f2a18acd9deb70cdd563cd85c5",
+  "workflow_run": 52423258499,
+  "job": 162164297050,
+  "log_marker": "C05K_BENCHMARK_JSON=",
+  "reproduction": "python -m benchmarks.c05k_dispatch --sizes 32 128 --repeats 3",
+  "result": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "instrumentation": "perf_counter_ns with tracemalloc enabled",
+    "repeats": 3,
+    "construction_included": false,
+    "target_hardware_qualification": false,
+    "cases": [
+      {"requests": 32, "mode": "blocked", "started": 0, "checkpoint_bytes": 17490,
+       "inspect": {"median_ns": 565504, "peak_bytes": 5624},
+       "prepare": {"median_ns": 859713, "peak_bytes": 6792},
+       "restore": {"median_ns": 68264990, "peak_bytes": 61973}},
+      {"requests": 32, "mode": "contended", "started": 1, "checkpoint_bytes": 17202,
+       "inspect": {"median_ns": 448115, "peak_bytes": 3800},
+       "prepare": {"median_ns": 1199777, "peak_bytes": 9978},
+       "restore": {"median_ns": 66333568, "peak_bytes": 79125}},
+      {"requests": 32, "mode": "independent", "started": 32, "checkpoint_bytes": 19168,
+       "inspect": {"median_ns": 458875, "peak_bytes": 3800},
+       "prepare": {"median_ns": 9548354, "peak_bytes": 140774},
+       "restore": {"median_ns": 73267998, "peak_bytes": 78027}},
+      {"requests": 128, "mode": "blocked", "started": 0, "checkpoint_bytes": 66719,
+       "inspect": {"median_ns": 2405615, "peak_bytes": 26296},
+       "prepare": {"median_ns": 3258887, "peak_bytes": 31272},
+       "restore": {"median_ns": 261255628, "peak_bytes": 151973}},
+      {"requests": 128, "mode": "contended", "started": 1, "checkpoint_bytes": 65567,
+       "inspect": {"median_ns": 1759230, "peak_bytes": 12952},
+       "prepare": {"median_ns": 3702915, "peak_bytes": 30906},
+       "restore": {"median_ns": 252621388, "peak_bytes": 148509}},
+      {"requests": 128, "mode": "independent", "started": 128, "checkpoint_bytes": 73733,
+       "inspect": {"median_ns": 1761555, "peak_bytes": 12952},
+       "prepare": {"median_ns": 49981959, "peak_bytes": 1577874},
+       "restore": {"median_ns": 282920003, "peak_bytes": 165757}}
+    ]
+  },
+  "interpretation_limits": [
+    "Timings include allocation tracing overhead and are not ordinary production throughput.",
+    "Median of three executions per operation and maximum traced peak, not a memory-resident-set measurement.",
+    "Fixture construction and checkpoint export are excluded from the reported operations.",
+    "The complete waiting checkpoint is restored, not an already-dispatched result.",
+    "No external callbacks or gameplay transitions are included in these cases.",
+    "Two sizes and one reported runner do not establish an asymptotic law or target-hardware performance."
+  ]
+}
