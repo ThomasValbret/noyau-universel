@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "kind": "documentation_increment",
+  "date": "2026-12-29",
+  "increment": "C05l",
+  "version": "0.1.0a31",
+  "introduced_in": "0.1.0a31",
+  "extends": "catalogue/familles.json",
+  "status": "experimental_implementation",
+  "families": ["F00", "F06", "F09", "F15", "F17"],
+  "capabilities": {
+    "alternative_selection": {
+      "module": "noyau/assignments.py",
+      "required": ["C05i exclusive book", "F00 contracts", "stdlib"],
+      "scope": "ordered explicit complete bundles, candidate conditions, passive first-compatible bounded search with exclusion diagnostics",
+      "optional": ["activity dispatch", "saved definitions"],
+      "not_covered": ["implicit cross product", "skills or rights inference", "global optimum", "automatic acquisition"]
+    },
+    "assignment_dispatch": {
+      "module": "noyau/assignment_dispatch.py",
+      "required": ["C05k dispatch", "C05i activity composition", "C05l selection", "stdlib"],
+      "scope": "one adoption of chosen means configuration, start/resume, stocks and effects; shared search budget; fixed requests and alternatives coexist",
+      "not_covered": ["silent retained-means swap", "running-task reconfiguration", "candidate-specific recipes or rates", "preemption", "global optimisation"]
+    },
+    "assignment_checkpoint": {
+      "module": "noyau/assignment_state.py",
+      "required": ["C05l assignment queue", "unchanged C05k checkpoint", "F00 codec", "stdlib"],
+      "scope": "closed pending assignment modes, ordered options and actual selected bundles; fresh local references; no search or replay at load",
+      "not_covered": ["disk durability", "authentication", "automatic migration", "mandatory history"]
+    }
+  },
+  "contracts": ["docs/C05L_AFFECTATIONS_ALTERNATIVES.md", "docs/PLAN_C05L_ET_SUITES.md"],
+  "tests": ["tests/test_assignments.py", "tests/test_assignment_dispatch.py", "tests/test_assignment_checkpoint.py", "tests/test_assignment_oracle.py", "tests/test_assignment_docs.py"],
+  "evidence": ["receipts/c05l-2026-12-29.json"],
+  "examples": ["docs/C05L_AFFECTATIONS_ALTERNATIVES.md"],
+  "retention": "optional current waiting alternatives; actual selected means in nested group; disposable search reports; dropping waiting does not cancel paused engagements",
+  "limits": ["Pure bounded effects and serialized outer adoption", "Explicit compatibility declarations", "Local greedy choice can leave feasible global work waiting", "Search checks are not a complete CPU operation count", "Reference-table copies remain", "No target-hardware benchmark or human-playtest qualification"],
+  "next_proposed": "C05m dated evidence and invalidation for admission conditions, distinguishing observed information from world facts"
+}
