@@ -30,8 +30,8 @@
     }
   },
   "contracts": ["docs/C05L_AFFECTATIONS_ALTERNATIVES.md", "docs/PLAN_C05L_ET_SUITES.md"],
-  "tests": ["tests/test_assignments.py", "tests/test_assignment_dispatch.py", "tests/test_assignment_checkpoint.py", "tests/test_assignment_oracle.py", "tests/test_assignment_docs.py", "tests/test_assignment_review.py"],
-  "evidence": ["receipts/c05l-2026-12-29.json"],
+  "tests": ["tests/test_assignments.py", "tests/test_assignment_dispatch.py", "tests/test_assignment_checkpoint.py", "tests/test_assignment_oracle.py", "tests/test_assignment_docs.py", "tests/test_assignment_review.py", "tests/test_assignment_atomicity_review.py"],
+  "evidence": ["receipts/c05l-2026-12-29.json", "receipts/c05l-review-2026-12-29.json"],
   "examples": ["docs/C05L_AFFECTATIONS_ALTERNATIVES.md"],
   "retention": "optional current waiting alternatives; actual selected means in nested group; disposable search reports; dropping waiting does not cancel paused engagements",
   "limits": ["Pure bounded effects and serialized outer adoption", "Explicit compatibility declarations", "Local greedy choice can leave feasible global work waiting", "Search checks are not a complete CPU operation count", "Reference-table copies remain", "No target-hardware benchmark or human-playtest qualification"],
