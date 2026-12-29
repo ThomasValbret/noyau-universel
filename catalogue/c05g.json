@@ -19,7 +19,7 @@
     "group_checkpoint": {
       "module": "noyau/activity_group_state.py",
       "scope": "closed local activity group with shared definitions, explicit host effect registry, ownership and temporal checks, no replay, fresh handles, optional abandonment",
-      "required": ["C05f group", "C05g resource checkpoint", "C05e timeline_checkpoint", "C05d declarative recipes"],
+      "required": ["C05f group", "C05g resource checkpoint", "C05e timeline checkpoint", "C05d declarative recipes"],
       "optional": ["retention", "external storage adapter", "C05h mixed group v2", "C05j exclusive composition envelope", "C05k dispatch envelope"],
       "not_covered": ["external reservation owners", "code deserialization", "automatic migrations", "distributed atomicity", "persistent message deduplication", "exclusive composition without C05j adapter"]
     }
