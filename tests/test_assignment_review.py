@@ -12,7 +12,12 @@ from dispatch_support import group, job
 
 class AssignmentReviewTests(unittest.TestCase):
     def test_missing_original_means_does_not_exclude_an_explicit_valid_alternative(self):
-        g, h = job(group(), "A", means=(99,))
+        g, h = job(group(), "A", means=(0,))
+        # C05i requires a known means when admitting an activity. Its later
+        # removal while free is a legal environment change, not a bad fixture.
+        removed = g.prepare_means(g.means.prepare_remove(mid(0)))
+        self.assertTrue(removed.accepted)
+        g = g.commit(removed)
         q = AssignmentQueue(ActivityDispatch(g, DispatchPolicy("fifo", "bypass")))
         q, t = enqueue(q, h, choices((1,)))
         self.assertEqual(q.dispatch.read(t).status, "waiting")
@@ -20,7 +25,7 @@ class AssignmentReviewTests(unittest.TestCase):
         p = q.prepare_dispatch()
         self.assertEqual(p.decisions[0].outcome, "started")
         self.assertEqual(p.result.group.requirements["A"].means, (mid(1),))
-        self.assertNotIn(mid(99), p.result.group.means.means)
+        self.assertNotIn(mid(0), p.result.group.means.means)
 
     def test_chosen_bundle_survives_held_pause_restart_and_resume(self):
         g, h = job(group(), "A", (8,), means=(0,), policy="hold", reserve=2, cost=2)
