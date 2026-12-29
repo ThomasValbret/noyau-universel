@@ -19,12 +19,11 @@ MAX_CONDITIONS = 4096
 
 
 def _name(value):
-    if type(value) is not str or not value or len(value) > 128:
-        raise ContractError("invalid_condition_name", "Use a nonempty bounded condition name")
-    try:
-        value.encode("utf-8")
-    except UnicodeError as error:
-        raise ContractError("invalid_condition_name", "Use valid Unicode") from error
+    # Same portable spelling as admission gate names, without importing an
+    # activity engine into the standalone condition registry.
+    if (type(value) is not str or not value or len(value) > 128
+            or value.strip() != value or not value.isprintable()):
+        raise ContractError("invalid_condition_name", "Use 1..128 printable, trimmed characters")
     return value
 
 
