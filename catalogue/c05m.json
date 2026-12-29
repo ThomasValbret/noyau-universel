@@ -42,8 +42,8 @@
     }
   },
   "contracts": ["docs/C05M_CONDITIONS_DATEES.md", "docs/PLAN_C05M_ET_SUITES.md"],
-  "tests": ["tests/test_conditions.py", "tests/test_condition_dispatch.py", "tests/test_condition_checkpoint.py", "tests/test_condition_notices.py", "tests/test_condition_oracle.py", "tests/test_condition_review.py", "tests/test_condition_docs.py"],
-  "evidence": ["receipts/c05m-2026-12-29.json"],
+  "tests": ["tests/test_conditions.py", "tests/test_condition_dispatch.py", "tests/test_condition_checkpoint.py", "tests/test_condition_notices.py", "tests/test_condition_oracle.py", "tests/test_condition_review.py", "tests/test_condition_docs.py", "tests/test_condition_composition_review.py"],
+  "evidence": ["receipts/c05m-2026-12-29.json", "receipts/c05m-review-2026-12-29.json"],
   "examples": ["docs/C05M_CONDITIONS_DATEES.md"],
   "retention": "optional current evidence and intentions; reports disposable; keeping evidence does not require full notice history; omitting evidence preserves acquired work and makes future conditions unknown",
   "limits": ["One local authority with serialized adoption", "Evidence attribution is not truth or authenticity", "Whole projection and reference-table copies still have linear costs", "Condition-name budget is not a CPU timing guarantee", "No GPU or runtime dependency added", "No target-hardware benchmark or human playtest"],

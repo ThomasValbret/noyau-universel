@@ -1,0 +1,73 @@
+{
+  "increment": "C05m",
+  "kind": "final_composition_review",
+  "date": "2026-12-29",
+  "version": "0.1.0a32",
+  "base_commit": "7da95607ee4d841d50c21a9873db4842897ac203",
+  "resumed_from": "8bce9fd4ed210aa1fa4f57c658b20f8cf40c9e10",
+  "branch": "codex/c05m-conditions-datees",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/36",
+  "status": "reviewed_implementation_executed_at_pinned_revision",
+  "executed": {
+    "head": "60af2dbc85daa85976aa3e170b3137c421a7826c",
+    "tree": "a4e54778278c5d4df782573dae443e283389b454",
+    "tested_merge": "41afeb8228b0bf72435bd3f0cc1fa6428543e2fe",
+    "tested_merge_tree_matches_head": true,
+    "run": 52531292270,
+    "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52531292270",
+    "jobs": {"python_3_12": 162525132864, "python_3_13": 162525132437, "graphics_native": 162525132928},
+    "all_job_conclusions": "success",
+    "command": "python -m unittest discover -s tests -v",
+    "test_methods": 1547,
+    "new_methods_since_c05l": 89,
+    "review_methods_added_in_this_resumption": 6,
+    "count_source": "Completed Python 3.13 job log: Ran 1547 tests; OK. Test log also names all six added composition-review methods as successful."
+  },
+  "executed_oracles": {
+    "window_comparisons": 1701,
+    "histories": 12,
+    "frontiers": 240,
+    "paired_commands": 728,
+    "restart_after_each_command": true,
+    "log_records": [
+      "C05M_ORACLE_JSON={\"histories\": 12, \"frontiers\": 240, \"paired_commands\": 728, \"restart_after_each_command\": true}",
+      "C05M_WINDOW_COMPARISONS=1701"
+    ],
+    "subcases_are_not_additional_test_methods": true
+  },
+  "review_tests": [
+    "An actually received report already expired at reception cannot start material work; a fresh report starts only at the current frontier without resetting request age.",
+    "Received contradictory information alone does not mutate the separate adopted-condition authority; explicit reassessment invalidates the old preparation.",
+    "Release of an occupied means at the same date as evidence expiry does not authorize the waiting job; a later renewal cannot revive a closed start window.",
+    "Dropping saved evidence removes derived gates but preserves a paused selected bundle, acquired products, work and remaining claims; fresh evidence permits coherent completion without duplicate products.",
+    "The frontier witness set is not falsely treated as a list of all decisive causes: a condition on an unexamined alternative may be expired while the selected alternative remains admissible.",
+    "A late shared search-budget refusal exposes dated context but no adoptable decision, product or material prefix; an explicit larger-budget retry succeeds against the unchanged source."
+  ],
+  "distribution": {
+    "guide_examples": 2,
+    "isolated_source_copy": "Executed outside the checkout with Python -I -S, without site packages.",
+    "separate_processes": "One interpreter exports acquired material work and dated evidence; another reloads and requires current evidence for future admission without duplicating products.",
+    "built_wheel_qualification": false
+  },
+  "keep": [
+    "Historical runtime modules except package version metadata",
+    "Historical tests and receipts; initial C05m receipt also retained unchanged",
+    "Nested C03b/C05l/C05j formats",
+    "Previously published benchmarks, not rerun by this increment",
+    "analyses-et-critique branch and other repositories"
+  ],
+  "limitations": [
+    "Full execution uses GitHub Actions; no independent local execution or target-hardware benchmark is claimed.",
+    "Attribution and current adopted assessment are not authentication or material world truth.",
+    "The host selects one assessment per condition; no hidden latest-arrival-wins or confidence arbitration.",
+    "Conditions gate new starts and resumes, not continuous activity safety; expiry does not silently suspend running work.",
+    "Receipt and assessment adoption are separate commands in separate owners, not a distributed transaction.",
+    "Witnesses describe the admission frontier and must be related to actually examined candidates before being presented as causes.",
+    "Pure bounded effects and serialized adoption of the outer owner remain required.",
+    "Projection refresh and reference-table copies still have linear costs; check budgets are not CPU timing guarantees.",
+    "No mandatory history, storage durability, automatic migration, GPU, external runtime dependency or human playtest.",
+    "Game-use example U15 remains a textual, non-simulated proposal."
+  ],
+  "final_revision_note": "This receipt records only the executed review revision. The enclosing evidence/catalogue commit and the eventual merge require exact-head CI checks recorded in PR 36; their hashes and results are not self-referentially asserted here.",
+  "next_proposed": "C05n causal inspection of actual waiting requests, examined assignments and dated admission evidence."
+}
