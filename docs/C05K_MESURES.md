@@ -27,10 +27,10 @@ Ces données distinguent les attentes des changements d'état nombreux. Elles ne
 
 L'instrumentation augmente le coût, en particulier celui des allocations. Les valeurs ne sont **ni un débit de production, ni un budget garanti de jeu, ni une qualification Chromebook/ARM64**. Elles portent sur les tailles et formes indiquées, sans génération de tâches, effets métier, interface, disque ou réseau. Les budgets bornés du [contrat C05k](C05K_AFFECTATION_ET_ATTENTE.md) n'annoncent pas que toutes leurs valeurs maximales sont adaptées à chaque machine.
 
-La réexécution suivante mesure le même protocole sur un autre environnement, sans seuil de réussite lié au temps :
+Le banc reste appelable explicitement pour une future qualification distincte, autorisée et identifiée par un nouveau reçu. Les mesures déjà publiées ci-dessus ne sont pas relancées par la suite fonctionnelle.
 
 ```bash
 python -m benchmarks.c05k_dispatch --sizes 32 128 --repeats 3
 ```
 
-Les tests contrôlent la sémantique du banc et impriment le résultat mesuré. Ils ne font pas échouer une implémentation correcte pour une variation de vitesse d'un runner. L'échantillon ci-dessus reste daté et épinglé ; une nouvelle mesure ne le remplace pas silencieusement.
+**Séparation ajoutée lors de la revue finale.** Les tests ordinaires vérifient les trois comportements du banc avec une frontière de mesure remplacée par une fonction non chronométrée. Ils interdisent l'appel au chronomètre et au traceur d'allocations. Les zéros de cette substitution sont des sentinelles de test, jamais des mesures publiées. Le reçu brut reste inchangé ; ni la vitesse variable des runners ni une remesure involontaire ne participent au critère de non-régression.

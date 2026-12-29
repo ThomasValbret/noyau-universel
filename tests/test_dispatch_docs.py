@@ -1,14 +1,25 @@
-"""Executable guide, catalogue and bounded cost probe for optional C05k."""
+"""Executable guide, catalogue and untimed probe contracts for C05k.
+
+Published measurements are pinned evidence, not something CI must remeasure.
+The benchmark CLI remains explicit. Tests exercise its semantics with a stub
+measurement boundary, and never invoke its timers or allocation tracer.
+"""
 import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 from noyau import __version__
 from benchmarks.c05k_dispatch import run
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs/C05K_AFFECTATION_ET_ATTENTE.md"
+
+
+def unmeasured(operation, repeats):
+    """One contract execution, deliberately no timing or memory measurement."""
+    return {"median_ns": 0, "peak_bytes": 0}, operation()
 
 
 class DispatchDocumentationTests(unittest.TestCase):
@@ -31,18 +42,23 @@ class DispatchDocumentationTests(unittest.TestCase):
             for path in catalogue[key]:
                 self.assertTrue((ROOT / path).is_file(), path)
 
-    def test_bounded_probe_measures_three_different_winner_patterns(self):
-        result = run([8], repeats=1)
+    def test_bounded_probe_contracts_without_new_measurement(self):
+        with patch("benchmarks.c05k_dispatch.measured", side_effect=unmeasured) as measured, \
+             patch("benchmarks.c05k_dispatch.time.perf_counter_ns", side_effect=AssertionError("timer")), \
+             patch("benchmarks.c05k_dispatch.tracemalloc.start", side_effect=AssertionError("tracer")):
+            result = run([8], repeats=1)
+        self.assertEqual(measured.call_count, 9)
         self.assertEqual([x["started"] for x in result["cases"]], [0, 1, 8])
         self.assertFalse(result["target_hardware_qualification"])
+        # Stub zeroes are testing sentinels, never published as measurements.
         for case in result["cases"]:
             for operation in ("inspect", "prepare", "restore"):
-                self.assertGreaterEqual(case[operation]["median_ns"], 0)
-                self.assertGreaterEqual(case[operation]["peak_bytes"], 0)
+                self.assertEqual(case[operation], {"median_ns": 0, "peak_bytes": 0})
 
-    def test_ci_probe_records_environment_without_timing_acceptance_threshold(self):
-        result = run([32, 128], repeats=3)
-        self.assertEqual(len(result["cases"]), 6)
-        # Captured in the CI log as evidence of this execution, not a threshold
-        # that could turn a noisy runner into a correctness failure.
-        print("C05K_BENCHMARK_JSON=" + json.dumps(result, sort_keys=True))
+    def test_probe_rejects_bad_inputs_before_measurement(self):
+        with patch("benchmarks.c05k_dispatch.measured", side_effect=AssertionError("measurement")), \
+             patch("benchmarks.c05k_dispatch.fixture", side_effect=AssertionError("fixture")):
+            for sizes, repeats in (([], 1), ([0], 1), ([1025], 1), ([True], 1),
+                                   ([8], 0), ([8], 11), ([8], True)):
+                with self.subTest(sizes=sizes, repeats=repeats), self.assertRaises(ValueError):
+                    run(sizes, repeats)
