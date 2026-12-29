@@ -1,0 +1,31 @@
+{
+  "schema_version": "1",
+  "kind": "documentation_increment",
+  "date": "2026-12-29",
+  "increment": "C05j",
+  "version": "0.1.0a29",
+  "introduced_in": "0.1.0a29",
+  "extends": "catalogue/familles.json",
+  "status": "experimental_implementation",
+  "families": ["F00", "F06", "F15", "F17"],
+  "capabilities": {
+    "exclusive_checkpoint": {
+      "module": "noyau/exclusive_state.py",
+      "required": ["C05i exclusive means", "F00 codec", "stdlib"],
+      "scope": "versioned current means and leases; fresh local tickets; rebuilt availability; receiving-host budgets",
+      "optional": ["closed activity composition", "external storage adapter"],
+      "not_covered": ["automatic external-owner reattachment", "persistent lease capabilities", "disk durability", "historical authenticity"]
+    },
+    "exclusive_activity_checkpoint": {
+      "module": "noyau/exclusive_activity_state.py",
+      "required": ["C05i composition", "C05g/h group checkpoint", "C05j means checkpoint", "stdlib"],
+      "scope": "closed joint ownership and pause policy; coherent restore without replay; explicit abandonment without refund",
+      "not_covered": ["external exclusive owners", "automatic migrations", "distributed locking", "automatic scheduling", "persistent command deduplication"]
+    }
+  },
+  "contracts": ["docs/C05J_REPRISE_MOYENS_ACTIVITES.md", "docs/PLAN_C05E_ET_SUITES.md"],
+  "tests": ["tests/test_exclusive_state.py", "tests/test_exclusive_activity_state.py", "tests/test_exclusive_checkpoint_oracle.py", "tests/test_exclusive_checkpoint_docs.py"],
+  "evidence": ["receipts/c05j-2026-12-29.json"],
+  "retention": "optional current facts, shared definitions and chosen intentions; no replay, mandatory storage or journal; acquired products remain after abandonment",
+  "next_proposed": "C05k optional explicit bounded assignment and waiting policy"
+}

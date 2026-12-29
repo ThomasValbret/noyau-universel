@@ -1,0 +1,56 @@
+{
+  "lot": "C05j",
+  "date": "2026-12-29",
+  "version": "0.1.0a29",
+  "base_commit": "d691915cb50d77f940112ec1065cf5327aaa8281",
+  "status": "IMPLEMENTATION_VALIDATED_FINAL_METADATA_PENDING_CI",
+  "scope": ["optional exclusive means checkpoint", "optional closed activity/resources/means checkpoint", "explicit coherent abandonment without refund"],
+  "guide": "docs/C05J_REPRISE_MOYENS_ACTIVITES.md",
+  "tests": ["tests/test_exclusive_state.py", "tests/test_exclusive_activity_state.py", "tests/test_exclusive_checkpoint_oracle.py", "tests/test_exclusive_checkpoint_docs.py"],
+  "validated_revision": {
+    "head": "f5ba21d7a06a3291ab88bf02777bd1269b9a5124",
+    "tree": "347b64cac5c64071f869760de48df5134f21306c",
+    "ci_merge_checkout": "6355ee23670395b5ac87134ee0911a295873ea53",
+    "run_id": 52415745836,
+    "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52415745836",
+    "conclusion": "success",
+    "jobs": {"contracts_3_12": 162138727252, "contracts_3_13": 162138726867, "graphics_native": 162138726604},
+    "unittest_count": 1269,
+    "base_unittest_count": 1216,
+    "new_test_methods": 53,
+    "command": "python -m unittest discover -s tests -v",
+    "execution_location": "GitHub Actions complete checkout, not a local partial reconstruction"
+  },
+  "evidence": {
+    "scalar_oracle": "32 seeded histories x 48 commands = 1536 command/restart comparisons, independent scalar tick model; these are subcases, not additional unittest methods",
+    "cut_positions": "scripted fixed/variable pause/resume/rate schedule compared with uninterrupted execution and repeated restart",
+    "guide": "three standalone examples executed, also in copied source outside checkout with Python -I -S",
+    "new_process": "a writer saves active partial production and a separate reader restores and finishes without duplicate products or material debit",
+    "boundaries": "fresh handles and tickets, all modes and pause policies, orphan ownership, removed means, host limits, full codec envelope, malformed nested state and late business refusals",
+    "graphics": "software-native regression of existing workshop, not a new exclusive-means UI"
+  },
+  "initial_validation": {
+    "head": "3e0534f30e23c7de622606847692245d775c1350",
+    "run_id": 52414639473,
+    "conclusion": "failure",
+    "corrections": [
+      "New tests incorrectly proposed fractional rates; preserved existing strict integer work-rate contract and added a rejection regression",
+      "New read equality assertion compared old/new local handles; now verifies fresh identity and equal remaining fields",
+      "New codec spy incorrectly prohibited ResourceState validation of the absent None payload; now forbids checkpoint/retained-state serialization while preserving this existing validation"
+    ],
+    "historical_contracts_changed": false
+  },
+  "keep": "Existing runtime engines, historical tests and historical receipts unchanged. New optional adapters/tests plus current metadata/documentation. Existing group v1/v2 formats nested unchanged.",
+  "final_revision_policy": "This receipt records the already executed revision. Version metadata, README and plan are updated in the containing commit; its exact-head CI and merge proof must be checked and recorded in PR 33 before merge. No self-referential commit claim.",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/33",
+  "limits": [
+    "No disk durability, automatic migrations or historical authenticity",
+    "No distributed locking, external side effects or persistent command deduplication",
+    "No automatic assignment, waiting queue, spatial access, skills or rights model",
+    "No new CPU/ARM64/Chromebook measurement, built-wheel qualification or human playtest",
+    "Local Git access blocked by DNS; no full local validation claimed",
+    "Full export/import scans retained data; existing material abandonment copies are size-dependent",
+    "Current runtime can exceed the optional codec export budget"
+  ],
+  "next_proposed": "C05k optional explicit bounded assignment and waiting policy"
+}

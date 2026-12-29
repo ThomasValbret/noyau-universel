@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05f",
-  "version": "0.1.0a28",
+  "version": "0.1.0a29",
   "introduced_in": "0.1.0a24",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -13,7 +13,7 @@
       "module": "noyau/activity_group.py",
       "scope": "one resource authority, occurrence handles, admission ranks, dated deadlines, shared event budget, individual controls, atomic whole-request refusal",
       "required": ["C05e activity and stage action contracts", "C05d resource state", "stdlib"],
-      "optional": ["C05c reservations", "C05d recipes", "C05b network supply", "graphic client", "C05g closed-group checkpoint", "C05h mixed fixed/variable work", "C05i exclusive means composition"],
+      "optional": ["C05c reservations", "C05d recipes", "C05b network supply", "graphic client", "C05g closed-group checkpoint", "C05h mixed fixed/variable work", "C05i exclusive means composition", "C05j exclusive composition checkpoint"],
       "not_covered": ["automatic task arbitration or retry", "durable disk storage", "exclusive tools without C05i adapter", "external multi-owner transaction"]
     }
   },
@@ -22,5 +22,5 @@
   "evidence": ["receipts/c05f-2026-12-28.json"],
   "granularity": "heterogeneous visible and simulation granularities coexist; no automatic refinement or uniform subdivision",
   "retention": "current state and shared definitions; reports ephemeral; explicit forgetting of ready or terminal work; no mandatory journal",
-  "next_proposed": "C05i reusable means available separately; common persistence of exclusive composition remains proposed"
+  "next_proposed": "C05j optional joint checkpoints available; C05k optional explicit assignment/waiting policy proposed"
 }
