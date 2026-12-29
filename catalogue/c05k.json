@@ -24,9 +24,9 @@
     }
   },
   "contracts": ["docs/C05K_AFFECTATION_ET_ATTENTE.md", "docs/PLAN_C05K_ET_SUITES.md", "docs/C05K_MESURES.md"],
-  "tests": ["tests/test_activity_dispatch.py", "tests/test_dispatch_checkpoint.py", "tests/test_dispatch_oracle.py", "tests/test_dispatch_boundaries.py", "tests/test_dispatch_scenarios.py", "tests/test_dispatch_docs.py"],
+  "tests": ["tests/test_activity_dispatch.py", "tests/test_dispatch_checkpoint.py", "tests/test_dispatch_oracle.py", "tests/test_dispatch_boundaries.py", "tests/test_dispatch_scenarios.py", "tests/test_dispatch_docs.py", "tests/test_dispatch_review.py"],
   "examples": ["examples/c05k_scenarios.py", "benchmarks/c05k_dispatch.py"],
-  "evidence": ["receipts/c05k-2026-12-29.json", "receipts/c05k-benchmark-2026-12-29.json"],
+  "evidence": ["receipts/c05k-2026-12-29.json", "receipts/c05k-benchmark-2026-12-29.json", "receipts/c05k-review-2026-12-29.json"],
   "retention": "optional current waiting intentions and nested activities; withdrawing or expiring a request does not cancel paused work; explicit cancellation releases remainders without refund",
   "limits": ["Pure bounded callbacks and serialized host adoption", "Configured named bundles, not interchangeable workers", "Dispatch cadence is an explicit scenario input", "Conservative initial-event budget includes currently blocked open-window requests", "Many successful starts may cause quadratic reference-copy cost", "No target-hardware or human-playtest qualification"],
   "next_proposed": "C05l explicit bounded choice among compatible alternative assignments, separate from transport, skills and rights"
