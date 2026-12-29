@@ -1,0 +1,11 @@
+{
+  "increment": "C05m",
+  "date": "2026-12-29",
+  "base_commit": "7da95607ee4d841d50c21a9873db4842897ac203",
+  "branch": "codex/c05m-conditions-datees",
+  "status": "implementation_in_progress_not_validated",
+  "scope": "Attributed dated conditions, explicit occurrence-bound invalidation, optional dispatch projection and restart",
+  "executed": [],
+  "keep": ["Historical engines, tests, receipts and nested formats", "Published benchmarks, not rerun", "Other branches and repositories"],
+  "limitations": ["No empirical truth or confidence inferred from provenance", "No human-playtest or Chromebook qualification", "Game-use example will be textual and not simulated"]
+}
