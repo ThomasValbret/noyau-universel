@@ -1,0 +1,77 @@
+{
+  "increment": "C05l",
+  "kind": "executed_review_receipt",
+  "date": "2026-12-29",
+  "version": "0.1.0a31",
+  "base_commit": "0cd400f8302ccdd0c3a964a715773d82b3e4a356",
+  "branch": "codex/c05l-affectations-alternatives",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/35",
+  "reviewed_head": "f8bd9047badccc0042cae488273192b61d6d583e",
+  "reviewed_tree": "645a8f80335e1fa9a5014ab5ddc9c3519fe572b2",
+  "tested_merge_commit": "1144a1ef59119227cc99bdcdcfa2c3748069c648",
+  "tested_tree_matches_reviewed_tree": true,
+  "ci": {
+    "run": 52440873992,
+    "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52440873992",
+    "command": "python -m unittest discover -s tests -v",
+    "jobs": {
+      "python_3_12": {"id": 162223329908, "conclusion": "success"},
+      "python_3_13": {"id": 162223329622, "conclusion": "success"},
+      "graphics_native": {"id": 162223329995, "conclusion": "success"}
+    },
+    "count_evidence": {
+      "job": 162223329622,
+      "interpreter": "3.13.18",
+      "reported_tests": 1458,
+      "result": "OK"
+    }
+  },
+  "baseline_methods": 1366,
+  "validated_methods": 1458,
+  "new_methods_since_C05k": 92,
+  "additional_review_methods": 6,
+  "additional_review_file": "tests/test_assignment_atomicity_review.py",
+  "review_cases": [
+    "A second zero-stage refusal publishes neither the first product nor a selected-means reconfiguration.",
+    "A later request may use means and material left unspent by a refused candidate.",
+    "Late shared-search-budget exhaustion after a pure effect yields no authoritative prefix; explicit retry may re-evaluate the rule; commit does not.",
+    "Reassignment after a release-pause and restart preserves acquired products, work and remaining material claims.",
+    "An unknown candidate condition may block a retained-bundle resume without releasing its holds.",
+    "Expired alternative resume removes only waiting state, not the paused activity, actual selected bundle or material claim."
+  ],
+  "oracle": {
+    "histories": 16,
+    "frontiers": 320,
+    "paired_commands": 816,
+    "restart_after_each_command": true,
+    "evidence": "C05L_ORACLE_JSON emitted in job 162223329622",
+    "reference": "Independent scalar tick and availability model compared with uninterrupted and restored execution.",
+    "subcases_are_not_additional_methods": true
+  },
+  "distribution": {
+    "standalone_guide_examples": 2,
+    "isolated_source_copy": true,
+    "separate_writer_reader_processes": true,
+    "interpreter_flags": ["-I", "-S"],
+    "wheel_qualification": false
+  },
+  "scope": "Review and qualification of implementation resumed from an interrupted session. No historical runtime source, historical test or published benchmark was changed by this review.",
+  "keep": [
+    "C05k and earlier runtime modules and tests",
+    "Historical receipts, including the initial C05l receipt",
+    "Published performance measurements without remeasurement",
+    "Nested C05k/C05j checkpoint formats",
+    "analyses-et-critique branch and other repositories"
+  ],
+  "limitations": [
+    "Full validation executed in GitHub Actions, not locally; direct local Git access failed DNS resolution.",
+    "The enclosing evidence/catalogue commit requires exact-head CI before merge; the final and post-merge results are recorded in PR 35 rather than invented here.",
+    "Only explicitly declared compatible bundles are considered. No hidden cross product, transport, skill, consent or rights inference.",
+    "First compatible is a local greedy choice, not a global optimum or a general fairness guarantee.",
+    "Effects must remain pure and bounded; earlier pure rules may be evaluated before a later search budget refusal.",
+    "No automatic change of recipe, rate, quality, active allocation or retained bundle.",
+    "Search probes are not a complete CPU operation count; reference-table copies remain.",
+    "No new benchmark, ARM64/Chromebook qualification, durable-storage guarantee or human playtest.",
+    "Contract fixtures are abstract; the laboratory usage U14 remains a conceptual, non-simulated proposal."
+  ]
+}
