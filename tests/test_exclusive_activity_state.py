@@ -1,15 +1,15 @@
 """Joint restoration preserves progress, material claims and exclusive owners."""
 from copy import deepcopy
+from dataclasses import replace
 from fractions import Fraction
-from types import MappingProxyType
 import unittest
 from unittest.mock import patch
 
 from noyau import codec
 from noyau.activities import Activity
 from noyau.activity_group_state import GroupCheckpointLimits, export_activity_group, restore_activity_group
-from noyau.contracts import ContractError, INT64_MAX
-from noyau.exclusive import ExclusiveBook, ReusableMeans
+from noyau.contracts import ContractError
+from noyau.exclusive import ExclusiveBook
 from noyau.exclusive_activities import ExclusiveActivityGroup
 from noyau.exclusive_activity_state import (ExclusiveGroupCheckpointLimits,
     export_exclusive_activity_group as save, restore_exclusive_activity_group as load,
@@ -34,7 +34,7 @@ def active(**options):
 
 class ExclusiveActivityStateTests(unittest.TestCase):
     def test_every_activity_mode_and_pause_policy_roundtrips(self):
-        for rate in (None, Fraction(3, 2)):
+        for rate in (None, 2):
             for policy in ("hold", "release"):
                 for mode in ("ready", "running", "paused", "completed", "cancelled"):
                     with self.subTest(rate=rate, policy=policy, mode=mode):
@@ -45,7 +45,10 @@ class ExclusiveActivityStateTests(unittest.TestCase):
                         if mode == "completed": g, _ = apply(g, "advance", g.group.clock.instant(100))
                         result = reload(g)
                         self.assertEqual(save(result.group), save(g))
-                        self.assertEqual(result.group.read(result.handles["A"]), g.read(h))
+                        restored_read = result.group.read(result.handles["A"])
+                        self.assertIsNot(restored_read.handle, h)
+                        self.assertEqual(restored_read.handle.id, h.id)
+                        self.assertEqual(replace(restored_read, handle=h), g.read(h))
 
     def test_empty_composition(self):
         g = equipped(); restored = reload(g)
@@ -79,17 +82,25 @@ class ExclusiveActivityStateTests(unittest.TestCase):
         self.assertIsNotNone(p.acquired)
 
     def test_pause_hold_and_zero_rate_keep_their_leases(self):
-        g, a = active(rate=Fraction(1, 3))
+        g, a = active(rate=1)
         g, _ = apply(g, "advance", g.group.clock.instant(2))
         g, _ = apply(g, "rate", a, 0)
         g, _ = apply(g, "advance", g.group.clock.instant(1000000000))
         restored = reload(g); g = restored.group; a = restored.handles["A"]
-        self.assertEqual(g.read(a).acquired, Fraction(2, 3))
+        self.assertEqual(g.read(a).acquired, 2)
         self.assertFalse(g.means.read(mid(0)).available)
         self.assertIsNone(g.next_event_at)
         g, _ = apply(g, "pause", a)
         held = reload(g)
         self.assertFalse(held.group.means.read(mid(0)).available)
+
+    def test_existing_integer_rate_contract_is_not_extended_by_checkpoint(self):
+        g, a = active(rate=1)
+        restored = reload(g)
+        for value in (Fraction(3, 2), 1.5, True):
+            with self.subTest(value=value), self.assertRaises(ContractError):
+                restored.group.prepare_rate(restored.handles["A"], value)
+        self.assertEqual(save(restored.group), save(g))
 
     def test_sparse_frontier_and_rank_not_lexical_order(self):
         g, z = add(equipped(), "z", (5,), means=(0,), reserve=5, rate=2)
@@ -147,11 +158,19 @@ class ExclusiveActivityStateTests(unittest.TestCase):
         self.assertEqual(save(g), before)
         self.assertEqual(g.commit(pending).read(h).mode, "paused")
 
-    def test_live_abandon_is_atomic_stale_checked_and_without_codec(self):
+    def test_live_abandon_is_atomic_stale_checked_without_checkpoint_serialization(self):
         g, a = active(); g, b = add(g, "B", means=(1,))
         g, _ = apply(g, "start", b)
         pending = abandon(g)
-        with patch.object(codec, "dumps", side_effect=AssertionError("serialization")):
+        original_dumps = codec.dumps
+        def only_empty_payload(value):
+            # ResourceState validates its absent effect payload. No checkpoint,
+            # retained data or resource document is encoded by abandonment.
+            self.assertIsNone(value)
+            return original_dumps(value)
+        with patch.object(codec, "dumps", side_effect=only_empty_payload), \
+             patch("noyau.exclusive_activity_state.export_activity_group", side_effect=AssertionError("export")), \
+             patch("noyau.exclusive_activity_state.export_exclusive_book", side_effect=AssertionError("export")):
             proposal = abandon(g); result = g.commit(proposal)
         self.assertEqual(len(proposal.released), 2)
         self.assertEqual(result.state.resources.reservations, {})

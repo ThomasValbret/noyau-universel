@@ -79,11 +79,12 @@ def _validate_links(group):
 
 
 def prepare_abandon_exclusive_activity_group(group: ExclusiveActivityGroup):
-    """Prepare one complete abandonment, without time advance or serialization.
+    """Prepare abandonment without time advance or checkpoint export/import.
 
     Drop all intentions; release owned material remainders and exclusive leases.
     Keep acquired products/data and catalogue availability, with no compensation.
     Live unowned material reservations are preserved; closed export rejects them.
+    The existing ResourceState still validates its absent effect payload (None).
     """
     _validate_links(group)
     if not group.group.entries:
