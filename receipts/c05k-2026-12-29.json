@@ -1,0 +1,72 @@
+{
+  "increment": "C05k",
+  "date": "2026-12-29",
+  "version": "0.1.0a30",
+  "base_commit": "f148a44419219c4e7337f78ee450133636cfb778",
+  "branch": "codex/c05k-affectation-attente-scenarios",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/34",
+  "status": "implementation_and_complete_suite_validated_at_pinned_revision",
+  "final_revision_note": "This receipt records the executed implementation revision. The enclosing documentation/evidence commit and any merge require their own exact-head CI verification, recorded in PR 34; no self-referential commit hash or unexecuted result is claimed here.",
+  "executed": [
+    {
+      "head": "b6426f38e812259a97627e6a584fce73e5c261c1",
+      "tree": "c24cc4fe4b115222f5782ceb3ff0d47d025216e6",
+      "run": 52422306770,
+      "jobs": {"python_3_12": 162160997110, "python_3_13": 162160996927, "graphics_native": 162160996625},
+      "conclusion": "success",
+      "scope": "Core contracts, checkpoint corruption, independent oracle and three executable scenario profiles; before final temporal checks, boundary additions, metadata and guide."
+    },
+    {
+      "head": "f1d8e7013f649b82cac18569f2bf1f891c45a0a5",
+      "tree": "2ef04adf7ee2bb4754da4340a677cd59e29f397d",
+      "tested_merge_commit": "14b33a0c5b8434f2a18acd9deb70cdd563cd85c5",
+      "base": "f148a44419219c4e7337f78ee450133636cfb778",
+      "run": 52423258499,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52423258499",
+      "jobs": {"python_3_12": 162164297050, "python_3_13": 162164297081, "graphics_native": 162164296770},
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "methods": 1361,
+      "python_3_12_log": {"interpreter": "3.12.16", "methods": 1361, "reported_seconds": "155.524", "result": "OK"},
+      "scope": "Complete suite, final waiting-date invariants, adversarial boundaries, standalone guide example, source-copy and two-process restart, scenario outcomes, catalogue/version checks and bounded instrumented cost probe."
+    }
+  ],
+  "baseline_methods": 1269,
+  "validated_methods": 1361,
+  "new_methods": 92,
+  "oracle": {
+    "histories": 32,
+    "activities_per_history": 8,
+    "frontiers_per_history": 24,
+    "frontier_cases": 768,
+    "reference": "Independent scalar tick model; no production scheduling helpers or value types in its reference state machine.",
+    "restart": "After every operation on the restored branch; compare its full export with uninterrupted execution and both branches' public facts with the scalar model.",
+    "subcases_are_not_additional_methods": true
+  },
+  "executable_profiles": [
+    {"name": "treuil", "choices": ["continuer", "urgence"], "verified": "Actual finish dates, wood debits, products, released remainders and final tool availability; both choices are identical after an intermediate restart."},
+    {"name": "priorites", "policies": ["fifo", "priority", "deadline"], "verified": "A shared station and an exclusive start window produce different actual admission outcomes."},
+    {"name": "prerequis", "verified": "Unknown report gate, actual predecessor completion and independent work have separate actual start/finish dates."}
+  ],
+  "distribution": {
+    "isolated_source_copy": "Executed outside the checkout with Python -I -S, without site packages.",
+    "separate_processes": "One interpreter writes an active repair plus a waiting construction resume; a second reloads and finishes without duplicate costs or products.",
+    "guide_python_examples": 1,
+    "wheel_qualification": false
+  },
+  "cost_evidence": "receipts/c05k-benchmark-2026-12-29.json",
+  "cost_report": "docs/C05K_MESURES.md",
+  "keep": ["Historical engines", "Historical tests", "Historical receipts", "Nested C05j wire schema", "analyses-et-critique branch", "Other repositories and game catalogues"],
+  "limitations": [
+    "Full executions use GitHub Actions; local Git access failed DNS resolution.",
+    "Pure bounded callbacks and serialized host adoption are required; external callback side effects cannot be undone.",
+    "Named preconfigured means bundles only; no alternative assignment, hidden retries, preemption or retroactive starts.",
+    "Inspection eligibility does not predict resource/effect acceptance or the winner among competing requests.",
+    "Start-window expiration removes a request, not the underlying activity or paused holds.",
+    "No optimality, general fairness or deadlock-resolution guarantee.",
+    "Reference copies can make many successful starts costly; measured probe runs with tracemalloc enabled.",
+    "No distributed lock, disk durability, authentication, persistent command deduplication or automatic migration.",
+    "No Chromebook/ARM64 qualification, built-wheel qualification or human-playtest validation.",
+    "The scenario profiles execute toy conventions, not a complete village, physical mill, social consequence model or automatic narrative generator."
+  ]
+}

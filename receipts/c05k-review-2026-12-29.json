@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "increment": "C05k",
+  "kind": "executed_final_review",
+  "date": "2026-12-29",
+  "version": "0.1.0a30",
+  "status": "experimental_implementation",
+  "baseline": "f148a44419219c4e7337f78ee450133636cfb778",
+  "candidate_found_on_resume": "0df4f64e6a1aafc3ef8e2078662dfcb9deaf5cd2",
+  "tested_head": "2df3b5fa0bcc8cc44631536a14d894eff1b1c2e7",
+  "tested_tree": "f4414cc71025468c38c16446b6d34a41d20be679",
+  "test_merge": "b7ae57a1f149a55ad85fba785a07e6c5148ef862",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/34",
+  "validation": {
+    "run": 52431931802,
+    "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52431931802",
+    "jobs": {
+      "contracts_3_12": {"id": 162193345175, "conclusion": "success"},
+      "contracts_3_13": {"id": 162193345189, "conclusion": "success"},
+      "graphics_native": {"id": 162193344796, "conclusion": "success"}
+    },
+    "test_methods": 1366,
+    "baseline_test_methods": 1269,
+    "new_methods_since_baseline": 97,
+    "new_review_methods": 5,
+    "count_source": "Python 3.12 job log: Ran 1366 tests; OK. Both version jobs and native regression completed successfully.",
+    "independent_oracle": {
+      "histories": 32,
+      "jobs_per_history": 8,
+      "frontiers_per_history": 24,
+      "compared_frontiers": 768,
+      "scope": "Independent tick/scalar reference, analytical execution and a branch restored after each command. Frontiers are subcases, not additional methods."
+    },
+    "review_contracts": [
+      "Renaming activities cannot change policy ordering or service, including after restore",
+      "Acyclic prerequisites can still deadlock on held means; explicit cancellation releases only its own commitments",
+      "Expired resume requests do not cancel paused work or erase its acquired product and holds",
+      "Strict and bypass policies handle material refusals without partial acquisition",
+      "An instantaneous product can fund a later attempt, not an earlier attempt retroactively"
+    ]
+  },
+  "benchmark_preservation": {
+    "original_receipt": "receipts/c05k-benchmark-2026-12-29.json",
+    "new_measurement_performed_in_review": false,
+    "change": "Routine functional tests no longer run the timing and allocation probe. A non-measuring boundary exercises semantics and explicitly forbids timer/tracer calls. Stub zero values are test sentinels, never published measurements.",
+    "existing_values_changed": false
+  },
+  "keep": {
+    "prior_receipts_preserved": true,
+    "pre_C05k_runtime_modules_and_tests_preserved": true,
+    "C05k_runtime_semantics_changed_in_review": false,
+    "new_runtime_dependency": false,
+    "gpu_required": false
+  },
+  "limits": [
+    "Complete suite executed by GitHub Actions, not locally",
+    "Isolated distribution checks use a source copy, not a newly built wheel",
+    "Native graphical check is existing-workshop non-regression, not a new dispatch UI",
+    "No new CPU, ARM64 or Chromebook benchmark; no human playtest",
+    "Existing executable toy profiles are technical fixtures, not validated gameplay or empirical models",
+    "No automatic preemption, substitute means, general fairness, distributed transaction or durable disk storage"
+  ],
+  "final_metadata_and_merge": "This receipt pins the already executed source revision. The PR conversation records the subsequent metadata-only head, its CI and the eventual merge; no future success is asserted here."
+}

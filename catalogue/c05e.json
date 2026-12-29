@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05e",
-  "version": "0.1.0a29",
+  "version": "0.1.0a30",
   "introduced_in": "0.1.0a23",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -40,5 +40,5 @@
     "No simultaneous external-owner transaction",
     "No measured Chromebook throughput"
   ],
-  "next_proposed": "C05i reusable means and C05j joint checkpoints available separately; C05k optional explicit assignment/waiting policy proposed"
+  "next_proposed": "C05k explicit dispatch and waiting available separately; C05l choice among compatible alternative assignments proposed"
 }

@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05i",
-  "version": "0.1.0a29",
+  "version": "0.1.0a30",
   "introduced_in": "0.1.0a28",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -20,13 +20,13 @@
       "module": "noyau/exclusive_activities.py",
       "required": ["C05h mixed group", "C05i exclusive means", "stdlib"],
       "scope": "one immutable adoption of work, consumables, effect data and exclusive means; explicit hold/release pause policy",
-      "optional": ["C05j joint checkpoint and abandonment"],
-      "not_covered": ["automatic task assignment or waiting queue", "physical access", "skills or productivity inference", "exclusive composition checkpoint without C05j adapter", "external side effects"]
+      "optional": ["C05j joint checkpoint and abandonment", "C05k explicit dispatch and waiting"],
+      "not_covered": ["automatic task assignment or waiting without C05k adapter", "physical access", "skills or productivity inference", "exclusive composition checkpoint without C05j adapter", "external side effects"]
     }
   },
   "contracts": ["docs/C05I_MOYENS_EXCLUSIFS.md", "docs/PLAN_C05E_ET_SUITES.md"],
   "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py", "tests/test_exclusive_distribution.py"],
   "evidence": ["receipts/c05i-2026-12-28.json"],
   "retention": "live state and local occurrence tickets; no mandatory history or automatic export",
-  "next_proposed": "C05j joint checkpoint available separately; C05k optional explicit assignment/waiting policy proposed"
+  "next_proposed": "C05k explicit dispatch and waiting available separately; C05l choice among compatible alternative assignments proposed"
 }
