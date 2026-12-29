@@ -1,0 +1,11 @@
+{
+  "increment": "C05l",
+  "date": "2026-12-29",
+  "base_commit": "0cd400f8302ccdd0c3a964a715773d82b3e4a356",
+  "branch": "codex/c05l-affectations-alternatives",
+  "status": "in_progress_not_validated",
+  "scope": "Explicit bounded alternative bundles, activity/dispatch composition and optional coherent restart",
+  "keep": ["Previous runtime contracts", "Historical tests and receipts", "Nested C05k/C05j formats", "analyses-et-critique branch"],
+  "executed": [],
+  "limitations": ["No automatic skill, right or spatial compatibility inference", "No global optimum or automatic preemption", "No human-playtest evidence"]
+}
