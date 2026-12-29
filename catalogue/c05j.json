@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-29",
   "increment": "C05j",
-  "version": "0.1.0a28",
+  "version": "0.1.0a29",
   "introduced_in": "0.1.0a29",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
