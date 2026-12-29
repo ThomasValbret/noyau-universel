@@ -1,11 +1,82 @@
 {
   "increment": "C05l",
   "date": "2026-12-29",
+  "version": "0.1.0a31",
   "base_commit": "0cd400f8302ccdd0c3a964a715773d82b3e4a356",
   "branch": "codex/c05l-affectations-alternatives",
-  "status": "in_progress_not_validated",
-  "scope": "Explicit bounded alternative bundles, activity/dispatch composition and optional coherent restart",
-  "keep": ["Previous runtime contracts", "Historical tests and receipts", "Nested C05k/C05j formats", "analyses-et-critique branch"],
-  "executed": [],
-  "limitations": ["No automatic skill, right or spatial compatibility inference", "No global optimum or automatic preemption", "No human-playtest evidence"]
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/35",
+  "status": "implementation_and_complete_suite_validated_at_pinned_revision",
+  "final_revision_note": "This receipt records the executed implementation revision. The enclosing evidence commit and any merge require their own exact-head CI checks, recorded in PR 35. No self-referential hash or unexecuted result is claimed.",
+  "executed": [
+    {
+      "head": "3ba455d548b685683f4a46a1ed0cadfad5fa46d9",
+      "tree": "b66cc05b8dd23edfac4474d583810a695d34bc9f",
+      "run": 52437902275,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52437902275",
+      "jobs": {"python_3_12": 162213418655, "python_3_13": 162213418876, "graphics_native": 162213418355},
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "scope": "Complete suite on Python 3.12 and 3.13, standalone selection, composed dispatch, checkpoint validation, independent oracles, final boundary review, executable guides and isolated/inter-process restart; native software graphics regression also successful.",
+      "test_method_count": null,
+      "count_note": "The completed job conclusions are verified. No total method count is asserted here without a retained extracted counting line from the run log."
+    }
+  ],
+  "oracle": {
+    "passive_selection": {
+      "states_per_means": 4,
+      "means": 3,
+      "gate_states": 3,
+      "search_budgets": 11,
+      "comparison_cases": 2112,
+      "reference": "Independent exhaustive scalar availability check against explicit whole bundles and each budget boundary."
+    },
+    "composed_histories": {
+      "histories": 16,
+      "frontiers_per_history": 20,
+      "frontier_cases": 320,
+      "activities_per_history": 5,
+      "reference": "Independent scalar tick model; production planner and value types are not used in the reference state machine.",
+      "restart": "Uninterrupted and restored-after-each-command branches compared with the scalar model and with each other's complete exports."
+    },
+    "subcases_are_not_additional_methods": true
+  },
+  "distribution": {
+    "guide_python_examples": 2,
+    "isolated_source_copy": "Executed outside the checkout with Python -I -S, without site packages.",
+    "separate_processes": "One interpreter writes an active selected assignment and a waiting alternative; a second reloads, completes and dispatches without duplicating products or material costs.",
+    "wheel_qualification": false
+  },
+  "review": [
+    "No complete candidate is partially acquired; unchanged historical C05i contracts are reused.",
+    "Incomplete search is distinct from an exhausted candidate list; a late budget refusal returns no adoptable prefix.",
+    "Selected means configuration, start/resume, consumable costs and effects are adopted together.",
+    "A retained pause reuses only its complete held bundle; a released pause can explicitly choose another bundle without resetting work or claims.",
+    "An activity-level business refusal does not repeatedly invoke the same recipe/effect for every other bundle.",
+    "Ordinary requests coexist with alternatives, and the choice's local non-optimality is explicitly tested.",
+    "Every saved pending request has an explicit fixed/alternative mode; missing records cannot silently discard alternatives.",
+    "Cosmetic names do not change preference or queue order; stale handles and waiting tickets cannot control reused identities.",
+    "A final review fixture initially named an absent means at C05i admission. It was corrected to admit a present means, then remove it through the legal environment operation before choosing an alternative; no runtime guarantee was weakened."
+  ],
+  "keep": [
+    "Historical runtime modules except package version metadata",
+    "Historical tests and receipts",
+    "Nested C05k/C05j checkpoint formats",
+    "Previously published benchmarks, not rerun by this increment",
+    "analyses-et-critique branch",
+    "Other repositories and game catalogues"
+  ],
+  "limitations": [
+    "Full validation uses GitHub Actions; no independent local execution or built-wheel qualification is claimed.",
+    "Compatibility is explicitly declared by the application; skills, consent, rights, location and transport are not inferred.",
+    "The first compatible alternative is a local greedy choice, not a global optimum or fairness guarantee.",
+    "Alternative means do not implicitly change recipes, effect rules, rate, quality or material costs.",
+    "Search checks are not a full CPU instruction count; validation, queue ordering and reference-table copies have separate costs.",
+    "A late search-budget failure can follow evaluation of pure effects; external side effects are outside the contract.",
+    "Host adoption must be serialized at the outer owner; publishing an inner group independently bypasses the composition contract.",
+    "No automatic preemption, hidden retry, future capacity booking or retroactive start.",
+    "No mandatory history, storage durability, authentication, distributed transaction or automatic migration.",
+    "No new CPU/Chromebook/ARM64 benchmark or human-playtest evidence.",
+    "The game-use example U14 is a textual, non-simulated proposal; executable checks use abstract fixtures."
+  ],
+  "next_proposed": "C05m dated evidence and invalidation for admission conditions, distinguishing received declarations from material world facts."
 }
