@@ -1,0 +1,15 @@
+{
+  "increment": "C05k",
+  "date": "2026-12-29",
+  "version": "0.1.0a30",
+  "base_commit": "f148a44419219c4e7337f78ee450133636cfb778",
+  "branch": "codex/c05k-affectation-attente-scenarios",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/34",
+  "status": "candidate_final_boundary_and_documentation_checks_pending",
+  "executed": [{"head": "b6426f38e812259a97627e6a584fce73e5c261c1", "tree": "c24cc4fe4b115222f5782ceb3ff0d47d025216e6", "run": 52422306770, "jobs": {"python_3_12": 162160997110, "python_3_13": 162160996927, "graphics_native": 162160996625}, "conclusion": "success", "scope": "core contracts, checkpoint corruption, independent oracle and three executable scenario profiles; before final temporal checks, boundary additions, metadata and guide"}],
+  "baseline_methods": 1269,
+  "final_methods": null,
+  "oracle": {"histories": 32, "activities_per_history": 8, "frontiers_per_history": 24, "reference": "independent scalar tick model", "restart": "after every operation on the restored branch", "subcases_are_not_additional_methods": true},
+  "keep": ["historical engines", "historical tests", "historical receipts", "C05j nested wire schema", "analysis branch"],
+  "limitations": ["Full executions use GitHub Actions; local Git access fails DNS", "Pure bounded callbacks and serialized host adoption", "No alternative means assignment, hidden retries, preemption or retroactive starts", "No optimality or general fairness guarantee", "No distributed lock, disk durability or automatic migration", "No hardware-target, wheel or human-playtest qualification"]
+}

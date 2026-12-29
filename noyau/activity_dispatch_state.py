@@ -143,6 +143,7 @@ def _restore(value, rules, limits):
     restored = restore_exclusive_activity_group(row["group"], rules=rules, limits=limits.group)
     dispatch = ActivityDispatch(restored.group, policy, limits=limits.dispatch)
     clock, entries, tickets = restored.group.group.clock, {}, {}
+    previous_queued = None
     for item in saved:
         identity = item["activity"]
         if identity not in restored.handles or any(k not in restored.handles for k in item["after"]):
@@ -153,8 +154,10 @@ def _restore(value, rules, limits):
         lower = clock.instant(parse_integer(item["not_before"], "not_before"))
         upper = None if item["start_before"] is None else clock.instant(
             parse_integer(item["start_before"], "start_before"))
-        if queued.ticks > dispatch.now.ticks:
-            raise ContractError("invalid_time", "A saved request cannot have been queued in the future")
+        if (queued.ticks > dispatch.now.ticks or
+                previous_queued is not None and queued.ticks < previous_queued):
+            raise ContractError("invalid_time", "Enqueue dates must be monotone and no later than the frontier")
+        previous_queued = queued.ticks
         priority = parse_integer(item["priority"], "priority")
         after, required = _configuration(clock, handle, priority, lower, upper, after, item["gates"])
         operation = item["operation"]
@@ -163,6 +166,9 @@ def _restore(value, rules, limits):
         reason = _references(dispatch.group, handle, after, operation)
         if reason:
             raise ContractError(reason, "Request does not match its saved activity occurrence")
+        started = dispatch.group.read(handle).started_at
+        if operation == "resume" and (started is None or queued.ticks < started.ticks):
+            raise ContractError("invalid_time", "A resume request cannot precede its activity's start")
         ticket = _new(DispatchTicket, serial=parse_integer(item["serial"], "request serial", 0),
                       activity=identity, _lineage=dispatch._lineage)
         entries[identity] = DispatchEntry(ticket, handle, operation, priority, queued, lower,
