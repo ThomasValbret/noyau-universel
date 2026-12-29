@@ -1,11 +1,88 @@
 {
   "increment": "C05m",
   "date": "2026-12-29",
+  "version": "0.1.0a32",
   "base_commit": "7da95607ee4d841d50c21a9873db4842897ac203",
   "branch": "codex/c05m-conditions-datees",
-  "status": "implementation_in_progress_not_validated",
-  "scope": "Attributed dated conditions, explicit occurrence-bound invalidation, optional dispatch projection and restart",
-  "executed": [],
-  "keep": ["Historical engines, tests, receipts and nested formats", "Published benchmarks, not rerun", "Other branches and repositories"],
-  "limitations": ["No empirical truth or confidence inferred from provenance", "No human-playtest or Chromebook qualification", "Game-use example will be textual and not simulated"]
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/36",
+  "status": "complete_implementation_validated_at_pinned_revision",
+  "scope": "Attributed dated conditions, occurrence-bound replacement/invalidation, one outer admission authority, received-only notice projection, optional coherent restart",
+  "final_revision_note": "This receipt records the executed implementation revision. The enclosing evidence commit and any merge require their own exact-head CI checks, recorded in PR 36. No self-referential hash or unexecuted result is claimed.",
+  "executed": [
+    {
+      "head": "b82b844ab7e47d9e6d38f56ecdb9c5b89eb83d62",
+      "head_tree": "8af911625977d28529064ad32819239f781d35ec",
+      "event": "pull_request",
+      "base": "7da95607ee4d841d50c21a9873db4842897ac203",
+      "run": 52513719129,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52513719129",
+      "jobs": {"python_3_12": 162465545215, "python_3_13": 162465545086, "graphics_native": 162465544746},
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "scope": "Complete suite on Python 3.12 and 3.13, date and occurrence contracts, composed admission, received-only bridge, checkpoint validation, independent oracles, executable guides and isolated/inter-process restart; native software graphics regression successful.",
+      "test_method_count": 1539,
+      "baseline_test_method_count": 1458,
+      "added_test_methods": 81,
+      "count_source": "Completed Python 3.13 job 162465545086: extracted terminal Ran 1539 tests and OK lines. Both Python jobs and the graphics job separately report success."
+    }
+  ],
+  "oracles": {
+    "date_windows": {
+      "comparison_cases": 1701,
+      "reference": "Independent exhaustive scalar comparisons of bool/unknown values, observation/availability delays and half-open validity windows.",
+      "count_source": "Executed log marker C05M_WINDOW_COMPARISONS=1701"
+    },
+    "composed_histories": {
+      "histories": 12,
+      "frontiers_per_history": 20,
+      "frontier_cases": 240,
+      "paired_commands": 728,
+      "restart_after_each_command": true,
+      "reference": "Independent plain-dictionary tick model for evidence status, FIFO/bypass admission, work, material claims, products, means and start windows; no production planner in the reference state machine.",
+      "count_source": "Executed C05M_ORACLE_JSON marker from job 162465545086",
+      "comparison": "Uninterrupted and restored-after-each-command branches compared with the reference and with each other's complete exports."
+    },
+    "subcases_are_not_additional_methods": true
+  },
+  "distribution": {
+    "guide_python_examples": 2,
+    "isolated_source_copy": "Executed outside the checkout with Python -I -S, without site packages.",
+    "separate_processes": "One interpreter saves a partially completed material activity and a waiting request; another reloads, completes the active work, observes expired admission evidence, explicitly renews it, then admits the waiting work without duplicate products or debits.",
+    "optional_imports": "Standalone condition registry does not import activities, information or checkpoint adapters; admission runtime does not import the optional notice/checkpoint adapters or Tk.",
+    "wheel_qualification": false
+  },
+  "review": [
+    "Missing, explicitly unknown, future, expired, invalidated, refused and satisfied assessments keep distinct diagnostic states; expiry projects unknown, not false.",
+    "Replacement and invalidation require the exact current occurrence; a delayed correction cannot revoke renewed evidence by reusing its name.",
+    "Changing provenance stales outer proposals even when the effective boolean is unchanged; genuine no-ops preserve proposals.",
+    "Gate booleans are a validated projection, not a second authority; raw gate changes and raw admission plans cannot be adopted through the conditioned owner.",
+    "An activity-level refusal or failed time advance cannot publish partial material effects, evidence time or gate expiry.",
+    "Expiration does not automatically suspend active work or release its means; continuous safety and rights checks remain separate.",
+    "Only actually received C03b notices are visible through the bridge; validity begins at observation and is not refreshed by reception or forwarding.",
+    "Recipient, subject, assertion kind, context and attributed source are matched against a host binding; message payloads cannot choose a gate or execute code.",
+    "Checkpoint loading does not replay starts, acquisitions, message reception or effects. Evidence omission also removes its derived booleans, preserving acquired work and engagements.",
+    "Review tightened portable condition spelling to the existing admission name contract so admitted names remain reloadable; no historical runtime or test was weakened."
+  ],
+  "keep": [
+    "Historical runtime modules except package version metadata",
+    "Historical tests and receipts",
+    "Nested C05l/C05k/C05j checkpoint formats",
+    "Published benchmarks, not rerun by this increment",
+    "analyses-et-critique branch",
+    "Other branches, repositories and game catalogues"
+  ],
+  "limitations": [
+    "Complete validation uses GitHub Actions; no independent local execution or built-wheel qualification is claimed.",
+    "Evidence attribution and consistency are not authentication or empirical world truth.",
+    "The current registry stores one adopted judgment per name, not all conflicting observations or a universal trust policy.",
+    "Reception and judgment adoption are distinct explicit operations; no automatic latest-arrival-wins or cross-owner transaction.",
+    "Conditions govern admission, not continuous activity invariants or automatic suspension.",
+    "The host must present relevant world/information changes at explicit causal frontiers and serialize adoption at the outer owner.",
+    "Projection and copied reference tables still have size-dependent costs. Budgets count bounded work, not total CPU instructions or a real-time guarantee.",
+    "Known upcoming validity boundaries are hints, not predictions of external information or omniscient invalidation.",
+    "No complete mandatory history, storage durability, automatic migration or persistent deduplication of all forgotten evidence.",
+    "No new CPU/Chromebook/ARM64 benchmark or human-playtest evidence.",
+    "The game-use example U15 is a textual, non-simulated proposal; executable checks use abstract fixtures."
+  ],
+  "next_proposed": "C05n causal inspection of actual waiting requests, examined assignments and dated admission evidence, without adding a second decision engine."
 }
