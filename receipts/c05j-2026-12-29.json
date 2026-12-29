@@ -1,0 +1,9 @@
+{
+  "lot": "C05j",
+  "date": "2026-12-29",
+  "base_commit": "d691915cb50d77f940112ec1065cf5327aaa8281",
+  "status": "IMPLEMENTATION_PENDING_VALIDATION",
+  "scope": ["optional exclusive means checkpoint", "optional closed activity/resources/means checkpoint", "explicit coherent abandonment"],
+  "execution": "Pending complete CI; no successful new execution claimed",
+  "limits": ["No disk durability or automatic migrations", "No distributed locking or external side effects", "No new CPU/ARM64/Chromebook measurement", "Local Git access blocked by DNS; full validation uses GitHub Actions"]
+}
