@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-29",
   "increment": "C05m",
-  "version": "0.1.0a33",
+  "version": "0.1.0a34",
   "introduced_in": "0.1.0a32",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -47,5 +47,5 @@
   "examples": ["docs/C05M_CONDITIONS_DATEES.md"],
   "retention": "optional current evidence and intentions; reports disposable; keeping evidence does not require full notice history; omitting evidence preserves acquired work and makes future conditions unknown",
   "limits": ["One local authority with serialized adoption", "Evidence attribution is not truth or authenticity", "Whole projection and reference-table copies still have linear costs", "Condition-name budget is not a CPU timing guarantee", "No GPU or runtime dependency added", "No target-hardware benchmark or human playtest"],
-  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
+  "next_proposed": "C05n/o inspection and situated disclosure are optional adapters; action permissions remain separate"
 }

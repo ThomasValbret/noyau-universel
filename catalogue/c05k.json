@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-29",
   "increment": "C05k",
-  "version": "0.1.0a33",
+  "version": "0.1.0a34",
   "introduced_in": "0.1.0a30",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -29,5 +29,5 @@
   "evidence": ["receipts/c05k-2026-12-29.json", "receipts/c05k-benchmark-2026-12-29.json", "receipts/c05k-review-2026-12-29.json"],
   "retention": "optional current waiting intentions and nested activities; withdrawing or expiring a request does not cancel paused work; explicit cancellation releases remainders without refund",
   "limits": ["Pure bounded callbacks and serialized host adoption", "Configured named bundles, not interchangeable workers", "Dispatch cadence is an explicit scenario input", "Conservative initial-event budget includes currently blocked open-window requests", "Many successful starts may cause quadratic reference-copy cost", "No target-hardware or human-playtest qualification"],
-  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
+  "next_proposed": "C05n/o inspection and situated disclosure are optional adapters; action permissions remain separate"
 }

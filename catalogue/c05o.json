@@ -1,12 +1,19 @@
 {
+  "schema_version": "1",
+  "kind": "documentation_increment",
   "increment": "C05o",
-  "status": "experimental_pending_validation",
+  "date": "2026-12-30",
+  "version": "0.1.0a34",
+  "introduced_in": "0.1.0a34",
+  "status": "experimental_implementation",
   "base_commit": "e04403d13ae0b02528ce49c73c0e28b7fb48ca2f",
+  "families": ["F08", "F16", "F17"],
   "modules": ["noyau/admission_visibility.py", "noyau/situated_presentation.py"],
   "documentation": ["docs/C05O_PRESENTATION_SITUEE.md", "docs/PLAN_C05O_ET_SUITES.md"],
   "tests": ["tests/test_admission_visibility.py", "tests/test_situated_noninterference.py", "tests/test_situated_docs.py"],
   "receipts": ["receipts/c05o-2026-12-30.json"],
   "optional": true,
-  "dependencies": ["C05n"],
-  "limits": ["explicit host grants, no inferred role permissions or knowledge", "not authentication", "no timing-side-channel guarantee", "no game simulation or human fun claim"]
+  "dependencies": ["C05n", "stdlib"],
+  "retention": "disposable public data; no report, policy, authority or ticket retained by a situated view; no new game checkpoint",
+  "limits": ["explicit host grants, no inferred role permissions or knowledge", "not authentication", "not a live revocation mechanism", "no timing-side-channel guarantee", "disclosed consequences can support inference", "no game simulation or human fun claim"]
 }

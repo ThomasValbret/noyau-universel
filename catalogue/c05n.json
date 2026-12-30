@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-30",
   "increment": "C05n",
-  "version": "0.1.0a33",
+  "version": "0.1.0a34",
   "introduced_in": "0.1.0a33",
   "status": "experimental_implementation",
   "families": ["F01", "F06", "F08", "F09", "F16", "F17"],
