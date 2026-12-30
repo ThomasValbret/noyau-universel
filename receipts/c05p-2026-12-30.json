@@ -1,0 +1,11 @@
+{
+  "increment": "C05p",
+  "date": "2026-12-30",
+  "base_commit": "a3fdd26abddb09fde620d53a312505ac21b76565",
+  "branch": "codex/c05p-actions-situees",
+  "status": "implementation_in_progress_not_validated",
+  "scope": "Explicit fixed priority, withdrawal and cancellation requests on exact waiting occurrences; separate current action permissions at preparation and adoption; public-only menus and coarse feedback",
+  "executed": [],
+  "keep": ["historical engines", "historical tests", "historical receipts and save formats", "published benchmark measurements"],
+  "limitations": ["No validation claimed yet", "Host supplies current audience and action permissions and serializes owner adoption", "Not authentication or network security", "No durable command deduplication", "No game scenario executed"]
+}
