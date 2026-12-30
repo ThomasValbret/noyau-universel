@@ -1,11 +1,96 @@
 {
   "increment": "C05o",
   "date": "2026-12-30",
+  "version": "0.1.0a34",
   "base_commit": "e04403d13ae0b02528ce49c73c0e28b7fb48ca2f",
   "branch": "codex/c05o-presentation-situee",
-  "status": "implementation_in_progress_not_validated",
-  "scope": "Explicit per-field situated disclosure of C05n diagnostics, bound to one exact report and recipient, public-only values and optional rendering",
-  "executed": [],
-  "keep": ["historical engines", "historical tests", "historical receipts and checkpoint formats", "published benchmark measurements"],
-  "limitations": ["No validation claimed yet", "Host supplies knowledge and access decisions", "Not authentication or network security", "No game scenario executed"]
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/38",
+  "status": "complete_implementation_validated_at_pinned_revision",
+  "scope": "Optional field-level situated disclosure of C05n diagnostics, exact-report and recipient binding, typed public aliases and detached public-only data/text presentation",
+  "final_revision_note": "This receipt records completed executions. Its enclosing commit and the eventual merge require exact-head CI and tree comparison recorded in PR 38; no self-referential hash or future success is asserted.",
+  "executed": [
+    {
+      "head": "f294fd006bb2759e70c8b0381f56407188292400",
+      "head_tree": "7a8bacbbd6504a2f7ce138916fe531c0142eb597",
+      "test_merge_seen_in_job_log": "6cd7414664dc01b495e3edb2e0c800baf3c29a28",
+      "run": 52832044710,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52832044710",
+      "event": "pull_request",
+      "jobs": {"python_3_12": 163543947660, "python_3_13": 163543947814, "graphics_native": 163543947946},
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "test_method_count": 1631,
+      "baseline_test_method_count": 1588,
+      "added_test_methods": 43,
+      "count_source": "Completed Python 3.13 job 163543947814 log: Ran 1631 tests, OK, C05O_NONINTERFERENCE_CASES=24;BRANCHES=48. Both Python jobs and software-native graphics separately report success."
+    },
+    {
+      "head": "c1e668800c762453411a60e533f26be971c174c2",
+      "head_tree": "eff8f8a4361fe9d5bfed4c3584f5ba23cbb96710",
+      "test_merge": "5f0d6e6f65c66fe9ff467a2a165ad906044982ea",
+      "test_merge_tree": "eff8f8a4361fe9d5bfed4c3584f5ba23cbb96710",
+      "run": 52833590493,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52833590493",
+      "event": "pull_request",
+      "jobs": {"python_3_12": 163549213937, "python_3_13": 163549214585, "graphics_native": 163549214371},
+      "conclusion": "success",
+      "scope": "Complete contracts and graphics rerun after package 0.1.0a34, current catalogues and README alignment. Runtime modules and all tests unchanged from the counted execution. Test-merge tree equals head tree."
+    }
+  ],
+  "initial_failure": {
+    "head": "96b7c8eb9c59b0e2176c1c5b0e7562f6a069e9c2",
+    "run": 52830578274,
+    "python_3_12_job": 163538998826,
+    "cause": "A new test expected TypeError for a boolean occurrence rank. The existing checked_int contract correctly raises ContractError invalid_integer. Only that new test expectation was corrected; historical contracts and tests were not weakened.",
+    "correction": "f294fd006bb2759e70c8b0381f56407188292400"
+  },
+  "noninterference": {
+    "cases": 24,
+    "branches": 48,
+    "count_source": "Executed marker C05O_NONINTERFERENCE_CASES=24;BRANCHES=48 in job 163543947814",
+    "reference": "Literal expected public records are built independently of the production projection. Vary hidden waiting requests, unrelated secret condition values/references and explicit public-condition disclosure, then compare original and restored owners.",
+    "compared": ["complete public data", "public terminal text", "original/restored equality"],
+    "additional_metamorphic_checks": ["hidden global revisions, counters, diagnostic family and rows", "hidden blocker multiplicity and identities", "hidden provenance with equal public age", "public output budget outcomes with extra hidden rows"],
+    "scope": "Equal authorized public values and policy must produce equal public output despite changes to undisclosed diagnostic data. This does not prohibit inference from deliberately disclosed outcomes, or cover timing, other UI channels or an incorrect host policy generator.",
+    "subcases_are_not_additional_methods": true
+  },
+  "distribution": {
+    "guide_python_examples": 2,
+    "isolated_source_copy": "Executed copied noyau sources outside the checkout using Python -I -S, without site packages.",
+    "separate_process_public_document": "A separate interpreter consumes only the projected public JSON, verifies the public alias and emits equal data without importing noyau or receiving a trusted diagnostic.",
+    "optional_imports": "Historical runtime does not import the new adapters. Projection does not import its optional renderer, checkpoint adapters or Tk.",
+    "wheel_qualification": false
+  },
+  "review": [
+    "Deny by default; an administrator role name grants nothing. Exact occurrence, candidate and field selection; no wildcard or unknown-field fallback.",
+    "Host-side binding retains the trusted report and must never reach the client. The returned immutable situated view retains public plain values only, not a report, binding, owner, rule or ticket.",
+    "Report identity and recipient must match. A recreated or restored report needs a new binding even if its values are equal.",
+    "Decision/status disclosure requires its publication phase. A prepared selection is not an acquisition; a refused pass has no published prefix.",
+    "Identity and free-form reason fields require explicit typed public aliases. Unmapped reasons, holders, sources and context identities have no raw fallback.",
+    "Public order and deduplicated summaries are computed after filtering. No global count, revision, internal rank, hidden-row placeholder or remaining-item count is returned.",
+    "All reference lists are explicitly partial. Omission and empty lists do not prove absence; disclosed expired conditions remain unknown, not false.",
+    "Projection and rendering do not read a live owner, search alternatives, call an effect or change admission. Failures leave a legitimate prepared operation adoptable.",
+    "Export and rendering consume public values only; copied exports do not alias the immutable view. Terminal identifiers are escaped.",
+    "Knowledge, disclosure authorization, actual world truth and authority to act remain separate responsibilities. An old disclosed copy cannot be erased by later revocation."
+  ],
+  "keep": [
+    "Historical runtime modules except package version metadata",
+    "Historical tests and receipts",
+    "Historical checkpoint formats",
+    "Published benchmark measurements, not rerun by this increment",
+    "Critique and other development branches",
+    "Other repositories, game catalogues and canonical arbitration register"
+  ],
+  "limitations": [
+    "Complete validation uses GitHub Actions. No independent local execution or new built-wheel qualification is claimed.",
+    "The trusted host derives grants from actual recipient, context, knowledge and access decisions. Role names, UI selection and client-supplied policy are not authorization.",
+    "Bindings are local accidental-reuse guards, not authentication, a Python sandbox, network security or a live revocation service.",
+    "The public view is a snapshot, not an automatically refreshed or durably authenticated observation. Host caches must not cross recipients; private freshness changes must not be forwarded as a hidden-state signal.",
+    "Source indexing still visits source rows. Structural and output budgets are not CPU timing or constant-cost guarantees.",
+    "A deliberately disclosed status, phase or coarse blocker may support inference about the world; that disclosure must be authorized by the client profile.",
+    "No complete GUI, automatic knowledge generation, permission hierarchy, game save format, mandatory history or view-to-command authority is added.",
+    "No new CPU/Chromebook/ARM64 benchmark or human-playtest evidence.",
+    "Game-use example is textual and non-simulated; executed checks use abstract fixtures."
+  ],
+  "next_proposed": "Explicit action requests from situated views, separating visibility from action permissions and checking the current owner without exposing a raw refusal diagnostic."
 }
