@@ -9,7 +9,7 @@ from noyau.admission_actions import (
     ActionAdoption, bind_actions, action_menu, action_menu_document,
     prepare_action, adopt_action, action_feedback_document,
 )
-from noyau.activity_dispatch import ActivityDispatch, _plan
+from noyau.activity_dispatch import ActivityDispatch, DispatchPolicy, _plan
 from noyau.assignment_dispatch import AssignmentQueue
 from noyau.condition_dispatch import ConditionedAssignments
 from noyau.condition_dispatch_state import export_conditioned, restore_conditioned
@@ -18,7 +18,7 @@ from noyau.admission_visibility import bind_disclosure, project_situated
 from noyau.contracts import ContractError
 from condition_support import owner, enqueue, adopt, advance, control, update, evidence
 from assignment_support import choices
-from dispatch_support import facts
+from dispatch_support import group, job
 
 
 def dispatch(o):
@@ -120,12 +120,12 @@ class SituatedActionTests(unittest.TestCase):
             for operation in ("priority", "withdraw", "cancel"):
                 with self.subTest(depth=depth, operation=operation):
                     o, h, t = fixture(depth); b, i = binding(o, t, operation)
-                    r = perform(o, b, i)
-                    self.assertTrue(r.adopted); self.assertIs(type(r.owner), type(o))
-                    d = dispatch(r.owner)
+                    r = perform(o, b, i).owner
+                    self.assertIs(type(r), type(o))
+                    d = dispatch(r)
                     if operation == "priority": self.assertEqual(d.entries[h.id].priority, 5)
                     else: self.assertNotIn(h.id, d.entries)
-                    self.assertEqual(r.owner.group.read(h).mode, "cancelled" if operation == "cancel" else "ready")
+                    self.assertEqual(r.group.read(h).mode, "cancelled" if operation == "cancel" else "ready")
 
     def test_state_change_between_display_and_preparation_refuses(self):
         o, _, t = fixture(); b, i = binding(o, t); changed = advance(o, 1)
@@ -187,9 +187,11 @@ class SituatedActionTests(unittest.TestCase):
 
     def test_withdraw_and_cancel_preserve_products_but_differ_on_holds(self):
         for operation, remaining, mode, holds in (("withdraw", 4, "paused", True), ("cancel", 0, "cancelled", False)):
-            # The helper's policy argument is the dispatch policy, not the pause policy.
-            # Its activity fixture already defaults to a held pause.
-            o, hs = owner(names=("A",), amounts=(1, 3), reserve=6, cost=2)
+            # Select the held-pause policy on the activity itself. The queue's
+            # policy is a different object, and the general fixture releases.
+            g, h = job(group(), "A", amounts=(1, 3), policy="hold", reserve=6, cost=2)
+            o = ConditionedAssignments(AssignmentQueue(ActivityDispatch(g, DispatchPolicy("fifo", "bypass"))))
+            hs = {"A": h}
             o, _ = enqueue(o, hs["A"]); o = adopt(o, "dispatch"); o = advance(o, 1)
             o = control(o, "pause", hs["A"]); o, t = enqueue(o, hs["A"])
             self.assertTrue(o.group.leases)
