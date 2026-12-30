@@ -1,0 +1,11 @@
+{
+  "increment": "C05o",
+  "date": "2026-12-30",
+  "base_commit": "e04403d13ae0b02528ce49c73c0e28b7fb48ca2f",
+  "branch": "codex/c05o-presentation-situee",
+  "status": "implementation_in_progress_not_validated",
+  "scope": "Explicit per-field situated disclosure of C05n diagnostics, bound to one exact report and recipient, public-only values and optional rendering",
+  "executed": [],
+  "keep": ["historical engines", "historical tests", "historical receipts and checkpoint formats", "published benchmark measurements"],
+  "limitations": ["No validation claimed yet", "Host supplies knowledge and access decisions", "Not authentication or network security", "No game scenario executed"]
+}
