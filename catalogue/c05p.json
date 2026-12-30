@@ -1,0 +1,16 @@
+{
+  "increment": "C05p",
+  "title": "Demandes d’action situées",
+  "base_commit": "a3fdd26abddb09fde620d53a312505ac21b76565",
+  "module": "noyau.admission_actions",
+  "guide": "docs/C05P_ACTIONS_SITUEES.md",
+  "plan": "docs/PLAN_C05P_ET_SUITES.md",
+  "receipt": "receipts/c05p-2026-12-30.json",
+  "profile": "exact local controls, explicit current action permissions",
+  "operations": ["priority", "withdraw", "cancel"],
+  "owners": ["ActivityDispatch", "AssignmentQueue", "ConditionedAssignments"],
+  "dependencies": ["C05k", "C05l", "C05m"],
+  "optional_companion": "C05o",
+  "runtime_dependencies": [],
+  "limits": ["host-supplied audience and permissions", "host-serialized owner installation", "no network authentication", "no persistent replay ledger", "no implicit dispatch", "no game scenario executed"]
+}
