@@ -57,7 +57,7 @@ class SituatedDisclosureTests(unittest.TestCase):
         with self.assertRaises(ContractError): bind_disclosure(r, "role", requests=[replace(g, activity_rank=g.activity_rank+1)])
         with self.assertRaises(ContractError): bind_disclosure(r, "role", requests=[replace(g, request_serial=g.request_serial+1)])
         with self.assertRaises(TypeError): bind_disclosure(r, "role", requests=["A"])
-        with self.assertRaises(TypeError): RequestGrant("A", True, 1, "x")
+        with self.assertRaises(ContractError): RequestGrant("A", True, 1, "x")
 
     def test_binding_cannot_be_reused_on_same_owner_new_report(self):
         o, _ = fixture(); r = inspect_waiting(o); b = bind_disclosure(r, "role")
