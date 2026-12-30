@@ -126,7 +126,7 @@ class Workbench:
         self._max_public_bytes = max_public_bytes
         self._binding = None
         self._lock = Lock()
-        self._last_error = None  # host-only, bounded to one exception; never rendered
+        self._last_error = None  # host-only class name, no retained traceback/world
 
     @property
     def owner(self):
@@ -139,10 +139,12 @@ class Workbench:
         with self._lock:
             self._policy = policy
 
-    def replace_owner(self, owner):
+    def replace_owner(self, owner, *, expected):
         if type(owner) is not ActivityDispatch:
             raise TypeError("Expected ActivityDispatch")
         with self._lock:
+            if self._owner is not expected:
+                raise ValueError("Stale host replacement")
             self._owner = owner
         # Any retained menu still refers to its old source and will be refused.
 
@@ -195,7 +197,7 @@ class Workbench:
             return {"feedback": feedback, "refresh": "available", "page": page}
         except Exception as exc:
             self._binding = None
-            self._last_error = exc
+            self._last_error = type(exc).__name__
             return {"feedback": feedback, "refresh": "unavailable", "page": None}
 
     def refresh(self):
@@ -214,12 +216,15 @@ class Workbench:
                         audience=self._audience, allowed=self._allowed(binding))
                     adoption = adopt_action(self._owner, preparation,
                         audience=self._audience, allowed=self._allowed(binding))
-                    self._owner = adoption.owner  # install BEFORE feedback/refresh
-                    feedback = action_feedback_document(adoption)
+                    # No value is exposed yet. If feedback construction fails,
+                    # the candidate native owner has NOT been installed.
+                    public_feedback = action_feedback_document(adoption)
+                    self._owner = adoption.owner
+                    feedback = public_feedback
             except Exception as exc:
-                # Native exceptions are not public diagnostics. Native prepare /
-                # commit is atomic; a later refresh failure cannot undo adoption.
-                self._last_error = exc
+                self._last_error = type(exc).__name__
+            # Installation is complete BEFORE any refresh or transmission.
+            # A failure here never becomes a fictitious rollback of the control.
             return self._reply(feedback)
 
 
