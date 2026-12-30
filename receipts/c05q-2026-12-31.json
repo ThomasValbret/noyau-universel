@@ -1,0 +1,12 @@
+{
+  "increment": "C05q",
+  "date": "2026-12-31",
+  "base_commit": "e2cabc972233f87b9c3d66195b109ff83de67d54",
+  "base_tree": "fd7140ac8bc7c1650b87cd0f30ffa5cd5865f0ea",
+  "branch": "codex/c05q-atelier-situe",
+  "status": "in_progress_not_validated",
+  "scope": "Minimal local consumer of existing inspection, situated disclosure and action controls; public-only terminal client; no new kernel",
+  "executed": [],
+  "keep": ["historical engines", "historical tests", "historical receipts and checkpoint formats", "published benchmark measurements"],
+  "limitations": ["No validation claimed yet", "Abstract technical fixture only, no game scenario or human playtest", "No network authentication, durable deduplication or performance claim"]
+}
