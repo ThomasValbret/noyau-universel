@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05f",
-  "version": "0.1.0a33",
+  "version": "0.1.0a34",
   "introduced_in": "0.1.0a24",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -22,5 +22,5 @@
   "evidence": ["receipts/c05f-2026-12-28.json"],
   "granularity": "heterogeneous visible and simulation granularities coexist; no automatic refinement or uniform subdivision",
   "retention": "current state and shared definitions; reports ephemeral; explicit forgetting of ready or terminal work; no mandatory journal",
-  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
+  "next_proposed": "C05n/o inspection and situated disclosure are optional adapters; action permissions remain separate"
 }

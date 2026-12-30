@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05i",
-  "version": "0.1.0a33",
+  "version": "0.1.0a34",
   "introduced_in": "0.1.0a28",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -28,5 +28,5 @@
   "tests": ["tests/test_exclusive.py", "tests/test_exclusive_activities.py", "tests/test_exclusive_oracle.py", "tests/test_exclusive_distribution.py"],
   "evidence": ["receipts/c05i-2026-12-28.json"],
   "retention": "live state and local occurrence tickets; no mandatory history or automatic export",
-  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
+  "next_proposed": "C05n/o inspection and situated disclosure are optional adapters; action permissions remain separate"
 }
