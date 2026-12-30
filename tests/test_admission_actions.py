@@ -187,9 +187,14 @@ class SituatedActionTests(unittest.TestCase):
 
     def test_withdraw_and_cancel_preserve_products_but_differ_on_holds(self):
         for operation, remaining, mode, holds in (("withdraw", 4, "paused", True), ("cancel", 0, "cancelled", False)):
-            o, hs = owner(names=("A",), amounts=(1, 3), reserve=6, cost=2, policy="hold")
+            # The helper's policy argument is the dispatch policy, not the pause policy.
+            # Its activity fixture already defaults to a held pause.
+            o, hs = owner(names=("A",), amounts=(1, 3), reserve=6, cost=2)
             o, _ = enqueue(o, hs["A"]); o = adopt(o, "dispatch"); o = advance(o, 1)
             o = control(o, "pause", hs["A"]); o, t = enqueue(o, hs["A"])
+            self.assertTrue(o.group.leases)
+            self.assertEqual(o.group.state.resources.reserved("raw"), 4)
+            self.assertEqual(o.group.state.resources.stock.bins["piece"].quantity, 1)
             before = export_conditioned(o)
             r = perform(o, *binding(o, t, operation))
             self.assertTrue(r.adopted)
