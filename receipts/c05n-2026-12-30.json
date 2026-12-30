@@ -1,0 +1,12 @@
+{
+  "increment": "C05n",
+  "date": "2026-12-30",
+  "base_commit": "a450c0e7e7fcaf753447256f5842b05527f99a57",
+  "branch": "codex/c05n-inspection-causale",
+  "status": "implementation_in_progress_not_yet_executed",
+  "scope": "Passive admission inspection using existing reads and actual plans; distinct reading, prepared, refused and adopted reports; bounded structure and searches; optional data/text presentation without a decision engine.",
+  "executed": [],
+  "keep": ["Historical engines, tests, receipts and checkpoint formats", "Published benchmarks not remeasured", "Other branches and repositories"],
+  "limits": ["No player disclosure policy inferred", "No history, counterfactual explanation, world truth or GUI implied", "Local Git access failed by DNS; full validation intended through GitHub Actions", "No runtime dependency or GPU", "No claim of human fun or target hardware performance"],
+  "note": "An evidence-only follow-up will pin actually executed revisions and runs. This initial receipt claims no result."
+}
