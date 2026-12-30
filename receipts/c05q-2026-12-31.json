@@ -1,0 +1,84 @@
+{
+  "increment": "C05q",
+  "date": "2026-12-31",
+  "base_commit": "e2cabc972233f87b9c3d66195b109ff83de67d54",
+  "base_tree": "fd7140ac8bc7c1650b87cd0f30ffa5cd5865f0ea",
+  "branch": "codex/c05q-atelier-situe",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/40",
+  "status": "source_tests_validated_final_receipt_commit_requires_ci_and_merge_check",
+  "scope": "Minimal local consumer of existing inspection, situated disclosure and action controls; public-only terminal client; no new kernel",
+  "validated_source_commit": "18996ca0007eaabce3f59dbccf4999ccd4ab1ca4",
+  "validated_source_tree": "9899516a11b5f802aab166fff2a122395277c57e",
+  "executed": [
+    {
+      "kind": "github_actions",
+      "run_id": 52864490603,
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52864490603",
+      "event": "pull_request",
+      "tested_merge_commit": "0d430af2844105bf57b99c010b86e850556e9acb",
+      "tested_tree": "9899516a11b5f802aab166fff2a122395277c57e",
+      "conclusion": "success",
+      "jobs": [
+        {"id": 163654099793, "name": "contracts (3.12)", "conclusion": "success"},
+        {"id": 163654100386, "name": "contracts (3.13)", "conclusion": "success"},
+        {"id": 163654100228, "name": "graphics-native", "conclusion": "success"}
+      ],
+      "python_command": "python -m unittest discover -s tests -v",
+      "test_methods": 1705,
+      "new_methods_since_base": 33,
+      "verified_log_job": 163654100386,
+      "log_markers": ["Ran 1705 tests", "OK", "C05Q_CONSUMER_ORACLE_CASES=24"],
+      "consumer_oracle": {
+        "cases": 24,
+        "dimensions": ["hidden queue variants", "original or restored authority", "current rights", "withdrawal or cancellation"],
+        "expected_values": "Independent literal material and activity expectations, not production control results",
+        "counting": "Subcases, not additional test methods"
+      },
+      "integration_checks": [
+        "Withdrawal keeps paused work, acquired products, remaining reservations and exclusive means",
+        "Cancellation releases remainders without refund or automatic dispatch",
+        "Reading, offered choices and current action rights remain independent",
+        "Old context, other session, restored authority and advanced time refuse without rebasing",
+        "Rights checked again at adoption; forged target or rights cannot enter public intent",
+        "Host compare-and-install rejects an obsolete replacement",
+        "Concurrent duplicate clicks yield one adoption in the local serialized host",
+        "Feedback construction failure before installation leaves the current owner unchanged",
+        "Refresh failure after installation retains adopted feedback and prevents automatic retry",
+        "Public pages detach data, omit private identities and quote terminal labels",
+        "Console, operator and observer branches execute through the existing components",
+        "Independent process consumes only public JSON without importing noyau",
+        "Source copy outside checkout runs with -I -S",
+        "Hidden queue variants preserve disclosed data apart from independent routing entropy"
+      ],
+      "graphics_scope": "Non-regression of the existing software-rendered workshop, not a new graphical interface"
+    }
+  ],
+  "fixture_results": {
+    "units": "Declared abstract test conventions only",
+    "before_control": {"mode": "paused", "raw": 8, "products": 1, "reserved": 4, "means_held": true},
+    "after_withdrawal": {"mode": "paused", "raw": 8, "products": 1, "reserved": 4, "means_held": true},
+    "after_cancellation": {"mode": "cancelled", "raw": 8, "products": 1, "reserved": 0, "means_held": false},
+    "other_work": "Remains ready; becoming eligible is not starting"
+  },
+  "keep": [
+    "No historical noyau source changed",
+    "No historical test changed",
+    "Historical receipts and checkpoint formats unchanged",
+    "Published benchmark measurements unchanged and not rerun",
+    "Package version unchanged; source consumer, not a new wheel release",
+    "No added runtime dependency or GPU requirement"
+  ],
+  "limitations": [
+    "Complete validation obtained in GitHub Actions, not an independent local run",
+    "Direct local Git access failed by DNS; no local checkout reconstructed",
+    "Abstract technical fixture only, no game scenario or human playtest",
+    "Local trusted host policy is not network authentication or automatic knowledge generation",
+    "One current menu retained; no durable network deduplication or saved command context",
+    "Local lock and expected source do not provide distributed transactions",
+    "Public stock summary is a fixed explicit application disclosure, not a generic stock permission layer",
+    "A successful control may be followed by an unavailable public view; the client must not resend automatically",
+    "Inspection can still sort the full queue and page budget is checked after construction",
+    "No CPU, memory, Chromebook, ARM64 or real-time performance qualification"
+  ],
+  "finalization": "The exact receipt commit and real merge must be checked separately. Final PR comments and Notion record those checks without rewriting this executed source receipt."
+}

@@ -20,3 +20,9 @@
 [R] Éprouver une composition minimale avec une véritable application consommatrice : un diagnostic situé, deux choix locaux, un retour et un rafraîchissement autorisé. Définir les règles métier et le périmètre du joueur avant de multiplier les commandes génériques. Un scénario jouable et son essai humain nécessitent leur propre mandat.
 
 [O] Autres raccords possibles, non livrés : demandes réseau identifiées et reçus persistants C01b, ordres collectifs à portée explicite, génération de permissions depuis rôles/délégations, perception et messagerie. Aucun besoin d’attendre ces systèmes pour utiliser les contrôles locaux dans un hôte sérialisé.
+
+## Point de passage du 31 décembre 2026
+
+[D] C05p est fusionné par la PR nº 39 à `e2cabc972233f87b9c3d66195b109ff83de67d54`. La CI après fusion 52847642732 a réussi sous Python 3.12, Python 3.13 et pour l'atelier logiciel. Les reçus historiques restent inchangés.
+
+[R] La composition suivante est engagée sous [C05q](PLAN_C05Q_ET_SUITES.md), avec un [atelier local](C05Q_ATELIER_SITUE.md) dans `examples/` plutôt qu'un nouveau moteur de permissions. La validation effective reste attachée au reçu C05q.

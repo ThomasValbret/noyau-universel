@@ -1,0 +1,15 @@
+{
+  "increment": "C05q",
+  "title": "Atelier situé — composition consommatrice locale",
+  "base_commit": "e2cabc972233f87b9c3d66195b109ff83de67d54",
+  "host": "examples/situated_workbench.py",
+  "client": "examples/situated_client.py",
+  "guide": "docs/C05Q_ATELIER_SITUE.md",
+  "plan": "docs/PLAN_C05Q_ET_SUITES.md",
+  "receipt": "receipts/c05q-2026-12-31.json",
+  "dependencies": ["C05n", "C05o", "C05p"],
+  "operations": ["withdraw", "cancel"],
+  "runtime_dependencies": [],
+  "profile": "local technical consumer, public-only terminal, no kernel change",
+  "limits": ["trusted local host", "no authentication", "no persistent network deduplication", "no implicit dispatch", "no game scenario or human playtest"]
+}
