@@ -109,7 +109,7 @@ class SituatedActionTests(unittest.TestCase):
         o, h, t = fixture(); o = advance(o, 7); b, i = binding(o, t, priority=-3)
         p = prepare_action(o, b, i, audience="role", allowed=["choose"])
         self.assertEqual(dispatch(o).entries[h.id].priority, 0)
-        r = adopt_action(o, p, i, audience="role", allowed=["choose"]) if False else adopt_action(o, p, audience="role", allowed=["choose"])
+        r = adopt_action(o, p, audience="role", allowed=["choose"])
         e = dispatch(r.owner).entries[h.id]
         self.assertEqual((e.priority, e.queued_at.ticks, e.ticket.serial), (-3, 0, t.serial))
         self.assertEqual(r.owner.group.read(h).mode, "ready")
