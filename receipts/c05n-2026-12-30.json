@@ -1,0 +1,85 @@
+{
+  "increment": "C05n",
+  "date": "2026-12-30",
+  "version": "0.1.0a33",
+  "base_commit": "a450c0e7e7fcaf753447256f5842b05527f99a57",
+  "branch": "codex/c05n-inspection-causale",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/37",
+  "status": "complete_implementation_validated_at_pinned_revision",
+  "scope": "Optional passive projections of independent waiting reads and recorded admission passes, actual blockers/holders/candidate examinations, dated condition context, local freshness and detached text/data presentation",
+  "final_revision_note": "This receipt pins executed code and documentation revisions. Its own enclosing commit and the eventual merge require exact-head CI and tree verification recorded in PR 37; no self-referential hash or future success is claimed.",
+  "executed": [
+    {
+      "head": "1de5a07b9f86cbca36eb81da723167fac64932ee",
+      "head_tree": "409d61ba095879d4a46ea9bc83fba74d4ba0e935",
+      "run": 52785139575,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52785139575",
+      "event": "pull_request",
+      "jobs": {"python_3_12": 163383813533, "python_3_13": 163383812301, "graphics_native": 163383812786},
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "test_method_count": 1588,
+      "baseline_test_method_count": 1547,
+      "added_test_methods": 41,
+      "count_source": "Completed Python 3.13 job 163383812301 logs: Ran 1588 tests and OK; both Python jobs and software-native graphics separately report success."
+    },
+    {
+      "head": "8061049bd590746a0804a47cb7297096893d5b50",
+      "head_tree": "b4c3afbd9abd4f0a977a09371d212d8ea7f5e95f",
+      "test_merge": "cda45d7a3e377dcb83fb440fce1ab96efc4c8095",
+      "test_merge_tree": "b4c3afbd9abd4f0a977a09371d212d8ea7f5e95f",
+      "run": 52787355058,
+      "run_url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52787355058",
+      "event": "pull_request",
+      "jobs": {"python_3_12": 163391382562, "python_3_13": 163391382694, "graphics_native": 163391382439},
+      "conclusion": "success",
+      "scope": "Complete contracts and graphics rerun after package/catalogue version and README alignment. Runtime modules and all tests are unchanged from the counted execution above. Test-merge tree equals branch tree."
+    }
+  ],
+  "oracle": {
+    "cases": 108,
+    "branches": 216,
+    "count_source": "Executed log marker C05N_ORACLE_CASES=108;BRANCHES=216 in job 163383812301",
+    "reference": "Independent lists/set/integer reference for alternative gate values, strict/bypass waiting, limited material stock, occupied means and validity expiry. No production reader, selector, dispatcher or report builder in the reference calculation.",
+    "comparison": "For each configuration, compare independent readings, actual decisions, examined candidates, selected means, resources and events with the scalar reference. Compare the complete portable reports and final owner exports across original and restored authorities.",
+    "subcases_are_not_additional_methods": true
+  },
+  "distribution": {
+    "guide_python_examples": 2,
+    "isolated_source_copy": "Executed copied noyau sources outside the checkout with Python -I -S, without site packages.",
+    "separate_processes": "One interpreter writes an owner checkpoint and its passive report. Another restores the owner and rebuilds equal diagnostic data without replaying admission or claiming the old local seal is current.",
+    "optional_imports": "Inspection does not load presentation, notice delivery, checkpoint adapters or Tk. Historical runtimes remain independent of the new adapters.",
+    "wheel_qualification": false
+  },
+  "review": [
+    "Independent reads are not competing winners and do not test resources or effects.",
+    "Actual pass inspection uses recorded diagnostics, including a holder acquired by an earlier tentative start; no re-dispatch or re-search.",
+    "Unexamined alternatives have no fabricated exclusion cause. Conditions are context, not a sufficient or counterfactual explanation.",
+    "Refused passes keep search diagnostics separate from an absent publishable decision/event/effect prefix.",
+    "A selected configuration does not imply a successful start: actual material refusal and failed milestone are preserved without invented deficit quantities.",
+    "Same-value provenance replacement, time change, independent authorities and checkpoint reload invalidate local freshness; genuine no-ops do not.",
+    "Reports retain immutable data and inert local seals, not simulation owners, effect rules, waiting tickets or activity handles.",
+    "Structure limits precede passive search; the check budget is shared across selected reads; incomplete search does not become impossibility.",
+    "Export or rendering failure does not mutate the source or invalidate its legitimate prepared action. Text escapes identifiers; data exports preserve large derived counters exactly.",
+    "Trusted-host diagnostic is not a player knowledge or secret-disclosure filter. No game-specific UI or actor omniscience is supplied."
+  ],
+  "keep": [
+    "Historical runtime modules except package version metadata",
+    "Historical tests and receipts",
+    "Historical checkpoint formats",
+    "Published benchmarks, not rerun by this increment",
+    "Critique and other development branches",
+    "Other repositories and game catalogues"
+  ],
+  "limitations": [
+    "Complete validation uses GitHub Actions; direct local Git access failed by DNS. No independent local execution or built-wheel qualification is claimed.",
+    "Adopted means the exact immutable commit returned an owner/report bundle; the host must serialize adoption and publish it. No external disk/network transaction or authentication.",
+    "Reports expose only diagnostics available from existing readers and plans, not all world causes, exact missing-resource amounts or the unique remedy.",
+    "The optional text is a portable terminal diagnostic, not a full graphical interface or player disclosure policy.",
+    "Selected request inspection may sort the complete queue. Structure/search budgets and output limits are not total CPU instruction or real-time guarantees.",
+    "No mandatory history, new save format, report-to-command API or durable freshness credentials.",
+    "No new CPU/Chromebook/ARM64 benchmark or human-playtest evidence.",
+    "Game-use example U16 is textual and non-simulated; executed checks use abstract fixtures."
+  ],
+  "next_proposed": "Situated presentation with explicit disclosure rules before exposing trusted-host diagnostic fields to a player; separate from admission, world truth and continuous activity controls."
+}

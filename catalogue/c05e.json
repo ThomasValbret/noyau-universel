@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05e",
-  "version": "0.1.0a32",
+  "version": "0.1.0a33",
   "introduced_in": "0.1.0a23",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -40,5 +40,5 @@
     "No simultaneous external-owner transaction",
     "No measured Chromebook throughput"
   ],
-  "next_proposed": "C05m dated conditions available as a separate composition; C05n causal inspection proposed"
+  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
 }

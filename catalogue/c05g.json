@@ -3,7 +3,7 @@
   "kind": "documentation_increment",
   "date": "2026-12-28",
   "increment": "C05g",
-  "version": "0.1.0a32",
+  "version": "0.1.0a33",
   "introduced_in": "0.1.0a25",
   "extends": "catalogue/familles.json",
   "status": "experimental_implementation",
@@ -30,5 +30,5 @@
   "retention": "optional current facts, definitions shared; retained intent includes its remaining allocations; abandoning intent preserves acquired products and data without refund",
   "granularity": "simulation, visible representation and persistence granularity remain independent; no automatic refinement",
   "limits": ["No CPU or Chromebook qualification claimed", "No built wheel qualification in this lot", "Bounded codec envelope can reject an otherwise valid running group", "Resource revisions use nonnegative int64 strings in this wire profile"],
-  "next_proposed": "C05m dated conditions available as a separate composition; C05n causal inspection proposed"
+  "next_proposed": "C05n causal inspection available as an optional adapter; situated player disclosure remains separate"
 }
