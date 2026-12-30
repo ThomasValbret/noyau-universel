@@ -1,0 +1,86 @@
+{
+  "increment": "C05p",
+  "date": "2026-12-30",
+  "base_commit": "a3fdd26abddb09fde620d53a312505ac21b76565",
+  "branch": "codex/c05p-actions-situees",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/39",
+  "status": "source_and_tests_validated_at_recorded_commit",
+  "scope": "Explicit fixed priority, withdrawal and cancellation requests on exact waiting occurrences; separate current action permissions at preparation and adoption; public-only menus and coarse feedback",
+  "validated_source_commit": "44ffce226e30160017bdd7daf9ac397f58a1a9d5",
+  "validated_source_tree": "3c292be4dff9b65b4cdf5792f5435dae5e30b53b",
+  "tested_merge_commit": "190af16c89c175f47182603526b7ea77741db7bd",
+  "tested_merge_tree": "3c292be4dff9b65b4cdf5792f5435dae5e30b53b",
+  "executed": [
+    {
+      "provider": "GitHub Actions",
+      "run_id": 52846122345,
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52846122345",
+      "conclusion": "success",
+      "command": "python -m unittest discover -s tests -v",
+      "jobs": [
+        {"id": 163591781994, "name": "contracts (3.12)", "status": "completed", "conclusion": "success"},
+        {"id": 163591782519, "name": "contracts (3.13)", "status": "completed", "conclusion": "success"},
+        {"id": 163591782538, "name": "graphics-native", "status": "completed", "conclusion": "success"}
+      ],
+      "test_methods": 1672,
+      "baseline_test_methods": 1631,
+      "new_test_methods": 41,
+      "python_313_log_read": true,
+      "log_markers": [
+        "Ran 1672 tests",
+        "OK",
+        "C05P_ORACLE_CASES=72;FRESH_RESTART_CASES=36",
+        "C05P_PUBLIC_WORLD_CASES=16"
+      ],
+      "graphics_scope": "Non-regression of the existing software-native workshop, not a new situated action interface"
+    }
+  ],
+  "independent_checks": {
+    "permission_owner_operation_restart_cases": 72,
+    "fresh_post_restart_cases": 36,
+    "hidden_world_public_document_cases": 16,
+    "expected_values": "Literal scalar state and public documents constructed independently of the production action guards and selectors",
+    "routing_entropy": "Only independent routing entropy is fixed when comparing public menus; simulation state and outcomes are not normalized",
+    "counts_are_subcases_not_extra_test_methods": true
+  },
+  "composition_checks": [
+    "Three exact outer owner types preserve native prepare/update/commit boundaries",
+    "Action rights are closed by default and checked separately at preparation and adoption",
+    "Audience, routing context, exact source and current occurrence are checked",
+    "Revocation, stale source, repeated adoption and restored authority do not silently retarget controls",
+    "Priority does not reset waiting age or implicitly dispatch",
+    "Withdrawal retains paused work and its holds; cancellation releases remaining holds without refunding consumption or erasing acquired products",
+    "Public menus and feedback contain no owner, ticket, raw diagnostic or current permission",
+    "Closed intent schema rejects injected target, priority, audience and permissions",
+    "Public refusal does not contain native free-form reasons",
+    "One standalone guide example executes from an isolated source copy without site packages",
+    "A separate standard-library process consumes only public JSON",
+    "Historical runtime imports keep the action adapter optional"
+  ],
+  "corrected_during_validation": [
+    "A new held-pause fixture first supplied a pause-policy string where the existing helper required a dispatch-policy object",
+    "Removing that argument exposed the helper's release-pause default; the fixture now constructs an explicit held-pause activity",
+    "The material conservation assertions and all historical tests remain in force; native runtime contracts were not weakened"
+  ],
+  "keep": [
+    "historical engines",
+    "historical tests",
+    "historical receipts and save formats",
+    "published benchmark measurements",
+    "other repositories and analysis branch"
+  ],
+  "limitations": [
+    "Host supplies the actual audience and current action permissions at both boundaries",
+    "Host serializes source lookup, permission check, adoption and installation before reporting success",
+    "Not authentication, distributed transactions or network security",
+    "No durable command deduplication or saved permission format",
+    "A public adoption outcome may permit inferences; other channels, timings and host policy correctness are outside this scope",
+    "Internal contract exceptions and preparation diagnostics must remain host-only",
+    "Exact-source staleness is conservative and may require a new proposal after an unrelated change",
+    "Routing nonce uniqueness is probabilistic and independent of simulation randomness",
+    "No independent local full-suite qualification, new wheel or package release",
+    "No new performance measurement, published benchmark rerun, Chromebook or ARM64 qualification",
+    "No game scenario or human playtest executed"
+  ],
+  "finalization": "This receipt records the executions already observed on its parent source commit. The receipt-only commit's exact CI, final merge SHA and post-merge CI are to be recorded in PR 39, without retrospectively attributing an earlier run to a later commit."
+}

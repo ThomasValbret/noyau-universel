@@ -21,6 +21,8 @@
 
 ## Suite proposée
 
-[R] Éprouver le passage d'une vue située à une demande d'action explicite : distinguer ce qu'un rôle peut voir de ce qu'il peut demander, vérifier le propriétaire courant au clic et retourner un refus public autorisé sans exposer un diagnostic brut. Réemployer les commandes existantes plutôt que transformer le document de présentation en capacité exécutable. C05p éventuel, non livré ici.
+[R — proposition initiale à la clôture C05o] Éprouver le passage d'une vue située à une demande d'action explicite : distinguer ce qu'un rôle peut voir de ce qu'il peut demander, vérifier le propriétaire courant au clic et retourner un refus public autorisé sans exposer un diagnostic brut. Réemployer les commandes existantes plutôt que transformer le document de présentation en capacité exécutable. C05p éventuel, non livré par C05o.
+
+[Suivi C05p] Ce raccord ciblé dispose désormais de son [guide](C05P_ACTIONS_SITUEES.md), de son [plan](PLAN_C05P_ET_SUITES.md), de la [PR nº 39](https://github.com/ThomasValbret/noyau-universel/pull/39) et de son [reçu propre](../receipts/c05p-2026-12-30.json). Le statut effectivement exécuté se lit dans ces preuves ; aucune validation C05p n'est déduite des preuves C05o. Périmètre : priorité, retrait et annulation d'une occurrence, droits courants distincts de sa visibilité.
 
 [O] Restent séparés : génération des connaissances depuis perception/messages, droits métier, contrôle continu des activités, transport, authentification client/serveur, migration de sauvegardes et essais humains. Une intégration dans un jeu peut commencer avec un profil de divulgation simple sans attendre tous ces systèmes.
