@@ -109,7 +109,7 @@ class SituatedActionTests(unittest.TestCase):
         o, h, t = fixture(); o = advance(o, 7); b, i = binding(o, t, priority=-3)
         p = prepare_action(o, b, i, audience="role", allowed=["choose"])
         self.assertEqual(dispatch(o).entries[h.id].priority, 0)
-        r = adopt_action(o, p, audience="role", allowed=["choose"])
+        r = adopt_action(o, p, i, audience="role", allowed=["choose"]) if False else adopt_action(o, p, audience="role", allowed=["choose"])
         e = dispatch(r.owner).entries[h.id]
         self.assertEqual((e.priority, e.queued_at.ticks, e.ticket.serial), (-3, 0, t.serial))
         self.assertEqual(r.owner.group.read(h).mode, "ready")
@@ -120,12 +120,12 @@ class SituatedActionTests(unittest.TestCase):
             for operation in ("priority", "withdraw", "cancel"):
                 with self.subTest(depth=depth, operation=operation):
                     o, h, t = fixture(depth); b, i = binding(o, t, operation)
-                    r = perform(o, b, i).owner
-                    self.assertIs(type(r), type(o))
-                    d = dispatch(r)
+                    r = perform(o, b, i)
+                    self.assertTrue(r.adopted); self.assertIs(type(r.owner), type(o))
+                    d = dispatch(r.owner)
                     if operation == "priority": self.assertEqual(d.entries[h.id].priority, 5)
                     else: self.assertNotIn(h.id, d.entries)
-                    self.assertEqual(r.group.read(h).mode, "cancelled" if operation == "cancel" else "ready")
+                    self.assertEqual(r.owner.group.read(h).mode, "cancelled" if operation == "cancel" else "ready")
 
     def test_state_change_between_display_and_preparation_refuses(self):
         o, _, t = fixture(); b, i = binding(o, t); changed = advance(o, 1)
