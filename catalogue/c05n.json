@@ -3,8 +3,8 @@
   "kind": "documentation_increment",
   "date": "2026-12-30",
   "increment": "C05n",
-  "version": "0.1.0a32",
-  "introduced_in": "0.1.0a32",
+  "version": "0.1.0a33",
+  "introduced_in": "0.1.0a33",
   "status": "experimental_implementation",
   "families": ["F01", "F06", "F08", "F09", "F16", "F17"],
   "capabilities": {
@@ -21,7 +21,7 @@
     }
   },
   "contracts": ["docs/C05N_INSPECTION_CAUSALE.md", "docs/PLAN_C05N_ET_SUITES.md"],
-  "tests": ["tests/test_admission_inspection.py", "tests/test_admission_inspection_oracle.py"],
+  "tests": ["tests/test_admission_inspection.py", "tests/test_admission_inspection_oracle.py", "tests/test_admission_inspection_docs.py"],
   "evidence": ["receipts/c05n-2026-12-30.json"],
   "retention": "Reports disposable; runtime owners and checkpoint formats unchanged; local freshness seals are not durable credentials",
   "limits": ["Host serialized adoption", "Full queue policy sort may be needed for a subset", "Structure/search budgets are not CPU timing guarantees", "No benchmark or human fun inference"]
