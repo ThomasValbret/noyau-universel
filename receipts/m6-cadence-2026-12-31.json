@@ -1,0 +1,60 @@
+{
+  "increment": "M6/v1",
+  "date": "2026-12-31",
+  "branch": "codex/m6-cadence-c05h3",
+  "base_commit": "88e768e52acc430ee102102300060f9a76f1b38b",
+  "base_tree": "29fdec132e81ee142eb1e83c610f406a31cc1135",
+  "validated_source_commit": "ae613bc6c643afab205f598fcc36ed470c7ce4a2",
+  "validated_source_tree": "4113de1f0d5ff0d0f5ae39a094eb25d0a1882b32",
+  "status": "example_and_contract_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "contract": "docs/M6_CADENCE_C05H3.md",
+  "consumer": {
+    "package": "noyau-universel 0.1.0a34",
+    "revision": "88e768e52acc430ee102102300060f9a76f1b38b",
+    "interfaces": ["F01 Clock and Instant", "C05h WorkActivity", "C05h.3 ResourceActivity.prepare_rate and commit"],
+    "profile": "One work rate in integer quanta per tick of the declared clock. Exact input range 0..9007199254740992. No rounding. The host chooses the occurrence, input declarations and date."
+  },
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "pull_request": 43,
+    "commit": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f03_matiere.capability_fields.resolve",
+    "blobs": {
+      "inventaire/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/f03_matiere/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/numeric.py": "f665378d9bd705555db21771f764ce07d17dbd7f",
+      "inventaire/f03_matiere/capability_fields.py": "09eeb48e7ea2279c3cbd788c4c689dbc069c2fa5"
+    },
+    "upstream": {
+      "repository": "ThomasValbret/Le-vaisseau",
+      "commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "path": "chantier/capacites3d.py",
+      "symbols": ["valider", "fiche"],
+      "blob": "52d394536282d2afaf36b1516222c7144d4e602a",
+      "verification": "Upstream GitHub blob matched the historical F03 copy. Read only. No behavioral equivalence asserted."
+    },
+    "rights": "pending",
+    "admitted": false
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "isolated_source_archive": [
+      {"command": "python -S -m unittest discover -s tests -p test_m6_rate.py -v", "passed": 9},
+      {"command": "python -S -m unittest discover -s tests -p 'test_work*.py' -v", "passed": 16},
+      {"command": "python -S -m unittest discover -s tests -p test_resource_activities.py -v", "passed": 31},
+      {"command": "python -S -m examples.m6_rate", "stdout": "6 1 8"},
+      {"command": "python -S scripts/check_doc_examples.py docs/M6_CADENCE_C05H3.md", "examples": 1, "relative_links": 993}
+    ],
+    "optional_local_git_comparison": {
+      "command": "python -I -S scripts/check_m6_rate.py",
+      "passed": 4,
+      "literal_rate_cases": 5,
+      "outside_ci": true
+    }
+  },
+  "limits": [
+    "No supplier in the package, no diagnosis, no independent work, stock or reservation authority.",
+    "Full regression, final head, review and CI reported separately in the pull request."
+  ]
+}
