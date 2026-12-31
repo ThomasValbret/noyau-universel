@@ -17,6 +17,7 @@ def completion(session, state, final, receipt):
     if (session.work.activity.mode != "completed" or session.pending is not None
             or session.occurrence is not state.latest.binding.execution
             or final.activity is not session.occurrence or final.milestone.index != 1
+            or session.read().last_occurrence != final.intake.occurrence
             or type(receipt) is not IntakeDelivery or receipt.transit is not final
             or receipt.status not in ("applied", "already_applied")):
         return None
@@ -51,6 +52,23 @@ class IntakeFollowupTests(unittest.TestCase):
             other.submit(p, permitted=True, disclose=True)
         self.assertEqual(error.exception.code, "foreign_proposal")
         self.assertEqual(other.work.activity.mode, "ready")
+
+    def test_confirmed_at_saturation_does_not_imply_a_positive_credit(self):
+        s = make_session(agent=AGENT, value=4, rate=0, points=8)
+        state = self.start(s)
+        first = s.advance(CLOCK.instant(30)).transit
+        self.assertEqual(s.confirm(first, accepted=True).credited, 8)
+        final = s.advance(CLOCK.instant(30)).transit
+        self.assertIsNone(completion(s, state, final, None))
+        receipt = s.confirm(final, accepted=True)
+        self.assertEqual((receipt.credited, receipt.excess), (0, 8))
+        report = completion(s, state, final, receipt)
+        result = receive(state, report, at=CLOCK.instant(10))
+        self.assertTrue(result.applied)
+        self.assertEqual(result.intention.status, "completed")
+        self.assertEqual(result.intention.latest.at, CLOCK.instant(4))
+        self.assertEqual(result.intention.received_at, CLOCK.instant(10))
+        self.assertEqual(s.read().now, CLOCK.instant(4))
 
     def test_after_cancel_and_renew_only_the_final_confirmed_transit_closes_the_new_goal(self):
         s = make_session(agent=AGENT, value=4)
