@@ -13,7 +13,8 @@
     "tested_tree": "ed63345c4f8e6311009107d2f2ff3ed875dfebb6",
     "tree_command": "git merge-tree --write-tree 4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576 a630957659cd687323f35808ff6a695df6ce610e",
     "archive_command": "git archive ed63345c4f8e6311009107d2f2ff3ed875dfebb6 | tar -xf - -C DIRECTORY",
-    "observed_difference_since_X_base": "Only the receipt of PR 83 was added to main."
+    "observed_difference_since_X_base": "Only the receipt of PR 83 was added to main.",
+    "confirmed_on_main_after_PR82": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197"
   },
   "partners": {
     "D_PR83_head": "8ddfde8f54e7dae957d6023e9a04820a2f4c60b8",
@@ -101,7 +102,8 @@
         ],
         "latest_adopted": 2,
         "awaiting_ack": false
-      }
+      },
+      "reproduction": "https://github.com/ThomasValbret/noyau-universel/pull/85#issuecomment-8267270615"
     },
     "focused": {
       "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
@@ -116,6 +118,11 @@
       ],
       "test_methods_per_sequence": 16,
       "scenarios_per_sequence_for_this_cut": 3,
+      "skipped": 0
+    },
+    "full_local": {
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 2021,
       "skipped": 0
     }
   },
