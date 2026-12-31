@@ -34,6 +34,27 @@
       "dependencies": "historical; see imports",
       "note": "Comparaison des parts, règles du bord",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "observed_reaction",
+      "family": "F10",
+      "path": "inventaire/f10_relations/observed_reaction.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/relations.py:reagir,pousser"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Variation proposée, paramètres explicites, condition d'observation; ni store de relations, ni attribution automatique.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

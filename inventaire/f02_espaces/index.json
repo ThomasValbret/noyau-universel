@@ -93,6 +93,28 @@
       "dependencies": "historical; see imports",
       "note": "Conversion historique des plans, adaptateur spécifique",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "cell_topology",
+      "family": "F02",
+      "path": "inventaire/f02_espaces/cell_topology.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/parois.py:voisin,cle_paroi,unifier_parois",
+        "chantier/spatial3d.py:Plan3D.libre,Plan3D.chemin"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Topologie clairsemée, une interface partagée, canaux indépendants, chemin et composantes; profil de proposition, non autorité physique.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

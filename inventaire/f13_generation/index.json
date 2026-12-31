@@ -34,6 +34,28 @@
       "dependencies": "historical; see imports",
       "note": "Placement et aménagement",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "construction_patterns",
+      "family": "F13",
+      "path": "inventaire/f13_generation/construction_patterns.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology"
+      ],
+      "sources": [
+        "chantier/constructeur3d.py:composer",
+        "chantier/spatial3d.py:Plan3D.ajouter_niveau,Plan3D.poser"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Patrons rectangulaires, transformation, jointure explicite, proposition d'emprise complète.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

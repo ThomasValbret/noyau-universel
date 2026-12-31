@@ -51,6 +51,71 @@
       "dependencies": "historical; see imports",
       "note": "Sprites procéduraux Qt",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "orthographic",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/orthographic.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "vaisseau/desktop_3d.py:projection locale lignes 213-225"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Projection orthographique, rectangles orientés, profondeur moyenne; pas de rendu ni solveur de visibilité.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "texture_noise",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/texture_noise.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology"
+      ],
+      "sources": [
+        "vaisseau/desktop_textures3d.py:bruit"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Bruit déterministe par coordonnées, sans palette ou moteur graphique; comparaison exacte sur les cas testés.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "animation",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/animation.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "vaisseau/desktop_3d.py:_position_visuelle, sélection des poses"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Interpolation visuelle à continuité explicitement déclarée et séquence de frames, sans modifier la simulation.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

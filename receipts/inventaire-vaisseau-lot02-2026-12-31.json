@@ -1,0 +1,50 @@
+{
+  "schema": "reserve-verification/v1",
+  "lot": "02",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "parent": "349c521aa87e0c0f2489d7fb192b78f1836a3be9",
+  "local": {
+    "python": "3.13.5",
+    "command": "python -S -m unittest discover -s inventaire/tests -v",
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "new_tests": 22,
+    "example": "python -S -m inventaire.examples.composed_spaces",
+    "examples_executed": 3,
+    "log": "test_three_content_profiles (test_extractions.Composition.test_three_content_profiles) ... ok\ntest_declared_capabilities (test_extractions.EquipmentExtraction.test_declared_capabilities) ... ok\ntest_plane_layer (test_extractions.EquipmentExtraction.test_plane_layer) ... ok\ntest_reject_invalid_declarations (test_extractions.EquipmentExtraction.test_reject_invalid_declarations) ... ok\ntest_segment_geometry (test_extractions.EquipmentExtraction.test_segment_geometry) ... ok\ntest_segment_rejections (test_extractions.EquipmentExtraction.test_segment_rejections) ... ok\ntest_heat_step_composition_and_allocation (test_extractions.ExchangeExtraction.test_heat_step_composition_and_allocation) ... ok\ntest_mixing_unequal_volumes_conserves_each_species (test_extractions.ExchangeExtraction.test_mixing_unequal_volumes_conserves_each_species) ... ok\ntest_pair_heat_energy_balance (test_extractions.ExchangeExtraction.test_pair_heat_energy_balance) ... ok\ntest_partial_pressure_no_default_species (test_extractions.ExchangeExtraction.test_partial_pressure_no_default_species) ... ok\ntest_noise_source_formula (test_extractions.GraphicExtraction.test_noise_source_formula) ... ok\ntest_projection_and_depth (test_extractions.GraphicExtraction.test_projection_and_depth) ... ok\ntest_projection_not_world_state (test_extractions.GraphicExtraction.test_projection_not_world_state) ... ok\ntest_visual_segment (test_extractions.GraphicExtraction.test_visual_segment) ... ok\ntest_need_approaches_target (test_extractions.SocialExtraction.test_need_approaches_target) ... ok\ntest_reaction_explicit_observation (test_extractions.SocialExtraction.test_reaction_explicit_observation) ... ok\ntest_distinct_channels (test_extractions.SpatialExtraction.test_distinct_channels) ... ok\ntest_footprint_no_partial_placement (test_extractions.SpatialExtraction.test_footprint_no_partial_placement) ... ok\ntest_join_requires_explicit_opening (test_extractions.SpatialExtraction.test_join_requires_explicit_opening) ... ok\ntest_shared_interface (test_extractions.SpatialExtraction.test_shared_interface) ... ok\ntest_shell_budget_and_rotation (test_extractions.SpatialExtraction.test_shell_budget_and_rotation) ... ok\ntest_sparse_path (test_extractions.SpatialExtraction.test_sparse_path) ... ok\ntest_bad_graph (test_units.Units.test_bad_graph) ... ok\ntest_central_field (test_units.Units.test_central_field) ... ok\ntest_constant_local_rotation (test_units.Units.test_constant_local_rotation) ... ok\ntest_frame_terms (test_units.Units.test_frame_terms) ... ok\ntest_invalid_vectors (test_units.Units.test_invalid_vectors) ... ok\ntest_orientation_inverse_and_composition (test_units.Units.test_orientation_inverse_and_composition) ... ok\ntest_prerequisites_and_or_exclude (test_units.Units.test_prerequisites_and_or_exclude) ... ok\ntest_support_arbitrary_axis (test_units.Units.test_support_arbitrary_axis) ... ok\ntest_three_contexts (test_units.Units.test_three_contexts) ... ok\ntest_tidal_in_rotated_frame (test_units.Units.test_tidal_in_rotated_frame) ... ok\ntest_vector_operators (test_units.Units.test_vector_operators) ... ok\ntest_wear_explicit (test_units.Units.test_wear_explicit) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.033s\n\nOK\n",
+    "example_output": "{'material': 'stone', 'tool': 'workbench', 'cells': 8, 'surfaces': 29, 'closed_gas_zones': 2, 'opened_gas_zones': 1, 'route': ((0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)), 'object_anchor': (0, 1, 0), 'line_m': 2.5, 'diameter_m': 0.1, 'capacity': 2.0, 'mixture': {'left': {'species': 1.0}, 'right': {'species': 1.0}}, 'temperatures': (340.1096013810692, 299.8903986189308), 'heat_j': 989.0398618930822, 'projected_anchor': (0.0, -10.0, 0.0), 'layer_mass_kg': 25.0, 'visual_position': (0.25, 0.0, 0.0), 'unmet': 0.25, 'unobserved_reaction': 0.0}\n{'material': 'alloy', 'tool': 'laboratory', 'cells': 8, 'surfaces': 29, 'closed_gas_zones': 2, 'opened_gas_zones': 1, 'route': ((0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)), 'object_anchor': (0, 1, 0), 'line_m': 2.5, 'diameter_m': 0.1, 'capacity': 4.0, 'mixture': {'left': {'species': 1.0}, 'right': {'species': 1.0}}, 'temperatures': (340.1096013810692, 299.8903986189308), 'heat_j': 989.0398618930822, 'projected_anchor': (0.0, -10.0, 0.0), 'layer_mass_kg': 50.0, 'visual_position': (0.25, 0.0, 0.0), 'unmet': 0.25, 'unobserved_reaction': 0.0}\n{'material': 'steel', 'tool': 'equipment', 'cells': 8, 'surfaces': 29, 'closed_gas_zones': 2, 'opened_gas_zones': 1, 'route': ((0, 0, 0), (1, 0, 0), (2, 0, 0), (3, 0, 0)), 'object_anchor': (0, 1, 0), 'line_m': 2.5, 'diameter_m': 0.1, 'capacity': 6.0, 'mixture': {'left': {'species': 1.0}, 'right': {'species': 1.0}}, 'temperatures': (340.1096013810692, 299.8903986189308), 'heat_j': 989.0398618930822, 'projected_anchor': (0.0, -10.0, 0.0), 'layer_mass_kg': 75.0, 'visual_position': (0.25, 0.0, 0.0), 'unmet': 0.25, 'unobserved_reaction': 0.0}\n"
+  },
+  "modules_added": 12,
+  "local_git_blobs": {
+    "inventaire/LOT_02.md": "1e06dcc0ca30e4c2f2c345af52527427a0959e92",
+    "inventaire/examples/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/examples/composed_spaces.py": "923221dbf0dc3bc8ffcea2de570c79034a4a99ff",
+    "inventaire/f02_espaces/cell_topology.py": "a66b6b16ef551e0fe9e1edee0b9bd37ee410ae6e",
+    "inventaire/f03_matiere/capability_fields.py": "09eeb48e7ea2279c3cbd788c4c689dbc069c2fa5",
+    "inventaire/f03_matiere/material_geometry.py": "811931716bdccd19045112ead6171754956a7da2",
+    "inventaire/f05_reseaux/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/f05_reseaux/atmosphere.py": "1b694c85ef55d717cd5ae20c39089810787a0dd4",
+    "inventaire/f05_reseaux/connection_geometry.py": "40ba55e3be8ad488c7fb57563004201e6c8ddfdf",
+    "inventaire/f05_reseaux/thermal_exchange.py": "1e100539d854d48bc3a716c8855b24174aca2d98",
+    "inventaire/f07_vivant/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/f07_vivant/need_response.py": "1b793bf19ed83337f544b3c84b2ce07574e181a3",
+    "inventaire/f10_relations/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/f10_relations/observed_reaction.py": "6c87955fd3bc3594d1af99d2cc45ffb78266417d",
+    "inventaire/f13_generation/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/f13_generation/construction_patterns.py": "77679da6f94452e829744d2b043f3b622b394e61",
+    "inventaire/f16_presentation/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+    "inventaire/f16_presentation/animation.py": "6c7a2b574a205aae3aea7a27908ce08c52cc6499",
+    "inventaire/f16_presentation/orthographic.py": "6d94cc55d10d2168dc8108548563ba8c683820cf",
+    "inventaire/f16_presentation/texture_noise.py": "0c96bc835616278996d9d6b777c39478c2d9e852",
+    "inventaire/tests/test_extractions.py": "cd5bac9e425bbeae7f57b9c0c3a635d5842abb3b",
+    "tests/test_inventaire_extractions.py": "785c250f95aba4a2500d331a799bf1beedf3d0b4"
+  },
+  "remote_integration": "pending at creation of receipt",
+  "limitations": [
+    "No full core run locally: direct Git access blocked by DNS",
+    "No full renderer, medical, material stress, or network flow simulation",
+    "No measured performance or empirical parameter claims",
+    "No core changes; license before independent distribution still unresolved"
+  ]
+}

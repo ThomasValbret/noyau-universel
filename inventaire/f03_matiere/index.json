@@ -89,6 +89,48 @@
       "dependencies": "historical; see imports",
       "note": "Lecture de fiches, format à découpler des technologies",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "capability_fields",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/capability_fields.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/capacites3d.py:valider,fiche"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Schéma déclaratif, validation de propriétés, surcharges explicites même nulles; pas de conversion ni exécution de services.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "material_geometry",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/material_geometry.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/parois.py:fiche_face"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Masse géométrique de couche homogène à partir de densité, épaisseur, aire nette et accessoires déclarés; pas de résistance.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

@@ -46,6 +46,10 @@ assert forge.satisfied({"charbon_de_bois", "metallurgie"})
 
 Depuis la racine : `python -S -m unittest discover -s inventaire/tests -v`. Le lot local a exécuté 12 tests sur Python 3.13.5, dont des cas d'appui dans trois contextes. Les copies historiques sont vérifiées par empreintes Git, pas par exécution. La CI du dépôt dispose également d'une recette distincte de réserve. Le droit de réemploi/distribution demeure à clarifier avant admission ou distribution indépendante. Les fichiers sources restent attachés au commit 9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe.
 
-## Prochaines extractions
+## Programme initial des extractions (historique)
 
 Patrons de construction, ports de réseaux, propriétés d'équipement, projection et textures. Ne pas copier des règles métier dans le parent commun ni remplacer les composants déjà éprouvés. Le catalogue des objets de 2155 et les modèles complets de constructions restent des collections spécialisées à compléter.
+
+## Lot 02 — six chantiers enchaînés
+
+[Documentation, limites et exemple commun](LOT_02.md). Douze modules supplémentaires sont indexés dans F02, F03, F05, F07, F10, F13, F16. Les tests de réserve comprennent désormais 34 tests locaux réussis (22 nouveaux) au moment du reçu. Le noyau n'est pas modifié. Les tests historiques et les profils 2155 restent conservés. Les briques représentent des propositions ou calculs limités, pas de nouveaux propriétaires concurrents de l'état.

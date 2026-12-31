@@ -51,6 +51,71 @@
       "dependencies": "historical; see imports",
       "note": "Bilan thermique et circuit",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "connection_geometry",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/connection_geometry.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "chantier/reseaux.py:Reseau.ajouter_port,Reseau.ajouter_segment"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Ports, compatibilité de domaine et sens, tracé et géométrie de conduit indépendante de la grille; pas de solveur de débit.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "atmosphere",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/atmosphere.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/simulation3d.py:pression,oxygene,_melanger"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Gaz parfaits, pressions partielles et mélange isotherme selon volumes, sans espèces implicites ni dynamique de flux.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "thermal_exchange",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/thermal_exchange.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "fiches/equilibre.py:pas",
+        "chantier/climat.py:_bilan"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Adaptation du principe exponentiel: échange analytique isolé à deux capacités, répartition de puissance; pas de solveur global.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }

@@ -34,6 +34,27 @@
       "dependencies": "historical; see imports",
       "note": "Anatomie et lésions, paramètres non cliniques",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "need_response",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/need_response.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/besoins.py:_glisser,humeur"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Approche bornée d'une cible et résumé des manques; paramètres ludiques, pas de diagnostic ni de physiologie complète.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
     }
   ]
 }
