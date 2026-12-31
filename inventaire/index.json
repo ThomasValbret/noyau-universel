@@ -27,7 +27,7 @@
     {
       "family": "F02",
       "index": "inventaire/f02_espaces/index.json",
-      "count": 6
+      "count": 7
     },
     {
       "family": "F03",
@@ -62,7 +62,7 @@
     {
       "family": "F09",
       "index": "inventaire/f09_agents/index.json",
-      "count": 1
+      "count": 2
     },
     {
       "family": "F10",
@@ -72,7 +72,7 @@
     {
       "family": "F13",
       "index": "inventaire/f13_generation/index.json",
-      "count": 8
+      "count": 9
     },
     {
       "family": "F16",

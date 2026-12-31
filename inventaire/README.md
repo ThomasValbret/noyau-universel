@@ -69,3 +69,7 @@ Patrons de construction, ports de réseaux, propriétés d'équipement, projecti
 ## Lot 06 — services récurrents, habitabilité et entretien
 
 [Contrats, exemple et limites](LOT_06.md). Trois opérateurs de réserve composent les stocks, réseaux, temps et travail du noyau ; le profil spécialisé étend les locaux par deux fixtures natives. Admission de résidents, pénuries par fenêtre, usure et réparation avec une pièce comptée. Le contrôle est un modèle ludique réduit, pas une certification de survie. Les preuves d'exécution restent séparées du reçu de publication.
+
+## Lot 07 — agents situés et activités incarnées
+
+[Contrats, exemple et limites](LOT_07.md). Navigation avec accès, durée exacte des segments, déplacement et transport par jalons, utilisation située et exclusive, choix explicite de tâches, pause en cas de perte du service, reprise de checkpoint. Le profil 2155 emploie la même horloge pour les actions fines et les fenêtres horaires d'exploitation, sans créer de seconde horloge. Les résultats d'exécution sont consignés séparément.

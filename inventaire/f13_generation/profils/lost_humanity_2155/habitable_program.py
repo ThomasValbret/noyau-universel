@@ -53,7 +53,7 @@ def service_specs(data):
     return result
 
 
-def make_program(data,*,known):
+def make_program(data,*,known,quantum_seconds=Fraction(3600)):
     layout=assemble(data,known=known)
     # Water gets an explicit overhead penetration at the lab/dorm boundary,
     # independent of the human passages and gas channel.
@@ -84,8 +84,10 @@ def make_program(data,*,known):
     work={"install:"+p.identity:BENCH_WORK_HOURS if p.spec.key=="banc" else native[p.spec.key]["heures"]
           for p in layout.placements}
     work.update({"connect:"+l.identity:CABLE_WORK_HOURS for l in layout.links})
-    clock=Clock(StableId("habitable-demo","clock"),StableId("habitable-demo","epoch"),Fraction(3600))
-    program=BuildProgram("habitable-2155",layout,clock,work,work_unit="worker-hour",
+    clock=Clock(StableId("habitable-demo","clock"),StableId("habitable-demo","epoch"),quantum_seconds)
+    hour_ticks=clock.duration_from_seconds(3600).ticks
+    work={k:v*hour_ticks for k,v in work.items()}
+    program=BuildProgram("habitable-2155",layout,clock,work,work_unit="worker-hour" if hour_ticks==1 else "worker-tick",
                          component_mass_g=COMPONENT_MASS_G)
     test=Commissioning(program,("generator","power"))
     power=Circuit(layout,("generator","power"),POWER_PRIORITY,resource="operating:power")
@@ -98,13 +100,14 @@ def make_program(data,*,known):
     wear={p.identity:0 for p in layout.placements}
     wear.update(generator=2500,recycler=100)
     operation=OperatingHabitat(program,power,water,air,thermal,policy,
-                    climate="recycler",beds="dormitory",wear=wear,failure_below=1,repair_work=2)
+                    climate="recycler",beds="dormitory",wear=wear,failure_below=1,
+                    repair_work=2*hour_ticks,window_ticks=hour_ticks)
     return program,test,operation
 
 
-def demonstration_program(data):
+def demonstration_program(data,**clock_options):
     specs={**catalogue(data),**service_specs(data)}
-    return make_program(data,known=demonstration_knowledge(specs))
+    return make_program(data,known=demonstration_knowledge(specs),**clock_options)
 
 
 def demonstration_stocks(operation):

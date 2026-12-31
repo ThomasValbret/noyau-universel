@@ -53,11 +53,12 @@ class OperatingHabitat:
     failure_below: int
     repair_work: int
     volume_m3: float
+    window_ticks: int
     fingerprint: str
     _rules: tuple = field(repr=False,compare=False)
 
     def __init__(self,program,power,water,air,thermal,policy,*,climate,beds,wear,
-                 failure_below,repair_work):
+                 failure_below,repair_work,window_ticks=1):
         layout=program.target
         if not isinstance(power,Circuit) or not isinstance(water,Circuit):
             raise TypeError("explicit service circuits required")
@@ -84,13 +85,14 @@ class OperatingHabitat:
         for p,n in wear: checked_int(n,"wear per active window",0,CONDITION_MAX)
         failure_below=checked_int(failure_below,"failure threshold",1,CONDITION_MAX)
         repair_work=checked_int(repair_work,"repair work",1)
+        window_ticks=checked_int(window_ticks,"service window ticks",1)
         if program.clock.quantum_seconds is None:
             raise ValueError("thermal step requires a scaled core clock")
         volume=free_volume(layout)
         for k,v in (("program",program),("power",power),("water",water),("air",air),
                     ("thermal",thermal),("policy",policy),("climate",climate),("beds",beds),
                     ("wear",wear),("failure_below",failure_below),("repair_work",repair_work),
-                    ("volume_m3",volume)):
+                    ("volume_m3",volume),("window_ticks",window_ticks)):
             object.__setattr__(self,k,v)
         def circuit(c):
             return {"resource":c.resource,"domain":c.domain,"unit":c.unit,"source":c.source,
@@ -99,6 +101,8 @@ class OperatingHabitat:
                      "air":asdict(air),"thermal":asdict(thermal),"policy":asdict(policy),
                      "climate":climate,"beds":beds,"wear":wear,"failure_below":failure_below,
                      "repair_work":repair_work,"volume_m3":volume}
+        # Preserve the default lot-06 configuration fingerprint.
+        if window_ticks!=1: description["window_ticks"]=window_ticks
         encoded=json.dumps(description,sort_keys=True,allow_nan=False,separators=(",",":"))
         object.__setattr__(self,"fingerprint",sha256(encoded.encode()).hexdigest())
         params={"configuration":self.fingerprint}
@@ -192,7 +196,13 @@ class OperatingHabitat:
             raise ValueError("unknown service depot")
         return getattr(self,circuit).prepare_supply(group,amount)
 
-    def prepare_window(self,group):
+    def prepare_window(self,group,*,service_gates=(),max_events=256):
+        """Settle a full service interval on the same core clock.
+
+        Explicit (activity handle, powered owner) gates pause running work at
+        this frontier if the next interval cannot supply its equipment.
+        Resumption remains a host decision. No work is credited during pause.
+        """
         op=self._data(group)
         layout=self.program.view(group)
         disabled=self._disabled(group,op)
@@ -203,7 +213,14 @@ class OperatingHabitat:
         water_request=count*self.policy.water_per_resident
         if water_request>self.water.consumers[water_port]:
             raise ValueError("occupancy exceeds water outlet capacity")
-        end=group.group.clock.instant(group.now.ticks+1)
+        end=group.group.clock.instant(group.now.ticks+self.window_ticks)
+        gates=tuple(service_gates)
+        if len({h.id for h,_ in gates})!=len(gates):
+            raise ValueError("duplicate activity service gate")
+        for h,owner in gates:
+            group.read(h)
+            if not any(p.startswith(owner+":") for p in self.power.consumers):
+                raise ValueError("unknown powered service owner")
         try:
             candidate,power,missing=self.power.distribute(group,layout,requested,
                                 disabled=disabled,closed=op["closed"])
@@ -214,7 +231,7 @@ class OperatingHabitat:
             climate=self.climate in powered
             candidate,breaths,recycled=self.air.step(candidate,count,recycler_powered=climate)
             thermal=self.thermal.step(op["inside_mk"],op["outside_mk"],
-                          float(self.program.clock.quantum_seconds),powered=climate)
+                          float(self.program.clock.quantum_seconds*self.window_ticks),powered=climate)
             air=self.air.reading(candidate,self.volume_m3,thermal["inside_mk"])
             blockers=list(self.policy.blockers(air,thermal,reactant=self.air.reactant,
                          product=self.air.product,powered=climate,
@@ -254,6 +271,12 @@ class OperatingHabitat:
                      "powered":sorted(powered),"air":air,"thermal":thermal,
                      "blockers":blockers,"safe":not blockers,
                      "disabled_during_window":sorted(disabled),"condition_after_use":condition}
+            interrupted=[]
+            for handle,owner in gates:
+                if candidate.read(handle).mode=="running" and owner not in powered:
+                    candidate=adopt(candidate,candidate.prepare_pause(handle,max_events=max_events))
+                    interrupted.append({"activity":handle.id,"owner":owner,"reason":"unpowered"})
+            if gates: reading["service_interruptions"]=interrupted
             def settle(data,p,plan):
                 o=data["operation"]
                 if o["window_end"]!=p["before"]:
@@ -268,7 +291,7 @@ class OperatingHabitat:
                 return Accept(data,p["reading"])
             candidate=adopt(candidate,self._change(candidate,EffectRule("operation-window",1,settle),
                                     {"before":op["window_end"],"reading":reading}))
-            candidate=adopt(candidate,candidate.prepare_advance(end))
+            candidate=adopt(candidate,candidate.prepare_advance(end,max_events=max_events))
             self._data(candidate)
             return WindowPlan(group,candidate,"allowed")
         except OperationRefusal as exc:
@@ -325,7 +348,10 @@ class OperatingHabitat:
 
     def _repair_finish(self,data,payload,plan):
         op=data["operation"]; owner=payload["input"]["owner"]
-        if op["fingerprint"]!=self.fingerprint or op["window_end"]!=payload["at"]["ticks"]:
+        # The service forecast for this interval has already been settled.
+        # A repair ending inside it takes effect for the following interval.
+        event=int(payload["at"]["ticks"]); end=int(op["window_end"])
+        if op["fingerprint"]!=self.fingerprint or not end-self.window_ticks<event<=end:
             return Reject("wrong_operating_frontier")
         if plan is None or plan.recipe.id!="maintenance-spare":
             return Reject("wrong_repair_recipe")

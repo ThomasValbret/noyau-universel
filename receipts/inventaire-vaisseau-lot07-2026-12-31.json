@@ -1,0 +1,39 @@
+{
+  "qualification": "RESERVE_EMBODIED_ACTIONS_CANDIDATE",
+  "parent_commit": "7787759c2c5a8730c58a19be151f544185358100",
+  "previous_ci": {
+    "head": "7787759c2c5a8730c58a19be151f544185358100",
+    "run": 52985227024,
+    "conclusion": "success",
+    "python313": {
+      "lot06": 21,
+      "total": 2082
+    }
+  },
+  "inventory": {
+    "entries": 73,
+    "families": 14,
+    "generic": 31,
+    "specialized_profiles": 8,
+    "specialized_adapters": 5,
+    "historical_references": 29
+  },
+  "new_modules": [
+    "inventaire/f02_espaces/agent_navigation.py",
+    "inventaire/f09_agents/embodied_actions.py",
+    "inventaire/f13_generation/profils/lost_humanity_2155/embodied_program.py"
+  ],
+  "example": "inventaire/examples/embodied_2155.py",
+  "test_file": "tests/test_inventaire_embodied_actions.py",
+  "test_methods": 18,
+  "test_status": "authored; no execution claimed at receipt creation",
+  "keep": "No changes to noyau package or 120 historical profile blobs. Three existing reserve modules adapted with default behavior kept; prior receipts preserved.",
+  "limitations": [
+    "CI required; no local run claimed",
+    "Commands at operating frontiers, dated fine milestones inside windows",
+    "Conservative path-wide locking, no crowd or physical continuous collision model",
+    "Individual object identities, not quantity-stock transport",
+    "Declared fatigue and access; no complete autonomous agent system",
+    "Licence unresolved"
+  ]
+}

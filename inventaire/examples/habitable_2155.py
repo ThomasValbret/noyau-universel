@@ -12,8 +12,8 @@ from inventaire.f13_generation.profils.lost_humanity_2155.habitable_program impo
 from inventaire.f16_presentation.equipment_view import svg
 
 
-def build(data):
-    program,test,operation=demonstration_program(data)
+def build(data,**clock_options):
+    program,test,operation=demonstration_program(data,**clock_options)
     kinds,bins=demonstration_stocks(operation)
     k,b=test.stock_declarations(sum(test.demands.values()),0)
     group=program.new_group(("R1","R2"),dict(program.totals),extra_kinds=kinds+k,extra_bins=bins+b)
@@ -31,7 +31,7 @@ def build(data):
     pulse=test.prepare_test(group)
     if not pulse.accepted: raise RuntimeError(pulse.reason)
     group=adopt(group,pulse.plan)
-    inspection=test.prepare_inspection(group,"R2",work=2)
+    inspection=test.prepare_inspection(group,"R2",work=2*operation.window_ticks)
     group=adopt(group,inspection)
     group=adopt(group,group.prepare_start(inspection.handle))
     group=adopt(group,group.prepare_next())

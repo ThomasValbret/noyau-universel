@@ -115,6 +115,31 @@
       "note": "Topologie clairsemée, une interface partagée, canaux indépendants, chemin et composantes; profil de proposition, non autorité physique.",
       "verification": "inventaire/tests/test_extractions.py",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "agent_navigation",
+      "family": "F02",
+      "path": "inventaire/f02_espaces/agent_navigation.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology",
+        "equipment_layout"
+      ],
+      "core_dependencies": [
+        "noyau.spatial",
+        "noyau.routes",
+        "noyau.locomotion",
+        "noyau.values"
+      ],
+      "note": "Chemin de cellules libres et faces accessibles selon permissions, fermeture et occupations ; segments datés et échantillons exacts du noyau.",
+      "verification": "tests/test_inventaire_embodied_actions.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot07; composition of core authorities and reserve operators"
     }
   ]
 }
