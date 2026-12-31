@@ -29,7 +29,8 @@
     "X_PR66_head": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
     "X_PR61_head": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
     "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
-    "F06_C05e": "7ee2d2c2387c7f52c91b77d03b8cf8e9a702ec7d"
+    "F06_C05e_historical": "7ee2d2c2387c7f52c91b77d03b8cf8e9a702ec7d",
+    "F06_source_witness": "6e9098523bc1e6a8555442a720b3059f8af40c22"
   },
   "contracts_consumed": [
     "examples.intake_publication.ReportHost",
@@ -133,6 +134,11 @@
       "rank_3_explicit_presentation_tick": 13,
       "rank_3_after_rank_2_ack": "applied",
       "skipped": 0
+    },
+    "full_local": {
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 2020,
+      "skipped": 0
     }
   },
   "limits": [
@@ -154,5 +160,13 @@
       "native",
       "SVG"
     ]
-  }
+  },
+  "F06_source_witness_scope": [
+    "noyau/stocks.py",
+    "noyau/reservations.py",
+    "noyau/activities.py",
+    "noyau/resource_activities.py",
+    "noyau/resource_actions.py"
+  ],
+  "F06_source_witness_check": "git diff --exit-code 6e90985 56c72bf -- PATHS"
 }
