@@ -1,0 +1,264 @@
+{
+  "increment": "F09.2d",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_first_common_main",
+  "branch": "codex/f09-2d-rejeu-main-69-71",
+  "scope": "Rejeu de la reprise D/X après deux interruptions avant remplacement, sur le premier main commun",
+  "first_common_main": {
+    "commit": "a7fd6c991b1e7533d6ebe99c53ba61f705502019",
+    "tree": "bd2c6a29d8669345361cdda1f5cadbf85472aef5",
+    "first_parent": "dfc21df656b88fa96d86dd15c7f22febbab48080",
+    "second_parent": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "verification": "The heads of PRs 69 and 71 are ancestors. The head of PR 71 is absent from the first parent."
+  },
+  "partners": {
+    "X_PR69_head": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "X_PR69_merge": "dfc21df656b88fa96d86dd15c7f22febbab48080",
+    "D_PR71_head": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "D_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "C00_PR70": "d0cd6fc967c1fb7708da2d296f1c73dfc776b019",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_C05e": "7ee2d2c2387c7f52c91b77d03b8cf8e9a702ec7d"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/69#issuecomment-8261601504",
+    "https://github.com/ThomasValbret/noyau-universel/pull/71#issuecomment-8261653426",
+    "https://github.com/ThomasValbret/noyau-universel/pull/70#issuecomment-8261680987",
+    "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8261688930",
+    "https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8262668433"
+  ],
+  "executed_on_archive": {
+    "archive_command": "git archive a7fd6c991b1e7533d6ebe99c53ba61f705502019 | tar -xf - -C DIRECTORY",
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "focused": {
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_report*.py tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py",
+      "tests_per_interpreter": 134,
+      "skipped": 0
+    },
+    "docs": {
+      "command": "python -S scripts/check_doc_examples.py docs/F09_2_SUIVI_INTENTION.md docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md docs/X1_APPORTS_ACTIVITES.md docs/X1_REPRISE_RAPPORT.md docs/X1_PUBLICATION_ACQUITTEMENT.md",
+      "standalone_examples_per_interpreter": 7,
+      "relative_links_checked_per_interpreter": 1032
+    },
+    "cross_process": {
+      "recipe": "PR 70 reproduction script on this archive with the final recover() call replaced by examples.report_resume.resume_report, an observer around os.replace, and a read-only repeat",
+      "source_recipe": "https://github.com/ThomasValbret/noyau-universel/pull/70",
+      "sequences": [
+        "3.12.14 → 3.13.5 → 3.12.14",
+        "3.13.5 → 3.12.14 → 3.13.5"
+      ],
+      "exit_codes": [
+        25,
+        26
+      ],
+      "fixture_ticks": {
+        "first_writer": 9,
+        "second_writer": 10,
+        "final_reader": 11
+      },
+      "observed": {
+        "adopt": {
+          "result": "applied",
+          "terminal_receipt_tick": 11
+        },
+        "ack": {
+          "result": "duplicate",
+          "terminal_receipt_tick": 9
+        },
+        "historical_repeat": {
+          "result": "already_acknowledged",
+          "file_writes": false
+        },
+        "saturation_fixture": {
+          "last_credit": 0,
+          "last_excess": 8,
+          "points": 12,
+          "V_cursor": 2,
+          "F06_portions": 2,
+          "F06_reserved": 0,
+          "open_transit": false
+        }
+      },
+      "checks": [
+        "Active files unchanged at both stops",
+        "Original rank resolution and stale acknowledgement refusal",
+        "Intermediate references and final bytes equal uninterrupted witness",
+        "No domain modules imported in final reader",
+        "Native V and F06 balances unchanged"
+      ],
+      "series": [
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "completed",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "completed",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "cancelled",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "cancelled",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "refused",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "refused",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "saturated",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.12.14",
+          "second_writer": "python3.13",
+          "outcome": "saturated",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "completed",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "completed",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "cancelled",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "cancelled",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "refused",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "refused",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "saturated",
+          "interrupted_publication": "adopt",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 11
+        },
+        {
+          "first_and_last_cpython": "3.13.5",
+          "second_writer": "python3.12",
+          "outcome": "saturated",
+          "interrupted_publication": "ack",
+          "first_prefix_bytes": 60,
+          "staged_reference_bytes": 121,
+          "terminal_receipt_tick": 9
+        }
+      ]
+    }
+  },
+  "existing_github_actions_read": {
+    "commit": "a7fd6c991b1e7533d6ebe99c53ba61f705502019",
+    "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53012803750",
+    "jobs": {
+      "contracts_3_12": 164146577534,
+      "contracts_3_13": 164146577181,
+      "graphics_native": 164146577569
+    },
+    "tests_per_interpreter": 2016,
+    "skipped": 0,
+    "graphics": [
+      "native",
+      "SVG"
+    ]
+  },
+  "limits": [
+    "One originally published closed attempt, one recipient and one local serialized writer",
+    "Process exits before replacement, no physical storage failure qualification",
+    "PR 73 exercises a different cut after the second replacement"
+  ]
+}
