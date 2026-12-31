@@ -1,0 +1,105 @@
+{
+  "increment": "C00-reprise-X1",
+  "date": "2026-12-31",
+  "branch": "codex/c00-reprise-x1-f09-2",
+  "base_commit": "fb58e5a1b6b6e910cdbd0266705e22f88fb622f8",
+  "base_tree": "2a2aed21d2c368cff972bd59fa59cba7c6c3f5f4",
+  "scope": "Coordination. Une tentative X1, un destinataire, reprise des rapports après publication.",
+  "initial_main": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+  "merges": [
+    {
+      "pr": 55,
+      "branch": "codex/f09-2b-reprise-rapports",
+      "head": "b550a6da4d4382c8806178a35ed108a30ed53015",
+      "base_at_merge": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+      "merged": "455c189bc207b3d40f52e73d35589e67ba065c25",
+      "tree": "2dc42b5a267b7d48f62241a2d68aae8e36da5aa2",
+      "pr_test_commit": "142e9f5fa4ba60dc6dec4fe9f6ee21031f0e4adf",
+      "pr_ci": 52938427573,
+      "pr_tests_per_python": 1935,
+      "pr_graphics": "native+SVG OK",
+      "main_ci": 52959288944,
+      "targeted_local_per_python": 98
+    },
+    {
+      "pr": 56,
+      "branch": "codex/x1-reprise-rapport",
+      "head": "5ba57f45fd045150fee834d550f65b43e29d529d",
+      "base_at_merge": "455c189bc207b3d40f52e73d35589e67ba065c25",
+      "merged": "2faaaf6bdcf37060d596eb4f147cd420d6feed2e",
+      "tree": "b9932038d999f21a8da840aa8d6da4c4f8312d74",
+      "pr_test_commit": "0152a973bfb7e5ca09d11cb2f7ecf8dadeca4e4c",
+      "pr_ci": 52958019192,
+      "pr_tests_per_python": 1944,
+      "pr_graphics": "native+SVG OK",
+      "main_ci": 52959370040,
+      "targeted_local_per_python": 107
+    },
+    {
+      "pr": 58,
+      "branch": "codex/f09-2c-rapports-clos",
+      "head": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+      "base_at_merge": "2faaaf6bdcf37060d596eb4f147cd420d6feed2e",
+      "merged": "fb58e5a1b6b6e910cdbd0266705e22f88fb622f8",
+      "tree": "2a2aed21d2c368cff972bd59fa59cba7c6c3f5f4",
+      "pr_test_commit": "b27f0089e7cc297111caad8dc60326718587da25",
+      "pr_ci": 52958429196,
+      "pr_tests_per_python": 1955,
+      "pr_graphics": "native+SVG OK",
+      "main_ci": 52959415049,
+      "targeted_local_per_python": 118
+    }
+  ],
+  "checks": {
+    "interpreters": [
+      "3.12.14",
+      "3.13.5"
+    ],
+    "command_on_base": "PYTHONPATH=tests python3 -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+    "tests_per_python_on_base": 118,
+    "cross_process": [
+      "3.12 → 3.13",
+      "3.13 → 3.12"
+    ],
+    "examples": [
+      "examples.intake_recovery",
+      "examples.report_references"
+    ],
+    "lost_ack": {
+      "source": "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8252977808",
+      "outcomes": [
+        "completed",
+        "cancelled",
+        "refused"
+      ],
+      "first_receipt": 9,
+      "replay": 10,
+      "answer": "duplicate",
+      "pending_after_ack": 0
+    },
+    "process_exit": {
+      "source": "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8253107613",
+      "fact_tick": 6,
+      "volatile_receipt": 9,
+      "replay": 10,
+      "before_replace": [
+        "applied",
+        10
+      ],
+      "after_replace": [
+        "duplicate",
+        9
+      ]
+    },
+    "guide_check": {
+      "command": "python3 -S scripts/check_doc_examples.py <guide>",
+      "result": "NameError on first Python block of each guide at base_commit",
+      "D": "https://github.com/ThomasValbret/noyau-universel/pull/58#issuecomment-8253174140",
+      "X": "https://github.com/ThomasValbret/noyau-universel/pull/56#issuecomment-8253174419"
+    }
+  },
+  "limits": [
+    "Aucun redémarrage du monde ou du transit.",
+    "Aucune garantie de stockage durable ou de publication antérieure à la première sauvegarde."
+  ]
+}

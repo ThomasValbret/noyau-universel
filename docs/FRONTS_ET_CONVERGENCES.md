@@ -124,6 +124,27 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Reprise des rapports X1 et F09.2
+
+**[O] 31 décembre 2026.** Sur [`fb58e5a`](https://github.com/ThomasValbret/noyau-universel/commit/fb58e5a1b6b6e910cdbd0266705e22f88fb622f8), une tentative et un destinataire. Une fois l’émission close et publiée, un autre processus peut terminer la livraison des rapports sans recharger la simulation. Les trois PR ont été intégrées successivement sur `main` après contrôle de leurs têtes et des arbres. Le [reçu de coordination](../receipts/c00-reprise-x1-2026-12-31.json) distingue les CI des PR, les essais locaux et les limites.
+
+| Front et contrat | Autorité et consommation | Preuve de raccord |
+| --- | --- | --- |
+| D · [F09.2b](F09_2B_REPRISE_RAPPORTS.md) · [#55](https://github.com/ThomasValbret/noyau-universel/pull/55) · `b550a6d` | `report_stream.py` et `report_stream_state.py` gèrent la connaissance et les rangs restant à acquitter. Avec X vivant, rattacher les originaux de cette tentative avant réception. | 7 tests propres et 4 avec X vivant |
+| X · [reprise](X1_REPRISE_RAPPORT.md) · [#56](https://github.com/ThomasValbret/noyau-universel/pull/56) · `5ba57f4` | `intake_recovery.py` vérifie la clôture et produit un seul document incluant les originaux et la progression D. L’hôte publie et transfère l’autorité. | 9 tests dont un couvrant 17 coupures de livraison |
+| D · [F09.2c](F09_2C_REFERENCES_RAPPORTS.md) · [#58](https://github.com/ThomasValbret/noyau-universel/pull/58) · `90ac74e` | `report_references.py` retrouve un rang dans les originaux fournis par X. Cet index facultatif en lecture seule n’autorise aucune livraison. | 6 tests propres, 2 avec X vivant et 3 après transfert |
+| V et F06 · [contrôle des acquis](https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8252977808) | V garde le crédit et son curseur. F06 garde les débits et réservations. Un transit ouvert empêche la capture même à saturation. | Fin à crédit nul, annulation et refus dans les deux sens entre Python 3.12 et 3.13 |
+
+**[Déc* — LOGICAL_DELEGATION] [Règle de reprise](https://github.com/ThomasValbret/noyau-universel/pull/56#issuecomment-8253132216).** L’hôte attribue une lignée non réutilisée et sérialise chaque opération. Après refus initial, annulation effective ou fin confirmée, publier avant arrêt et retirer le chemin vivant lors du transfert. Sans publication valide, arrêter la reprise. La référence X courante désigne la publication à charger. La référence D d’un rang reste stable à travers les acquittements. Un rang acquitté reste consultable par l’hôte. Seul le premier rang en attente est livrable. Garder les originaux privés et ne divulguer à la politique que la connaissance autorisée.
+
+Même horloge F01, profil E. La fenêtre borne la soumission. Le rang entier ordonne les faits de même date. Conserver séparément le tic du fait et celui de la première réception publiée. Publier l’adoption avant de traiter la réponse, puis publier l’acquittement. Sur perte de réponse, représenter explicitement la tête. Une référence périmée, une mauvaise lignée ou un accusé étranger imposent de conserver le dernier état valide. Aucun appel de confirmation V ni nouvel engagement F06 à la lecture.
+
+**[O] [Coupure de processus de V](https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8253107613) rejouée sur `fb58e5a`.** Un fait daté de 6 est adopté en mémoire à 9. Après arrêt avant remplacement de la référence courante, la présentation à 10 donne `applied` et une première réception publiée à 10. Après remplacement, elle donne `duplicate` et conserve 9. Ces tics sont ceux de la fixture. La résistance à une panne machine, à la perte de la première publication ou au retour simultané du document et de son index à une ancienne version reste hors preuve.
+
+**[R] Prochaine vérification.** X coordonne un seul hôte de test sur une émission close. Interrompre la publication de l’acquittement avant et après remplacement de la référence. D vérifie la stabilité de l’adresse et la tête attendue. V et F06 vérifient les acquis inchangés. Avant remplacement, la tête adoptée doit rester à acquitter. Après, elle ne doit plus être livrable. La coordination compare les deux reprises au passage sans interruption. M poursuit ses essais séparément.
+
+**Exemple conceptuel, non simulé.** Un service ferme après avoir publié le résultat d’un apport. Son destinataire a reçu l’admission seule. À la reprise, l’hôte lui présente le démarrage puis l’issue d’origine, sans donner un nouvel ordre d’apport.
+
 ### Première convergence intégrée au 31 décembre 2026
 
 **[O] Sur `main` à `40242fc`.** Après les PR 44, 49 et 48, les fronts ont levé leurs brouillons. La coordination a intégré [V1](F07_1_RESERVE_FONCTIONNELLE.md) à `540eae9`, [D1](F09_1_DECISION_ET_INTENTION.md) à `c44dc2a` puis [X1](X1_APPORTS_ACTIVITES.md) à `2944935`. La [CI de X1](https://github.com/ThomasValbret/noyau-universel/actions/runs/52926634530) a exécuté 1 872 tests par Python, dont 23 de raccord sans omission. Le [reçu de clôture](../receipts/c00-cloture-x1-2026-12-31.json) épingle les têtes, fusions et CI. Les tableaux suivants conservent les étapes de la revue initiale.
