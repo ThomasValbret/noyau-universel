@@ -1,0 +1,62 @@
+{
+  "increment": "M8/v1 volume change after C05m restore",
+  "date": "2026-12-31",
+  "branch": "codex/m8-reprise-volume-c05m",
+  "base_commit": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197",
+  "base_tree": "ed63345c4f8e6311009107d2f2ff3ed875dfebb6",
+  "tested_source_commit": "941a0ba59ebdb1053c629af34ee217a4a07db842",
+  "tested_source_tree": "12efa0db940f43195c7dd547f62c972f54fd3e40",
+  "contract": "docs/M8_REPRISE_VOLUME_C05M.md",
+  "prior_receipt": "receipts/m8-pression-partielle-2026-12-31.json",
+  "prior_merge": "79e01a42109f35b9e32b5d3937a79119d9926e48",
+  "status": "recovery_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "consumer": {
+    "revision": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197",
+    "version": "0.1.0a34",
+    "schema": "noyau.conditioned-assignments",
+    "schema_version": 1,
+    "model": "dated-admission/v1",
+    "contracts": [
+      "C05m export_conditioned and restore_conditioned",
+      "C05m ConditionedAssignments.prepare_invalidate, prepare_record and prepare_dispatch",
+      "F01 instants and C05a gas mass snapshot"
+    ]
+  },
+  "reference": {
+    "pull_request": 43,
+    "revision": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.atmosphere.partial_pressures",
+    "operator_blob": "1b694c85ef55d717cd5ae20c39089810787a0dd4",
+    "rights": "pending",
+    "admitted": false
+  },
+  "fixture": {
+    "gas_grams": 250,
+    "temperature_k": 300,
+    "gas_constant_j_kg_k": 300,
+    "limit_pa": 12000,
+    "margin_pa": 10,
+    "initial": {"volume_m3": 2, "pressure_pa": 11250, "expires_at_tick": 10},
+    "invalidation_at_tick": 4,
+    "new_observation_available_at_tick": 5,
+    "outcomes": [
+      {"volume_m3": 3, "pressure_pa": 7500, "fresh_status": "satisfied", "dispatch": "started"},
+      {"volume_m3": 1, "pressure_pa": 22500, "fresh_status": "refused", "dispatch": "waiting"}
+    ]
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest discover -s tests -p test_m8_pressure_recovery.py -v",
+    "independent_recovery_methods": 2,
+    "reference_command": "python -I -S scripts/check_m8_pressure.py",
+    "reference_methods": 5,
+    "reference_recovery_subcases": 2,
+    "reference_outside_ci": true
+  },
+  "limits": [
+    "Two in-memory JSON checkpoint round trips with a single waiting admission.",
+    "Host supplies the volume change and explicitly invalidates the restored evidence before dispatch.",
+    "Final head, combined-tree checks and CI are reported in the pull request."
+  ]
+}
