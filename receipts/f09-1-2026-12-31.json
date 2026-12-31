@@ -1,0 +1,62 @@
+{
+  "increment": "F09.1",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "branch": "codex/f09-1-decision-intention",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/47",
+  "status": "source_validated_final_guide_and_receipt_head_checked_in_PR",
+  "model": "limited-view-decision/v1",
+  "contract": "docs/F09_1_DECISION_ET_INTENTION.md",
+  "validated_source_commit": "1a6d5e2c206eade5ab92f10668dc603ea21982af",
+  "validated_source_tree": "20ce8c7dd7eba604a5574d722f3ceca7e72e5c24",
+  "executed": [
+    {
+      "kind": "local",
+      "command": "python3 -m examples.limited_decision",
+      "output": ["not_available 5", "intent A.2 5"],
+      "inputs": "Controlled abstract view and logical ticks"
+    },
+    {
+      "kind": "local_unittest",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "focused": "-m unittest discover -s tests -p 'test_decisions*.py'",
+      "methods_per_interpreter": {"autonomous": 12, "native_C05k_test_binding": 2},
+      "full": "-m unittest discover -s tests -v",
+      "full_methods_per_interpreter": 1825,
+      "base_methods_discovered_only_python312": 1811,
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions",
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52923482186",
+      "tested_merge_commit": "317e1e8eb72839c651d5a49111a34893d2e71896",
+      "tested_tree": "20ce8c7dd7eba604a5574d722f3ceca7e72e5c24",
+      "jobs_with_logs_read": [
+        {"id": 163848927989, "name": "contracts (3.12)", "conclusion": "success"},
+        {"id": 163848927564, "name": "contracts (3.13)", "conclusion": "success"},
+        {"id": 163848927959, "name": "graphics-native", "conclusion": "success"}
+      ],
+      "markers": ["Ran 1825 tests", "OK", "C05S_PROGRESS_ORACLE_CASES=192"],
+      "graphics_scope": "Historical software workshop only"
+    },
+    {
+      "kind": "optional_local_V_to_D",
+      "provider_pr": 45,
+      "provider_commit": "eefe17cdb22679e4a7d48eb582568def35d3e786",
+      "provider_file": "noyau/functional_reserve.py",
+      "provider_blob": "95f3ac88f22c6ae36e1a3a76331f5f3902f19b53",
+      "consumer_commit": "1a6d5e2c206eade5ab92f10668dc603ea21982af",
+      "command": "Isolated git archive block in docs/F09_1_DECISION_ET_INTENTION.md with python3 -S and python3.13 -S",
+      "output_each": "below_minimum unknown_preference intent stale_revision",
+      "scope": "Real signal, controlled projection, unchanged private state, host rejects changed revision at the same tick. No F06 in this check."
+    }
+  ],
+  "native_recipient": {
+    "C05k_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "test": "tests/test_decisions_dispatch.py",
+    "scope": "Immediate parameterless enqueue via test-only host binding. Duplicate and foreign activity refused. Separate adoption of waiting and dispatch."
+  },
+  "not_delivered": ["F09.2", "X1 end to end", "production adapter", "C05l integration", "F15", "fairness or performance claims", "merge"]
+}
