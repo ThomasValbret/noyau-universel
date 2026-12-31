@@ -1,0 +1,94 @@
+{
+  "increment": "C00-acquittement-X1",
+  "date": "2026-12-31",
+  "branch": "codex/c00-acquittement-x1",
+  "base_commit": "1048990f191a293550786660d0f629645dc96eef",
+  "base_tree": "f8e51253bbbb99881119f08d86a11e1ddf68467c",
+  "scope": "Coordination des preuves, une tentative close publiée, un destinataire. Aucun changement de paquet.",
+  "merges": [
+    {
+      "pr": 57,
+      "branch": "codex/m4-usure-c05m",
+      "head": "3cc1f43a42ee85ba3865e0faad86c759b673b66c",
+      "base_at_merge": "ac7e05f7a37576c875f2b06eca4cad2a3c6bdca9",
+      "merged": "b9daf018a0d6ecd139873048a248c18c204e7172",
+      "tree": "907e8af222be62ec17922a5297a4a5ecc4a178db",
+      "pr_ci": 52957717199,
+      "main_ci": 52981891802,
+      "targeted_local_per_python": 98,
+      "real_supplier_checks_per_python": 3
+    },
+    {
+      "pr": 59,
+      "branch": "codex/m5-chemin-c04c2",
+      "head": "8718a28e221d0e770fd8fa085dccb23f3daa9212",
+      "base_at_merge": "b9daf018a0d6ecd139873048a248c18c204e7172",
+      "merged": "1048990f191a293550786660d0f629645dc96eef",
+      "tree": "f8e51253bbbb99881119f08d86a11e1ddf68467c",
+      "pr_ci": 52959482970,
+      "main_ci": 52982097415,
+      "targeted_local_per_python": 199,
+      "real_supplier_checks_per_python": 7
+    }
+  ],
+  "supplier": {
+    "revision": "764dade8c404430af7ff4dc1efd3a7284f4fdb1f",
+    "in_package": false,
+    "rights": "pending",
+    "checks": "scripts/check_m4_wear.py et scripts/check_m5_path.py avec -I -S, hors CI."
+  },
+  "review": {
+    "pr": 61,
+    "branch": "codex/x1-publication-acquittement",
+    "head": "85c32c7bd69402a99a5fcac8e4918017b61e7260",
+    "status": "Raccord testé sur l’arbre de revue, décision de fusion séparée.",
+    "test_commit": "6af611ce891fd0517dc842f981d3d44d6b157cc4",
+    "tree": "c00ecc94186dd0fc82334a587273dfbe97b5b6d6",
+    "ci": 52982201789,
+    "note": "https://github.com/ThomasValbret/noyau-universel/pull/61#issuecomment-8256800200",
+    "partners": {
+      "D2b": "b550a6da4d4382c8806178a35ed108a30ed53015",
+      "X": "5ba57f45fd045150fee834d550f65b43e29d529d",
+      "D2c": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+      "V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+      "F06": "6e9098523bc1e6a8555442a720b3059f8af40c22"
+    },
+    "interpreters": [
+      "3.12.14",
+      "3.13.5"
+    ],
+    "command": "PYTHONPATH=tests \"$py\" -S -m unittest -v tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+    "targeted_local_per_python": 124,
+    "cross_process": [
+      "3.12 → 3.13",
+      "3.13 → 3.12"
+    ],
+    "cross_check": "PublicationTests.writer et .reader désignent les exécutables des partenaires. Les cinq tests passent dans chaque sens.",
+    "outcomes": [
+      "completed",
+      "cancelled",
+      "refused"
+    ],
+    "fixture_fact_ticks": [
+      6,
+      3,
+      2
+    ],
+    "receipt_tick": 9,
+    "before_replace": "duplicate à 10 après nouvelle présentation de la tête, réception conservée à 9",
+    "after_replace": "file vide, lecture du dernier rang sans livraison",
+    "comparison": "Même connaissance, même référence finale et mêmes octets que le témoin. Points, curseur, stock et réservations inchangés.",
+    "guides": "Bloc de reprise X autonome sur la tête relue. Les deux extraits D restent signalés sur la PR 58 au relevé de base.",
+    "documented_head": {
+      "head": "d04e0347bba4cebee5fc22e050f2dffc0c7ed7f1",
+      "test_commit": "4b3760e0b837b8ab9b5c0caa60805c8d6b18f69b",
+      "tree": "2abcd54bf7ad071613845dc473ab47a53274cb15",
+      "ci": 52982538783,
+      "local": "Les 124 tests par interpréteur et les cinq tests croisés par sens ont été rejoués. Les deux exemples de guides X passent par interpréteur."
+    }
+  },
+  "limits": [
+    "Hôte local mono-écrivain et référence courante de confiance.",
+    "La durabilité physique, la détection du retour à une paire ancienne cohérente et la reprise du monde restent hors preuve."
+  ]
+}
