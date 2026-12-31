@@ -32,13 +32,19 @@ X1](X1_SUIVI_INTENTION.md). Un émetteur arrêté sans publication valide ne
 peut pas être reconstruit par D.
 
 ```python
+from examples.report_references import LINEAGE, finish
 from noyau.intake_recovery import capture, dump_recovery
 from noyau.report_references import ClosedReportIndex
 
-cut = capture(follow, stream, lineage=attempt_id)
-index = ClosedReportIndex(cut.lineage, cut.stream.intention.submitted_at, cut.originals)
-address = index.reference(cut.originals[1]).to_wire()  # démarrage, si admis
-text, key = dump_recovery(cut)
+for outcome in ("refused", "completed"):
+    _, follow, stream = finish(outcome)
+    cut = capture(follow, stream, lineage=LINEAGE)
+    index = ClosedReportIndex(cut.lineage, cut.stream.intention.submitted_at, cut.originals)
+    head = cut.stream.next_report
+    address = index.reference(head).to_wire()
+    assert address["sequence"] == ("1" if outcome == "refused" else "2")
+    text, key = dump_recovery(cut)
+    assert text and key
 ```
 
 Publier le point de reprise cohérent et retirer l’émetteur sous contrôle
@@ -47,12 +53,19 @@ Le texte JSON de X reste intact. Les adresses D sont des références
 facultatives conservées par le lecteur.
 
 ```python
+from examples.report_references import save
+from noyau.codec import loads
 from noyau.intake_recovery import load_recovery
 from noyau.report_references import ClosedReportIndex, ReportReference
 
+# La fixture transporte la clé à part, comme l’index de l’hôte.
+payload, expected = save()
+text, addresses = loads(payload)
 cut = load_recovery(text, expected=expected)
 index = ClosedReportIndex(cut.lineage, cut.stream.intention.submitted_at, cut.originals)
-report = index.resolve(ReportReference.from_wire(address))
+report = index.resolve(ReportReference.from_wire(addresses[1]))
+assert report is cut.stream.next_report
+assert report.status == "running"
 ```
 
 Si `report is cut.stream.next_report` et que la divulgation est autorisée,
