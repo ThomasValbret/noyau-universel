@@ -1,0 +1,16 @@
+{
+  "increment": "F09.1",
+  "date": "2026-12-31",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "branch": "codex/f09-1-decision-intention",
+  "status": "implemented_focused_tests_passed_full_suite_pending",
+  "model": "limited-view-decision/v1",
+  "executed": [
+    "python3 -m examples.limited_decision",
+    "python3.12 -m unittest discover -s tests -p 'test_decisions*.py'",
+    "python3.13 -m unittest discover -s tests -p 'test_decisions*.py'"
+  ],
+  "focused_methods": {"controlled": 12, "native_C05k_with_test_binding": 2},
+  "not_delivered": ["F09.2", "V/D/X1", "C05l adapter", "F15"]
+}
