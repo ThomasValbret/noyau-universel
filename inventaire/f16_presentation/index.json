@@ -1,0 +1,56 @@
+{
+  "family": "F16",
+  "entries": [
+    {
+      "id": "historical:vaisseau/desktop_3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_3d.py",
+      "source_blob": "1c6b57b720e0ea980409ecbdb3a72e2534ba7ca6",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Projection et sélection Qt, client fortement couplé",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:vaisseau/desktop_textures3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_textures3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_textures3d.py",
+      "source_blob": "99fc68b409bb59817d4ca6375f39f401433fe26d",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Textures et projection Qt",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:vaisseau/desktop_sprites3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_sprites3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_sprites3d.py",
+      "source_blob": "7875617175cd65b43e813df390f1f40f59a9b299",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Sprites procéduraux Qt",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

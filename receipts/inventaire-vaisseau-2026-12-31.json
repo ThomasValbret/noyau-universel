@@ -1,0 +1,39 @@
+{
+  "schema": "reserve-verification/v1",
+  "status": "local_units_passed_remote_integration_pending",
+  "source_repository": "ThomasValbret/Le-vaisseau",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "collection_parent": "8a12cc1e5142715f765c28c5992fbe26c4dffe20",
+  "base_core": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+  "local": {
+    "command": "python -S -m unittest discover -s inventaire/tests -v",
+    "python": "3.13.5",
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "run": "executed on local isolated inventory, no dependencies; 14 exact file blob comparisons including init and tests"
+  },
+  "preservation": {
+    "previous_source_files": 29,
+    "technology_files": 53,
+    "technology_tree": "cfc20b60bc782e57f914e13a73128fd2a3fa84fb",
+    "technology_verified": 53
+  },
+  "index": {
+    "entries": 38,
+    "generic": 8,
+    "legacy": 29,
+    "profiles": 1
+  },
+  "remote": {
+    "tests": "not yet executed in this receipt",
+    "additional_checks": "tests/test_inventaire_reserve.py"
+  },
+  "core_modified": false,
+  "limitations": [
+    "No local full core suite or full historical profile run",
+    "No claim of numerical equivalence or certification",
+    "Licence to clarify",
+    "No network direct Git access in local container"
+  ]
+}

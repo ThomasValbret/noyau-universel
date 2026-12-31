@@ -1,0 +1,94 @@
+{
+  "family": "F03",
+  "entries": [
+    {
+      "id": "degradation",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/degradation.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "objets/physique.py:abime"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Perte de condition paramétrable; pas de seuil ni matériau imposé.",
+      "verification": "inventaire/tests/test_units.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/capacites3d.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/chantier/capacites3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/capacites3d.py",
+      "source_blob": "52d394536282d2afaf36b1516222c7144d4e602a",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Fiches et capacités déclaratives",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/physique.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/physique.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/physique.py",
+      "source_blob": "8046a6a4566fa803de45fabea6c25f63def73013",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Propriétés, usure et feu, paramètres de jeu",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/configurations.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/configurations.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/configurations.py",
+      "source_blob": "55d30f69955b3a48f0cc797e5da61dd059082983",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Montages, appuis et régimes",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/catalogue.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/catalogue.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/catalogue.py",
+      "source_blob": "a920a6c222ee063913bac130068c1d83922d8ae5",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Lecture de fiches, format à découpler des technologies",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

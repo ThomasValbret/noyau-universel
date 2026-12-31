@@ -1,0 +1,39 @@
+{
+  "family": "F13",
+  "entries": [
+    {
+      "id": "historical:chantier/constructeur3d.py",
+      "family": "F13",
+      "path": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/constructeur3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/constructeur3d.py",
+      "source_blob": "3b3f88fa78a4f9f4fc98c85b1f5e64cab3e1cfa3",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Composition de patrons, catalogue à découpler",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/amenagement.py",
+      "family": "F13",
+      "path": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/amenagement.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/amenagement.py",
+      "source_blob": "87db9cbefa735f0689a02704aa31ba2dc595ee8d",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Placement et aménagement",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

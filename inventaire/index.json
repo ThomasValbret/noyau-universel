@@ -1,0 +1,82 @@
+{
+  "schema": "reserve-inventory/v1",
+  "world_genres": {
+    "all": "Générique sous les hypothèses documentées; pas une preuve de compatibilité de tous les mondes.",
+    "science_fiction_spatiale": "Profil de science-fiction spatiale."
+  },
+  "universes": {
+    "lost_humanity_2155": "Univers d'origine; activation explicite."
+  },
+  "status": {
+    "executable_local_tests": "Module indépendant testé localement; non certifié.",
+    "preserved_not_standalone": "Source historique, dépendances non résolues; référence.",
+    "original_package_preserved": "Paquet d'origine conservé, pas de validation fonctionnelle locale."
+  },
+  "families": [
+    {
+      "family": "F00",
+      "index": "inventaire/f00_contrats/index.json",
+      "count": 1
+    },
+    {
+      "family": "F01",
+      "index": "inventaire/f01_temps/index.json",
+      "count": 1
+    },
+    {
+      "family": "F02",
+      "index": "inventaire/f02_espaces/index.json",
+      "count": 5
+    },
+    {
+      "family": "F03",
+      "index": "inventaire/f03_matiere/index.json",
+      "count": 5
+    },
+    {
+      "family": "F04",
+      "index": "inventaire/f04_dynamique/index.json",
+      "count": 7
+    },
+    {
+      "family": "F05",
+      "index": "inventaire/f05_reseaux/index.json",
+      "count": 3
+    },
+    {
+      "family": "F06",
+      "index": "inventaire/f06_processus/index.json",
+      "count": 1
+    },
+    {
+      "family": "F07",
+      "index": "inventaire/f07_vivant/index.json",
+      "count": 2
+    },
+    {
+      "family": "F08",
+      "index": "inventaire/f08_information/index.json",
+      "count": 2
+    },
+    {
+      "family": "F10",
+      "index": "inventaire/f10_relations/index.json",
+      "count": 2
+    },
+    {
+      "family": "F13",
+      "index": "inventaire/f13_generation/index.json",
+      "count": 2
+    },
+    {
+      "family": "F16",
+      "index": "inventaire/f16_presentation/index.json",
+      "count": 3
+    },
+    {
+      "family": "F17",
+      "index": "inventaire/f17_validation/index.json",
+      "count": 4
+    }
+  ]
+}

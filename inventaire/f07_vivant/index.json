@@ -1,0 +1,39 @@
+{
+  "family": "F07",
+  "entries": [
+    {
+      "id": "historical:chantier/besoins.py",
+      "family": "F07",
+      "path": "reemploi/vaisseau/F07-vivant/sources/chantier/besoins.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/besoins.py",
+      "source_blob": "1da211ac9a0e484be3596411f014af91c32258d3",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Besoins agrégés, conventions de jeu",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/sante.py",
+      "family": "F07",
+      "path": "reemploi/vaisseau/F07-vivant/sources/chantier/sante.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/sante.py",
+      "source_blob": "169b8ae28ca0924844b23ef9195fd10bbb248bf0",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Anatomie et lésions, paramètres non cliniques",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

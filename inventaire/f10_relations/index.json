@@ -1,0 +1,39 @@
+{
+  "family": "F10",
+  "entries": [
+    {
+      "id": "historical:chantier/relations.py",
+      "family": "F10",
+      "path": "reemploi/vaisseau/F10-relations/sources/chantier/relations.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/relations.py",
+      "source_blob": "2cb52a965136b3c793a9af746851e8175414976e",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Réactions et témoins, liens historiques",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/equite.py",
+      "family": "F10",
+      "path": "reemploi/vaisseau/F10-relations/sources/chantier/equite.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/equite.py",
+      "source_blob": "14c68acb05442e7d4c2dc5579707ead3f71587ca",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Comparaison des parts, règles du bord",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

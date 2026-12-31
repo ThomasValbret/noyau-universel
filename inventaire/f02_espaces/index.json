@@ -1,0 +1,98 @@
+{
+  "family": "F02",
+  "entries": [
+    {
+      "id": "vector3",
+      "family": "F02",
+      "path": "inventaire/f02_espaces/vector3.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/spatial3d.py:add,sub,mul,dot,cross,norme,unit,vec"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Vecteurs flottants finis, pas de repère ni d'unité implicite.",
+      "verification": "inventaire/tests/test_units.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "rotation3",
+      "family": "F02",
+      "path": "inventaire/f02_espaces/rotation3.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "vector3"
+      ],
+      "sources": [
+        "chantier/spatial3d.py:qmul,qrot,qpas"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Quaternion unitaire scalaire en premier, composition et pas à vitesse locale constante.",
+      "verification": "inventaire/tests/test_units.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/spatial3d.py",
+      "family": "F02",
+      "path": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/spatial3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/spatial3d.py",
+      "source_blob": "9082aaafc81dc97562453b8e232ddb02eeb3f61a",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Cellules, surfaces, objets, passages ; vecteurs et champs également F04",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/parois.py",
+      "family": "F02",
+      "path": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/parois.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/parois.py",
+      "source_blob": "2f8faa06a0350e56f6ea04b0b6d050855271f1c4",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Interfaces uniques, bilans de masse F03",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/plan3d.py",
+      "family": "F02",
+      "path": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/plan3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/plan3d.py",
+      "source_blob": "7cad7f920c7e590493cc31dd550caf46ba62e175",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Conversion historique des plans, adaptateur spécifique",
+      "admission": "reserve_not_core"
+    }
+  ]
+}
