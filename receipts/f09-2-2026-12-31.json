@@ -1,0 +1,16 @@
+{
+  "increment": "F09.2",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "base_commit": "c44dc2aaa169646f0a9fe956eb101e93cda4937c",
+  "base_tree": "ef93930ee68e847d49a43871fe68aa2c634fb86a",
+  "branch": "codex/f09-2-suivi-intention",
+  "status": "implemented_focused_tests_passed",
+  "model": "ordered-intention-reports/v1",
+  "executed": [
+    "python3 -m examples.intent_followup",
+    "python3.12 -m unittest discover -s tests -p 'test_intentions*.py'",
+    "python3.13 -m unittest discover -s tests -p 'test_intentions*.py'"
+  ],
+  "focused_methods": {"controlled": 14, "native_C05k_test_binding": 2}
+}
