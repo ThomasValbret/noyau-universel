@@ -32,11 +32,11 @@ def resume(root, address, tick, stop, *references):
         if (target.read_bytes(), source.read_bytes()) != (expected[0], expected[1]):
             raise AssertionError("Unexpected references at replacement")
         replace(source, target)
+        if source.exists() or target.read_bytes() != expected[1]:
+            raise AssertionError("Unexpected reference after replacement")
         if stop:
             os._exit(27)
         expected.pop(0)
-        if source.exists() or target.read_bytes() != expected[0]:
-            raise AssertionError("Unexpected reference after replacement")
 
     read_only = patch.object(Path, "write_bytes", side_effect=AssertionError("Rank is read-only"))
     with patch.object(os, "replace", observe_replace), \
