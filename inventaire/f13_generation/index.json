@@ -56,6 +56,24 @@
       "note": "Patrons rectangulaires, transformation, jointure explicite, proposition d'emprise complète.",
       "verification": "inventaire/tests/test_extractions.py",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "habitat_models_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 8,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Modèles de véhicules 3D/anciens, types et objectifs d'habitats, pièces et équipements. Export natif du programme; constructeur historique conservé, pas de plan physique admis.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
     }
   ]
 }

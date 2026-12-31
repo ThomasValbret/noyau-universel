@@ -1,0 +1,23 @@
+{
+  "family": "F09",
+  "entries": [
+    {
+      "id": "personality_profile_2155",
+      "family": "F09",
+      "path": "inventaire/f09_agents/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 2,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Traits, attributs, idées et compétences historiques. Tables littérales sélectionnées exportables; génération complète couplée.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

@@ -55,6 +55,24 @@
       "note": "Variation proposée, paramètres explicites, condition d'observation; ni store de relations, ni attribution automatique.",
       "verification": "inventaire/tests/test_extractions.py",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "social_profile_2155",
+      "family": "F10",
+      "path": "inventaire/f10_relations/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 3,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Réactions et liens, équité et allégeance. Barèmes littéraux sélectionnés exportables; état et institutions historiques non autonomisés.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
     }
   ]
 }

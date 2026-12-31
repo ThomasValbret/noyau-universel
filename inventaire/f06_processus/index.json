@@ -17,6 +17,24 @@
       "dependencies": "historical; see imports",
       "note": "Boucle mixte services, air, travail, agents et vol ; à décomposer",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "equipment_processes_2155",
+      "family": "F06",
+      "path": "inventaire/f06_processus/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 7,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Fiches de pièces, consommation/production et procédés. Déclarations lisibles; règles de carrière, machines et recettes d'instance encore couplées.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
     }
   ]
 }

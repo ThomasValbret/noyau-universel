@@ -55,6 +55,24 @@
       "note": "Approche bornée d'une cible et résumé des manques; paramètres ludiques, pas de diagnostic ni de physiologie complète.",
       "verification": "inventaire/tests/test_extractions.py",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "living_profile_2155",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 6,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Anatomie, alimentation, besoins, psychologie : déclarations initiales exportables. Modèles complets de jeu conservés, non cliniques.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
     }
   ]
 }

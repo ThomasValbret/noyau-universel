@@ -42,6 +42,48 @@
       "note": "Arbre, données, génération et règles spécifiques à 2155. Ne pas activer automatiquement; exécution complète non validée localement.",
       "dependencies": "imports historiques; profil catalogue et arbre à recetter",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "profile_access",
+      "family": "F08",
+      "path": "inventaire/f08_information/profile_access.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [],
+      "note": "Sélection explicite de profil, validation des empreintes, staging et extraction littérale sans exécuter les déclarations.",
+      "verification": "tests/test_inventaire_profiles.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "catalogue_export_2155",
+      "family": "F08",
+      "path": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "dependencies": [
+        "profile_access",
+        "technology_profile_2155",
+        "objects_materials_2155",
+        "equipment_processes_2155",
+        "habitat_models_2155",
+        "living_profile_2155",
+        "personality_profile_2155",
+        "social_profile_2155",
+        "appearance_profile_2155"
+      ],
+      "note": "Export natif en sous-processus de catalogues calculés et extraction statique des tables littérales. Ne construit ni ne simule les habitats.",
+      "verification": "tests/test_inventaire_profiles.py",
+      "admission": "reserve_not_core"
     }
   ]
 }
