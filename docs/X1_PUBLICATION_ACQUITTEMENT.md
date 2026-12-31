@@ -144,11 +144,22 @@ donne `wrong_cut`, un hôte périmé `stale_publication`, un accusé détaché
 `wrong_ack`. Les erreurs du stockage, du codec et des partenaires remontent.
 En cas de doute après écriture, rouvrir depuis `current` avant de décider.
 
-Le contrôle de fraîcheur suppose un seul hôte. Il ne verrouille pas le
-répertoire. Aucune garantie de reprise avant la première publication, de
-résistance à la perte d’alimentation, de protection contre le retour
-simultané du document et de l’index à une ancienne version ou de reprise
-d’une activité en cours. Aucun stockage obligatoire pour X1.
+Deux situations de reprise ont des conséquences différentes.
+
+- Si un ancien objet `ReportHost` tente d’écrire, l’hôte relit `current`
+  et son document. L’écart avec la publication en mémoire donne
+  `stale_publication` avant toute écriture dans l’autre emplacement.
+- Si une intervention extérieure rétablit un ancien couple cohérent
+  référence-document, la réouverture ne peut pas détecter le retour en
+  arrière. Il suffit de restaurer l’ancien `current` si l’emplacement
+  qu’il désigne contient encore le document correspondant. La référence
+  de rang D ne fournit aucun témoin de fraîcheur supplémentaire.
+
+Le contrôle suppose un seul hôte. Il ne verrouille pas le répertoire.
+Aucune garantie de reprise avant la première publication, de résistance
+à la perte d’alimentation ou de reprise d’une activité en cours.
+Aucun stockage obligatoire pour X1.
+
 [R] Prochain essai borné, interrompre l’écrivain pendant une écriture
 partielle de l’emplacement inactif puis réutiliser cet emplacement.
 
