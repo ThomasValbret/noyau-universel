@@ -23,7 +23,7 @@
   ],
   "example": "inventaire/examples/habitable_2155.py",
   "test_file": "tests/test_inventaire_habitat_operation.py",
-  "test_methods": 18,
+  "test_methods": 20,
   "test_status": "authored; no execution claimed at receipt creation",
   "keep": "Only reserve indexes and documentation updated; noyau and historical profile source files unchanged.",
   "limitations": [
@@ -33,5 +33,10 @@
     "Scripted construction, named residents without agent movement",
     "Accelerated wear and game thresholds; not empirical",
     "Licence unresolved"
-  ]
+  ],
+  "review_followup": {
+    "parent": "ad6cc7222a2b3dbc7e9e70a192a4bc3f3dc576f8",
+    "initial_ci_run": 52984390712,
+    "changes": "Refus des enveloppes ouvertes, circuit correspondant à la cible, unités de stock et vérification des ressources ; 2 tests de plus."
+  }
 }

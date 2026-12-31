@@ -69,7 +69,7 @@ class Circuit:
                     ("source",port.identity),("source_rate",whole(spec.rate)),
                     ("consumers",MappingProxyType(consumers)),("priority",priority)):
             object.__setattr__(self,k,v)
-        ResourceKind(resource,spec.unit+"/window")
+        ResourceKind(resource,spec.unit)
 
     @property
     def supply(self): return self.resource+":supply"
@@ -86,7 +86,7 @@ class Circuit:
         initial=checked_int(initial,"initial service reserve",0)
         depot=checked_int(depot,"service depot",0)
         capacity=checked_int(initial+depot,"service total",0)
-        return ([ResourceKind(self.resource,self.unit+"/window")],
+        return ([ResourceKind(self.resource,self.unit)],
                 [StockBin(self.supply,self.resource,initial,capacity),
                  StockBin(self.depot,self.resource,depot,capacity),
                  StockBin(self.spent,self.resource,0,capacity)]+

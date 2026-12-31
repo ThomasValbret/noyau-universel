@@ -86,9 +86,20 @@ def arrival(op,g,*people): return op.commit(g,op.prepare_arrival(g,people))
 
 class Environment(unittest.TestCase):
     def test_free_volume_refuses_disconnected_gas(self):
-        topo=CellTopology(((0,0,0),(1,0,0)),[((0,0,0),(1,0,0),Interface("stone",{"gas"}))])
+        shell=rectangular_shell((2,1,1),Interface("stone",{"gas"}))
+        faces=dict(shell.interfaces)
+        faces[face_key((0,0,0),(1,0,0))]=Interface("stone",{"gas"})
+        topo=CellTopology(shell.cells,((a,b,s) for (a,b),s in faces.items()))
         layout=Layout(topo,(0,0,0),frozenset(),(0,0,-1),"local")
-        with self.assertRaises(ValueError): free_volume(layout)
+        with self.assertRaisesRegex(ValueError,"one connected"): free_volume(layout)
+
+    def test_free_volume_refuses_unsealed_exterior(self):
+        shell=rectangular_shell((2,1,1),Interface("stone",{"gas"}))
+        faces=dict(shell.interfaces)
+        del faces[next(iter(faces))]
+        topo=CellTopology(shell.cells,((a,b,s) for (a,b),s in faces.items()))
+        layout=Layout(topo,(0,0,0),frozenset(),(0,0,-1),"local")
+        with self.assertRaisesRegex(ValueError,"unsealed exterior"): free_volume(layout)
 
     def test_thermal_gate_and_pair_balance(self):
         t=ThermalModel(1000,2000,1,293000,1000)
@@ -152,6 +163,7 @@ class Operation(unittest.TestCase):
         self.assertEqual(quantity(g,o.power.supply),30)
         self.assertEqual(quantity(a,o.power.supply),27)
         self.assertEqual(quantity(a,o.power.spent),3)
+        self.assertEqual(a.state.resources.stock.kind(o.water.resource).unit,o.water.unit)
         self.assertEqual(opdata(a)["windows"],1)
         self.assertEqual(a.now.ticks,g.now.ticks+1)
         with self.assertRaises(ValueError): o.commit(a,plan)
@@ -188,6 +200,19 @@ class Operation(unittest.TestCase):
         a=adopt(a,o.prepare_isolate(a,"water-line",closed=False))
         b=window(o,a)
         self.assertEqual(opdata(b)["last"]["water"],1)
+
+    def test_circuit_cannot_be_substituted_from_another_layout(self):
+        p,o=self.program,self.op
+        source=p.target.get("source")
+        altered=replace(source,spec=replace(source.spec,ports=(
+            replace(source.spec.ports[0],rate=5),)))
+        layout=replace(p.target,placements=tuple(altered if x.identity=="source" else x
+                                                  for x in p.target.placements))
+        wrong=Circuit(layout,("source","p"),o.power.priority,resource=o.power.resource)
+        with self.assertRaisesRegex(ValueError,"target layout"):
+            OperatingHabitat(p,wrong,o.water,o.air,o.thermal,o.policy,climate=o.climate,
+                             beds=o.beds,wear=o.wear,failure_below=o.failure_below,
+                             repair_work=o.repair_work)
 
     def test_power_priority_and_switch(self):
         p,c,o,g=fixture(power=2)

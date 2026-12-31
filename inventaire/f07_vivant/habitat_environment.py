@@ -25,6 +25,11 @@ def free_volume(layout):
     Only one connected gas zone is supported by this operator. No implicit
     merging across a blocked interface or through an equipment envelope.
     """
+    # An absent exterior interface is not a vacuum boundary condition.
+    # This reduced sealed-zone model must refuse it rather than invent a seal.
+    if any(k not in layout.topology.interfaces or
+           "gas" not in layout.topology.interfaces[k].blocked for k in layout.topology.boundary()):
+        raise ValueError("unsealed exterior gas boundary")
     cells=layout.topology.cells-layout.occupied
     topology=CellTopology(cells,((a,b,s) for (a,b),s in layout.topology.interfaces.items()
                                  if a in cells or b in cells),

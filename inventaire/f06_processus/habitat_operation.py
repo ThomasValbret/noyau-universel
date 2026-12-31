@@ -62,6 +62,10 @@ class OperatingHabitat:
             raise TypeError("explicit service circuits required")
         if not isinstance(air,AirModel) or not isinstance(thermal,ThermalModel) or not isinstance(policy,HabitabilityPolicy):
             raise TypeError("explicit environmental models required")
+        for circuit in (power,water):
+            if circuit!=Circuit(layout,tuple(circuit.source.split(":")),circuit.priority,
+                                resource=circuit.resource):
+                raise ValueError("circuit does not describe the target layout")
         if power.resource==water.resource or power.domain==water.domain:
             raise ValueError("distinct water and power circuits required")
         if len(water.consumers)!=1 or next(iter(water.consumers)).split(":")[0]!=beds:
@@ -132,8 +136,12 @@ class OperatingHabitat:
             for bin_id in (c.supply,c.depot,c.spent,*(c.buffer(p) for p in c.priority)):
                 if book.bin(bin_id).resource!=c.resource:
                     raise ValueError("wrong operating stock resource")
-        for species,_ in self.air.constants: book.bin(self.air.gas(species))
-        for bin_id in (self.air.feed,self.air.captured,SPARE,USED_SPARE): book.bin(bin_id)
+        for species,_ in self.air.constants:
+            if book.bin(self.air.gas(species)).resource!=self.air.gas(species):
+                raise ValueError("wrong gas stock resource")
+        for bin_id,resource in ((self.air.feed,self.air.carrier_kind),
+                                (self.air.captured,self.air.carrier_kind),(SPARE,SPARE),(USED_SPARE,SPARE)):
+            if book.bin(bin_id).resource!=resource: raise ValueError("wrong carrier or spare resource")
         def attach(data,p,plan):
             data["operation"]={"fingerprint":self.fingerprint,"window_end":p["at"],
                 "inside_mk":p["inside"],"outside_mk":p["outside"],
