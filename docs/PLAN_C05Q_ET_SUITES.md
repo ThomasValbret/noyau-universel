@@ -20,3 +20,7 @@
 [R] Commencer par un profil local simple ; conserver les activités non surveillées. L'arrêt sûr, le maintien des moyens et les conséquences de la panne restent des politiques de l'application. La perception, les trajets et la sécurité physique ne découlent pas du booléen contrôlé.
 
 [O] Aucun scénario métier ou plaisir de jeu validé. Un développement d'application de jeu doit définir son périmètre, ses conséquences et son protocole d'essais humains séparément. La reprise durable des demandes réseau demeure une autre frontière.
+
+## Passage à C05r
+
+Le raccord de continuation est développé séparément dans [C05r](PLAN_C05R_ET_SUITES.md), selon le [contrat](C05R_SUPERVISION_ACTIVITES.md). Son [reçu](../receipts/c05r-2026-12-31.json) distingue code proposé et validation exécutée. Le présent plan et le reçu C05q restent historiques ; aucun moteur ni client de C05q n'est modifié par ce passage.

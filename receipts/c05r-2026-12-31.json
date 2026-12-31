@@ -1,0 +1,12 @@
+{
+  "increment": "C05r",
+  "date": "2026-12-31",
+  "base_commit": "adcc58ecd76c9c9db685745cd5151783a6fd3054",
+  "base_tree": "e2e78d216e3d568c3a9ef88a98470317de871e50",
+  "branch": "codex/c05r-supervision-activites",
+  "status": "in_progress_not_validated",
+  "scope": "Optional explicit current-frontier supervision of running activities from adopted conditions; continue, pause or cancel; no implicit time advance or resume",
+  "executed": [],
+  "keep": ["historical engines", "historical tests", "historical receipts and save formats", "published benchmark measurements"],
+  "limitations": ["No validation claimed yet", "Trusted local host must serialize policy check and owner installation", "No game scenario, human playtest or performance qualification"]
+}
