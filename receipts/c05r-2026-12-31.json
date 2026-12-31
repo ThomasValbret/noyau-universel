@@ -4,9 +4,91 @@
   "base_commit": "adcc58ecd76c9c9db685745cd5151783a6fd3054",
   "base_tree": "e2e78d216e3d568c3a9ef88a98470317de871e50",
   "branch": "codex/c05r-supervision-activites",
-  "status": "in_progress_not_validated",
-  "scope": "Optional explicit current-frontier supervision of running activities from adopted conditions; continue, pause or cancel; no implicit time advance or resume",
-  "executed": [],
-  "keep": ["historical engines", "historical tests", "historical receipts and save formats", "published benchmark measurements"],
-  "limitations": ["No validation claimed yet", "Trusted local host must serialize policy check and owner installation", "No game scenario, human playtest or performance qualification"]
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/41",
+  "status": "source_tests_validated_final_receipt_commit_requires_ci_and_merge_check",
+  "scope": "Optional explicit settled-frontier supervision of running exact activity occurrences from adopted conditions; continue, pause or cancel; no implicit time advance, dispatch or resume",
+  "validated_source_commit": "689e1f69fc916ae505ce5225c79da02c44f512a3",
+  "validated_source_tree": "fcea65f07ea1c825271e695480899f4a5a52abcc",
+  "executed": [
+    {
+      "kind": "github_actions",
+      "run_id": 52876773324,
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52876773324",
+      "event": "pull_request",
+      "tested_merge_commit": "2cedfe9c70452308fea9d81729d9b119abe8e894",
+      "tested_tree": "fcea65f07ea1c825271e695480899f4a5a52abcc",
+      "conclusion": "success",
+      "jobs": [
+        {"id": 163695416006, "name": "contracts (3.12)", "conclusion": "success"},
+        {"id": 163695416279, "name": "contracts (3.13)", "conclusion": "success"},
+        {"id": 163695416377, "name": "graphics-native", "conclusion": "success"}
+      ],
+      "python_command": "python -m unittest discover -s tests -v",
+      "test_methods": 1756,
+      "new_methods_since_base": 51,
+      "verified_log_job": 163695416006,
+      "verified_log_runtime": "CPython 3.12.16 on Ubuntu 26.04.1 x64",
+      "log_markers": ["Ran 1756 tests", "OK", "C05R_SUPERVISION_ORACLE_CASES=168"],
+      "independent_oracle": {
+        "cases": 168,
+        "dimensions": {"activity_profiles": 2, "pause_policies": 2, "original_or_restored": 2, "judgments": 7, "responses": 3},
+        "judgments": ["true", "false", "missing", "unknown", "expired", "invalidated", "future"],
+        "expected_values": "Literal independent activity and material expectations; source unchanged, adopted state restored, future progression compared",
+        "counting": "Subcases within one method, not additional test methods"
+      },
+      "integration_checks": [
+        "Passive inspection proposes responses without controlling or advancing work",
+        "False and unknown have independently declared responses; conjunction triggers are distinguished from consulted context",
+        "Actual C03b receipt, explicit C05m judgment adoption and C05r control adoption remain distinct",
+        "Only the already settled current frontier is accepted; a refused time advance cannot claim a later frontier",
+        "Same-date completion remains completed; a late control never backdates or removes acquired products",
+        "Fixed and variable work share one material authority and one supervision frontier",
+        "A zero-rate running activity is supervised; ready, paused and terminal activities are skipped",
+        "Unwatched work is unchanged and a restored true condition never automatically resumes work",
+        "Pause hold preserves material and exclusive commitments; pause release frees means but retains material reservations",
+        "Cancellation releases remainders without refund, product deletion, dispatch or satisfaction of a cancelled prerequisite",
+        "Current source and exact current policy are checked at adoption; changed provenance invalidates even with equal Boolean value",
+        "Adoption does not reread or reexecute controls; neutral repetition is not durable deduplication",
+        "Old handles and plans are rejected after restart or identity reuse; fresh explicit policies work",
+        "Structure budgets precede condition reads; control budget precedes the first native control; shared conditions are read once",
+        "Late native refusal returns no adoptable prefix; late exception leaves source and another valid preparation intact",
+        "Internal diagnostic graph retains no owner, handle, ticket or callback; private metadata are not claimed public",
+        "An abstract activity needs no material resources or exclusive means",
+        "Autonomous example, executable guide block and source copy outside checkout with -I -S pass",
+        "Historical runtime does not import supervision; supervision keeps checkpoint, notice delivery and presentation optional"
+      ],
+      "graphics_scope": "Non-regression of the existing software-rendered workshop, not a C05r graphical interface"
+    }
+  ],
+  "example_results": {
+    "units": "Declared abstract test conventions only",
+    "at": "2",
+    "continue": {"mode": "running", "raw": 8, "products": 1, "reserved": 4, "means_held": true},
+    "pause": {"mode": "paused", "raw": 8, "products": 1, "reserved": 4, "means_held": true},
+    "cancel": {"mode": "cancelled", "raw": 8, "products": 1, "reserved": 0, "means_held": false}
+  },
+  "keep": [
+    "Eleven changed paths: ten additions and one appended link section in the C05q plan",
+    "No historical noyau source, test or receipt changed",
+    "Existing checkpoint formats preserved; supervision policy is not silently included in a world checkpoint",
+    "Published benchmark measurements unchanged and not rerun",
+    "Package metadata unchanged; source delivery, not a new wheel release",
+    "No added runtime dependency or GPU requirement"
+  ],
+  "limitations": [
+    "Complete validation obtained in GitHub Actions, not an independent local run",
+    "Direct local Git access failed by DNS; no local checkout reconstructed",
+    "Abstract technical fixtures and example only; no game scenario or human playtest",
+    "The trusted host must serialize actual current-policy validation, adoption and owner installation",
+    "No network authentication, distributed transaction or durable retry ledger",
+    "Only running activities are supervised; inactive control is a separate explicit operation",
+    "No automatic continuation scheduler, restart, requeue, rate adjustment or physical safety inference",
+    "The next-change hint covers known validity boundaries, not incoming reports or all world events",
+    "Late checks act at the reached frontier and cannot undo previously adopted work",
+    "Inspection contains private identifiers and evidence; a situated public projection is not supplied",
+    "After restart, reconstruct policy explicitly with new handles; preserving the world alone does not preserve supervision configuration",
+    "Native immutable table copies and validations retain size-dependent costs; budgets are not CPU timers",
+    "No performance qualification for CPU, memory, Chromebook, ARM64 or real-time cadence"
+  ],
+  "finalization": "The exact receipt commit and real merge are checked separately. Final PR comments and Notion record those checks without rewriting this executed-source receipt."
 }
