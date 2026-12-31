@@ -1,0 +1,106 @@
+{
+  "increment": "F09.2c",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "source_checked_final_head_and_review_in_PR",
+  "branch": "codex/f09-2c-rapports-clos",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/58",
+  "contract": "docs/F09_2C_REFERENCES_RAPPORTS.md",
+  "main_at_start": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+  "base_commit": "b550a6da4d4382c8806178a35ed108a30ed53015",
+  "base_tree": "2dc42b5a267b7d48f62241a2d68aae8e36da5aa2",
+  "source_commit": "da7e3bdc775a539164856a2013fdce7b85200941",
+  "source_tree": "104b933bc0a67012befe74de3e222522bd6cf855",
+  "temporary_review_base": "codex/x1-reprise-rapport",
+  "provides": "noyau.report_reference/v1",
+  "consumes": ["noyau.report_stream/v1", "noyau.intention/v1", "ordered-intention-reports/v1"],
+  "integration_only": "noyau.intake_recovery/v1",
+  "partners": {
+    "F00_F01_F06_C05e": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "F07.1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F09.1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "F09.2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "F09.2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "X1_followup_PR52": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "X1_recovery_PR56_source": "4ec5765b1d3245e52f8b7e776ce3c470222e5abd",
+    "X1_recovery_PR56_documented": "5ba57f45fd045150fee834d550f65b43e29d529d"
+  },
+  "executed": [
+    {
+      "kind": "local_focused_and_guide",
+      "combined_tree": "92cff39d7759cb722dc3b9017ea50802dbf13420",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "commands": [
+        "git merge-tree --write-tree 4ec5765 da7e3bd",
+        "git archive TREE | tar -xf - -C DIRECTORY",
+        "python -S -m unittest discover -s tests -p PATTERN",
+        "bash block of docs/F09_2C_REFERENCES_RAPPORTS.md"
+      ],
+      "counts_per_interpreter": {
+        "test_report_references*.py": 11,
+        "test_report_stream*.py": 11,
+        "test_intake*.py": 49,
+        "test_intentions*.py": 19,
+        "test_decisions*.py": 14,
+        "test_functional_reserve.py": 14
+      },
+      "new_tests": {"controlled_D": 6, "live_X1": 2, "X1_recovery": 3},
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "issuer_process_exited_before_reader",
+      "combined_tree": "92cff39d7759cb722dc3b9017ea50802dbf13420",
+      "commands": ["python -S -m examples.report_references save", "python -S -m examples.report_references resume EXPECTED_KEY_JSON"],
+      "writer_reader": ["3.12 to 3.13", "3.13 to 3.12"],
+      "identical_payload_and_publication_key_across_writers": true,
+      "fixture_output_rank_status_fact_receipt": ["2 running 2 8", "3 completed 6 9"],
+      "conclusion": "success"
+    },
+    {
+      "kind": "local_full_combined",
+      "combined_tree": "92cff39d7759cb722dc3b9017ea50802dbf13420",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 1955,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "local_recheck_documented_X",
+      "X": "5ba57f45fd045150fee834d550f65b43e29d529d",
+      "D": "da7e3bdc775a539164856a2013fdce7b85200941",
+      "combined_tree": "c904c21452b123dee774f267d370e70ed9588f3a",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "command": "python -S -m unittest discover -s tests -p PATTERN",
+      "counts_per_interpreter": {"test_report_references*.py": 11, "test_intake_recovery.py": 9},
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions_source",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52957852803",
+      "tested_merge_commit": "d312a7f08dbedc3dec5e3a04552a62c4c95c2cd6",
+      "combined_tree": "92cff39d7759cb722dc3b9017ea50802dbf13420",
+      "jobs_with_logs_read": {
+        "contracts (3.12)": 163963156186,
+        "contracts (3.13)": 163963156373,
+        "graphics-native": 163963155893
+      },
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 1955,
+      "skipped": 0,
+      "markers": ["OK", "C05S_PROGRESS_ORACLE_CASES=192", "graphics_tk --smoke", "graphics_tk --svg"],
+      "conclusion": "success"
+    }
+  ],
+  "limits": [
+    "One non-reassigned attempt lineage, one recipient, complete terminal issuance only.",
+    "The host supplies trusted originals and the current X publication reference.",
+    "D resolves a local object. It cannot authorize delivery or authenticate a source.",
+    "No outstanding transit, world restart, stock replay or new confirmation.",
+    "D branch without PR 56 runs live and controlled cases only. The optional recovery module reports one skip.",
+    "Review target is PR 56 for combined CI. Retarget main and revalidate after upstream integration."
+  ]
+}
