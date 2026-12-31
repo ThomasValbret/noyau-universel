@@ -1,0 +1,57 @@
+{
+  "increment": "M2",
+  "date": "2026-12-31",
+  "branch": "codex/m2-planelayer-c02b",
+  "base_commit": "c44dc2aaa169646f0a9fe956eb101e93cda4937c",
+  "base_tree": "ef93930ee68e847d49a43871fe68aa2c634fb86a",
+  "validated_source_commit": "e4ef3593dbab891d31d4d6ed5deb5f696cae0233",
+  "validated_source_tree": "02a9fa3420f560da116d87a0a207bb1ce21cd033",
+  "status": "example_contract_and_tests_only_rights_pending",
+  "core_provider_admitted": false,
+  "contract": "docs/M2_PLANE_LAYER_C02B.md",
+  "decision": "LOGICAL_DELEGATION",
+  "consumer": {
+    "commit": "c44dc2aaa169646f0a9fe956eb101e93cda4937c",
+    "assemblies_blob": "401e38fabdb1c0eb2c1b4c061205fbd9c8192dad",
+    "values_blob": "a86d605371cb7c26d83e3b9e63e07f06407d5127",
+    "schema": "noyau.nomenclature v1"
+  },
+  "references": {
+    "upstream": "ThomasValbret/Le-vaisseau",
+    "upstream_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+    "upstream_read_only": "chantier/parois.py:fiche_face",
+    "upstream_and_collected_blob": "2f8faa06a0350e56f6ea04b0b6d050855271f1c4",
+    "collection": "https://github.com/ThomasValbret/noyau-universel/pull/43",
+    "collection_commit": "9194b1f6ef55225f1f4153ddf643510cf8f3d757",
+    "reserve_symbol": "inventaire/f03_matiere/material_geometry.py:PlaneLayer",
+    "reserve_blob": "811931716bdccd19045112ead6171754956a7da2"
+  },
+  "executed": {
+    "interpreters": {"python3": "3.12.14", "python3.13": "3.13.5"},
+    "per_interpreter": [
+      {"command": "-S -m examples.m2_plane_layer", "fixture_g": 10750},
+      {"command": "-S -m unittest tests.test_m2_plane_layer tests.test_assemblies -v", "methods_passed": 38, "new_methods": 8},
+      {"command": "-S -m unittest tests.test_m2_plane_layer", "isolated_copy": "M2 example, tests, C02b and F00 only", "methods_passed": 8},
+      {
+        "command": "-I -S scripts/check_m2_plane_layer.py",
+        "methods_passed": 4,
+        "real_connection": "PlaneLayer -> example adapter -> Component -> Nomenclature.balance",
+        "handwritten_expected_g": [10500, 10750, 150000, 100, 0, 125],
+        "profile": "N to E, nearest gram within one ULP in kg, spacing strictly below 0.0005 kg",
+        "equivalence_g": {"included": 10750, "separate": 10750},
+        "refusals": ["included plus child", "invalid geometry", "nonpositive density", "negative fittings", "overflow", "underflow to zero", "half gram", "poor resolution"]
+      }
+    ],
+    "documentation": {
+      "command": "python3 -S scripts/check_doc_examples.py docs/M2_PLANE_LAYER_C02B.md",
+      "examples": 1,
+      "relative_links": 900,
+      "family_documents": 18
+    }
+  },
+  "limits": [
+    "No supplier distribution or admission, no execution of fiche_face, no game run or benchmark",
+    "The host establishes physical identity, source units and adoption of a single description",
+    "Full CI for the head including this receipt is reported separately in the PR"
+  ]
+}
