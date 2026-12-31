@@ -1,0 +1,164 @@
+{
+  "increment": "X1/second process interruption after successful replacement",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-coupure-apres-bascule",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/73",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_COUPURE_APRES_BASCULE.md",
+  "base_commit": "a7fd6c991b1e7533d6ebe99c53ba61f705502019",
+  "base_tree": "bd2c6a29d8669345361cdda1f5cadbf85472aef5",
+  "validated_source_commit": "c23b1483a18f80d5011188513c93d1676693a83b",
+  "validated_source_tree": "de5ff32dc000990fb0fbbdeaab56faaa9aafb3a2",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "coordination_PR62": "afa919d71b1fcd2c81363a7790f0254c35b649fe",
+    "X1_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "coordination_PR64": "79a2dbca73f0e428ff0ada32884885b2198afb50",
+    "X1_partial_next_PR66": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "coordination_PR68": "d0b8f99d57c601d17c48ceb9ae30dfcfb68fa22f",
+    "X1_before_replace_PR69": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "D_F09_2d_PR71": "c1402cade868cfa6378d2b68396843ae2229a745"
+  },
+  "provided": [
+    "tests/test_intake_interruption_after_replace.py",
+    "Two process interruptions on one lineage and verified pending or empty head after the published transition"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report from D2d",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "F00 JSON and F01 local ticks"
+  ],
+  "assembly": "Clean git archive of validated_source_commit",
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 136,
+      "including_new_methods": 2,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "cross_interpreter_runs",
+      "reproduction": "Bash block in contract",
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "new_methods": [
+        "test_restart_after_adoption_replaced_current",
+        "test_restart_after_acknowledgement_replaced_current"
+      ],
+      "per_sequence": {
+        "methods": 13,
+        "writer_exits_for_this_increment": 12,
+        "final_resumptions_for_this_increment": 6,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    },
+    {
+      "kind": "saturation",
+      "reproduction": "https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8262793187",
+      "series": 4,
+      "coverage": "Both phases in both sequences",
+      "before_confirmation": "issuer_open",
+      "fact_tick": 4,
+      "credited": 0,
+      "excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "items": 2,
+      "reserved": 0,
+      "pending_transit": false,
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "next_length_bytes": 121,
+    "first_prefix_bytes": 60,
+    "first_exit": "os._exit(25) after write and flush of the strict prefix, next open",
+    "second_exit": "os._exit(27) inside the replacement hook after real os.replace, equality of published current and absence of next verified",
+    "facts": [
+      {
+        "outcome": "completed",
+        "tick": 6,
+        "rank": 3,
+        "points": 8,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0
+      },
+      {
+        "outcome": "cancelled",
+        "tick": 3,
+        "rank": 3,
+        "points": 7,
+        "cursor": 1,
+        "items": 3,
+        "reserved": 0
+      },
+      {
+        "outcome": "refused",
+        "tick": 2,
+        "rank": 1,
+        "points": 4,
+        "cursor": 0,
+        "items": 4,
+        "reserved": 0
+      }
+    ],
+    "cases": [
+      {
+        "interrupted": "adoption",
+        "partial_tick": 9,
+        "replacement_tick": 11,
+        "retry_tick": 12,
+        "answer": "duplicate",
+        "first_published_receipt": 11,
+        "head_after_second_exit": "same adopted rank awaiting ack",
+        "replacements_on_retry": 1
+      },
+      {
+        "interrupted": "ack after published adoption at 9",
+        "partial_tick": 10,
+        "replacement_tick": 11,
+        "retry_tick": 12,
+        "answer": "already_acknowledged",
+        "first_published_receipt": 9,
+        "head_after_second_exit": "empty with rank still readable",
+        "replacements_on_retry": 0
+      }
+    ],
+    "oracles": [
+      "Exact private prefix and previous current after first stop",
+      "Full reference compared before and after the real replacement in second process",
+      "After reopening, both files and reference equal the uninterrupted witness at the same transition, with head state and original fact checked",
+      "Final X key, files, D knowledge, rank and empty queue equal the uninterrupted witness at equal first published receipt",
+      "No write or replacement on already acknowledged rank, native V and F06 balances unchanged"
+    ]
+  },
+  "limits": [
+    "Single serialized local test host after initial publication, one closed attempt and one recipient",
+    "Application-level injections with real process exits. No power-loss, concurrent-writer or rollback guarantee. No world recovery.",
+    "Final documentation, PR head and full CI verified separately on PR 73."
+  ]
+}
