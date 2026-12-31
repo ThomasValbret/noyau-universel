@@ -1,0 +1,129 @@
+{
+  "increment": "F09.2d",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f09-2d-rejeu-premiere-reception-rang-3",
+  "scope": "Rejeu D/X de la première réception publiée du rang 3 sur une tentative close sans transit ouvert",
+  "composition": {
+    "main": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+    "main_tree": "77b890af443b6cbdd8f07108af5dba52411a2f24",
+    "tested_tree": "8d8b98cfa77184814198ba2c729985a5b4455495",
+    "tree_command": "git merge-tree --write-tree b2312ecadf742e26d33fec724a8e461cbfcb6d87 908de8d4ccbdf7397646bdb7395c3f19703d505a",
+    "archive_command": "git archive 8d8b98cfa77184814198ba2c729985a5b4455495 | tar -xf - -C DIRECTORY",
+    "partners": {
+      "X_PR84_head": "908de8d4ccbdf7397646bdb7395c3f19703d505a",
+      "X_PR84_head_tree": "82989613aa53feda515f79e0e9efcdfa6b01a405",
+      "X_PR82_merge": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197",
+      "X_PR61_head": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+      "D_PR85_head": "a545d45ff9ab754f3342c0e87945d4d9f5b743bb",
+      "D_PR71_head": "c1402cade868cfa6378d2b68396843ae2229a745",
+      "C00_PR86_head": "9243a79a43233280e0ea9d09e22427ee04fa03c7",
+      "C00_PR86_merge": "d2c4e2524871d9dc09c39046ed4a094809467128",
+      "V_PR45_head": "4636263b8e8c1434b90a070fcf20605235af02bf",
+      "F06_source_witness": "6e9098523bc1e6a8555442a720b3059f8af40c22"
+    },
+    "F06_source_witness_scope": [
+      "noyau/stocks.py",
+      "noyau/reservations.py",
+      "noyau/activities.py",
+      "noyau/resource_activities.py",
+      "noyau/resource_actions.py"
+    ]
+  },
+  "interfront_notes_read": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267243052",
+    "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267394014",
+    "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267408015",
+    "https://github.com/ThomasValbret/noyau-universel/pull/85#issuecomment-8267406871",
+    "https://github.com/ThomasValbret/noyau-universel/pull/86#issuecomment-8267463575",
+    "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8267444442",
+    "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8267458743",
+    "https://github.com/ThomasValbret/noyau-universel/pull/88"
+  ],
+  "handoff": {
+    "from": "D",
+    "to": ["X", "V", "F06", "coordination"],
+    "subject": "Raccord testé de la reprise du rang 3 sur les versions épinglées",
+    "contracts_consumed": [
+      "examples.report_resume.resume_report",
+      "examples.intake_publication.ReportHost",
+      "noyau.report_reference v1",
+      "noyau.intake_recovery v1",
+      "noyau.report_stream v1",
+      "F01 Instant"
+    ],
+    "identity_and_validity": "Adresse privée et autorisée dans la lignée de la tentative close. Le rang est un entier sans unité. La date de réception reste consultable tant que ce rang est le dernier fait adopté.",
+    "clock": "Tics entiers sur la même horloge locale F01. Le tic d’origine vient du rapport. La première réception est datée par l’hôte à l’adoption, avant l’acquittement.",
+    "write_authorities": "X sérialise les écritures et publie current. D traite l’adresse et la connaissance reçue. V possède les points et le curseur de la réserve. F06 possède les portions, réservations et activités.",
+    "publication": "Le remplacement atomique de current par next rend l’adoption lisible avant le remplacement distinct qui publie l’acquittement. Relire le rang terminal acquitté laisse la publication intacte.",
+    "errors_and_retry": "Rouvrir par current avec la lignée attendue. Une adresse étrangère ou inconnue, une publication invalide ou un rang derrière la tête est refusé avec le diagnostic du contrat. Après acquittement, la même adresse donne already_acknowledged en lecture seule.",
+    "delivered": "Reçu de vérification. Le raccord utilise les points d’entrée et formats existants.",
+    "blocking": false
+  },
+  "observed": {
+    "start_after_stop": {"acknowledged": 2, "pending": [3], "latest_adopted": 2, "latest_received_at": 11},
+    "presentation": {"rank": 3, "reason": "applied", "requested_at": 14, "first_received_at": 14},
+    "adoption_read_before_ack": {"acknowledged": 2, "pending": [3], "latest_adopted": 3, "awaiting_ack": true},
+    "after_ack": {"acknowledged": 3, "pending": []},
+    "lookups": {"ticks": [15, 16], "reason": "already_acknowledged", "rank": 3, "first_received_at": 14},
+    "fixture_cases": [
+      {"case": "fin", "status": "completed", "original_fact_tick": 6, "V_points": 8, "V_cursor": 2, "F06_portions": 2, "F06_reserved": 0},
+      {"case": "annulation après un acquis", "status": "cancelled", "original_fact_tick": 3, "V_points": 7, "V_cursor": 1, "F06_portions": 3, "F06_reserved": 0},
+      {"case": "fin à crédit nul", "status": "completed", "original_fact_tick": 4, "V_points": 12, "V_cursor": 2, "F06_portions": 2, "F06_reserved": 0}
+    ],
+    "comparisons": [
+      "Même adresse et même fait après réouverture et après acquittement.",
+      "Fichiers et connaissance identiques au témoin à dates de première réception égales.",
+      "Aucune écriture ni modification des octets pendant les consultations. La file reste vide.",
+      "États natifs V et F06 et confirmation de fin conservés."
+    ]
+  },
+  "executed_on_archive": {
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "focused_and_cross_X": {
+      "command": "Bloc Bash de docs/X1_PREMIERE_RECEPTION_RANG_3.md exécuté tel quel",
+      "focused_tests_per_interpreter": 140,
+      "methods_per_cross_sequence": 16,
+      "cross_sequences": ["3.12.14 → 3.13.5 → 3.12.14", "3.13.5 → 3.12.14 → 3.13.5"],
+      "skipped": 0
+    },
+    "double_lookup_D": {
+      "command": "Exécuter le script joint à la PR D contre TerminalReceiptAfterRestartTests dans les deux sens. La seconde consultation utilise le même véritable point d’entrée D et le contrôle de lecture seule de X.",
+      "series": 6,
+      "writer_stops": 6,
+      "stop_code": 27,
+      "read_only_child_processes": 12
+    },
+    "docs": {
+      "command": "python -S scripts/check_doc_examples.py docs/F09_2_SUIVI_INTENTION.md docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md docs/X1_REPRISE_RAPPORT.md docs/X1_PUBLICATION_ACQUITTEMENT.md",
+      "examples_per_interpreter": 7,
+      "relative_links_checked_per_interpreter": 1059
+    }
+  },
+  "existing_github_actions_read": {
+    "main": {
+      "commit": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53051450078",
+      "tests_per_interpreter": 2021
+    },
+    "X_PR84_on_PR82_main": {
+      "candidate": "d5dad8288f2e1876a00fa7776354867adf99718c",
+      "tree": "6bda489afe019a7c382d45506e5802249cd5591f",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53050798475",
+      "tests_per_interpreter": 2022
+    },
+    "skipped": 0,
+    "graphics": ["native", "SVG"]
+  },
+  "limits": [
+    "Une tentative close, trois rapports, un destinataire et un écrivain local sérialisé.",
+    "Arrêt du processus après publication de l’acquittement frais du rang 2. La présentation du rang 3 se poursuit jusqu’à son acquittement.",
+    "La qualification porte sur l’arrêt d’un processus après remplacement atomique local."
+  ],
+  "conceptual_example": "Un destinataire rouvre son registre après interruption. Il demande le rapport terminal en tête et enregistre la première réception. Les consultations suivantes rendent la date du fait enregistré chez l’émetteur et la date de réception publiée par l’hôte.",
+  "next_bounded_slice": {
+    "tracking": "https://github.com/ThomasValbret/noyau-universel/pull/88",
+    "scope": "Couper après le remplacement qui publie l’adoption du rang 3 et reprendre avec son adresse. Attendre duplicate, la première réception conservée et uniquement l’écriture de l’acquittement."
+  }
+}
