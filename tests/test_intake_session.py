@@ -170,7 +170,11 @@ class DeliveryTests(Checks):
         self.assertIs(s.work, job)
         self.assertIs(s.read(), before)
         self.assertIs(s.pending, final)
-        self.assertEqual(s.confirm(final, accepted=True), "applied")
+        receipt = s.confirm(final, accepted=True)
+        self.assertEqual((receipt.status, receipt.credited, receipt.excess), ("applied", 4, 0))
+        self.assertEqual((final.milestone.index, final.milestone.at, final.items, final.unit),
+                         (1, CLOCK.instant(4), 1, "item"))
+        self.assertEqual(final.conversion, "x1.portion-to-points/v1")
         self.assertEqual((stock(s), s.read().value, s.pending), ((2, 0), 10, None))
 
     def test_fault_before_apply_and_exhausted_attempts_leave_explicit_transit(self):
@@ -198,14 +202,17 @@ class DeliveryTests(Checks):
             with self.assertRaisesRegex(RuntimeError, "lost"):
                 s.confirm(t, accepted=True)
             self.assertIs(s.pending, t)
-            self.assertEqual(s.confirm(t, accepted=True), "already_applied")
+            receipt = s.confirm(t, accepted=True)
+            self.assertEqual((receipt.status, receipt.credited, receipt.excess), ("already_applied", 4, 0))
         self.assertEqual((stock(s), s.read().value, s.read().last_occurrence), ((3, 1), 9, 1))
         self.assertIsNone(s.pending)
 
     def test_saturated_credit_still_consumes_and_closes(self):
         s = running(value=12, rate=0)
         t = s.advance(CLOCK.instant(100)).transit
-        s.confirm(t, accepted=True)
+        receipt = s.confirm(t, accepted=True)
+        self.assertEqual((receipt.credited, receipt.excess), (0, 4))
+        self.assertIs(receipt.transit, t)
         self.assertEqual((s.read().value, stock(s), s.read().last_occurrence), (12, (3, 1), 1))
         self.refuses("foreign_transit", s.confirm, t, accepted=True)
 

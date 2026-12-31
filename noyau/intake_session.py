@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from .activities import Milestone
 from .contracts import ContractError, StableId, checked_id, checked_int
 from .functional_reserve import Balance, FunctionalReserve, Intake, IntakeConfirmation
-from .intake_activity import portion_activity
+from .intake_activity import PORTION, portion_activity
 from .resource_actions import ResourceState
 from .resource_activities import ResourceActivity
 from .temporal import Instant
@@ -20,8 +21,20 @@ from .temporal import Instant
 class Transit:
     """Local receipt of a committed F06 export, valid by identity only."""
     activity: StableId
-    stage: str
+    milestone: Milestone
+    items: int
     intake: Intake
+    unit: str = PORTION.unit
+    conversion: str = "x1.portion-to-points/v1"
+
+
+@dataclass(frozen=True, slots=True)
+class Delivery:
+    """V's actual credit and discarded excess, both in functional points."""
+    transit: Transit
+    credited: int
+    excess: int
+    status: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -58,6 +71,7 @@ class IntakeSession:
         self._occurrence = StableId("x1.activity", str(self._number))
         self._last_request = None
         self._attempts = 0
+        self._prepared = None
         self._decision = self._signal = None
         self._control = None
         if agent is not None:
@@ -198,7 +212,7 @@ class IntakeSession:
             profile = state.profile
             intake = Intake(profile.reserve_id, profile.source_id, state.last_occurrence + 1,
                             event.at, profile.unit, exchange.quantity * self._points)
-            transit = Transit(self.occurrence, event.stage, intake)
+            transit = Transit(self.occurrence, event, exchange.quantity, intake)
         publication = _Published(candidate, transit)
         balance = self._reserve.advance(at)
         reached = balance.after.now
@@ -219,21 +233,25 @@ class IntakeSession:
             reason = "target"
         return Step(reached, reason, balance, self.pending, reached == external)
 
-    def confirm(self, transit: Transit, *, accepted: bool):
+    def confirm(self, transit: Transit, *, accepted: bool) -> Delivery:
         """One attempt per call. A refusal/fault never undoes or repeats F06."""
         if transit is None or transit is not self.pending:
             raise ContractError("foreign_transit", "Expected the exact outstanding export")
         confirmation = IntakeConfirmation(transit.intake, accepted)
-        cleared = _Published(self.work)
         # An acknowledgement can be lost after V published the credit.
         # Only this session writes this stream and no later export can pass.
         if self.read().last_occurrence == transit.intake.occurrence:
-            self._published = cleared
-            return "already_applied"
-        if self._attempts >= 2:
-            raise ContractError("confirmation_budget", "Outstanding transfer remains blocked")
-        self._attempts += 1
-        plan = self._reserve.prepare_intake(transit.intake)
-        self._reserve.apply_intake(plan, confirmation=confirmation)
-        self._published = cleared
-        return "applied"
+            plan = self._prepared
+            status = "already_applied"
+        else:
+            if self._attempts >= 2:
+                raise ContractError("confirmation_budget", "Outstanding transfer remains blocked")
+            self._attempts += 1
+            plan = self._reserve.prepare_intake(transit.intake)
+            self._prepared = plan
+            self._reserve.apply_intake(plan, confirmation=confirmation)
+            status = "applied"
+        receipt = Delivery(transit, plan.credited, plan.excess, status)
+        self._published = _Published(self.work)
+        self._prepared = None
+        return receipt
