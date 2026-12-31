@@ -1,0 +1,98 @@
+{
+  "increment": "C00-cloture-X1",
+  "date": "2026-12-31",
+  "branch": "codex/c00-cloture-x1",
+  "base_commit": "40242fca138b023978d508958e8c51c7d4716e4e",
+  "base_tree": "fa5d63abcc45f6320ab062748ef2355b3ba8a60c",
+  "scope": "Relevé de coordination sur cette base. Aucun nouveau moteur ni changement d’API.",
+  "merges": [
+    {
+      "pr": 44,
+      "branch": "codex/c00-coordination-multifront",
+      "head": "773c643b5d50656f81301306b86b01f597a8592d",
+      "merge": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+      "pr_ci": 52908681022,
+      "main_ci": 52923159815
+    },
+    {
+      "pr": 49,
+      "branch": "codex/m1-contrat-coriolis-c04a",
+      "head": "7d5e2006824211941032f1b2ab36884ab375f2e1",
+      "merge": "a5ce1c0b013810b74272f8d0658990c5972ec847",
+      "pr_ci": 52923870096,
+      "main_ci": 52924363271
+    },
+    {
+      "pr": 48,
+      "branch": "codex/c00-tableau-passages",
+      "head": "b2d9c139e690f31ab278706f1f9c66e7da29d3f0",
+      "merge": "23cb8ef530e10caa287e82df0af54259f905bf88",
+      "pr_ci": 52924539601,
+      "main_ci": 52926114961
+    },
+    {
+      "pr": 45,
+      "branch": "codex/f07-1-reserve-fonctionnelle",
+      "head": "4636263b8e8c1434b90a070fcf20605235af02bf",
+      "merge": "540eae9a4a042e4913ee596c48c8805c476698e3",
+      "pr_ci": 52924002424,
+      "main_ci": 52926324151
+    },
+    {
+      "pr": 47,
+      "branch": "codex/f09-1-decision-intention",
+      "head": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+      "merge": "c44dc2aaa169646f0a9fe956eb101e93cda4937c",
+      "pr_ci": 52923991432,
+      "main_ci": 52926384289
+    },
+    {
+      "pr": 46,
+      "branch": "codex/x1-apports-activites",
+      "head": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+      "merge": "294493590bbc763f23db27ce38561dc718de7221",
+      "pr_ci": 52926634530,
+      "main_ci": 52927089555
+    },
+    {
+      "pr": 51,
+      "branch": "codex/m2-planelayer-c02b",
+      "head": "74c5f7b56a2a12731d8bd5c61675522651d6989f",
+      "merge": "40242fca138b023978d508958e8c51c7d4716e4e",
+      "pr_ci": 52927217741,
+      "main_ci": 52927886185
+    }
+  ],
+  "python_local": [
+    "3.12.14",
+    "3.13.5"
+  ],
+  "per_python": {
+    "x1": {
+      "tree": "f056607c5828f8248be27bc725f18821643e6059",
+      "local_tests": 23,
+      "ci_tests": 1872
+    },
+    "m2": {
+      "provider": "9194b1f6ef55225f1f4153ddf643510cf8f3d757",
+      "local_with_assemblies": 38,
+      "local_real_provider": 4,
+      "ci_tests": 1880,
+      "provider_admitted": false
+    },
+    "d2_review": {
+      "head": "7a552fceac2317cdf705144630bf808a3cded33c",
+      "tree_with_base": "8bc3269cf01a51f903b096b91f556bffe64f33ff",
+      "local_tests": 108,
+      "command": "PYTHONPATH=tests python3 -S -m unittest tests.test_intentions tests.test_intentions_dispatch tests.test_intentions_x1 tests.test_intake_activity tests.test_intake_session tests.test_functional_reserve tests.test_decisions tests.test_decisions_dispatch tests.test_m2_plane_layer tests.test_assemblies",
+      "dating_check": "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8248293693",
+      "fact": 6,
+      "reception": 9,
+      "replay": 10,
+      "exact": "duplicate",
+      "rebuilt_at_7": "conflict",
+      "binding": "test only",
+      "x_followup_spec": "1a8d385afd74a4846a6258e24ea042a9fc739e59"
+    }
+  }
+}
