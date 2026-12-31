@@ -73,6 +73,32 @@
       "note": "Anatomie, alimentation, besoins, psychologie : déclarations initiales exportables. Modèles complets de jeu conservés, non cliniques.",
       "dependencies": "historical; native subset in manifest; remaining imports unresolved",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "habitat_environment",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/habitat_environment.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology",
+        "atmosphere",
+        "thermal_exchange",
+        "service_distribution"
+      ],
+      "core_dependencies": [
+        "noyau.stocks",
+        "noyau.transformations",
+        "noyau.reserved_transformations"
+      ],
+      "note": "Zone de gaz connectée, bilan exact de masses comptées, pression partielle, chaleur réduite et seuils d'habitabilité fournis par le profil.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators"
     }
   ]
 }

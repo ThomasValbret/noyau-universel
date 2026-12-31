@@ -42,17 +42,17 @@
     {
       "family": "F05",
       "index": "inventaire/f05_reseaux/index.json",
-      "count": 7
+      "count": 8
     },
     {
       "family": "F06",
       "index": "inventaire/f06_processus/index.json",
-      "count": 3
+      "count": 4
     },
     {
       "family": "F07",
       "index": "inventaire/f07_vivant/index.json",
-      "count": 4
+      "count": 5
     },
     {
       "family": "F08",
@@ -72,7 +72,7 @@
     {
       "family": "F13",
       "index": "inventaire/f13_generation/index.json",
-      "count": 7
+      "count": 8
     },
     {
       "family": "F16",

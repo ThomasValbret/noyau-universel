@@ -142,6 +142,31 @@
       "verification": "tests/test_inventaire_construction_work.py",
       "admission": "reserve_not_core",
       "design_origin": "lot05; composition of core authorities and reserve operators"
+    },
+    {
+      "id": "service_distribution",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/service_distribution.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "connection_geometry"
+      ],
+      "core_dependencies": [
+        "noyau.networks",
+        "noyau.network_stocks",
+        "noyau.stocks",
+        "noyau.reservations",
+        "noyau.resource_actions"
+      ],
+      "note": "Circuit direct à une source finie, priorités explicites, livraisons et dépense par fenêtre ; proposition de transfert réadmise par le livre de réservations.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators"
     }
   ]
 }

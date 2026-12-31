@@ -64,6 +64,33 @@
       "verification": "tests/test_inventaire_construction_work.py",
       "admission": "reserve_not_core",
       "design_origin": "lot05; composition of core authorities and reserve operators"
+    },
+    {
+      "id": "habitat_operation",
+      "family": "F06",
+      "path": "inventaire/f06_processus/habitat_operation.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "construction_work",
+        "service_distribution",
+        "habitat_environment",
+        "degradation"
+      ],
+      "core_dependencies": [
+        "noyau.work",
+        "noyau.exclusive_activities",
+        "noyau.resource_actions",
+        "noyau.temporal"
+      ],
+      "note": "Composition atomique de fenêtres d'exploitation, admission située sur preuve et prévision, rations individuelles, usure, isolation de liaisons et réparation avec pièce et travail exclusif.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators"
     }
   ]
 }

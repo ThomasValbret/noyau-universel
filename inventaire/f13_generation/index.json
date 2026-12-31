@@ -156,6 +156,40 @@
         "inventaire/LOT_04.md"
       ],
       "overlays": "LOT_05.md"
+    },
+    {
+      "id": "habitable_program_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/habitable_program.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "constructible_rooms_2155",
+        "construction_program_2155",
+        "construction_work",
+        "commissioning",
+        "service_distribution",
+        "habitat_environment",
+        "habitat_operation"
+      ],
+      "core_dependencies": [
+        "noyau.temporal"
+      ],
+      "note": "Sept équipements et six liaisons : le recycleur et la réserve d'eau natifs complètent les trois locaux. Paramètres de services, rations, chaleur, panne et réparations déclarés comme conventions.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "chantier/contenu.py:TUILES.recycleur, TUILES.reserve_eau",
+        "chantier/pieces.txt",
+        "inventaire/LOT_05.md"
+      ],
+      "overlays": "LOT_06.md"
     }
   ]
 }

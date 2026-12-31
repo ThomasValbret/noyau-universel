@@ -65,3 +65,7 @@ Patrons de construction, ports de réseaux, propriétés d'équipement, projecti
 ## Lot 05 — fabrication et mise en service
 
 [Contrats, démonstration et limites](LOT_05.md). Deux adaptateurs génériques de réserve délèguent aux propriétaires du noyau (stocks, réservations, recettes, temps, travail, moyens exclusifs, réseaux), et un programme spécialisé 2155 compose les trois locaux. Aucun nouveau registre de stock ni horloge parallèle. La remise est un essai technique fini avec inspection, pas une preuve d'habitabilité ou de fonctionnement permanent. Les résultats d'exécution sont consignés dans les reçus de qualification.
+
+## Lot 06 — services récurrents, habitabilité et entretien
+
+[Contrats, exemple et limites](LOT_06.md). Trois opérateurs de réserve composent les stocks, réseaux, temps et travail du noyau ; le profil spécialisé étend les locaux par deux fixtures natives. Admission de résidents, pénuries par fenêtre, usure et réparation avec une pièce comptée. Le contrôle est un modèle ludique réduit, pas une certification de survie. Les preuves d'exécution restent séparées du reçu de publication.
