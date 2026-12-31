@@ -1,0 +1,11 @@
+{
+  "increment": "X1",
+  "branch": "codex/x1-apports-activites",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "status": "proposed_acceptance_only",
+  "reviewed": {
+    "V_contract_only": "60d0b46c6b0211b6f66767ce0638bd7adc47e405",
+    "D_source": "1a6d5e2c206eade5ab92f10668dc603ea21982af"
+  },
+  "executed": []
+}
