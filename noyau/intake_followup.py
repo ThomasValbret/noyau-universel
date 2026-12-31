@@ -131,4 +131,7 @@ class IntakeFollowup:
         """Require receipt of the terminal fact before replacing its execution."""
         if self._intention is None or not self._intention.closed:
             raise ContractError("intention_open", "Receive the terminal report first")
+        # Unlike progression, renewal depends on the received terminal fact.
+        if self._session.read().now.compare(self._intention.received_at) < 0:
+            raise ContractError("receipt_pending", "Reach the receipt date before renewal")
         self._session.renew()

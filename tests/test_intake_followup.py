@@ -200,6 +200,7 @@ class IntakeFollowupTests(unittest.TestCase):
         self.assertEqual(balances(s), (3, 0, 7, 1))
         self.refuses("intention_open", f.renew)
         f.receive(terminal, at=tick(2))
+        self.assertEqual(s.advance(tick(2)).reached_at, tick(2))
         f.renew()
         self.assertEqual(s.advance(tick(30)).reached_at, tick(4))
         p = s.choose(disclose=True, budget=1).proposal
@@ -322,3 +323,27 @@ class IntakeFollowupTests(unittest.TestCase):
         self.assertEqual(balances(s), (2, 0, 8, 2))
         self.assertEqual((len(f.reports), f.intention.status, f.completion), (2, "running", None))
         self.refuses("intention_open", f.renew)
+
+    def test_retained_fact_survives_advance_and_renewal_cannot_predate_receipt(self):
+        s = make_session(agent=AGENT)
+        f = IntakeFollowup(s)
+        s.advance(tick(2))
+        p = s.choose(disclose=True, budget=1).proposal
+        f.submit(p, permitted=True, disclose=True)
+        for report in f.reports:
+            f.receive(report, at=tick(2))
+        f.confirm(final_export(s, f), accepted=True)
+        terminal = f.reports[-1]
+        self.assertEqual(terminal.at, tick(6))
+        s.advance(tick(7))
+        self.assertIs(f.reports[-1], terminal)
+        self.assertTrue(f.receive(terminal, at=tick(9)).applied)
+        self.assertEqual(f.receive(terminal, at=tick(10)).reason, "duplicate")
+        self.assertEqual((f.intention.latest.at, s.read().now, f.intention.received_at),
+                         (tick(6), tick(7), tick(9)))
+        work = s.work
+        self.refuses("receipt_pending", f.renew)
+        self.assertIs(s.work, work)
+        self.assertEqual(s.advance(tick(9)).reached_at, tick(9))
+        f.renew()
+        self.assertEqual((s.work.activity.mode, s.work.activity.now), ("ready", tick(9)))
