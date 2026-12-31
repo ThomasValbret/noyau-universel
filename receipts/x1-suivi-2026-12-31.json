@@ -1,8 +1,70 @@
 {
   "increment": "X1/F09.2",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
   "branch": "codex/x1-suivi-intention",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/52",
+  "status": "implemented_real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_SUIVI_INTENTION.md",
   "base_commit": "294493590bbc763f23db27ce38561dc718de7221",
-  "reviewed_d2": "7a552fceac2317cdf705144630bf808a3cded33c",
-  "status": "proposed_acceptance_only",
-  "executed": []
+  "base_tree": "f056607c5828f8248be27bc725f18821643e6059",
+  "validated_source_commit": "83f8d0fc65dd1ade7a2805f4ecb46a239e63cea3",
+  "validated_source_tree": "e56e63cbfb07a5ad7417c509277daf8226d3f960",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "main_with_pr_50": "ab2733ce3bedd32f5df320c9f923d5ebd56cd141",
+    "pr_52_test_ref": "1e04db1df377efcfe7573b6de83790a8b85f0e45",
+    "pr_52_test_tree": "acdbbf5b67e4cd2209ff76fe07a13957e194801e",
+    "source_blobs": {
+      "noyau/intake_followup.py": "96d72fb7d2653ed8cb6327d0f5ef1cf4c302bf3e",
+      "examples/intake_followup.py": "7ec40bdd34a26a6ff4536868db469e7e209f4d53",
+      "tests/test_intake_followup.py": "482d98a69bd3ccfb4c7d18ef03186eeaf932465e"
+    }
+  },
+  "consumed": [
+    "X1 IntakeSession, Transit and intake_session.Delivery with V and C05e",
+    "F09.1 Proposal, F09.2 ordered-intention-reports/v1"
+  ],
+  "provided": [
+    "IntakeFollowup for a single serialized local agent",
+    "Original reports retained per attempt, final intake evidence and explicit F09.2 receipt"
+  ],
+  "executed": [
+    {
+      "kind": "local_combined",
+      "assembly": "Archive of pr_52_test_ref, then independent replay of the guide using main_with_pr_50 plus the three source files from validated_source_commit.",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "commands": [
+        "python -S -m examples.intake_followup",
+        "python -S -m unittest discover -s tests -p 'test_intake*.py'",
+        "python -S -m unittest discover -s tests -p 'test_intentions*.py'",
+        "python -S -m unittest discover -s tests -p 'test_decisions*.py'",
+        "python -S -m unittest discover -s tests -p test_functional_reserve.py"
+      ],
+      "conclusion": "success",
+      "methods_per_interpreter": {"X1_followup": 17, "X1": 23, "D2": 19, "D1": 14, "V": 14},
+      "total_per_interpreter": 87,
+      "skipped": 0,
+      "fixtures": [
+        {"terminal": "completed", "fact_tick": 6, "received_tick": 9, "confirmed": 2, "items": 2, "reserved": 0},
+        {"terminal": "cancelled", "fact_tick": 3, "received_tick": 9, "confirmed": 1, "items": 3, "reserved": 0}
+      ],
+      "fault_injection": "Lost acknowledgement after real V publication and misrouted X receipt. No doubles in the nominal chain."
+    },
+    {
+      "kind": "regression",
+      "failed_before": "5ff023116f3879bba550051cc27bd6e83f79cd65",
+      "test": "test_retained_fact_survives_advance_and_renewal_cannot_predate_receipt",
+      "conclusion": "Receipt at 9 after fact at 6 and world at 7. A duplicate at 10 changes nothing. Renewal now rejects tick 7 and succeeds at 9."
+    }
+  ],
+  "limits": [
+    "No script tracking, shared restart, cross-session identity, implicit retries or reconstruction of missing facts.",
+    "The isolated branch predates F09.2. A skipped module there is not composition evidence.",
+    "Final head, CI logs and review belong to PR 52. This receipt pins the tested source before documentation."
+  ]
 }
