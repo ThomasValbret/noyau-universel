@@ -1,0 +1,64 @@
+{
+  "increment": "M3",
+  "date": "2026-12-31",
+  "branch": "codex/m3-ports-orientes-c05b",
+  "base_commit": "ab2733ce3bedd32f5df320c9f923d5ebd56cd141",
+  "base_tree": "8bc3269cf01a51f903b096b91f556bffe64f33ff",
+  "validated_source_commit": "d47b0605abf3bdedce57b801af5aa1f2548f19dc",
+  "validated_source_tree": "b33fe9c5788ca9fa2ba2aa16fb447444641dea6c",
+  "status": "example_contract_and_tests_only_rights_pending",
+  "core_provider_admitted": false,
+  "contract": "docs/M3_PORTS_C05B.md",
+  "decision": "LOGICAL_DELEGATION",
+  "consumer": {
+    "commit": "ab2733ce3bedd32f5df320c9f923d5ebd56cd141",
+    "model": "ordered-capacity-network/v1",
+    "blobs": {
+      "noyau/networks.py": "93de9af1ac5bef9eefeae976e959c3ad24a26d8b",
+      "noyau/stocks.py": "4c8b9e2ee2e19f59833ce7ff6179d996fa6bfc2a",
+      "noyau/network_stocks.py": "ec034820fb25312c684dc04a3d2a557d411ff172"
+    }
+  },
+  "references": {
+    "upstream": "ThomasValbret/Le-vaisseau",
+    "upstream_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+    "upstream_read_only": "chantier/reseaux.py:Reseau.ajouter_port,Reseau.ajouter_segment",
+    "upstream_and_collected_blob": "8578463b6bf2c365d4504cf7d252c47b1fde225c",
+    "collection": "https://github.com/ThomasValbret/noyau-universel/pull/43",
+    "collection_commit": "f52fdb9126c4661080767ae91a6580c1d2a2fa03",
+    "reserve_symbol": "inventaire/f05_reseaux/connection_geometry.py:compatible",
+    "reserve_blob": "40ba55e3be8ad488c7fb57563004201e6c8ddfdf",
+    "same_six_files_checked_at": "cecc9bd6f4aa61a89acaf0225642646c84b2b9c2"
+  },
+  "executed": {
+    "interpreters": {"python3": "3.12.14", "python3.13": "3.13.5"},
+    "per_interpreter": [
+      {"command": "-S -m examples.m3_ports", "fixture_kg": {"offered": 9, "requested": 8, "proposed": 6, "missing": 2}},
+      {"command": "-S -m unittest tests.test_m3_ports tests.test_networks tests.test_networks_oracle -v", "methods_passed": 39, "new_methods": 8},
+      {"command": "-S -m unittest tests.test_m3_ports", "isolated_copy": "M3 example, tests, C05a and C05b only", "methods_passed": 8},
+      {
+        "command": "-I -S scripts/check_m3_ports.py",
+        "methods_passed": 4,
+        "real_connection": "Port and compatible -> M3 example -> Network.allocate, optional prepare_delivery and StockBook.commit",
+        "independent_reference": "Handwritten direction tables, 9 ordered port pairs for each requested link mode",
+        "one_way_accepted": 4,
+        "bidirectional_accepted": 1,
+        "rejected": 13,
+        "profile": "Exact decisions and integer counts per allocation",
+        "stock_before_kg": [9, 0],
+        "stock_after_explicit_commit_kg": [3, 6]
+      }
+    ],
+    "documentation": {
+      "command": "python3 -S scripts/check_doc_examples.py docs/M3_PORTS_C05B.md",
+      "examples": 1,
+      "relative_links": 923,
+      "family_documents": 18
+    }
+  },
+  "limits": [
+    "No supplier admission, redistribution, game execution, benchmark, route, alignment or flow-rate inference",
+    "Host supplies validated ports, unit binding, allocation interval, capacity and authority to publish",
+    "Final full-suite evidence for the head including the receipt is reported in the PR"
+  ]
+}
