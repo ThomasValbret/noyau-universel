@@ -1,0 +1,69 @@
+{
+  "increment": "C00-multifront",
+  "date": "2026-12-31",
+  "scope": "Coordination documentaire des fronts, sans nouvelle implementation de domaine",
+  "base_commit": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+  "base_tree": "751715865405f60107fd9b9058ccc7170f4e82ac",
+  "branch": "codex/c00-coordination-multifront",
+  "status": "document_checked_runtime_unchanged_ci_pending",
+  "document": "docs/FRONTS_ET_CONVERGENCES.md",
+  "document_sha256": "3e7155a6021debe90ace9c3b9176414dc43c3b3f904596894f7db4eac8295ef6",
+  "executed": [
+    {
+      "kind": "local_document_checks",
+      "result": "passed",
+      "checks": [
+        "UTF-8 reading and final newline",
+        "Unique Markdown headings",
+        "Balanced fenced code markers",
+        "Consistent columns within each Markdown table",
+        "Explicit planned-versus-delivered boundary and pinned reference",
+        "Historical C05s plan prefix Git blob SHA preserved; append-only link"
+      ]
+    }
+  ],
+  "inspected_sources": [
+    {
+      "path": "docs/families/F07-vivant.md",
+      "blob_sha": "d38de314ad49ed5043d73613f58ec8e6fe4159f8"
+    },
+    {
+      "path": "docs/families/F09-agents.md",
+      "blob_sha": "543bbb005dd1e20ce79db7a15fcfdb7e400c5b83"
+    },
+    {
+      "path": "docs/COUPLAGES_ET_PROFILS.md",
+      "blob_sha": "643bb5764f74db47943620db0e7dabfec2a4ccd5"
+    },
+    {
+      "path": "docs/PLAN_C05S_ET_SUITES.md",
+      "blob_sha": "73f4881a18a53296ac16f990a1b31a1ad17d8e03"
+    }
+  ],
+  "other_front": {
+    "pull_request": 43,
+    "head_sha": "8a12cc1e5142715f765c28c5992fbe26c4dffe20",
+    "observed_state": "open_draft",
+    "functional_admission": "not_validated_here"
+  },
+  "keep": [
+    "Existing runtime",
+    "Existing tests",
+    "Existing receipts",
+    "Existing formats and benchmarks",
+    "Existing branches and PR 43"
+  ],
+  "limitations": [
+    "No F07/F09 engine delivered",
+    "No future cross-family composition test executed",
+    "No empirical performance measurement",
+    "No human playtest",
+    "Document checks are not functional validation",
+    "CI and merge closure recorded separately on the PR"
+  ],
+  "changes": [
+    "docs/FRONTS_ET_CONVERGENCES.md (new)",
+    "docs/PLAN_C05S_ET_SUITES.md (append only)",
+    "receipts/c00-multifront-2026-12-31.json (new)"
+  ]
+}

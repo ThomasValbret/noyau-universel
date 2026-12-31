@@ -22,3 +22,7 @@ Contrat : [guide](C05S_PROGRESSION_SUPERVISEE.md). Programme : [exemple](../exam
 [R] Éprouver le retour de contrôle dans un consommateur concret : présenter au joueur un état autorisé, lui laisser traiter l’entrée ou décider d’une reprise explicite, puis demander une nouvelle progression. Réutiliser les frontières d’affichage C05o/p/q au lieu de publier les diagnostics privés. Un essai humain demeure distinct d’une réussite technique.
 
 [R] La conservation de la configuration hôte (politique, horizon, rendez-vous extérieur) et la coordination atomique avec une réception appartenant à un autre propriétaire sont des capacités séparées. Ne pas les prétendre acquises par la sauvegarde C05m ou par le marqueur extérieur.
+
+## Ouverture multifront après C05s
+
+[Déc* — AUTHOR_EXPLICIT] Quentin autorise plusieurs fronts à condition de conserver leur communication et l'adéquation des mécanismes. Le [point commun des fronts et convergences](FRONTS_ET_CONVERGENCES.md) fixe le premier découpage : F07.1, F09.1, réemploi matériel et tests de composition distincts. La consultation proposée ci-dessus reste un microprojet indépendant, pas un préalable aux deux nouvelles familles. Les raccords futurs ne sont pas déclarés livrés.
