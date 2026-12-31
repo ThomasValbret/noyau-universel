@@ -275,12 +275,19 @@ class Operation(unittest.TestCase):
         self.assertEqual(g.state.resources.reservations,{})
         self.assertTrue(g.means.read(job_id("install:source")).available)
 
+    def test_rule_identity_is_shared_per_manifest(self):
+        p,c,o=self.program,self.commission,self.op
+        for a,b in zip(p.rules(),p.rules()): self.assertIs(a.transition,b.transition)
+        self.assertIs(c.inspection_rule().transition,c.inspection_rule().transition)
+        for a,b in zip(o.rules(),o.rules()): self.assertIs(a.transition,b.transition)
+
     def test_checkpoint_repair_and_frontier(self):
         p,c,o,g=self.program,self.commission,self.op,self.base
         g=window(o,g)
         a=o.prepare_repair(g,"source","A",occurrence="repair")
         g=adopt(g,a); g=adopt(g,g.prepare_start(a.handle))
         g=window(o,g)
+        # The group contains every completed construction occurrence and an active repair.
         saved=export_exclusive_activity_group(g)
         restored=restore_exclusive_activity_group(saved,rules=p.rules()+(c.inspection_rule(),)+o.rules())
         self.assertEqual(export_exclusive_activity_group(restored.group),saved)

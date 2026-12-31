@@ -4,7 +4,7 @@ This verifies a selected direct source/input domain in a fixed construction
 program. It does not convert fuel, integrate power over time or promise
 sustained availability. A shortage is a diagnostic preview with no debit.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import MappingProxyType
 
 from noyau.commands import Accept, Reject
@@ -58,6 +58,7 @@ class Commissioning:
     domain: str
     unit: str
     demands: object
+    _inspection_rule: EffectRule = field(repr=False,compare=False)
 
     def __init__(self,program,source_endpoint):
         source=tuple(source_endpoint)
@@ -79,6 +80,10 @@ class Commissioning:
         for k,v in (("program",program),("source",p.identity),("source_rate",_count(s.rate)),
                     ("domain",s.domain),("unit",s.unit),("demands",MappingProxyType(demands))):
             object.__setattr__(self,k,v)
+        object.__setattr__(self,"_inspection_rule",EffectRule(
+            "record-technical-inspection",1,self._record_inspection,
+            parameters={"program":self.program.fingerprint,"source":self.source,
+                        "demands":dict(self.demands),"unit":self.unit}))
 
     def stock_declarations(self,initial,depot):
         initial=checked_int(initial,"initial pulse stock",0)
@@ -151,9 +156,7 @@ class Commissioning:
         return Accept(d,d["inspection"])
 
     def inspection_rule(self):
-        return EffectRule("record-technical-inspection",1,self._record_inspection,
-                          parameters={"program":self.program.fingerprint,"source":self.source,
-                                      "demands":dict(self.demands),"unit":self.unit})
+        return self._inspection_rule
 
     def prepare_inspection(self,group,worker,*,work,rate=1,occurrence="inspect"):
         """Admit an exclusive, dated technical inspection after the test pulse."""

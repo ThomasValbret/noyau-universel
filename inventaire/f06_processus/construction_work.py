@@ -6,7 +6,7 @@ Each work completion proposes the corresponding geometry and consumes its
 reserved recipe in the same local transaction. No physical travel, shell
 construction, fabrication intermediates or salvage are inferred.
 """
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from hashlib import sha256
 import json
 from fractions import Fraction
@@ -99,6 +99,7 @@ class BuildProgram:
     totals: object
     component_mass_g: int
     fingerprint: str
+    _rules: tuple = field(repr=False,compare=False)
 
     def __init__(self, identity, target, clock, work, *, work_unit, component_mass_g):
         StableId("construction-program",identity)
@@ -165,6 +166,10 @@ class BuildProgram:
                     "links":[asdict(l) for l in target.links]}
         encoded=json.dumps(descriptor,ensure_ascii=True,allow_nan=False,sort_keys=True,separators=(",",":"))
         object.__setattr__(self,"fingerprint",sha256(encoded.encode("ascii")).hexdigest())
+        params={"program":self.identity,"fingerprint":self.fingerprint}
+        object.__setattr__(self,"_rules",(
+            EffectRule("construction-admission",1,self._admission,parameters=params),
+            EffectRule("construction-completion",1,self._effect,parameters=params)))
 
     def layout(self,data):
         """Rebuild the local candidate from committed completion facts only."""
@@ -226,9 +231,8 @@ class BuildProgram:
 
     def rules(self):
         """Trusted rule implementations for the core checkpoint restore API."""
-        params={"program":self.identity,"fingerprint":self.fingerprint}
-        return (EffectRule("construction-admission",1,self._admission,parameters=params),
-                EffectRule("construction-completion",1,self._effect,parameters=params))
+        # One callable identity per manifest for all occurrences and checkpoints.
+        return self._rules
 
     def _effect(self,data,payload,resource_plan):
         request=payload["input"]

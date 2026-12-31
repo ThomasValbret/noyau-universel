@@ -5,7 +5,7 @@ effects and the group's next clock boundary. Only its final candidate is
 returned. The last window date is a receipt, not another clock. Repairs use
 the same work and exclusive means as construction.
 """
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 import json
 
@@ -54,6 +54,7 @@ class OperatingHabitat:
     repair_work: int
     volume_m3: float
     fingerprint: str
+    _rules: tuple = field(repr=False,compare=False)
 
     def __init__(self,program,power,water,air,thermal,policy,*,climate,beds,wear,
                  failure_below,repair_work):
@@ -100,6 +101,10 @@ class OperatingHabitat:
                      "repair_work":repair_work,"volume_m3":volume}
         encoded=json.dumps(description,sort_keys=True,allow_nan=False,separators=(",",":"))
         object.__setattr__(self,"fingerprint",sha256(encoded.encode()).hexdigest())
+        params={"configuration":self.fingerprint}
+        object.__setattr__(self,"_rules",(
+            EffectRule("maintenance-admission",1,self._repair_admit,parameters=params),
+            EffectRule("maintenance-completion",1,self._repair_finish,parameters=params)))
 
     def stock_declarations(self,*,power,water,masses_g,feed_g,spares):
         """Return declarations for the construction group's initial book."""
@@ -330,9 +335,7 @@ class OperatingHabitat:
         return Accept(data,None)
 
     def rules(self):
-        params={"configuration":self.fingerprint}
-        return (EffectRule("maintenance-admission",1,self._repair_admit,parameters=params),
-                EffectRule("maintenance-completion",1,self._repair_finish,parameters=params))
+        return self._rules
 
     def prepare_repair(self,group,owner,worker,*,occurrence,rate=1):
         op=self._data(group)

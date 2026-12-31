@@ -36,4 +36,8 @@ La recette compare deux branches depuis la même frontière après panne et rép
 
 Ce lot ne valide pas la survie réelle, la nutrition, les sas, la fuite au vide, la circulation individuelle, les trajectoires, la sécurité incendie, le contrôle d'accès fin ni les flux continus de physique. Une zone et un circuit direct par service seulement. Les réserves d'énergie sont comptées dans un modèle de distribution, sans combustible ni rendement physique ; l'approvisionnement n'est pas infini. Les fenêtres horaires de cet exemple ne fixent pas la granularité du moteur commun. Entretien = pièce consommée, travail et rétablissement de condition ; pas de démontage/salvage, usure multi-composants ou diagnostic médical. Aucun test humain ni changement de licence. Pas de fusion/admission implicite du lot.
 
-20 méthodes de test dédiées, dont cas génériques hors 2155 et scénario natif ; exécution et non-régression attestées séparément dans la CI.
+21 méthodes de test dédiées, dont cas génériques hors 2155 et scénario natif ; exécution et non-régression attestées séparément dans la CI.
+
+## Correction de réemploi du lot 05
+
+La première CI du lot 06 a révélé que plusieurs occurrences de fabrication partageaient un manifeste mais recréaient des objets méthode liés distincts. Le checkpoint du noyau refuse correctement cette ambiguïté. Les adaptateurs BuildProgram, Commissioning et OperatingHabitat conservent désormais une implémentation unique par manifeste et par instance de configuration ; aucune règle du noyau n'est assouplie. La reprise teste le groupe complet après construction et durant la réparation. L'empreinte de configuration et la signification des règles restent inchangées.
