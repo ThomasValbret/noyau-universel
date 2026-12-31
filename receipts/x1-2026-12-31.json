@@ -1,11 +1,65 @@
 {
   "increment": "X1",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
   "branch": "codex/x1-apports-activites",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/46",
+  "status": "implemented_real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_APPORTS_ACTIVITES.md",
   "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
-  "status": "proposed_acceptance_only",
-  "reviewed": {
-    "V_contract_only": "60d0b46c6b0211b6f66767ce0638bd7adc47e405",
-    "D_source": "1a6d5e2c206eade5ab92f10668dc603ea21982af"
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "validated_source_commit": "23e9b3972b99b6d45d66b3976d51ed57eaa2a7a3",
+  "validated_source_tree": "64ae8915eda192fffa4d399cb62a45d05954f067",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": {
+      "pr": 45,
+      "commit": "4636263b8e8c1434b90a070fcf20605235af02bf",
+      "module_blob": "95f3ac88f22c6ae36e1a3a76331f5f3902f19b53",
+      "overlay": ["noyau/functional_reserve.py", "tests/test_functional_reserve.py", "examples/functional_reserve.py"]
+    },
+    "D_F09_1": {
+      "pr": 47,
+      "commit": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+      "module_blob": "1cfbd9b8a0ce63a647e2a4cde809bf3b6aefa1dd",
+      "overlay": ["noyau/decisions.py", "tests/test_decisions.py", "tests/test_decisions_dispatch.py", "examples/limited_decision.py"]
+    },
+    "assembly": "Fresh git archive of validated_source_commit per interpreter, then the two overlays from their pinned commits. No edits to partners."
   },
-  "executed": []
+  "consumed": [
+    "V FunctionalReserve, NeedSignal, Intake and IntakeConfirmation on one ordered stream",
+    "D limited-view-decision/v1, one immediate candidate, optional in script mode",
+    "C05e ResourceActivity, reserved StageAction export via C05a/c/d"
+  ],
+  "provided": [
+    "portion_activity with two positive stages, one reserved x1.portion item per stage",
+    "IntakeSession, Step, Transit and Delivery, explicit x1.portion-to-points/v1"
+  ],
+  "executed": [
+    {
+      "kind": "local_combined",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "commands": [
+        "python -S -m examples.intake_session",
+        "python -m unittest discover -s tests -p 'test_intake*.py'"
+      ],
+      "conclusion": "success",
+      "methods_per_interpreter": {"C05e": 4, "agent": 6, "delivery": 13},
+      "skipped": 0,
+      "oracle": "36 subcases in one method. A separate tick loop checks the useful times, threshold, exhaustion, delivery, saturation and final counts for two unequal stages.",
+      "fixture": "Both modes enter need at 2, deliver at 3 and 6, finish at 6 with 2 items left, 0 reserved, 8 points. Conventions only.",
+      "fault_injection": "Only for failure paths, missing optional module, lost acknowledgement and unannounced early stop. Nominal chain and late rejection use real partners."
+    },
+    {
+      "kind": "path_review",
+      "command": "git show 562889c:scripts/check_front_paths.py | python3 - 6e90985 4636263 c3d52ec 7d5e200 23e9b39 562889c",
+      "overlapping_paths": 0
+    }
+  ],
+  "verification_boundary": "Full local suites and exact final head workflow results recorded separately in PR 46. Base-only CI without V skips the cross-contract module and cannot certify the combined chain.",
+  "limits": [
+    "Serialized in-process stream, no durable restart, F09.2, X2 or X3",
+    "One submission per date and at most two explicit delivery attempts, then unresolved transit blocks further progress",
+    "No changes to V, D, shared interfaces, Notion, canon or register 33. No empirical, performance or play claim."
+  ]
 }
