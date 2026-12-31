@@ -1,0 +1,68 @@
+{
+  "increment": "M8/v1",
+  "date": "2026-12-31",
+  "branch": "codex/m8-pression-partielle-c05m",
+  "base_commit": "cfc382fba6e6ca7c3af7754caf36df4891030a63",
+  "base_tree": "122b6ed47c1390ed860d4fd5f4946c4042273d5c",
+  "validated_source_commit": "940c251a6b956e89bee61d07ac760ac6e39b4cd3",
+  "validated_source_tree": "cb01ee224c022a91bc66f71256e83b6771d45e85",
+  "status": "example_and_contract_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "contract": "docs/M8_PRESSION_PARTIELLE_C05M.md",
+  "consumer": {
+    "package": "noyau-universel 0.1.0a34",
+    "revision": "cfc382fba6e6ca7c3af7754caf36df4891030a63",
+    "interfaces": [
+      "C05a StockBook.bin and kind",
+      "F01 Instant",
+      "C05m EvidenceSource and ConditionEvidence",
+      "C05m ConditionedAssignments.prepare_record and prepare_dispatch"
+    ],
+    "profile": "One gas in a homogeneous volume. Whole grams through 2**53; kg, m^3, K, J/(kg K), Pa in binary64. One dated judgment for a new admission. Inclusive deadband, missing provider yields unknown."
+  },
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "pull_request": 43,
+    "commit": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.atmosphere.partial_pressures",
+    "blobs": {
+      "inventaire/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/f05_reseaux/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+      "inventaire/numeric.py": "f665378d9bd705555db21771f764ce07d17dbd7f",
+      "inventaire/f05_reseaux/atmosphere.py": "1b694c85ef55d717cd5ae20c39089810787a0dd4"
+    },
+    "upstream": {
+      "repository": "ThomasValbret/Le-vaisseau",
+      "commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "path": "chantier/simulation3d.py",
+      "symbol": "oxygene",
+      "blob": "3793f6ed191870bdc35b8b3b8640f38d3bea0800",
+      "verification": "The upstream GitHub blob matches the historical F06 copy. Read only. No behavioral equivalence with the client asserted."
+    },
+    "rights": "pending",
+    "admitted": false
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "independent": {
+      "command": "python -S -m unittest discover -s tests -p test_m8_pressure.py -v",
+      "passed": 9
+    },
+    "guide": {
+      "command": "python -S scripts/check_doc_examples.py docs/M8_PRESSION_PARTIELLE_C05M.md",
+      "examples": 1,
+      "relative_links": 1024
+    },
+    "optional_local_git_comparison": {
+      "command": "python -I -S scripts/check_m8_pressure.py",
+      "passed": 4,
+      "independent_pressure_cases": 4,
+      "real_dispatch_cases": 5,
+      "outside_ci": true
+    }
+  },
+  "limits": [
+    "The host owns the relationship between the bin, the snapshot and the dated chamber. The judgment is limited to the named gas and new admissions.",
+    "Regression, final integration head, review and CI reported in the pull request."
+  ]
+}
