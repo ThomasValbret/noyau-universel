@@ -94,11 +94,25 @@ réception du raccord. À la soumission, capter
 nouveau rapport original. Ne pas appeler `stream.deliver` dans ce chemin.
 
 ```python
-# Après une perte de réponse, avec le même IntakeFollowup encore vivant.
+from examples.intake_session import AGENT, CLOCK, make_session
+from noyau.intake_followup import IntakeFollowup
+from noyau.report_stream import ReportStream
+from noyau.report_stream_state import export_stream, reconnect, restore_stream
+
+session = make_session(agent=AGENT, value=4)
+follow = IntakeFollowup(session)
+proposal = session.choose(disclose=True, budget=1).proposal
+assert follow.submit(proposal, permitted=True, disclose=True) == "allowed"
+stream = ReportStream(follow.intention, follow.reports)
+saved = export_stream(stream)
+follow.receive(stream.next_report, at=CLOCK.instant(0))
+
 stream = reconnect(restore_stream(saved), follow.intention, follow.reports)
-answer = follow.receive(stream.next_report, at=date)
-stream = stream.observe(follow.intention)
-stream = stream.acknowledge(answer)
+answer = follow.receive(stream.next_report, at=CLOCK.instant(1))
+assert answer.reason == "duplicate"
+stream = stream.observe(follow.intention).acknowledge(answer)
+assert stream.next_report is follow.reports[1]
+assert stream.intention.received_at == CLOCK.instant(0)
 ```
 
 L’hôte fournit le tuple complet des originaux de cette tentative. Le nombre
