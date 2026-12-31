@@ -124,6 +124,20 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Coupure après acquittement frais publié du rang 2
+
+**[O] Rejeu de coordination sur [`4c88e25`](https://github.com/ThomasValbret/noyau-universel/commit/4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576).** Rang 1 acquitté. Le premier écrivain s’arrête après publication de l’adoption du rang 2 au tic F01 10. Le deuxième obtient `duplicate` au tic 11 avec la réponse locale fraîche, publie l’acquittement par remplacement réel de `current` et s’arrête avant retour. [Banc X](X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_2.md) · [Reçu](../receipts/c00-acquittement-frais-rang-2-2026-12-31.json)
+
+| Observation à la réouverture | Résultat et publication |
+| --- | --- |
+| Rang 2 aux tics F01 12 et 13 | `already_acknowledged`. Même fait, première réception à 10. Aucune écriture. |
+| File après chacune des consultations | Le rang 3 est seul en tête et attend une demande distincte. |
+| Publication et acquis | Même clé, mêmes fichiers et mêmes acquis V/F06 que le témoin à première réception publiée égale. |
+
+**[O] Raccord.** Six séries indépendantes avec le vrai lecteur D, dont deux à crédit final nul. Deux arrêts et une reprise par série. X publie, D résout la référence autorisée, V et F06 conservent leurs acquis. Une tentative close, un destinataire et un stockage local privé avec opérations sérialisées. Tics et soldes propres au banc. Panne physique et restauration du monde hors périmètre.
+
+**[R] Prochaine preuve.** Présenter le rang 3 à une nouvelle date sur cette file rouverte. Vérifier la distinction entre la date du fait d’origine et la première réception publiée.
+
 ### Coupure après adoption publiée du rang 2
 
 **[O] Contrôle de coordination sur [`57368b0`](https://github.com/ThomasValbret/noyau-universel/commit/57368b0e8101c3269237ae202349d812ba708f78).** Rang 1 acquitté. Un premier arrêt laisse un préfixe de `next` pendant l’adoption du rang 2. Au second essai, l’écrivain publie cette adoption par remplacement réel de `current`, la vérifie et s’arrête avant retour. Le [lecteur D](F09_2D_REPRISE_PUBLICATION.md) retrouve le rang 2 adopté et encore en tête. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/76#issuecomment-8266578166) · [Reçu](../receipts/c00-adoption-publiee-rang-2-2026-12-31.json)

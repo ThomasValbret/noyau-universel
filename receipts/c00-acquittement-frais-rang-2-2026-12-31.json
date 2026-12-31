@@ -1,0 +1,92 @@
+{
+  "increment": "C00-acquittement-frais-publié-rang-2",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/c00-acquittement-frais-rang-2",
+  "base_commit": "4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576",
+  "base_tree": "366ca78e9f655441e9cdc41bdfa5e0e401d3b5c2",
+  "scope": "Contrôle indépendant au point d’entrée D et à la frontière de publication X. Une lignée close, trois rapports, un destinataire. Deux consultations du rang 2 après arrêt de l’écrivain sur l’acquittement frais publié.",
+  "references": {
+    "criterion": "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8266842343",
+    "delivery_X": "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8266994492",
+    "reviews": "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8267224267"
+  },
+  "partners": {
+    "X_publication": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X_recovery": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_reader": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "D_reference": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "D_stream": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_source_witness": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "predecessor_X": "6688449c57a8a4915dc516508b15bb93154b6ae8",
+    "D_receipt": "8ddfde8f54e7dae957d6023e9a04820a2f4c60b8",
+    "X_bank": "a630957659cd687323f35808ff6a695df6ce610e"
+  },
+  "checks": {
+    "interpreters": [
+      "3.12.14",
+      "3.13.5"
+    ],
+    "cross_process": [
+      "3.12 → 3.13 → 3.12",
+      "3.13 → 3.12 → 3.13"
+    ],
+    "series": 6,
+    "stop_per_series": 2,
+    "lookup_process_per_series": 1,
+    "rank_2_lookups_per_process": 2,
+    "outcomes": [
+      "completed",
+      "cancelled",
+      "saturated"
+    ],
+    "admission_ack_tick": 8,
+    "adoption_tick": 10,
+    "acknowledgement_tick": 11,
+    "lookup_ticks": [
+      12,
+      13
+    ],
+    "first_receipt_tick": 10,
+    "stop_codes": [
+      29,
+      30
+    ],
+    "acknowledgement_response": "duplicate",
+    "lookup_response": "already_acknowledged",
+    "pending_on_reopen": [
+      3
+    ],
+    "awaiting_ack_on_reopen": false,
+    "lookup_checks": [
+      "Original report and first receipt unchanged",
+      "No write opens or filesystem mutations",
+      "Current bytes, both documents and published key identical to uninterrupted witness",
+      "Historical rank 1 available",
+      "Reader without world modules"
+    ],
+    "saturation_fixture": {
+      "rejected_open_capture": "issuer_open",
+      "final_credit": 0,
+      "final_excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "portions": 2,
+      "reserved": 0,
+      "transit": null
+    },
+    "X_composition_tree": "ed63345c4f8e6311009107d2f2ff3ed875dfebb6",
+    "X_CI": 53048183611,
+    "X_focused_tests_per_python": 139,
+    "X_methods_per_crossed_sequence": 16,
+    "X_merged": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197",
+    "X_merge_effective_base": "4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576"
+  },
+  "limits": [
+    "Private serialized local writer, valid first publication, atomic local replacement.",
+    "Process stops. Physical durability, concurrent writers, and restoration of the active world are outside the contract.",
+    "Time values and balances are fixture parameters. No rank 3 presentation in this slice."
+  ],
+  "publication_branch_base": "c5e7af7ac1170b4e29fb284d6bbe753d6c59e197"
+}
