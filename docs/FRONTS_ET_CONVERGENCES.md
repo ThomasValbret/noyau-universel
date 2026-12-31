@@ -124,6 +124,20 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Coupure après adoption publiée du rang 2
+
+**[O] Contrôle de coordination sur [`57368b0`](https://github.com/ThomasValbret/noyau-universel/commit/57368b0e8101c3269237ae202349d812ba708f78).** Rang 1 acquitté. Un premier arrêt laisse un préfixe de `next` pendant l’adoption du rang 2. Au second essai, l’écrivain publie cette adoption par remplacement réel de `current`, la vérifie et s’arrête avant retour. Le [lecteur D](F09_2D_REPRISE_PUBLICATION.md) retrouve le rang 2 adopté et encore en tête. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/76#issuecomment-8266578166) · [Reçu](../receipts/c00-adoption-publiee-rang-2-2026-12-31.json)
+
+| Demande à la reprise | Résultat et publication |
+| --- | --- |
+| Rang 1 acquitté | `already_acknowledged`. Son fait reste consultable. |
+| Rang 3 avant acquittement du rang 2 | `report_not_head`. Fichiers et file intacts. |
+| Acquittement avec une réponse détachée | `wrong_ack`. Aucun remplacement de `current`. |
+| Présentation du rang 2 au tic F01 11 | `duplicate`. Première réception maintenue au tic 10. Un remplacement publie l’acquittement avec la réponse locale fraîche. |
+| Après acquittement du rang 2 | `already_acknowledged` pour le rang 2. Le rang 3 est en tête et attend une demande distincte. |
+
+**[O] Raccord.** Six séries avec les vrais partenaires, fin, annulation et fin à crédit nul dans les deux sens entre Python 3.12 et 3.13. Deux arrêts et une reprise par série. Les consultations et le refus du rang 3 sont observés sans ouverture en écriture. Les fichiers, la connaissance et les acquis V et F06 rejoignent le témoin à première réception publiée égale. Une tentative close, un destinataire et un stockage local privé avec opérations sérialisées. Tics et soldes propres au banc. Panne physique et restauration du monde hors périmètre.
+
 ### Seconde coupure après acquittement d’un rang non terminal
 
 **[O] Contrôle de coordination sur [`fbf7609`](https://github.com/ThomasValbret/noyau-universel/commit/fbf7609652814cd3126cddd1ff82f8cd0de6b6aa).** Une première coupure laisse un préfixe de `next` pendant la préparation de l’acquittement du rang 1. Le second écrivain effectue réellement le remplacement, vérifie `current` et la disparition de `next`, puis s’arrête. Le [lecteur D](F09_2D_REPRISE_PUBLICATION.md) retrouve le rang 2 en tête de la file. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8266214540) · [Reçu](../receipts/c00-coupure-rang-non-terminal-2026-12-31.json)
