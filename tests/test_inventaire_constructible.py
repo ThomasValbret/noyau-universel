@@ -210,7 +210,9 @@ class NativeRooms(unittest.TestCase):
         self.assertEqual(dict(spec.capabilities)["beds"],n["tiles"]["dortoir"]["couchages"])
         self.assertGreater(spec.envelope_m3,spec.occupied_volume_m3)
         self.assertIn("lot04_overlay",self.specs["banc"].source)
-        self.assertEqual(self.specs["banc"].name,n["habitat_rooms"]["banc"]["nom"])
+        self.assertEqual(self.specs["banc"].name,n["habitat_machine_rooms"]["banc"]["nom"])
+        self.assertEqual(n["habitat_machine_rooms"]["banc"]["acces"],"machines")
+        self.assertNotIn("banc",n["habitat_rooms"])
 
     def test_three_rooms_and_technical_passage(self):
         a=self.initial

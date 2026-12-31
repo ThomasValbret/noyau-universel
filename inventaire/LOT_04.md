@@ -2,7 +2,7 @@
 
 ## Portée
 
-Le lot 03 a passé la CI 52924370237. Base : `9194b1f6ef55225f1f4153ddf643510cf8f3d757`. Ce lot est additif dans la réserve : les profils 2155 et le paquet noyau ne sont pas modifiés. Le principe est de rendre une fiche installable par composition de briques existantes, pas de réimplémenter le noyau ou d'admettre un moteur concurrent.
+Le lot 03 a passé la CI 52924370237. Base : `9194b1f6ef55225f1f4153ddf643510cf8f3d757`. Ce lot est additif dans la réserve : les sources historiques des profils 2155 et le paquet noyau ne sont pas modifiés; l'export du lot 03 gagne une section additive habitat_machine_rooms. Le principe est de rendre une fiche installable par composition de briques existantes, pas de réimplémenter le noyau ou d'admettre un moteur concurrent.
 
 | Unité | Contrat |
 |---|---|
@@ -27,7 +27,7 @@ Les cinq objets sont posés avant les raccordements. Les quatre consommateurs so
 Catalogue source : `9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe`.
 
 - Atelier, dortoir, archive, réacteur : nom, volume de matière, volume occupé, énergie, couchages, matériaux et composants issus des tables natives. Densité d'acier en t/m3 convertie en kg/m3. Masse des composants : convention historique de 500 kg par composant, pas une masse réaliste. La recette historique arrondit les tonnes au kg; ces quatre volumes/densité sont compatibles avec ce calcul, sinon l'adaptateur refuse. Les quantités sont des conventions de jeu.
-- Banc : nom du banc d'essai de la table d'habitats, mais aucun volume, masse ou port natif de cette table. Déclaration de démonstration : dimensions 1,5 × 1 × 1 m, matière 0,15 m3 d'acier, volume occupé 1,5 m3, aucun composant ajouté, demande électrique 3 unités historiques, un poste de recherche.
+- Banc : nom du banc d'essai scellé de la table native MACHINES (distincte de PIECES), exportée en supplément dans habitat_machine_rooms, sans modification des sources. Le banc reste un équipement fermé, manipulable depuis sa face de contrôle; le poste de recherche est nominal, il ne déclare pas son intérieur habitable. Aucun volume, masse ou port natif de cette table. Déclaration de démonstration : dimensions 1,5 × 1 × 1 m, matière 0,15 m3 d'acier, volume occupé 1,5 m3, aucun composant ajouté, demande électrique 3 unités historiques, un poste de recherche.
 - Toutes les dimensions, positions, approches, fixations, limites d'accélération, ports et routes sont des compléments de conception, non des mesures sources. Pour le dortoir, le volume occupé natif de 6 m3 est distinct de son enveloppe de 12 m3. Les nombres de postes atelier, archive, recherche sont des choix de démonstration; les six couchages sont natifs. Aucune conversion automatique de l'énergie historique en kW.
 - Les circuits se raccordent uniquement par ports explicites, direction/domaines/unités compatibles; un seul raccord par entrée, somme des demandes ne dépassant pas la capacité nominale déclarée d'une sortie. On ne simule ni tension ni débit ni consommation réelle; une source est une offre déclarée. La capacité nominale d'un consommateur n'est visible que si ses entrées sont raccordées. Pas de propagation globale de disponibilité ni de priorités.
 - Déplacement = proposition de repositionnement et rotation, non trajectoire physique. Démontage = retrait géométrique, non restitution à un inventaire de ressources. Les bilans excluent l'enveloppe des locaux, les câbles et la fabrication réelle; pas de solveur de structure, masse d'air ou volume respirable déduit.

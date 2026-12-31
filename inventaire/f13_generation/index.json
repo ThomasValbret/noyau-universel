@@ -123,7 +123,7 @@
         "chantier/contenu.py:TUILES,MATERIAUX",
         "chantier/pieces.txt",
         "chantier/vaisseau.py:recette",
-        "societe/pieces.py:PIECES[banc]"
+        "societe/pieces.py:MACHINES[banc]"
       ],
       "overlays": "LOT_04.md"
     }

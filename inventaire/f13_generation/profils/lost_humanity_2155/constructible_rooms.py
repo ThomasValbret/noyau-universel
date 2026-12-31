@@ -76,10 +76,12 @@ def catalogue(data):
     # The historical habitat table supplies a name/function, not a physical
     # equipment recipe. The following dimensions, matter, power and capacity
     # are explicit new demonstration conventions.
-    bench = n["habitat_rooms"]["banc"]
+    bench = n["habitat_machine_rooms"]["banc"]
+    if bench["acces"]!="machines":
+        raise ValueError("unexpected historical machine-space classification")
     dims = (3,2,2)
     result["banc"] = EquipmentSpec(
-        key="banc",name=bench["nom"],source="habitat_rooms/banc+lot04_overlay",
+        key="banc",name=bench["nom"],source="habitat_machine_rooms/banc+lot04_overlay",
         material="acier",dimensions=dims,cell_size=GRID,
         material_volume_m3=.15,occupied_volume_m3=1.5,density_kg_m3=density,
         fittings_kg=0,approach=(0,2,0),mount_normal=(0,0,1),

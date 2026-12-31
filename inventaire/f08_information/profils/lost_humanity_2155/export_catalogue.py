@@ -31,7 +31,7 @@ from chantier.modeles3d import MODELES, VARIANTES
 from chantier import modeles
 from fiches.fiche import lire
 from societe.plans import NATURES, OBJECTIFS
-from societe.pieces import PIECES, EQUIPEMENTS
+from societe.pieces import PIECES, MACHINES, EQUIPEMENTS
 
 def wire(value):
     if dataclasses.is_dataclass(value):
@@ -68,6 +68,7 @@ data = {
     "vehicle_variants_legacy": modeles.VARIANTES,
     "habitat_types": NATURES, "habitat_goals": OBJECTIFS,
     "habitat_rooms": PIECES, "habitat_equipment": EQUIPEMENTS,
+    "habitat_machine_rooms": MACHINES,
 }
 print(json.dumps(wire(data), ensure_ascii=True, allow_nan=False, sort_keys=True))
 '''

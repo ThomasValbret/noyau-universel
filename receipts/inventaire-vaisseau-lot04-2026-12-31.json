@@ -35,5 +35,18 @@
     "parent": "f52fdb9126c4661080767ae91a6580c1d2a2fa03",
     "changes": "Contrôle d'accès à la face depuis l'approche et épreuve d'appui latéral; 18 méthodes de test dédiées.",
     "initial_ci_run": 52928163576
+  },
+  "correction": {
+    "parent": "cecc9bd6f4aa61a89acaf0225642646c84b2b9c2",
+    "failed_initial_ci": {
+      "head": "f52fdb9126c4661080767ae91a6580c1d2a2fa03",
+      "run": 52928163576,
+      "python_313": {
+        "generic_tests": 12,
+        "passed": 12,
+        "native_class_error": "KeyError: banc (PIECES vs MACHINES)"
+      }
+    },
+    "change": "Export additive of native MACHINES; source classification retained, bench overlay is an external control approach. No modification of historical source."
   }
 }
