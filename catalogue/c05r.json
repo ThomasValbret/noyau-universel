@@ -1,0 +1,16 @@
+{
+  "increment": "C05r",
+  "title": "Conditions de continuation et supervision explicite des activités",
+  "base_commit": "adcc58ecd76c9c9db685745cd5151783a6fd3054",
+  "module": "noyau.activity_supervision",
+  "guide": "docs/C05R_SUPERVISION_ACTIVITES.md",
+  "plan": "docs/PLAN_C05R_ET_SUITES.md",
+  "receipt": "receipts/c05r-2026-12-31.json",
+  "example": "examples/supervised_work.py",
+  "owner": "ConditionedAssignments",
+  "operations": ["continue", "pause", "cancel"],
+  "profile": "explicit settled-frontier supervision of running exact occurrences",
+  "dependencies": ["C05i", "C05k", "C05l", "C05m"],
+  "runtime_dependencies": [],
+  "limits": ["host-supplied policy", "no implicit time advance or resume", "no physical safety inference", "raw diagnostics require application disclosure", "policy reconstruction after restart", "no new save format or package release"]
+}
