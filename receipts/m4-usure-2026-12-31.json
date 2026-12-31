@@ -1,0 +1,62 @@
+{
+  "increment": "M4/v1",
+  "date": "2026-12-31",
+  "branch": "codex/m4-usure-c05m",
+  "base_commit": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+  "base_tree": "b2597ee09846d32f83dc3754463e3e6fabe5e2e2",
+  "validated_source_commit": "67804fbeaca07f7c4f1ced45c0c0b4bbe22cd684",
+  "validated_source_tree": "2b9f4ed8b2cd02151a8cde29f6720f44e47addad",
+  "status": "example_and_contract_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "contract": "docs/M4_USURE_C05M.md",
+  "consumer": {
+    "package": "noyau-universel 0.1.0a34",
+    "revision": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+    "interfaces": ["F01 Clock", "C05m ConditionEvidence", "ConditionBook", "ConditionedAssignments"],
+    "profile": "Full use over one confirmed interval in clock ticks. Dimensionless condition at least 0.5. Dated assessment for one tool and new starts only."
+  },
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "pull_request": 43,
+    "commit": "764dade8c404430af7ff4dc1efd3a7284f4fdb1f",
+    "operator": "inventaire.f03_matiere.degradation.WearLaw.condition",
+    "blobs": {
+      "inventaire/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/f03_matiere/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/numeric.py": "f665378d9bd705555db21771f764ce07d17dbd7f",
+      "inventaire/f03_matiere/degradation.py": "0c9fba1990d5107fa08b15c6ad6a618c4152ed3d"
+    },
+    "upstream": {
+      "repository": "ThomasValbret/Le-vaisseau",
+      "commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "path": "objets/physique.py",
+      "symbol": "abime",
+      "blob": "8046a6a4566fa803de45fabea6c25f63def73013",
+      "verification": "GitHub blob matched the historical copy in PR 43. Read only. No numerical equivalence asserted."
+    },
+    "rights": "pending",
+    "admitted": false
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "independent": [
+      {"command": "python -S -m unittest discover -s tests -p test_m4_wear.py -v", "passed": 9},
+      {"command": "python -S -m unittest discover -s tests -p 'test_cond*.py' -v", "passed": 89},
+      {"command": "python -S -m examples.m4_wear", "statuses": ["missing", "satisfied", "expired"]},
+      {"command": "python -S scripts/check_doc_examples.py docs/M4_USURE_C05M.md", "examples": 1, "relative_links": 942}
+    ],
+    "optional_local_git_comparison": {
+      "command": "python -I -S scripts/check_m4_wear.py",
+      "passed": 3,
+      "literal_cases": 9,
+      "absolute_tolerance_only_for_one_third": 1e-15,
+      "dispatch_cases": ["satisfied", "refused", "expired"],
+      "outside_ci": true
+    }
+  },
+  "limits": [
+    "No supplier in the package, no claim of empirical calibration, no tool state update.",
+    "The host owns the input, rule configuration, freshness checks and adoption.",
+    "This receipt covers the source commit. Full regression, final head, review and CI are reported separately in the pull request."
+  ]
+}
