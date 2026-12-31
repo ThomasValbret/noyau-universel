@@ -1,0 +1,63 @@
+{
+  "increment": "M5/v1",
+  "date": "2026-12-31",
+  "branch": "codex/m5-chemin-c04c2",
+  "base_commit": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+  "base_tree": "b2597ee09846d32f83dc3754463e3e6fabe5e2e2",
+  "validated_source_commit": "b799e3322a81422129fc9d3db054afadbf930e8c",
+  "validated_source_tree": "3d8eac381a702edfe2bf85142b889f24895825f1",
+  "status": "example_and_contract_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "contract": "docs/M5_CHEMIN_C04C2.md",
+  "consumer": {
+    "package": "noyau-universel 0.1.0a34",
+    "revision": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+    "interfaces": ["C02a GridProfile", "F01 Instant and Duration", "C04c.1 DurationRule", "C04c.2 plan_route and RoutePlan.sample"],
+    "profile": "Exact 3D centers, positive ticks per face, at most 257 listed cells. Host binds topology, revision, channel and grid. Forecast only."
+  },
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "pull_request": 43,
+    "commit": "764dade8c404430af7ff4dc1efd3a7284f4fdb1f",
+    "same_blobs_checked_at": "f6e302add7c3ab969d1f7d1c0a84b1778055e86b",
+    "operator": "inventaire.f02_espaces.cell_topology.CellTopology.path",
+    "blobs": {
+      "inventaire/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/f02_espaces/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/numeric.py": "f665378d9bd705555db21771f764ce07d17dbd7f",
+      "inventaire/f02_espaces/cell_topology.py": "a66b6b16ef551e0fe9e1edee0b9bd37ee410ae6e"
+    },
+    "upstream": {
+      "repository": "ThomasValbret/Le-vaisseau",
+      "commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "blobs": {
+        "chantier/parois.py": "2f8faa06a0350e56f6ea04b0b6d050855271f1c4",
+        "chantier/spatial3d.py": "9082aaafc81dc97562453b8e232ddb02eeb3f61a"
+      },
+      "verification": "Upstream GitHub blobs matched historical F02 copies. Read only. No behavioral equivalence asserted."
+    },
+    "rights": "pending",
+    "admitted": false
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "isolated_source_archive": [
+      {"command": "python -S -m unittest discover -s tests -p test_m5_path.py -v", "passed": 9},
+      {"command": "python -S -m unittest discover -s tests -p 'test_routes*.py'", "passed": 35},
+      {"command": "python -S -m unittest discover -s tests -p test_spatial.py", "passed": 32},
+      {"command": "python -S -m unittest discover -s tests -p 'test_locomotion*.py'", "passed": 25},
+      {"command": "python -S -m examples.m5_path", "stdout": "16 arrived"},
+      {"command": "python -S scripts/check_doc_examples.py docs/M5_CHEMIN_C04C2.md", "examples": 1, "relative_links": 944}
+    ],
+    "optional_local_git_comparison": {
+      "command": "python -I -S scripts/check_m5_path.py",
+      "passed": 4,
+      "literal_square_closure_cases": 16,
+      "outside_ci": true
+    }
+  },
+  "limits": [
+    "No path provider distributed. No authority over physical position or clearance.",
+    "Full regression, final head, review and CI reported separately in the pull request."
+  ]
+}
