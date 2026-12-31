@@ -1,0 +1,78 @@
+{
+  "increment": "X1/report publication",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/x1-publication-acquittement",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/61",
+  "status": "implemented_real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_PUBLICATION_ACQUITTEMENT.md",
+  "base_commit": "ac7e05f7a37576c875f2b06eca4cad2a3c6bdca9",
+  "base_tree": "ae4ea55c8d727ab6f57757fa9d1425f9ab2de93a",
+  "validated_source_commit": "85c32c7bd69402a99a5fcac8e4918017b61e7260",
+  "validated_source_tree": "2795412e066a13292598f65c0a46730271677979",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "main_with_M4_M5": "1048990f191a293550786660d0f629645dc96eef",
+    "pr_61_source_test_ref": "6af611ce891fd0517dc842f981d3d44d6b157cc4",
+    "pr_61_source_test_tree": "c00ecc94186dd0fc82334a587273dfbe97b5b6d6"
+  },
+  "consumed": ["noyau.intake_recovery v1", "noyau.report_stream v1", "noyau.report_reference v1 in tests", "bounded F00 JSON and F01 instants"],
+  "provided": ["examples.intake_publication.ReportHost for one serialized test host", "Two slots and a single current reference in a private local directory"],
+  "executed": [
+    {
+      "kind": "local_combined",
+      "assembly": "Fresh git archive of pr_61_source_test_ref",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "commands": [
+        "python -S -m examples.intake_publication",
+        "python -S scripts/check_doc_examples.py docs/X1_REPRISE_RAPPORT.md",
+        "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py"
+      ],
+      "methods_per_interpreter": {"previous_cross_tests": 118, "publication": 5, "guide_regression": 1},
+      "total_per_interpreter": 124,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_cross_interpreter_runs",
+      "directions": ["3.12 to 3.13", "3.13 to 3.12"],
+      "writer_exit": "os._exit(23) immediately before or after actual replacement of current",
+      "tests": ["test_terminal_ack_before_and_after_match_uninterrupted", "test_adoption_is_a_different_publication"],
+      "per_direction": {"terminal_ack_exits": 6, "adoption_exits": 2},
+      "fixture": {
+        "terminal_ack": {
+          "before": ["duplicate", 9],
+          "after": ["no presentation", 9],
+          "oracle": "Same final knowledge, reference and active document bytes as uninterrupted. Same rank address, empty queue. Inactive slot ignored."
+        },
+        "adoption": {"before": ["applied", 10], "after": ["duplicate", 9]},
+        "facts": [
+          {"outcome": "completed", "tick": 6, "points": 8, "cursor": 2, "items": 2, "reserved": 0},
+          {"outcome": "cancelled", "tick": 3, "points": 7, "cursor": 1, "items": 3, "reserved": 0},
+          {"outcome": "refused", "tick": 2, "points": 4, "cursor": 0, "items": 4, "reserved": 0}
+        ]
+      },
+      "conclusion": "success"
+    },
+    {
+      "kind": "regression",
+      "failure": "NameError on text in the isolated PR 56 guide block on base_commit under both interpreters",
+      "fix": "69fc3309035d9b1645de95aeb9a77936a2fb6aa7",
+      "test": "test_recovery_block_is_standalone",
+      "conclusion": "success"
+    }
+  ],
+  "limits": [
+    "Process termination after first publication only. Serialized operations on one local filesystem supporting atomic replacement.",
+    "Truncation and I/O error tests use fault injection. No claim for power loss, concurrent writers, index rollback or durable world state.",
+    "Final documentation, PR head and full CI verified separately in PR 61."
+  ]
+}

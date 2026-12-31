@@ -81,17 +81,29 @@ privés. Seule `stream.intention` exprime la connaissance de D.
    cette tête. Le doublon conserve la première date de réception.
    Après rechargement, écarter les accusés de l’ancienne instance.
 
-```python
-# Dans le processus destinataire, après contrôle des droits par l’hôte.
-from noyau.intake_recovery import load_recovery, dump_recovery
+Cet exemple autonome représente l’index de l’hôte en mémoire.
+L’affectation du couple remplace la publication courante. Sur disque,
+l’hôte doit conserver le document avant de publier sa référence.
 
+```python
+from examples.intake_recovery import issue
+from examples.intake_session import CLOCK
+from noyau.intake_recovery import dump_recovery, load_recovery
+
+current = dump_recovery(issue())
+text, key = current
 cut = load_recovery(text, expected=key)
 head = cut.stream.next_report
-if head is not None:
-    adopted, answer = cut.deliver(head, at=received_at)
-    publish(*dump_recovery(adopted))  # opération de stockage de l’hôte
-    cleared = adopted.acknowledge(answer)
-    publish(*dump_recovery(cleared))
+assert head.sequence == 2 and head.status == "running"
+adopted, answer = cut.deliver(head, at=CLOCK.instant(8))
+current = dump_recovery(adopted)  # publier avant de traiter la réponse
+assert answer.applied and adopted.stream.awaiting_ack
+cleared = adopted.acknowledge(answer)
+current = dump_recovery(cleared)  # publier aussi l’acquittement
+restored = load_recovery(current[0], expected=current[1])
+assert restored.stream.acknowledged == 2
+assert restored.stream.next_report.sequence == 3
+print(head.sequence, head.status, head.at.ticks, restored.stream.intention.received_at.ticks)
 ```
 
 ### Validité, erreurs et limites
