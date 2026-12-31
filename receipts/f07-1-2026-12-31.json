@@ -2,9 +2,111 @@
   "increment": "F07.1",
   "date": "2026-12-31",
   "branch": "codex/f07-1-reserve-fonctionnelle",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/45",
   "base_commit": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
   "base_tree": "751715865405f60107fd9b9058ccc7170f4e82ac",
-  "status": "proposed_contract_only",
+  "status": "implemented_standalone_source_validated_final_head_checks_in_pr",
   "contract": "docs/F07_1_RESERVE_FONCTIONNELLE.md",
-  "executed": []
+  "model": "functional_reserve/v1",
+  "decision": "LOGICAL_DELEGATION",
+  "validated_source_commit": "eefe17cdb22679e4a7d48eb582568def35d3e786",
+  "validated_source_tree": "e9b37e3147371331fd0c933fa1b67243244def08",
+  "consumed": [
+    "F00 contracts.StableId, checked_id, checked_int, ContractError, INT64_MAX",
+    "F01 temporal.Clock, Instant",
+    "Host serialization, disclosure decision and simple declared completion stream"
+  ],
+  "provided": [
+    "Integer points per local tick, settlement to first threshold or empty boundary, explicit spent and deficit",
+    "NeedSignal authorized category valid at one instant and revision",
+    "PreparedIntake credit and excess, explicit IntakeConfirmation, one increasing cursor per instance"
+  ],
+  "executed": [
+    {
+      "kind": "local",
+      "runtimes": [
+        "CPython 3.12.14",
+        "CPython 3.13.5"
+      ],
+      "commands": [
+        "python -m examples.functional_reserve",
+        "python -m unittest discover -s tests -p test_functional_reserve.py"
+      ],
+      "test_methods": 14,
+      "conclusion": "success",
+      "isolation": "Also passed with -E -S from a git archive of noyau/{__init__,contracts,codec,_wire,temporal,functional_reserve}.py, examples/functional_reserve.py and tests/test_functional_reserve.py only."
+    },
+    {
+      "kind": "github_actions",
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52923540529",
+      "event": "pull_request",
+      "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+      "tested_merge_commit": "3fa69f173e7882c1138892df3bd7a6824484413f",
+      "tested_tree": "b33e28367eb214be463b787a8fd7c50507c32e5a",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 163849123818,
+          "name": "graphics-native",
+          "conclusion": "success"
+        },
+        {
+          "id": 163849124220,
+          "name": "contracts (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 163849124269,
+          "name": "contracts (3.13)",
+          "conclusion": "success"
+        }
+      ],
+      "python_command": "python -m unittest discover -s tests -v",
+      "verified_log_markers_both_versions": [
+        "Ran 1825 tests",
+        "OK",
+        "C05S_PROGRESS_ORACLE_CASES=192"
+      ],
+      "test_methods_f07_1": 14,
+      "graphics": [
+        "xvfb-run -a python3 -m noyau.graphics_tk --smoke",
+        "python3 -m noyau.graphics_tk --svg /tmp/noyau-c10a.svg"
+      ]
+    }
+  ],
+  "independent_oracle": {
+    "method": "test_direct_and_split_against_point_reference",
+    "cases": 936,
+    "values": "0..12",
+    "thresholds": "0..11",
+    "rates": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      15
+    ],
+    "targets": [
+      [
+        17
+      ],
+      [
+        1,
+        2,
+        6,
+        6,
+        14,
+        17
+      ]
+    ],
+    "expected": "Unit by unit per tick, independent of production arithmetic. Final value, cumulative expenditure and unmet demand, dated need and empty transitions. Subcases of one test."
+  },
+  "regression_note": "The first focused run on 3.13 exposed a different dataclasses.replace exception for a missing InitVar. Plan reconstruction now reports invalid_plan identically on both runtimes, with unchanged state asserted.",
+  "limits": [
+    "Game convention, no biological calibration",
+    "Single ordered source, gaps closed, excess discarded, no persistent deduplication or restore",
+    "No authentication or F06 transaction, no F08/F09 or X1 integration claimed",
+    "No benchmark, no change to global documents, canon or register 33"
+  ]
 }

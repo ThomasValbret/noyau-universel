@@ -62,7 +62,7 @@ ni décision. Aucune lecture ne règle le temps.
    Un plan concurrent devient périmé après publication, même au même tic.
 
 `ContractError.code` distingue notamment `past_time`, `boundary_pending`,
-`foreign_intake`, `stale_intake`, `replayed_intake`, `stale_plan`, `intake_refused`
+`foreign_intake`, `stale_intake`, `replayed_intake`, `stale_plan`, `intake_refused`,
 `invalid_plan` et `confirmation_mismatch`. Un type de plan, de confirmation ou
 de permission incorrect lève `TypeError`. Aucun refus ne publie de préfixe. Si la source a déjà
 débité, X doit suivre l'effet en attente et résoudre le refus. Ni transaction
