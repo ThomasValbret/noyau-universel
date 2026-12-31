@@ -1,0 +1,58 @@
+{
+  "increment": "M8/v1 return to the same chamber volume",
+  "date": "2026-12-31",
+  "branch": "codex/m8-retour-volume-c05m",
+  "observed_main": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+  "base_commit": "f47bc6c0ca36c66e57d56e6580a27cabdfa8ec3a",
+  "base_tree": "21fae4758f6ef938d9f7f211db29387e101b0267",
+  "base_pull_request": 90,
+  "tested_source_commit": "8e7d3d52288520ad30a83263c07da35293c8a483",
+  "tested_source_tree": "c454172b13542bb4d56e35c3537eb180b2ee5c70",
+  "contract": "docs/M8_RETOUR_VOLUME_C05M.md",
+  "status": "example_host_policy_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "consumer": {
+    "revision": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+    "host_revision": "f47bc6c0ca36c66e57d56e6580a27cabdfa8ec3a",
+    "contracts": [
+      "M8/v1 assess_report and prepare_report",
+      "C05m restore_conditioned and ConditionedAssignments",
+      "F01 instants and C05a gas mass snapshot"
+    ]
+  },
+  "reference": {
+    "pull_request": 43,
+    "revision": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.atmosphere.partial_pressures",
+    "operator_blob": "1b694c85ef55d717cd5ae20c39089810787a0dd4",
+    "rights": "pending",
+    "admitted": false
+  },
+  "fixture": {
+    "volumes_m3": [2, 1, 2],
+    "pressures_pa": [11250, 22500, 11250],
+    "gas_grams": 250,
+    "return_tick": 6,
+    "late_observation_tick": 2,
+    "late_available_tick": 6,
+    "late_first_presented_tick": 7,
+    "fresh_observation_tick": 7,
+    "fresh_available_tick": 8,
+    "late_result": "pressure_configuration",
+    "wait_until_fresh_evidence_adopted": true
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest discover -s tests -p test_m8_returned_volume.py -v",
+    "independent_methods": 1,
+    "reference_command": "python -I -S scripts/check_m8_returned_volume.py",
+    "reference_methods": 1,
+    "reference_outside_ci": true
+  },
+  "limits": [
+    "The host supplies a new configuration reference for the returned volume.",
+    "The same-tick control changes only the attributed reference.",
+    "The persistence and recovery of the host setting itself are outside this proof.",
+    "Final head, composed-tree checks and CI are reported in the pull request."
+  ]
+}
