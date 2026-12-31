@@ -1,0 +1,59 @@
+{
+  "increment": "M8/v1 late pressure report after renewal",
+  "date": "2026-12-31",
+  "branch": "codex/m8-constat-tardif-c05m",
+  "base_commit": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+  "base_tree": "77b890af443b6cbdd8f07108af5dba52411a2f24",
+  "tested_source_commit": "1fbe1272531e800e2b00893c68467dc7739635d2",
+  "tested_source_tree": "985a83e789640e0d5f34cdd4c49f278b3759efdb",
+  "contract": "docs/M8_CONSTAT_TARDIF_C05M.md",
+  "prior_merge": "79e01a42109f35b9e32b5d3937a79119d9926e48",
+  "corresponding_recovery_pull_request": 87,
+  "decision": "LOGICAL_DELEGATION",
+  "status": "example_host_policy_tested_outside_package",
+  "consumer": {
+    "revision": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+    "version": "0.1.0a34",
+    "contracts": [
+      "M8/v1 assess and gate",
+      "C05m ConditionedAssignments.prepare_record, prepare_invalidate and prepare_dispatch",
+      "C05m export_conditioned and restore_conditioned",
+      "F01 instants and C05a gas mass snapshot"
+    ]
+  },
+  "reference": {
+    "pull_request": 43,
+    "revision": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.atmosphere.partial_pressures",
+    "operator_blob": "1b694c85ef55d717cd5ae20c39089810787a0dd4",
+    "rights": "pending",
+    "admitted": false
+  },
+  "fixture": {
+    "gas_grams": 250,
+    "temperature_k": 300,
+    "gas_constant_j_kg_k": 300,
+    "limit_pa": 12000,
+    "margin_pa": 10,
+    "late": {"volume_m3": 2, "pressure_pa": 11250, "observed_tick": 2, "available_tick": 6, "until_tick": 10},
+    "current": {"volume_m3": 1, "pressure_pa": 22500, "observed_tick": 4, "recorded_tick": 5},
+    "unchecked_candidate_status": "satisfied",
+    "host_result": "pressure_volume",
+    "published_status": "refused",
+    "dispatch": "waiting"
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest discover -s tests -p test_m8_late_pressure_report.py -v",
+    "independent_methods": 2,
+    "reference_command": "python -I -S scripts/check_m8_late_pressure_report.py",
+    "reference_methods": 1,
+    "independent_pressure_values": 2,
+    "reference_outside_ci": true
+  },
+  "limits": [
+    "Attributed provenance and configuration supplied by the host. One chamber and one waiting admission.",
+    "Canonical JSON checkpoint in memory. Report transport and authentication lie outside this example.",
+    "Final head, combined-tree checks and CI are reported in the pull request."
+  ]
+}
