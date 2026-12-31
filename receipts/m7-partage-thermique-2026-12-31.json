@@ -1,0 +1,62 @@
+{
+  "increment": "M7/v1",
+  "date": "2026-12-31",
+  "branch": "codex/m7-partage-thermique-c05c",
+  "base_commit": "45351dac0d29ef8565e744d9a58255e869160dfd",
+  "base_tree": "445444dbd7ab0f30b1bdbee5afdc5bd99f1843e3",
+  "validated_source_commit": "d66ae8e89ca0062f718dd0eeb0639c1e035efd0a",
+  "validated_source_tree": "a678fec179e3a8346cbdf07142a2c5a48a3e0ed0",
+  "status": "example_and_contract_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "contract": "docs/M7_PARTAGE_THERMIQUE_C05C.md",
+  "consumer": {
+    "package": "noyau-universel 0.1.0a34",
+    "revision": "45351dac0d29ef8565e744d9a58255e869160dfd",
+    "interfaces": ["F01 Clock.seconds and between", "C05a StockBook and Transfer", "C05c ReservationBook.prepare_transfers and commit"],
+    "profile": "Whole input watts in 0..9007199254740992. Constant setting over one half-open interval. Exact binary64 share, whole joules per destination, total at most 9223372036854775807 J. Local then circuit, one batch."
+  },
+  "reference": {
+    "repository": "ThomasValbret/noyau-universel",
+    "pull_request": 43,
+    "commit": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.thermal_exchange.split_power",
+    "blobs": {
+      "inventaire/__init__.py": "beb01cd9368a806a209730f11873d29510a939dc",
+      "inventaire/f05_reseaux/__init__.py": "1013ac2234edfb141060aaa1c2b7197fc7fc007e",
+      "inventaire/numeric.py": "f665378d9bd705555db21771f764ce07d17dbd7f",
+      "inventaire/f05_reseaux/thermal_exchange.py": "1e100539d854d48bc3a716c8855b24174aca2d98"
+    },
+    "upstream": {
+      "repository": "ThomasValbret/Le-vaisseau",
+      "commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "blobs": {
+        "chantier/climat.py": "125f7a65fdbec6bf459985daac7740d4f395d7cf",
+        "fiches/equilibre.py": "8f208a10301acadd9c878db55ebb154e4f37e0eb"
+      },
+      "verification": "Upstream GitHub blobs matched the F05 historical copy and F03 profile. Read only. No behavioral equivalence asserted."
+    },
+    "rights": "pending",
+    "admitted": false
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "isolated_source_archive": [
+      {"command": "python -S -m unittest discover -s tests -p test_m7_heat.py -v", "passed": 9},
+      {"command": "python -S -m unittest discover -s tests -p test_stocks.py -v", "passed": 30},
+      {"command": "python -S -m unittest discover -s tests -p 'test_reservations*.py' -v", "passed": 41},
+      {"command": "python -S -m unittest discover -s tests -p test_temporal.py -v", "passed": 25},
+      {"command": "python -S -m examples.m7_heat", "stdout": "(8, 3, 9)"},
+      {"command": "python -S scripts/check_doc_examples.py docs/M7_PARTAGE_THERMIQUE_C05C.md", "examples": 1, "relative_links": 1008}
+    ],
+    "optional_local_git_comparison": {
+      "command": "python -I -S scripts/check_m7_heat.py",
+      "passed": 4,
+      "literal_power_and_balance_cases": 6,
+      "outside_ci": true
+    }
+  },
+  "limits": [
+    "No supplier in the package. No heat production, temperature model, implicit rounding or durable interval deduplication.",
+    "Full regression, final head, review and CI reported separately in the pull request."
+  ]
+}
