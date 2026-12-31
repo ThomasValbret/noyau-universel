@@ -1,0 +1,9 @@
+{
+  "qualification": "SOURCE_COLLECTION_ONLY",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "base_commit": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+  "verified_blob_matches": 29,
+  "tests": "NOT_RUN",
+  "production_changes": false,
+  "keep": "additive reference collection only"
+}

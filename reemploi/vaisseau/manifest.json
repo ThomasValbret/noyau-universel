@@ -1,0 +1,239 @@
+{
+  "source_repository": "ThomasValbret/Le-vaisseau",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "base_commit": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+  "files": [
+    {
+      "family": "F01-temps",
+      "source": "chantier/horloge.py",
+      "blob": "594c88795c6eb95eb021516213ba808d634f837a",
+      "note": "Échéances et coordination, calendrier carrière à découpler",
+      "destination": "reemploi/vaisseau/F01-temps/sources/chantier/horloge.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F02-espaces/Construction et objets en 3 dimensions",
+      "source": "chantier/spatial3d.py",
+      "blob": "9082aaafc81dc97562453b8e232ddb02eeb3f61a",
+      "note": "Cellules, surfaces, objets, passages ; vecteurs et champs également F04",
+      "destination": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/spatial3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F02-espaces/Construction et objets en 3 dimensions",
+      "source": "chantier/parois.py",
+      "blob": "2f8faa06a0350e56f6ea04b0b6d050855271f1c4",
+      "note": "Interfaces uniques, bilans de masse F03",
+      "destination": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/parois.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F02-espaces/Construction et objets en 3 dimensions",
+      "source": "chantier/plan3d.py",
+      "blob": "7cad7f920c7e590493cc31dd550caf46ba62e175",
+      "note": "Conversion historique des plans, adaptateur spécifique",
+      "destination": "reemploi/vaisseau/F02-espaces/Construction et objets en 3 dimensions/sources/chantier/plan3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F03-matiere",
+      "source": "chantier/capacites3d.py",
+      "blob": "52d394536282d2afaf36b1516222c7144d4e602a",
+      "note": "Fiches et capacités déclaratives",
+      "destination": "reemploi/vaisseau/F03-matiere/sources/chantier/capacites3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F03-matiere",
+      "source": "objets/physique.py",
+      "blob": "8046a6a4566fa803de45fabea6c25f63def73013",
+      "note": "Propriétés, usure et feu, paramètres de jeu",
+      "destination": "reemploi/vaisseau/F03-matiere/sources/objets/physique.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F03-matiere",
+      "source": "objets/configurations.py",
+      "blob": "55d30f69955b3a48f0cc797e5da61dd059082983",
+      "note": "Montages, appuis et régimes",
+      "destination": "reemploi/vaisseau/F03-matiere/sources/objets/configurations.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F03-matiere",
+      "source": "objets/catalogue.py",
+      "blob": "a920a6c222ee063913bac130068c1d83922d8ae5",
+      "note": "Lecture de fiches, format à découpler des technologies",
+      "destination": "reemploi/vaisseau/F03-matiere/sources/objets/catalogue.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F04-dynamique",
+      "source": "chantier/transferts.py",
+      "blob": "a79732ee343d3b7632ff7cc4b13a71ba56eacec3",
+      "note": "Propagation orbitale, référence solaire à paramétrer",
+      "destination": "reemploi/vaisseau/F04-dynamique/sources/chantier/transferts.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F04-dynamique",
+      "source": "chantier/pesanteur.py",
+      "blob": "375e6ee12cf5de6ec4f460102044a760e81f689d",
+      "note": "Rotation et appuis, règles historiques",
+      "destination": "reemploi/vaisseau/F04-dynamique/sources/chantier/pesanteur.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F04-dynamique",
+      "source": "chantier/gravite.py",
+      "blob": "094d58ed00b1bc1a05e79819599f60727bae9885",
+      "note": "Appuis, marche et pression, ancien modèle",
+      "destination": "reemploi/vaisseau/F04-dynamique/sources/chantier/gravite.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F04-dynamique",
+      "source": "chantier/registre_spatial.py",
+      "blob": "ca7e881b45c8d232a0a81e6f0297350c43d7e690",
+      "note": "Référentiels et projections, couplés à la carrière",
+      "destination": "reemploi/vaisseau/F04-dynamique/sources/chantier/registre_spatial.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F05-reseaux",
+      "source": "chantier/reseaux.py",
+      "blob": "8578463b6bf2c365d4504cf7d252c47b1fde225c",
+      "note": "Ports et conduites ; référence historique, KEEP réseau du noyau",
+      "destination": "reemploi/vaisseau/F05-reseaux/sources/chantier/reseaux.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F05-reseaux",
+      "source": "chantier/conduites.py",
+      "blob": "832481e0d8b53184395424f26463c5d8c30ba698",
+      "note": "Projection du réseau depuis les parois",
+      "destination": "reemploi/vaisseau/F05-reseaux/sources/chantier/conduites.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F05-reseaux",
+      "source": "chantier/climat.py",
+      "blob": "125f7a65fdbec6bf459985daac7740d4f395d7cf",
+      "note": "Bilan thermique et circuit",
+      "destination": "reemploi/vaisseau/F05-reseaux/sources/chantier/climat.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F06-processus",
+      "source": "chantier/simulation3d.py",
+      "blob": "3793f6ed191870bdc35b8b3b8640f38d3bea0800",
+      "note": "Boucle mixte services, air, travail, agents et vol ; à décomposer",
+      "destination": "reemploi/vaisseau/F06-processus/sources/chantier/simulation3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F07-vivant",
+      "source": "chantier/besoins.py",
+      "blob": "1da211ac9a0e484be3596411f014af91c32258d3",
+      "note": "Besoins agrégés, conventions de jeu",
+      "destination": "reemploi/vaisseau/F07-vivant/sources/chantier/besoins.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F07-vivant",
+      "source": "chantier/sante.py",
+      "blob": "169b8ae28ca0924844b23ef9195fd10bbb248bf0",
+      "note": "Anatomie et lésions, paramètres non cliniques",
+      "destination": "reemploi/vaisseau/F07-vivant/sources/chantier/sante.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F10-relations",
+      "source": "chantier/relations.py",
+      "blob": "2cb52a965136b3c793a9af746851e8175414976e",
+      "note": "Réactions et témoins, liens historiques",
+      "destination": "reemploi/vaisseau/F10-relations/sources/chantier/relations.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F10-relations",
+      "source": "chantier/equite.py",
+      "blob": "14c68acb05442e7d4c2dc5579707ead3f71587ca",
+      "note": "Comparaison des parts, règles du bord",
+      "destination": "reemploi/vaisseau/F10-relations/sources/chantier/equite.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F13-generation/Construction et objets en 3 dimensions",
+      "source": "chantier/constructeur3d.py",
+      "blob": "3b3f88fa78a4f9f4fc98c85b1f5e64cab3e1cfa3",
+      "note": "Composition de patrons, catalogue à découpler",
+      "destination": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/constructeur3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F13-generation/Construction et objets en 3 dimensions",
+      "source": "chantier/amenagement.py",
+      "blob": "87db9cbefa735f0689a02704aa31ba2dc595ee8d",
+      "note": "Placement et aménagement",
+      "destination": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/amenagement.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F16-presentation",
+      "source": "vaisseau/desktop_3d.py",
+      "blob": "1c6b57b720e0ea980409ecbdb3a72e2534ba7ca6",
+      "note": "Projection et sélection Qt, client fortement couplé",
+      "destination": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F16-presentation",
+      "source": "vaisseau/desktop_textures3d.py",
+      "blob": "99fc68b409bb59817d4ca6375f39f401433fe26d",
+      "note": "Textures et projection Qt",
+      "destination": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_textures3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F16-presentation",
+      "source": "vaisseau/desktop_sprites3d.py",
+      "blob": "7875617175cd65b43e813df390f1f40f59a9b299",
+      "note": "Sprites procéduraux Qt",
+      "destination": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_sprites3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F17-validation",
+      "source": "tests/test_spatial3d.py",
+      "blob": "5c42ada216950742542ec8f2faeaf83ff2f6cc62",
+      "note": "Cas historiques espace et dynamique",
+      "destination": "reemploi/vaisseau/F17-validation/sources/tests/test_spatial3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F17-validation",
+      "source": "tests/test_construction.py",
+      "blob": "bb102530eca9237929052e1c5090c946f4bc087c",
+      "note": "Cas historiques construction",
+      "destination": "reemploi/vaisseau/F17-validation/sources/tests/test_construction.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F17-validation",
+      "source": "tests/test_physique.py",
+      "blob": "a6793a6c3906460d98ea63ed0c5dde67f227a1f4",
+      "note": "Cas historiques matière",
+      "destination": "reemploi/vaisseau/F17-validation/sources/tests/test_physique.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    },
+    {
+      "family": "F17-validation",
+      "source": "tests/test_desktop_3d.py",
+      "blob": "33d2d550c8353ba34341cf25dfeb90b28f07b333",
+      "note": "Cas historiques rendu",
+      "destination": "reemploi/vaisseau/F17-validation/sources/tests/test_desktop_3d.py",
+      "status": "CANDIDAT_NON_ADMIS"
+    }
+  ]
+}
