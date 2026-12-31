@@ -1,0 +1,67 @@
+{
+  "increment": "M1",
+  "date": "2026-12-31",
+  "branch": "codex/m1-contrat-coriolis-c04a",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "validated_source_commit": "299632b9dd71fbb5893250e4ffbf132ec389c604",
+  "validated_source_tree": "daaad7d8f68f8d03822631c0664cbad6cd7ecde7",
+  "status": "contract_and_example_only_rights_pending",
+  "decision": "LOGICAL_DELEGATION",
+  "core_provider_admitted": false,
+  "contract": "docs/M1_CORIOLIS_C04A.md",
+  "consumer": {
+    "commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "module": "noyau/mechanics.py",
+    "blob": "eb1f1c085e7325aa5b2b2ed9541ea10379ce97a4",
+    "model": "semi-implicit-euler/v1"
+  },
+  "references": {
+    "upstream": "ThomasValbret/Le-vaisseau",
+    "upstream_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+    "upstream_symbol": "chantier/spatial3d.py:pesanteur",
+    "upstream_and_collected_blob": "9082aaafc81dc97562453b8e232ddb02eeb3f61a",
+    "collection": "https://github.com/ThomasValbret/noyau-universel/pull/43",
+    "collection_commit": "aaba340f533ca92b476cc6053e6bfd61e662efc1",
+    "reserve_symbol": "inventaire/f04_dynamique/moving_frames.py:apparent_acceleration",
+    "reserve_blob": "8ad0df9cce34c97bbf0588da60b2f208341e38f9"
+  },
+  "executed": {
+    "interpreters": {"python3": "3.12.14", "python3.13": "3.13.5"},
+    "per_interpreter": [
+      {
+        "command": "-S -m unittest tests.test_m1_coriolis tests.test_mechanics -v",
+        "result": "OK",
+        "methods": 37,
+        "new_methods": 7
+      },
+      {
+        "command": "-S -m examples.m1_coriolis",
+        "input": "single hand-computed fixture, no live provider",
+        "velocity_m_s": [3, -0.0234375, 0],
+        "proposed_delta_m": [0.0234375, -0.00018310546875, 0]
+      },
+      {
+        "command": "-I -S scripts/check_m1_coriolis.py",
+        "independent_reference": "9 hand-derived F04 section 5 vectors, evaluated separately through each reference and C04a",
+        "profile": "N",
+        "relative_tolerance": 1e-12,
+        "absolute_tolerance_m_s2": 1e-14,
+        "historical_matches": 9,
+        "reserve_matches": 9,
+        "overflow": "Rejected by C04a for the historical output and by the reserve itself for the adapted function"
+      }
+    ],
+    "documentation": {
+      "command": "python3 -S scripts/check_doc_examples.py docs/M1_CORIOLIS_C04A.md",
+      "examples": 1,
+      "relative_links": 874,
+      "family_documents": 18
+    }
+  },
+  "limits": [
+    "No historical game run, license decision, integration into noyau, benchmark, global trajectory or publication",
+    "Only the isolated Coriolis term at the origin with other contributions zero",
+    "The receipt follows the validated source commit. Check the PR for full CI on the final head before merging."
+  ]
+}
