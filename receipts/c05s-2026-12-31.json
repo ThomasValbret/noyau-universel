@@ -1,0 +1,12 @@
+{
+  "increment": "C05s",
+  "date": "2026-12-31",
+  "base_commit": "4144eadbbe87dd8e592874e9115594f728ff4f34",
+  "base_tree": "c162870baf70f0066aadaafecb8460f89baa4ab0",
+  "branch": "codex/c05s-progression-supervisee",
+  "status": "in_progress_not_validated",
+  "scope": "Bounded host progression through native milestones, adopted-condition validity and a supplied external handoff",
+  "executed": [],
+  "keep": ["Historical engines and tests", "Historical receipts and checkpoint formats", "Published benchmark measurements", "Package metadata"],
+  "limitations": ["No C05s execution result claimed yet", "Direct local Git access failed by DNS", "External markers do not receive events or adopt judgments", "No game scenario, human playtest, new wheel or hardware performance qualification"]
+}
