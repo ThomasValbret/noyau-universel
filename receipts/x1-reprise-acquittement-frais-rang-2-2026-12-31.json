@@ -1,0 +1,176 @@
+{
+  "increment": "X1/read-only restart after a fresh acknowledgement of rank 2",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-coupure-acquittement-frais-rang-2",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/82",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_2.md",
+  "base_commit": "56c72bfaca8f504e036be4fcfaec05ca26f064d0",
+  "base_tree": "cb0b22a6979f72d7241ddcfc34e1c9fe265aa15d",
+  "validated_source_commit": "d3af2765cbf638434b148e82e9866a48ba06b9ea",
+  "validated_source_tree": "8bc2b77bca3a3ca263544a07971ade9b8ceea351",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "coordination_PR62": "afa919d71b1fcd2c81363a7790f0254c35b649fe",
+    "X1_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "coordination_PR64": "79a2dbca73f0e428ff0ada32884885b2198afb50",
+    "X1_partial_next_PR66": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "coordination_PR68": "d0b8f99d57c601d17c48ceb9ae30dfcfb68fa22f",
+    "X1_before_replace_PR69": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "D_F09_2d_PR71": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "X1_after_replace_PR73": "2c48b5ef0028a7d664e15319db24f9384fb28bdf",
+    "coordination_PR74": "c42f6e9c17ce4a31d31f469749cc84633509c24e",
+    "D_replay_PR75": "2a93f3b7abab39850e1346bdceb1a6668a9b5f08",
+    "X1_successor_PR76": "b91ddbadd4ce65ffffa31d43f28ff037b3bd25d2",
+    "coordination_PR78": "1bd0db08fd21eae92ea91ab20ec271505465709a",
+    "D_terminal_replay_PR77": "7c2f5da8db1d65a88aa98ae90e6b1d89c201ad9d",
+    "X1_adopted_rank_2_PR79": "6688449c57a8a4915dc516508b15bb93154b6ae8",
+    "coordination_PR80": "9e8d56052e35d666a4241662a707ae1d98327d04",
+    "D_replay_PR81": "b9f04665a12f9d59ef0de41078fc827970962048"
+  },
+  "provided": [
+    "tests/test_intake_restart_after_fresh_ack.py",
+    "Two real replacements followed by process exits, with read-only lookup of acknowledged rank 2 and rank 3 still in head position"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report and main from D2d",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "F00 JSON and F01 local ticks"
+  ],
+  "assembly": "Clean git archive of validated_source_commit",
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 139,
+      "including_new_methods": 1,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "cross_interpreter_runs",
+      "reproduction": "Bash block in contract",
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "new_method": "test_reads_acknowledged_rank_2_without_advancing_rank_3",
+      "per_sequence": {
+        "methods": 16,
+        "attempts_for_this_increment": 3,
+        "writer_exits_for_this_increment": 6,
+        "zero_credit_attempts_for_this_increment": 1,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "issued": [
+      "accepted",
+      "running",
+      "terminal"
+    ],
+    "rank_1_acknowledged_at": 8,
+    "rank_2_published_adoption_tick": 11,
+    "rank_2_retry_tick": 12,
+    "rank_2_first_published_receipt": 11,
+    "rank_2_lookup_tick": 13,
+    "writer_exits": "os._exit(27) inside the replacement hook after real os.replace, equality of published current and absence of next verified",
+    "facts": [
+      {
+        "outcome": "completed",
+        "fact_ticks": [
+          2,
+          2,
+          6
+        ],
+        "points": 8,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0
+      },
+      {
+        "outcome": "cancelled",
+        "fact_ticks": [
+          2,
+          2,
+          3
+        ],
+        "points": 7,
+        "cursor": 1,
+        "items": 3,
+        "reserved": 0
+      },
+      {
+        "outcome": "completed_with_zero_credit",
+        "fact_ticks": [
+          0,
+          0,
+          4
+        ],
+        "points": 12,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0,
+        "final_credit": 0,
+        "excess": 8
+      }
+    ],
+    "ordered_steps": [
+      {
+        "phase": "adoption before first exit",
+        "replacements": 1,
+        "head_after": 2,
+        "adopted": 2,
+        "acknowledged": 1
+      },
+      {
+        "phase": "fresh acknowledgement before second exit",
+        "input_answer": "duplicate",
+        "replacements": 1,
+        "head_after": 3,
+        "adopted": 2,
+        "acknowledged": 2
+      },
+      {
+        "phase": "read-only rank 2 lookup",
+        "answer": "already_acknowledged",
+        "receipt_tick": 11,
+        "replacements": 0,
+        "head_after": 3
+      }
+    ],
+    "oracles": [
+      "Both exits occur after actual successful replacement and verified publication before returning to the caller",
+      "Fresh acknowledgement observes a locally generated duplicate answer with the current intention identity and published date",
+      "Rank 2 read through the D address in a process guarded against write opens and replacements",
+      "Rank 3 is the only pending rank before and after the reader runs",
+      "Published files, keys and knowledge match the uninterrupted witness at each transition",
+      "Native V and F06 balances and confirmation unchanged"
+    ]
+  },
+  "limits": [
+    "Single serialized local test host after initial publication, one closed attempt and one recipient",
+    "Application-level injections with real process exits. No power-loss, concurrent-writer or rollback guarantee. No world recovery.",
+    "Final documentation, PR head and full CI verified separately on PR 82."
+  ]
+}
