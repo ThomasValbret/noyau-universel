@@ -5,12 +5,105 @@
   "base_commit": "c44dc2aaa169646f0a9fe956eb101e93cda4937c",
   "base_tree": "ef93930ee68e847d49a43871fe68aa2c634fb86a",
   "branch": "codex/f09-2-suivi-intention",
-  "status": "implemented_focused_tests_passed",
+  "status": "source_and_partner_checks_passed_final_head_and_review_in_PR",
   "model": "ordered-intention-reports/v1",
   "executed": [
-    "python3 -m examples.intent_followup",
-    "python3.12 -m unittest discover -s tests -p 'test_intentions*.py'",
-    "python3.13 -m unittest discover -s tests -p 'test_intentions*.py'"
+    {
+      "kind": "local_before_X1_merge",
+      "interpreters": [
+        "CPython 3.12.14",
+        "CPython 3.13.5"
+      ],
+      "commands": [
+        "python -m examples.intent_followup",
+        "python -m unittest discover -s tests -p 'test_intentions*.py'",
+        "python -m unittest discover -s tests -v"
+      ],
+      "focused_per_interpreter": 16,
+      "full_per_interpreter": 1865,
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions_source",
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52926954563",
+      "tested_merge_commit": "728b293ac0c2fefb46d729a8d9b0a1cdbd7dec5f",
+      "tested_tree": "e86aea6a99fe8383af3f9b61379e1c0a2da45fc1",
+      "jobs_with_logs_read": [
+        {
+          "id": 163860250587,
+          "name": "contracts (3.12)",
+          "conclusion": "success"
+        },
+        {
+          "id": 163860250291,
+          "name": "contracts (3.13)",
+          "conclusion": "success"
+        },
+        {
+          "id": 163860250662,
+          "name": "graphics-native",
+          "conclusion": "success"
+        }
+      ],
+      "markers": [
+        "Ran 1865 tests",
+        "OK",
+        "C05S_PROGRESS_ORACLE_CASES=192"
+      ],
+      "scope": "Before X1 tests. Existing software workshop only for graphics."
+    },
+    {
+      "kind": "local_cross_checks_after_X1_merge",
+      "main": "294493590bbc763f23db27ce38561dc718de7221",
+      "D2": "e417e63ea4078911de62429aa2fd92a437e28c0a",
+      "D1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+      "V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+      "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+      "archive_tree": "87738049324c4d52cdb3a4cfc660b28802cfd597",
+      "interpreters": [
+        "CPython 3.12.14",
+        "CPython 3.13.5"
+      ],
+      "commands": [
+        "git merge-tree --write-tree 2944935 e417e63",
+        "python -S -m examples.intent_followup",
+        "python -S -m unittest discover -s tests -p PATTERN"
+      ],
+      "tests_by_pattern_per_interpreter": {
+        "test_intentions*.py": 19,
+        "test_intake*.py": 23,
+        "test_decisions*.py": 14,
+        "test_functional_reserve.py": 14
+      },
+      "skipped": 0,
+      "guide_block_and_links": "success",
+      "conclusion": "success"
+    }
   ],
-  "focused_methods": {"controlled": 14, "native_C05k_test_binding": 2}
+  "focused_methods": {
+    "controlled": 14,
+    "native_C05k_test_binding": 2,
+    "native_X1_test_binding": 3
+  },
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/50",
+  "contract": "docs/F09_2_SUIVI_INTENTION.md",
+  "checkpoint": "noyau.intention/v1",
+  "validated_source_commit": "50f15aed1ed09cd67a218985dc7834bbf08b1460",
+  "validated_source_tree": "e86aea6a99fe8383af3f9b61379e1c0a2da45fc1",
+  "runtime_unchanged_since_source": [
+    "noyau/intentions.py",
+    "noyau/intention_state.py"
+  ],
+  "checks": [
+    "84 transition cases in one method, including checkpoint round trips",
+    "C05k restored with paused work, acquired product, residual reservation and a new resume ticket. Old native references refused.",
+    "C05k cancellation preserves the acquired product. Late reports do not repeat or undo effects.",
+    "X1 rejects an equal foreign proposal. Cancellation after one credit cannot close a new occurrence.",
+    "X1 completed work with a refused final intake remains open in D. Require the exact final receipt and V cursor, even for zero credit."
+  ],
+  "limits": [
+    "Host-attested reports and serialized adoption",
+    "No joint X1 checkpoint, durable transport, automatic retry or production adapter",
+    "No merge by D"
+  ]
 }
