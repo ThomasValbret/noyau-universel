@@ -1,0 +1,158 @@
+{
+  "increment": "F09.2d",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f09-2d-rejeu-adoption-rang-2",
+  "scope": "Rejeu D/X après arrêt sur l’adoption publiée du rang 2. Refus du rang 3 avant acquittement frais.",
+  "first_main_with_prs_79_80_81": {
+    "commit": "56c72bfaca8f504e036be4fcfaec05ca26f064d0",
+    "tree": "cb0b22a6979f72d7241ddcfc34e1c9fe265aa15d",
+    "first_parent": "117fffb1b37267e09909f671e54d36646fff85cb",
+    "second_parent": "6688449c57a8a4915dc516508b15bb93154b6ae8",
+    "first_parent_includes_prs": [
+      80,
+      81
+    ],
+    "first_parent_excludes_prs": [
+      79
+    ]
+  },
+  "partners": {
+    "X_PR79_head": "6688449c57a8a4915dc516508b15bb93154b6ae8",
+    "C00_PR80_head": "9e8d56052e35d666a4241662a707ae1d98327d04",
+    "C00_PR80_merge": "99b3dca6807ea83631b1890e44327f444a687134",
+    "D_PR81_head": "b9f04665a12f9d59ef0de41078fc827970962048",
+    "D_PR81_merge": "117fffb1b37267e09909f671e54d36646fff85cb",
+    "X_PR76_head": "b91ddbadd4ce65ffffa31d43f28ff037b3bd25d2",
+    "X_PR73_head": "2c48b5ef0028a7d664e15319db24f9384fb28bdf",
+    "D_PR71_head": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "X_PR66_head": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "X_PR61_head": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_C05e": "7ee2d2c2387c7f52c91b77d03b8cf8e9a702ec7d"
+  },
+  "contracts_consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report de #71",
+    "noyau.report_reference/v1",
+    "noyau.intake_recovery/v1",
+    "noyau.report_stream/v1",
+    "F01 Instant"
+  ],
+  "interfront_notes": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/76#issuecomment-8266578166",
+    "https://github.com/ThomasValbret/noyau-universel/pull/79#issuecomment-8266785344",
+    "https://github.com/ThomasValbret/noyau-universel/pull/80",
+    "https://github.com/ThomasValbret/noyau-universel/pull/81#issuecomment-8266752961",
+    "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8266645914"
+  ],
+  "executed_on_archive": {
+    "archive_command": "git archive 56c72bfaca8f504e036be4fcfaec05ca26f064d0 | tar -xf - -C DIRECTORY",
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "docs": {
+      "command": "python -S scripts/check_doc_examples.py docs/F09_2_SUIVI_INTENTION.md docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md docs/X1_REPRISE_RAPPORT.md docs/X1_PUBLICATION_ACQUITTEMENT.md",
+      "standalone_examples_per_interpreter": 7,
+      "relative_links_checked_per_interpreter": 1050
+    },
+    "cross_coordination": {
+      "command": "Bash reproduction block in PR 80, run verbatim",
+      "reference": "https://github.com/ThomasValbret/noyau-universel/pull/80",
+      "outcomes": [
+        "completed",
+        "cancelled",
+        "saturated"
+      ],
+      "sequences": [
+        "3.12.14 → 3.13.5 → 3.12.14",
+        "3.13.5 → 3.12.14 → 3.13.5"
+      ],
+      "series": 6,
+      "process_exits": 12,
+      "final_resumptions": 6,
+      "series_at_zero_final_credit": 2,
+      "first_prefix_bytes": 60,
+      "staged_reference_bytes": 121,
+      "stop_codes": [
+        25,
+        29
+      ],
+      "state_after_second_stop": {
+        "acknowledged": 1,
+        "pending": [
+          2,
+          3
+        ],
+        "latest_adopted": 2,
+        "awaiting_ack": true
+      },
+      "rank_2_published_receipt_tick": 10,
+      "replay_tick": 11,
+      "checks": [
+        "Second stop after real os.replace, with new current readable and next absent",
+        "Rank 1 historical lookup gives already_acknowledged with no receipt date",
+        "Premature rank 3 gives report_not_head with no write opens or replacements",
+        "Detached acknowledgement gives wrong_ack and published bytes remain unchanged",
+        "Rank 2 replay gives duplicate and preserves receipt tick 10",
+        "Exactly one replacement publishes the fresh acknowledgement, then rank 3 is the head",
+        "Final files, cut and key match the witness; native V and F06 states remain unchanged"
+      ],
+      "saturation_fixture": {
+        "capture_with_open_transit": "issuer_open",
+        "final_credit": 0,
+        "final_excess": 8,
+        "V_points": 12,
+        "V_cursor": 2,
+        "F06_portions": 2,
+        "F06_reserved": 0,
+        "open_transit": false
+      }
+    },
+    "focused": {
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "tests_per_interpreter": 138,
+      "skipped": 0
+    },
+    "cross_X": {
+      "command": "Bash reproduction block of docs/X1_REPRISE_ADOPTION_RANG_2.md, run verbatim",
+      "sequences": [
+        "3.12.14 → 3.13.5 → 3.12.14",
+        "3.13.5 → 3.12.14 → 3.13.5"
+      ],
+      "test_methods_per_sequence": 15,
+      "rank_2_scenarios_per_sequence": 3,
+      "stop_codes_for_rank_2": [
+        25,
+        27
+      ],
+      "rank_2_published_receipt_tick": 11,
+      "rank_2_replay_tick": 12,
+      "rank_3_explicit_presentation_tick": 13,
+      "rank_3_after_rank_2_ack": "applied",
+      "skipped": 0
+    }
+  },
+  "limits": [
+    "One initially published closed attempt with three reports, one recipient and one local serialized writer",
+    "Second stop follows publication of the adoption of rank 2. A cut after its fresh acknowledgement is a separate campaign.",
+    "Process interruption after an atomic local replacement, no physical storage failure qualification"
+  ],
+  "existing_github_actions_read": {
+    "commit": "56c72bfaca8f504e036be4fcfaec05ca26f064d0",
+    "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53047280515",
+    "jobs": {
+      "contracts_3_12": 164260857523,
+      "contracts_3_13": 164260857988,
+      "graphics_native": 164260858170
+    },
+    "tests_per_interpreter": 2020,
+    "skipped": 0,
+    "graphics": [
+      "native",
+      "SVG"
+    ]
+  }
+}
