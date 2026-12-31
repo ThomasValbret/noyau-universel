@@ -1,0 +1,78 @@
+{
+  "increment": "X1/F09.2b",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/x1-reprise-rapport",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/56",
+  "status": "implemented_real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_REPRISE_RAPPORT.md",
+  "base_commit": "b550a6da4d4382c8806178a35ed108a30ed53015",
+  "base_tree": "2dc42b5a267b7d48f62241a2d68aae8e36da5aa2",
+  "validated_source_commit": "4ec5765b1d3245e52f8b7e776ce3c470222e5abd",
+  "validated_source_tree": "f2a7736c424621b037468bc9b73de0b30d3b278c",
+  "combined": {
+    "main_with_pr_52": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "source_blobs": {
+      "noyau/intake_recovery.py": "2f66198c7b628e893a96c4cfd2862bd683ba8dd6",
+      "examples/intake_recovery.py": "1ed6ecacbda47dd57bc4219524c8fa649f3982d1",
+      "tests/test_intake_recovery.py": "4881a63c7a95855fddcb608cd15e1b5c70e11435"
+    }
+  },
+  "consumed": [
+    "IntakeFollowup terminal emission, live capture only",
+    "ReportStream, export_stream and restore_stream v1, F09.2 intention and F00 bounded JSON"
+  ],
+  "provided": [
+    "noyau.intake_recovery v1, capture, dump_recovery and load_recovery",
+    "Local originals, ordered delivery and explicit acknowledgement for one closed issuance"
+  ],
+  "executed": [
+    {
+      "kind": "local_combined",
+      "assembly": "Fresh git archive of validated_source_commit, including PR 55. Guide commands also replayed.",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "command": "python -S -m unittest discover -s tests -p PATTERN",
+      "patterns": ["test_intake*.py", "test_report_stream*.py", "test_intentions*.py", "test_decisions*.py", "test_functional_reserve.py"],
+      "methods_per_interpreter": {"X1_recovery": 9, "X1_followup": 17, "X1": 23, "D2b": 11, "D2": 19, "D1": 14, "V": 14},
+      "total_per_interpreter": 107,
+      "skipped": 0,
+      "conclusion": "success",
+      "cuts_in_one_test": {"completed": 7, "cancelled": 7, "refused": 3},
+      "negative_cases": "Open transit, late refusal, old ack, foreign lineage, stale cut, copied report, receipt time, structural errors, gap and divergence."
+    },
+    {
+      "kind": "issuer_exits_before_load",
+      "commands": ["python -S -m examples.intake_recovery save", "python -S -m examples.intake_recovery cancel", "python -S -m examples.intake_recovery resume REFERENCE"],
+      "directions": ["3.12 to 3.13", "3.13 to 3.12"],
+      "conclusion": "success",
+      "fixture_facts_and_receipts": {"running": [2, 8], "completed": [6, 9], "cancelled": [3, 9]},
+      "domain_import_check": "Separate recipient interpreter in the unit test runs without intake_session, intake_followup, functional_reserve or resource_activities."
+    },
+    {
+      "kind": "optional_D2c_reference_resolution",
+      "assembly": "Temporary Git index of validated_source_commit plus the diff from base_commit to the selected D2c commit.",
+      "first_D2c": "4980ae1e0f76ac9a7d50527dd800a3c7aea6c83f",
+      "first_tree": "4dd898be793ea3f660d328c1aa449813808b2963",
+      "process_check": "https://github.com/ThomasValbret/noyau-universel/pull/56#issuecomment-8252891124",
+      "D2c_with_recovery_tests": "da7e3bdc775a539164856a2013fdce7b85200941",
+      "tree_with_recovery_tests": "92cff39d7759cb722dc3b9017ea50802dbf13420",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "patterns": ["test_report_references*.py", "test_intake_recovery.py"],
+      "methods_per_interpreter_on_second_tree": {"D2c": 11, "X1_recovery": 9},
+      "skipped": 0,
+      "conclusion": "success"
+    }
+  ],
+  "limits": [
+    "Trusted current reference and atomic storage remain host responsibilities. No pre-publication crash recovery.",
+    "Delivery only. No live session restart, reserve or transit restoration, domain retry or replacement attempt.",
+    "The optional D2c index is separate. The final head and CI logs are tracked in PR 56."
+  ]
+}
