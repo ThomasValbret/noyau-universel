@@ -1,10 +1,6 @@
 """One real, live X1 issuer. Only the host's checkpoint crosses the codec."""
 from dataclasses import replace
-from importlib.util import find_spec
 import unittest
-
-if find_spec("noyau.intake_followup") is None:
-    raise unittest.SkipTest("The optional live X1 reconnect test requires PR 52")
 
 from examples.intake_session import AGENT, CLOCK, make_session
 from noyau.codec import dumps, loads
@@ -75,6 +71,31 @@ class LiveReconnectTests(unittest.TestCase):
         self.assertEqual((session.read(), session.work.state, session.pending), before)
         self.assertEqual(session.read().last_occurrence, 2)
         self.assertEqual(session.work.state.resources.stock.bin("source").quantity, 2)
+
+        with self.assertRaises(ContractError) as caught:
+            f.renew()
+        self.assertEqual(caught.exception.code, "receipt_pending")
+        self.assertEqual(session.read().now, tick(7))
+
+    def test_cancelled_suffix_after_lost_first_ack(self):
+        f, session = self.follow, self.session
+        first = session.advance(tick(20))
+        f.confirm(first.transit, accepted=True)
+        end = f.cancel(session.occurrence)
+        stream = self.stream.append(end)
+        f.receive(stream.next_report, at=tick(4))
+        stream = reconnect(checkpoint(stream), f.intention, f.reports)
+        before = (session.read(), session.work.state)
+        for rank, reason in enumerate(("duplicate", "applied", "applied"), 1):
+            self.assertIs(stream.next_report, f.reports[rank - 1])
+            answer = f.receive(stream.next_report, at=tick(4 + rank))
+            self.assertEqual(answer.reason, reason)
+            stream = stream.observe(f.intention).acknowledge(answer)
+            stream = reconnect(checkpoint(stream), f.intention, f.reports)
+        self.assertEqual((stream.intention.status, stream.intention.latest.at), ("cancelled", tick(3)))
+        self.assertEqual((session.read(), session.work.state), before)
+        self.assertEqual(session.read().last_occurrence, 1)
+        self.assertIsNone(f.completion)
 
     def test_reject_inconsistent_live_cuts(self):
         f = self.follow
