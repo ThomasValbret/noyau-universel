@@ -1,0 +1,84 @@
+{
+  "increment": "C00-référence-next-X1",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/c00-reference-next",
+  "base_commit": "45351dac0d29ef8565e744d9a58255e869160dfd",
+  "base_tree": "445444dbd7ab0f30b1bdbee5afdc5bd99f1843e3",
+  "scope": "Contrôle indépendant de coordination hors CI. Une tentative close, un destinataire. Aucun changement de l’hôte ni de ses formats.",
+  "note": "https://github.com/ThomasValbret/noyau-universel/pull/63#issuecomment-8260116858",
+  "partners": {
+    "X_host": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X_recovery": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_stream": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "D_reference": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "X_partial_document": "1fc85a9199459dca35922525fae03ad219bb36a3"
+  },
+  "checks": {
+    "base_ci": 52997981266,
+    "targeted_per_python": 126,
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "command": "PYTHONPATH=tests \"$py\" -S -m unittest -v tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+    "fixture": "tests.test_intake_publication.PublicationTests.prepare et recover, examples.intake_publication.ReportHost",
+    "saturation_source": "https://github.com/ThomasValbret/noyau-universel/pull/63#issuecomment-8259192093",
+    "cross_process": [
+      "3.12 → 3.13",
+      "3.13 → 3.12"
+    ],
+    "outcomes": [
+      "completed",
+      "cancelled",
+      "refused",
+      "saturated"
+    ],
+    "phases": [
+      "adoption",
+      "acknowledgement"
+    ],
+    "series": 16,
+    "exits_per_series": 3,
+    "fixture_next_bytes": 121,
+    "successive_prefix_bytes": [
+      120,
+      1,
+      60
+    ],
+    "fault": "Linux, RLIMIT_FSIZE armé par l’événement open de next dans le seul processus écrivain. Sortie contrôlée par SIGXFSZ. Les octets complets du candidat inactif sont vérifiés après chaque arrêt.",
+    "before_replace": "Observation de chaque événement os.rename du processus de reprise. Les octets de current et next correspondent aux références successives du témoin de même première réception publiée.",
+    "publication": {
+      "adoption": {
+        "slot": 1,
+        "retry": "applied",
+        "receipt_tick": 10,
+        "replacements": 2
+      },
+      "acknowledgement": {
+        "slot": 0,
+        "retry": "duplicate",
+        "receipt_tick": 9,
+        "replacements": 1
+      }
+    },
+    "recovery_tick": 10,
+    "oracle": "Lecture sans modification des quatre fichiers, rang et tête conservés, wrong_ack sur réponse détachée. Après reprise, next absent, 0.json, 1.json et current identiques au témoin, clé et connaissance identiques, file vide, mêmes points, curseur, stock et réservations.",
+    "saturation": {
+      "open_capture": "issuer_open",
+      "final_credit": 0,
+      "excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "stock": 2,
+      "reserved": 0,
+      "open_transit": false
+    }
+  },
+  "limits": [
+    "Valeurs et tailles propres aux fixtures de cette version.",
+    "Stockage privé local mono-écrivain. Aucune preuve de durabilité physique, de détection d’un recul cohérent ou de reprise du monde."
+  ]
+}

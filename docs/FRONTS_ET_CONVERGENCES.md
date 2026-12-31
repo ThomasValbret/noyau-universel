@@ -124,6 +124,17 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Écriture partielle de la référence préparée `next`
+
+**[O] Revue indépendante sur [`45351da`](https://github.com/ThomasValbret/noyau-universel/commit/45351dac0d29ef8565e744d9a58255e869160dfd) après #63.** L’[hôte de X](X1_PUBLICATION_ACQUITTEMENT.md) a déjà écrit et vérifié le document inactif quand commence l’écriture de `next`. Même complet, ce document reste privé. Seul le remplacement de `current` publie. Après chaque arrêt, rouvrir avec la lignée attendue. La lecture laisse le préfixe de `next` en place. Ne promouvoir aucun candidat si `current` est invalide.
+
+| Arrêt pendant la préparation de `next` | Représentation de la tête au tic F01 10 | Références observées juste avant chaque remplacement |
+| --- | --- | --- |
+| Adoption tentée à 9, restée privée | `applied`, première réception publiée à 10 | Nouvelle adoption à 10, puis acquittement séparé. La clé de l’adoption à 9 est écartée. |
+| Acquittement, adoption publiée à 9 | `duplicate`, première réception maintenue à 9 | Uniquement l’acquittement avec la réponse locale fraîche. L’ancienne réponse est refusée. |
+
+**[O] [Reçu de coordination](../receipts/c00-reference-next-2026-12-31.json) · [critère de revue](https://github.com/ThomasValbret/noyau-universel/pull/63#issuecomment-8260116858).** Seize séries sur les partenaires réels, hors CI, entre Python 3.12 et 3.13 dans les deux sens. Fin, annulation, refus et fin à crédit nul. Trois arrêts successifs par série sur le même chemin. Le rang de D, les acquis de V et les ressources F06 sont conservés. Après reprise, les deux documents et `current` correspondent au témoin à première réception publiée égale. `next` a disparu. Ces dates appartiennent au banc. La preuve suppose une publication initiale valide, un seul écrivain et un remplacement local atomique. Elle ne couvre ni une panne machine ni la restauration du monde.
+
 ### Réutilisation de l’emplacement inactif
 
 **[O] Contrôle de coordination sur [`88e768e`](https://github.com/ThomasValbret/noyau-universel/commit/88e768e52acc430ee102102300060f9a76f1b38b) après les PR 61 et 62.** Avec l’[hôte de X](X1_PUBLICATION_ACQUITTEMENT.md) inchangé, la coordination a interrompu le processus écrivain pendant l’écriture du document inactif. Dans chacune des douze séries, il a laissé successivement presque tout le document, un seul octet, puis la moitié. Chaque préfixe a remplacé le précédent. La référence courante et les octets actifs sont restés intacts. La réouverture n’a rien réparé ni publié. [Reçu](../receipts/c00-ecriture-partielle-2026-12-31.json) · [Comparaison indépendante de la PR 63](https://github.com/ThomasValbret/noyau-universel/pull/63#issuecomment-8259051565).
