@@ -1,0 +1,105 @@
+{
+  "increment": "F09.2d",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f09-2d-reprise-publication",
+  "base_commit": "cfc382fba6e6ca7c3af7754caf36df4891030a63",
+  "base_tree": "122b6ed47c1390ed860d4fd5f4946c4042273d5c",
+  "source_commit": "ed78b2b7775fa42676ee81e101c14a55ca01b7aa",
+  "source_tree": "191ab0c8a7b32c4f61439cf5fe6445e7cfc14f95",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/71",
+  "contract": "docs/F09_2D_REPRISE_PUBLICATION.md",
+  "partners": {
+    "F09.2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "F09.2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X_ReportHost_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "X_partial_next_PR66": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "X_second_cut_PR69_tested_source": "29489c661b7cb44afb0e714bd9ed8770f1836b27",
+    "F07.1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_C05e": "7ee2d2c2387c7f52c91b77d03b8cf8e9a702ec7d"
+  },
+  "consumes": [
+    "noyau.report_reference/v1",
+    "noyau.intake_recovery/v1 via examples.intake_publication.ReportHost",
+    "noyau.report_stream/v1",
+    "F01 Instant"
+  ],
+  "provides": "examples.report_resume.resume_report and command for a single authorized address",
+  "executed": [
+    {
+      "kind": "local_focused",
+      "interpreters": [
+        "CPython 3.12.14",
+        "CPython 3.13.5"
+      ],
+      "command": "python -S -m unittest tests.test_report_resume",
+      "tests_per_interpreter": 4,
+      "cases": [
+        "partial next in adoption or acknowledgement for completion, cancellation and refusal",
+        "process interruption inside the D command between adoption and acknowledgement",
+        "out-of-order rank and already acknowledged rank",
+        "invalid address and current with a valid-looking next"
+      ],
+      "conclusion": "success"
+    },
+    {
+      "kind": "standalone_docs",
+      "command": "python -S scripts/check_doc_examples.py docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md",
+      "examples_per_interpreter": 4,
+      "conclusion": "success"
+    },
+    {
+      "kind": "X_second_cut_with_D_as_final_reader",
+      "source_X": "29489c661b7cb44afb0e714bd9ed8770f1836b27",
+      "combined_tree": "bd2cca12f7b10f372491a54bee22a6a0b06cf374",
+      "documented_X": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+      "combined_tree_documented_X": "2de84c8fd3f0f1ca0c836b3373ab89f78da93462",
+      "command": "cross-check bash block of docs/F09_2D_REPRISE_PUBLICATION.md",
+      "source_documented_code_identical": true,
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "test_methods_per_sequence": 2,
+      "scenarios_per_sequence": 6,
+      "stop_codes": [
+        25,
+        26
+      ],
+      "fixture_receipt_ticks": {
+        "newly_published_adoption": 12,
+        "already_published_adoption": 9
+      },
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions_source",
+      "url": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53011709758",
+      "tested_merge_commit": "752ff30bd294287382f19b0cb21302e3f8606cd0",
+      "tested_tree": "191ab0c8a7b32c4f61439cf5fe6445e7cfc14f95",
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 2005,
+      "skipped": 0,
+      "jobs_with_logs_read": {
+        "contracts (3.12)": 164142901465,
+        "contracts (3.13)": 164142901050,
+        "graphics-native": 164142901446
+      },
+      "markers": [
+        "OK",
+        "C05S_PROGRESS_ORACLE_CASES=192",
+        "graphics_tk --smoke",
+        "graphics_tk --svg"
+      ],
+      "conclusion": "success"
+    }
+  ],
+  "limits": [
+    "Local process interruption. Power-loss durability and concurrent writers are outside this evidence.",
+    "One authorized rank of one closed attempt, one recipient and an existing valid initial publication.",
+    "Current host state is authoritative. Manual rollback of a coherent publication is outside the profile.",
+    "No transit, world, reserve or stock restoration. No automatic replay."
+  ]
+}
