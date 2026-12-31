@@ -1,0 +1,164 @@
+{
+  "increment": "X1/partial next and reuse before replacing current",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-reference-partielle",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/66",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_REFERENCE_PARTIELLE.md",
+  "base_commit": "45351dac0d29ef8565e744d9a58255e869160dfd",
+  "base_tree": "445444dbd7ab0f30b1bdbee5afdc5bd99f1843e3",
+  "validated_source_commit": "480b5c673dba3bd45a5210fba04dd7451eb5e71a",
+  "validated_source_tree": "50c22e81bb1058c0dab4a25c5a933c1940ac5545",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "coordination_PR62": "afa919d71b1fcd2c81363a7790f0254c35b649fe",
+    "X1_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "coordination_PR64": "79a2dbca73f0e428ff0ada32884885b2198afb50"
+  },
+  "provided": [
+    "tests/test_intake_partial_reference.py",
+    "Interrupted staging of next and observation of real replacements on retry"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "F00 JSON and F01 local ticks"
+  ],
+  "assembly": "Clean git archive of validated_source_commit",
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 128,
+      "including_new_methods": 2,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_cross_interpreter_runs",
+      "reproduction": "Bash block in contract",
+      "directions": [
+        "3.12.14 to 3.13.5",
+        "3.13.5 to 3.12.14"
+      ],
+      "new_methods": [
+        "test_partial_next_during_adoption",
+        "test_partial_next_during_acknowledgement"
+      ],
+      "per_direction": {
+        "methods": 9,
+        "PR61": 5,
+        "PR63": 2,
+        "PR66": 2,
+        "PR66_writer_exits": 18,
+        "PR66_fresh_resumptions": 6,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_saturation_runs",
+      "reproduction": "https://github.com/ThomasValbret/noyau-universel/pull/66#issuecomment-8260227102",
+      "series": 4,
+      "coverage": "Both phases in both directions",
+      "before_confirmation": "issuer_open",
+      "fact_tick": 4,
+      "credited": 0,
+      "excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "items": 2,
+      "reserved": 0,
+      "pending_transit": false,
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "next_length_bytes": 121,
+    "prefix_bytes_in_order": [
+      120,
+      60,
+      1
+    ],
+    "exit": "os._exit(25) after write and flush of each strict prefix, next open, inactive document already verified",
+    "facts": [
+      {
+        "outcome": "completed",
+        "tick": 6,
+        "rank": 3,
+        "points": 8,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0
+      },
+      {
+        "outcome": "cancelled",
+        "tick": 3,
+        "rank": 3,
+        "points": 7,
+        "cursor": 1,
+        "items": 3,
+        "reserved": 0
+      },
+      {
+        "outcome": "refused",
+        "tick": 2,
+        "rank": 1,
+        "points": 4,
+        "cursor": 0,
+        "items": 4,
+        "reserved": 0
+      }
+    ],
+    "retry_tick": 10,
+    "cases": [
+      {
+        "interrupted": "adoption at 9",
+        "answer": "applied",
+        "first_published_receipt": 10,
+        "published_slots_on_retry": [
+          1,
+          0
+        ]
+      },
+      {
+        "interrupted": "ack following published adoption at 9",
+        "answer": "duplicate",
+        "first_published_receipt": 9,
+        "detached_answer": "wrong_ack",
+        "published_slots_on_retry": [
+          0
+        ]
+      }
+    ],
+    "oracles": [
+      "Exact next prefix and full verified inactive candidate, published reference and document unchanged across stops and reads",
+      "Same pending rank resolved by D before retry, detached acknowledgement refused without writes",
+      "Entire old current and new next compared with uninterrupted references before each real replacement, new current observed and next absent afterwards",
+      "Same final files, key and knowledge as uninterrupted at equal first published receipt, empty queue, address still resolves",
+      "Native V and F06 balances unchanged, recovery without world modules"
+    ]
+  },
+  "limits": [
+    "Single serialized local test host after initial publication, one closed attempt and one recipient",
+    "Application-level write interruption and real process exit. No mid-syscall, power-loss, concurrent-writer or rollback guarantee. No world recovery.",
+    "Final documentation, PR head and full CI verified separately on PR 66."
+  ]
+}
