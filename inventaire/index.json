@@ -32,7 +32,7 @@
     {
       "family": "F03",
       "index": "inventaire/f03_matiere/index.json",
-      "count": 8
+      "count": 9
     },
     {
       "family": "F04",
@@ -72,12 +72,12 @@
     {
       "family": "F13",
       "index": "inventaire/f13_generation/index.json",
-      "count": 4
+      "count": 6
     },
     {
       "family": "F16",
       "index": "inventaire/f16_presentation/index.json",
-      "count": 7
+      "count": 8
     },
     {
       "family": "F17",

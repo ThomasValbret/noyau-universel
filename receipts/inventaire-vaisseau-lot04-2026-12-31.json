@@ -1,0 +1,34 @@
+{
+  "qualification": "RESERVE_CONSTRUCTIBLE_CANDIDATE",
+  "parent_commit": "9194b1f6ef55225f1f4153ddf643510cf8f3d757",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "previous_ci": {
+    "head": "9194b1f6ef55225f1f4153ddf643510cf8f3d757",
+    "run": 52924370237,
+    "conclusion": "success"
+  },
+  "inventory": {
+    "entries": 63,
+    "families": 14,
+    "generic": 24,
+    "specialized_profiles": 8,
+    "specialized_adapters": 2,
+    "historical_references": 29
+  },
+  "new_modules": [
+    "inventaire/f03_matiere/constructible.py",
+    "inventaire/f13_generation/equipment_layout.py",
+    "inventaire/f16_presentation/equipment_view.py",
+    "inventaire/f13_generation/profils/lost_humanity_2155/constructible_rooms.py"
+  ],
+  "test_file": "tests/test_inventaire_constructible.py",
+  "test_status": "authored; not yet executed at publication",
+  "example": "inventaire/examples/constructible_rooms_2155.py",
+  "keep": "Only reserve indexes and documentation updated; prior kernel and historical profile source files unchanged.",
+  "limitations": [
+    "No local Git access (DNS)",
+    "No stock transactions, global flow solver or physical movement",
+    "Explicit design overlays, not historical measurements",
+    "Licence unresolved"
+  ]
+}

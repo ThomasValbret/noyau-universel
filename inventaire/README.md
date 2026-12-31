@@ -57,3 +57,7 @@ Patrons de construction, ports de réseaux, propriétés d'équipement, projecti
 ## Lot 03 — profils de contenu 2155
 
 [Documentation](LOT_03.md). Sept packs spécialisés sont distribués en F03, F06, F07, F09, F10, F13, F16. F08 fournit une sélection explicite et un export de catalogue. Les modèles et fichiers sources restent étiquetés 2155. Les 53 fichiers technologiques préexistants et les 67 copies du lot 03 sont vérifiés dans un manifeste unique. Les statuts d'exécution de ce lot sont suivis dans les reçus, et non déduits de la seule présence des fichiers.
+
+## Lot 04 — équipements et assemblages constructibles
+
+[Contrats, choix, exemple et limites](LOT_04.md). Trois opérateurs génériques de réserve (`constructible`, `equipment_layout`, `equipment_view`) et un adaptateur de trois pièces 2155. Les poses, raccordements et démontages sont des propositions locales; aucun stock ni cycle de production n'est adopté implicitement. Les dimensions et ports sont des compléments de conception explicites. Le statut des tests de ce lot est consigné séparément.

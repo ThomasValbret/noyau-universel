@@ -149,6 +149,27 @@
       "note": "Catalogue d'objets complet, fiches, propriétés physiques et catalogue de matériaux/tuiles. Export natif du sous-ensemble déclaré.",
       "dependencies": "historical; native subset in manifest; remaining imports unresolved",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "constructible",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/constructible.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "cell_topology",
+        "capability_fields",
+        "prerequisites"
+      ],
+      "note": "Déclaration d'équipement, emprise et volume occupé distincts du volume de matière, masse, appuis, ports, capacités avec unités, prérequis. Contrat nouveau inspiré des fiches et montages historiques.",
+      "verification": "tests/test_inventaire_constructible.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot04; composition of reserve operators, no claim of exact historical extraction"
     }
   ]
 }
