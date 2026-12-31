@@ -30,5 +30,10 @@
     "No stock transactions, global flow solver or physical movement",
     "Explicit design overlays, not historical measurements",
     "Licence unresolved"
-  ]
+  ],
+  "review_followup": {
+    "parent": "f52fdb9126c4661080767ae91a6580c1d2a2fa03",
+    "changes": "Contrôle d'accès à la face depuis l'approche et épreuve d'appui latéral; 18 méthodes de test dédiées.",
+    "initial_ci_run": 52928163576
+  }
 }

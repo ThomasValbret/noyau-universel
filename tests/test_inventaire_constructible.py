@@ -99,6 +99,26 @@ class Constructible(unittest.TestCase):
         self.assertTrue(all(c[2]==0 for c in base.path(base.get("a").approach)))
         self.assertIsNone(base.path((0,0,1)))
 
+    def test_approach_cannot_be_across_a_wall(self):
+        base=empty()
+        faces=dict(base.topology.interfaces)
+        faces[face_key((1,1,0),(1,2,0))]=Interface("stone",{"walk"})
+        topo=CellTopology(base.topology.cells,((a,b,s) for (a,b),s in faces.items()))
+        layout=replace(base,topology=topo)
+        self.assertIsNotNone(layout.path((1,2,0)))
+        with self.assertRaises(ValueError):
+            layout.install(Placement("item",model("tool"),(1,1,0)))
+
+    def test_support_not_assumed_to_be_vertical(self):
+        base=empty()
+        support=frozenset(k for k in base.topology.boundary()
+                          if k[0][0]==-1 and k[1][0]==0)
+        layout=replace(base,support_faces=support,acceleration=(-1,0,0))
+        spec=replace(model("tool",fixed=False),mount_normal=(1,0,0))
+        self.assertEqual(len(layout.install(Placement("item",spec,(0,1,0))).placements),1)
+        with self.assertRaises(ValueError):
+            replace(layout,acceleration=(0,0,-1)).install(Placement("item",spec,(0,1,0)))
+
     def test_ports_rotate_with_pose(self):
         p = Placement("item",replace(model("tool"),ports=(
             PortSpec("edge","water","output",(1,0,0),(1,0,0),2,"u/t"),)),(4,4,0),1)

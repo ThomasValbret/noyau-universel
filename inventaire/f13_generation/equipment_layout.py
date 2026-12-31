@@ -160,6 +160,8 @@ class Layout:
         for p in self.placements:
             if _path(self.topology,self.entry,p.approach,"walk",occupied | (self.topology.cells-self.walk_cells)) is None:
                 raise ValueError("inaccessible equipment")
+            if not any(c in p.cells for c in self.topology.neighbors(p.approach,"walk")):
+                raise ValueError("equipment approach is separated by an interface")
         ids = set(); inputs = set(); loads = {}
         for link in self.links:
             if not isinstance(link,Link) or link.identity in ids or link.target in inputs:
