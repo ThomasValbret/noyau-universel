@@ -1,0 +1,37 @@
+{
+  "increment": "C00-passages",
+  "date": "2026-12-31",
+  "branch": "codex/c00-tableau-passages",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "scope": "Coordination, revue des contrats et contrôle local des chemins Git. Aucun moteur de domaine.",
+  "pr44": {
+    "base": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+    "head": "773c643b5d50656f81301306b86b01f597a8592d",
+    "tested_merge": "6af8611aa7bf866e8d304cee3f72bfbf8d499e4b",
+    "ci": 52908681022,
+    "logs_checked": {"3.12": 163800600338, "3.13": 163800600475, "graphics-native": 163800600441},
+    "tests_per_python": 1811,
+    "merge_verified": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "checks": ["document sha256", "listed source blobs", "C05s prefix", "parents", "same tree as head", "branch retained"],
+    "main_ci_success": 52923159815
+  },
+  "reviewed": {
+    "V": {"pr": 45, "sha": "eefe17cdb22679e4a7d48eb582568def35d3e786", "autonomous": 14, "receipt_at_sha": "proposed_contract_only"},
+    "D": {"pr": 47, "sha": "1a6d5e2c206eade5ab92f10668dc603ea21982af", "autonomous": 12, "native_C05k_test_binding": 2, "C05k": "6e9098523bc1e6a8555442a720b3059f8af40c22"},
+    "M": {"pr": 43, "sha": "aaba340f533ca92b476cc6053e6bfd61e662efc1", "reserve_tests": 34, "ci_success": 52916986009, "admitted": false},
+    "X": {"pr": 46, "sha": "116004f85828c4597b8124682d1f424a982888bc", "status": "proposed_acceptance_only"}
+  },
+  "local_python": "3.12.14",
+  "executed": [
+    {"on": "V", "commands": ["python3 -m unittest discover -s tests -p '*functional_reserve*.py' -v", "python3 -m examples.functional_reserve"]},
+    {"on": "D", "commands": ["python3 -m unittest discover -s tests -p 'test_decisions*.py' -v", "python3 -m examples.limited_decision"]},
+    {"on": "M", "commands": ["python3 -S -m unittest discover -s inventaire/tests -v"]},
+    {"on": "coordination", "commands": ["python3 -m unittest discover -s tests -p test_front_paths.py -v", "python3 scripts/check_front_paths.py 6e90985 eefe17c 1a6d5e2 aaba340 116004f"], "tests_passed": 3, "shared_paths": 0}
+  ],
+  "limits": [
+    "No V/D/F06/X1 end-to-end execution at these SHAs",
+    "Path comparison does not certify interface compatibility",
+    "Full suite and final head checks tracked in the coordination PR"
+  ]
+}

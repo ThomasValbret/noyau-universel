@@ -2,6 +2,10 @@
 
 **Version documentaire 0.23 — 27 décembre 2026.** Ce plan organise des livraisons vérifiables. Il ne contient pas de calendrier imposé ni d’estimations de performance présentées comme mesurées. La [revue indépendante de C01c](https://github.com/ThomasValbret/noyau-universel/blob/52cee380d58269473045c601b6d29dbdc03fc411/analyses/c01/README.md) motive le lot correctif C01d, l’optimisation C01e et la réduction des premières tranches de C02/C03.
 
+## Point après C05s et la PR 44
+
+Au 31 décembre 2026, lire le [tableau de passage](FRONTS_ET_CONVERGENCES.md#passages) et le [reçu C05s](../receipts/c05s-2026-12-31.json) pour situer les premières tranches F07.1 et F09.1 par rapport aux activités déjà livrées. Le tableau du 27 décembre ci-dessous conserve son état historique.
+
 ## État présent
 
 | Livrable | État |

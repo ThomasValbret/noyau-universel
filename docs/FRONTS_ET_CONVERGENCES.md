@@ -1,5 +1,7 @@
 # Fronts de développement et convergences
 
+[Tableau et revues après fusion de la PR 44](#passages) · Les sections 1 à 7 conservent le cadrage initial.
+
 31 décembre 2026 — point de coordination après C05s.
 
 **[D — documentaire]** Ce document organise des travaux séparables. Il ne livre aucun nouveau moteur, ne lance aucun agent en arrière-plan et ne certifie aucun raccord futur. Référence d'exécution conservée : `cc9f6e0994276c7941548baa1124bdb1a89018fa` ; arbre `751715865405f60107fd9b9058ccc7170f4e82ac`.
@@ -119,3 +121,51 @@ Priorité de production : V1 et D1 séparables, puis X1 dès que leurs première
 La livraison de ce point est documentaire : organisation, frontières et critères. Les premières tranches F07/F09 et les essais X1–X3 restent à implémenter et à exécuter. Les mécanismes C01–C05s, les anciens reçus, les formats et les branches existantes sont conservés.
 
 Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplages](COUPLAGES_ET_PROFILS.md), [C05s](C05S_PROGRESSION_SUPERVISEE.md), [PR 42 livrée](https://github.com/ThomasValbret/noyau-universel/pull/42), [PR 43 de référence](https://github.com/ThomasValbret/noyau-universel/pull/43), [suivi Notion](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2).
+
+## Passages
+
+**[O] Relevé du 31 décembre 2026.** La [PR 44](https://github.com/ThomasValbret/noyau-universel/pull/44) est fusionnée à `6e9098523bc1e6a8555442a720b3059f8af40c22` (base des comparaisons ci-dessous). Sa [CI](https://github.com/ThomasValbret/noyau-universel/actions/runs/52908681022) a validé les contrats sous Python 3.12 et 3.13 et la recette graphique. L’arbre fusionné est identique à la tête contrôlée. [C05s](C05S_PROGRESSION_SUPERVISEE.md) reste le dernier lot d’exécution sur cette base. Les SHA ci-dessous désignent des instantanés relus, indépendamment des mises à jour ultérieures des branches.
+
+### Répartition des fichiers et des preuves
+
+| Front et périmètre | Branche et référence relue | Fichiers sous responsabilité | Preuve autonome | Preuve de raccord |
+| --- | --- | --- | --- | --- |
+| [V1](https://github.com/ThomasValbret/noyau-universel/pull/45) · F07.1, réserve datée | `codex/f07-1-reserve-fonctionnelle` · [eefe17c](https://github.com/ThomasValbret/noyau-universel/blob/eefe17cdb22679e4a7d48eb582568def35d3e786/docs/F07_1_RESERVE_FONCTIONNELLE.md) | `docs/F07_1_RESERVE_FONCTIONNELLE.md`, `receipts/f07-1-2026-12-31.json`. `noyau/functional_reserve.py`, `examples/functional_reserve.py`, `tests/test_functional_reserve.py` | [O] 14 tests et exemple rejoués, reçu encore au stade de proposition | Aucune |
+| [D1](https://github.com/ThomasValbret/noyau-universel/pull/47) · F09.1, décision bornée | `codex/f09-1-decision-intention` · [1a6d5e2](https://github.com/ThomasValbret/noyau-universel/blob/1a6d5e2c206eade5ab92f10668dc603ea21982af/noyau/decisions.py) | `noyau/decisions.py`, `examples/limited_decision.py`, `tests/test_decisions*.py`, `receipts/f09-1-2026-12-31.json` | [O] 12 tests contrôlés et exemple rejoués | [O] 2 [tests](https://github.com/ThomasValbret/noyau-universel/blob/1a6d5e2c206eade5ab92f10668dc603ea21982af/tests/test_decisions_dispatch.py) avec C05k réel de la base, liaison d’essai. Ni C05e direct ni V |
+| [M](https://github.com/ThomasValbret/noyau-universel/pull/43) · réserve de réemploi | `reemploi/vaisseau-pieces-detachees-20261231` · [aaba340](https://github.com/ThomasValbret/noyau-universel/blob/aaba340f533ca92b476cc6053e6bfd61e662efc1/inventaire/LOT_02.md) | `inventaire/`, `reemploi/`, `tests/test_inventaire_*.py`, reçus de collecte | [O] 34 tests de réserve rejoués, [CI du lot 02](https://github.com/ThomasValbret/noyau-universel/actions/runs/52916986009) réussie | Aucune admission M1. Les 50 entrées de la PR 43 incluent références et profil |
+| [X1](https://github.com/ThomasValbret/noyau-universel/pull/46) · apport sans carte | `codex/x1-apports-activites` · [116004f](https://github.com/ThomasValbret/noyau-universel/blob/116004f85828c4597b8124682d1f424a982888bc/docs/X1_APPORTS_ACTIVITES.md) | `docs/X1_APPORTS_ACTIVITES.md`, `receipts/x1-2026-12-31.json`. Adaptateur et tests de composition à X | [R] Critères publiés | Aucune exécution commune à ce SHA |
+
+| Front | Fournit | Consomme | Dépendance bloquante | Prochaine décision et revue |
+| --- | --- | --- | --- | --- |
+| V | Signal autorisé, échéance et crédit local | F00/F01, confirmation explicite ou source simplifiée déclarée | Aucun autre front pour V1 | D relit la divulgation, X la saturation et le rejeu |
+| D | Intention, attente, refus ou calcul incomplet | Vue autorisée, politique, contrôle, budget, date | Aucun autre front pour D1 | V et X relisent la validité, F06 la cible et l’occurrence. Suivi persistant réservé à F09.2 |
+| M | Une contribution de masse candidate | Géométrie et densité déclarées | Provenance, droits et conversion numérique avant admission | Examiner une seule couche avec le consommateur C02b |
+| X | Liaison locale, suivi du transit et bilan | V1, D1 et C05e réels pour qualifier X1 | Versions exécutables compatibles pour la preuve complète | V et D relisent ensemble les trois frontières ci-dessous avant qualification |
+
+**[R] M1.** Examiner [PlaneLayer](https://github.com/ThomasValbret/noyau-universel/blob/aaba340f533ca92b476cc6053e6bfd61e662efc1/inventaire/f03_matiere/material_geometry.py) isolément. La surface brute en m² inclut les ouvertures à soustraire. Épaisseur en m, densité en kg/m³ et accessoires en kg donnent une masse flottante. [C02b](C02B_NOMENCLATURE_STATIQUE.md) attend une quantité exacte. Déclarer arrondi et tolérance ou refuser la conversion. Exclure les accessoires déjà comptés comme enfants. Le résumé de manques `need_response` du lot 02 ne tient aucune réserve V.
+
+### Note de passage pour X1
+
+**[R — proposition locale à éprouver]** Le [profil X1](https://github.com/ThomasValbret/noyau-universel/blob/116004f85828c4597b8124682d1f424a982888bc/docs/X1_APPORTS_ACTIVITES.md) vise une cible, un flux et une activité. Même horloge F01 (identité, époque, quantum éventuel), tics entiers locaux, profil E. Aucun repère spatial. Une horloge incompatible ou une conversion non définie impose le refus. Aucune cadence commune aux autres profils.
+
+1. **V → D.** V écrit la réserve en points et règle sa dépense en points par tic. L’hôte vérifie le destinataire et lit `NeedSignal(reserve_id, at, revision, needed)`. Pour cette seule décision, dériver une préférence entière sans dimension selon une règle versionnée. D reçoit une `DecisionView`, jamais le stock. Signal caché ou périmé, y compris après remplacement de l’instance au même tic, implique vue incomplète ou préférence inconnue. Ne pas en déduire une absence de besoin. Pour un signal immédiat au tic t, proposer observation et disponibilité à t, expiration exclusive à t+1 si représentable. Revalider permission, instance et révision à l’usage. V compte ses révisions en entiers Python et D borne la révision de vue. Refuser un dépassement plutôt que tronquer la valeur. Une livraison tardive ne rajeunit rien.
+2. **D → F06.** L’hôte adopte le contrôle de `limited-view-decision/v1` une fois par agent et date. Seule la `Proposal` expose agent, date, expiration et action. Lier cible, opération et occurrence à l’activité exacte, vérifier mandat et validité avant soumission. Le premier profil peut fixer la recette sans paramètre libre. Unité de stock et points fonctionnels restent distincts. [C05k](C05K_AFFECTATION_ET_ATTENTE.md) sépare mise en file et démarrage. X vise directement [C05e](C05E_ACTIVITES_DANS_LE_TEMPS.md). Le démarrage adopté peut réserver. Seul un jalon réalisé peut justifier l’apport. Refus sans acquisition, budget incomplet sans nouvel essai au même tic. Un retour tardif reste attaché à son occurrence initiale.
+3. **F06 → V.** À chaque jalon, X doit publier le débit et un transit ensemble dans l’état composé C05e. Le champ `activity` de [l’effet](../noyau/resource_activities.py) identifie la définition. L’hôte relie séparément occurrence réelle et index du jalon à un numéro positif croissant par cible et flux. Conserver date effective, quantité débitée, unité et règle versionnée de conversion en points. V prépare à sa date courante et confirme uniquement la quantité réalisée du même apport. Un crédit saturé clôt aussi le numéro, avec excédent explicite. Après débit, refus ou retard laisse le transit en attente et bloque le suivant. Réexaminer à état courant, sans antidater, redébiter ou rembourser. Aucun crédit répété. Une interruption conserve les acquis et libère seulement le reliquat engagé.
+
+**Ordre et reprise.** Au premier seuil ou jalon, arrêter les deux avances à la date réellement atteinte. À égalité, régler l’intervalle V, constater le seuil, traiter le jalon inclusif, confirmer puis rendre la main à l’hôte pour une nouvelle observation. La lecture reste passive. Cette proposition conserve l’ordre natif de C05s quand celui-ci est utilisé. Reprise explicite en mémoire avec l’occurrence, le transit et le dernier numéro acquis. Aucune garantie de redémarrage, d’atomicité entre propriétaires ou de compatibilité au-delà des versions testées.
+
+**Exemple conceptuel, non exécuté.** Un opérateur autorisé consulte le besoin d’une réserve. Une politique propose un apport. Si le lot est déjà réservé ailleurs, l’activité ne démarre pas. Si le premier jalon a payé avant une interruption, seul cet apport peut être confirmé. Le destinataire doit obtenir une nouvelle vue pour en connaître le résultat.
+
+### Contrôle et ordre de passage
+
+[Déc* — LOGICAL_DELEGATION] V1 et D1 passent indépendamment, la première tête prête en premier. M1 a sa revue propre. X1 qualifie ensuite la chaîne sur les SHA réellement combinés, en couvrant notamment les six cas de sa fiche. Ni X2/X3, ni la migration d’un client ne bloquent ces passages. La coordination tient les documents globaux et le suivi Notion. Chaque front conserve sa branche, sa fiche, ses tests et son reçu.
+
+Depuis un clone disposant des références, comparer les chemins modifiés depuis la base commune de chaque front avec `main`. Ces quatre instantanés sont comparables avec Git et Python 3.12 ou ultérieur.
+
+```sh
+python3 scripts/check_front_paths.py 6e90985 eefe17c 1a6d5e2 aaba340 116004f
+```
+
+Le contrôle lit les commits locaux et affiche les SHA résolus. Il retourne 0 sans recouvrement, 1 si un chemin est partagé et 2 en cas d’erreur. Un renommage engage les deux chemins. Les changements non commis et les conflits de sens restent à examiner séparément. La [PR 24](https://github.com/ThomasValbret/noyau-universel/pull/24) touche aussi le README dans sa table de lecture, hors du paragraphe d’état modifié ici.
+
+Avant chaque fusion, relire la note et le diff, vérifier la tête exacte et le résultat CI, puis rejouer les essais affectés si la base ou une interface a changé. Fusionner une seule tête à la fois, conserver la branche et contrôler parents, arbre et CI de main. Voir le [reçu de coordination](../receipts/c00-passages-2026-12-31.json).
