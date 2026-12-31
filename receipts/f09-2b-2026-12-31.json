@@ -1,0 +1,81 @@
+{
+  "increment": "F09.2b",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "source_checked_final_head_and_review_in_PR",
+  "branch": "codex/f09-2b-reprise-rapports",
+  "base_commit": "fcd7def1021615b405c7d2e442eb6583c3ff99ad",
+  "base_tree": "b2597ee09846d32f83dc3754463e3e6fabe5e2e2",
+  "source_commit": "5e5c72abc54d1fcdbaa482878dedf8a602f20414",
+  "source_tree": "9c3b3d56584f1cdd7bea7a1031fd886c929e2cbf",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/55",
+  "contract": "docs/F09_2B_REPRISE_RAPPORTS.md",
+  "provides": "noyau.report_stream/v1",
+  "consumes": ["noyau.intention/v1", "ordered-intention-reports/v1"],
+  "partners_on_base": {
+    "F00_F01_F06_C05e": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "F09.1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "F09.2_PR50": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "F07.1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "X1_followup_PR52": "79d41cbea9ae49c6e210583916fc897eb0d8b71e"
+  },
+  "executed": [
+    {
+      "kind": "local_focused",
+      "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+      "commands": ["python -S -m examples.report_stream", "python -S -m unittest discover -s tests -p PATTERN"],
+      "counts_per_interpreter": {
+        "test_report_stream*.py": 11,
+        "test_intentions*.py": 19,
+        "test_intake*.py": 40,
+        "test_functional_reserve.py": 14,
+        "test_decisions*.py": 14
+      },
+      "new_tests": {"controlled_D": 7, "live_X1_D_V_C05e": 4},
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "independent_processes",
+      "command": "bash block of docs/F09_2B_REPRISE_RAPPORTS.md",
+      "writer": "CPython 3.12.14 -S",
+      "reader": "CPython 3.13.5 -S",
+      "output": "duplicate 7 2 running",
+      "scope": "Controlled D only. First adoption retained, next report released after duplicate acknowledgment.",
+      "conclusion": "success"
+    },
+    {
+      "kind": "github_actions_source",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/52937839262",
+      "tested_merge_commit": "7a3791d7c19b3b4451b67b51eb756eb5adae5f04",
+      "tested_tree": "9c3b3d56584f1cdd7bea7a1031fd886c929e2cbf",
+      "jobs_with_logs_read": {
+        "contracts (3.12)": 163896331126,
+        "contracts (3.13)": 163896331521,
+        "graphics-native": 163896331548
+      },
+      "command": "python -m unittest discover -s tests -v",
+      "tests_per_interpreter": 1935,
+      "skipped": 0,
+      "markers": ["OK", "C05S_PROGRESS_ORACLE_CASES=192", "graphics_tk --smoke", "graphics_tk --svg"],
+      "conclusion": "success"
+    }
+  ],
+  "live_fixture": {
+    "terminal_fact_tick": 6,
+    "world_tick": 7,
+    "adopted_tick": 9,
+    "duplicate_tick": 10,
+    "confirmed_cursor_unchanged": 2,
+    "stock_units_unchanged": 2,
+    "early_renewal": "receipt_pending",
+    "cancelled_path_confirmed_cursor": 1
+  },
+  "limits": [
+    "One serialized host, attempt and recipient. At most 32 unacknowledged reports.",
+    "Trusted atomic checkpoint. No source authentication or rollback detection.",
+    "Live X1 originals required to reconnect. No X1, transit, V or world restart.",
+    "No change to partner contracts, prior receipts, canon or register 33."
+  ]
+}
