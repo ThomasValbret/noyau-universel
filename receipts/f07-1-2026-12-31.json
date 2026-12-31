@@ -1,0 +1,10 @@
+{
+  "increment": "F07.1",
+  "date": "2026-12-31",
+  "branch": "codex/f07-1-reserve-fonctionnelle",
+  "base_commit": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+  "base_tree": "751715865405f60107fd9b9058ccc7170f4e82ac",
+  "status": "proposed_contract_only",
+  "contract": "docs/F07_1_RESERVE_FONCTIONNELLE.md",
+  "executed": []
+}
