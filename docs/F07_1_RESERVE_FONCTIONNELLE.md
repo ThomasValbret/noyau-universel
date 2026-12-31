@@ -13,7 +13,7 @@ trois `StableId` F00 (cible, flux admis, échelle abstraite) et une `Clock` F01
 unique par identifiant. `FunctionalReserve(profile, *, now, value, rate)` reçoit
 un `Instant` de cette horloge. Profil E discret exact, entrées entières de 0 à
 2⁶³−1 hors booléens, capacité positive, seuil strictement inférieur à la capacité.
-La valeur est entre zéro et la capacité inclus. Besoin si valeur ≤ seuil.
+La valeur appartient à [0, capacité]. Besoin si valeur ≤ seuil.
 Le taux est une dépense en points de cette échelle par tic local.
 
 - `read()` donne un état immuable interne. `next_due()` donne le premier tic futur
@@ -24,7 +24,8 @@ Le taux est une dépense en points de cette échelle par tic local.
   Sur Δ tics, dépense demandée = ancien taux × Δ, `spent` = part disponible,
   `deficit` = demande non servie, signalée sans dette. Produits et bilans en entiers
   Python exacts. À commandes identiques, fractionner préserve valeurs, cumuls et
-  dates des transitions, indépendamment du nombre de lectures et de révisions.
+  dates des transitions. La révision locale compte les publications en entier
+  Python. Une avance nulle sans changement de taux conserve l'état exact.
 - `change_rate(at, rate)` rend le même bilan et installe le taux après règlement
   à cette date. Une échéance strictement antérieure impose une avance préalable.
   À date égale, régler d'abord l'intervalle échu puis les commandes ponctuelles
@@ -47,6 +48,8 @@ ni décision. Aucune lecture ne règle le temps.
    Le plan indique `credited` (place disponible au plus) et `excess`. Aucun effet.
 2. `apply_intake(plan, confirmation=IntakeConfirmation(intake, accepted=True))`
    exige la réalisation déclarée du même apport complet et l'état exact préparé.
+   Ici `accepted=True` atteste le résultat obtenu, jamais une intention, une
+   permission ou une réservation. `False` refuse sans fermer l'occurrence.
    L'hôte doit vérifier l'effet externe. Une référence seule ne l'authentifie pas.
    En cas de réalisation partielle, préparer à nouveau la quantité réellement obtenue.
 3. Une seule publication locale installe valeur, révision et dernière occurrence.
@@ -55,11 +58,23 @@ ni décision. Aucune lecture ne règle le temps.
    Occurrences positives strictement croissantes pour cet unique flux vers cette cible.
    Tout numéro inférieur ou égal au dernier acquis est fermé, trous compris.
    Garantie en mémoire pour la vie de l'instance, sans journal ni reprise F15.
+   L'hôte maintient une instance unique, sans clonage ni réaffectation du flux.
+   Un plan concurrent devient périmé après publication, même au même tic.
 
 `ContractError.code` distingue notamment `past_time`, `boundary_pending`,
 `foreign_intake`, `stale_intake`, `replayed_intake`, `stale_plan`, `intake_refused`
-et `confirmation_mismatch`. Aucun refus ne publie de préfixe. Si la source a déjà
+`invalid_plan` et `confirmation_mismatch`. Un type de plan, de confirmation ou
+de permission incorrect lève `TypeError`. Aucun refus ne publie de préfixe. Si la source a déjà
 débité, X doit suivre l'effet en attente et résoudre le refus. Ni transaction
 inter-propriétaires, ni reprise automatique, ni raccord F06/F08/F09 éprouvé.
 Seuls F00/F01 de la base KEEP du reçu sont requis. Une opération calcule au plus
-une frontière en espace borné, sans balayage, ordonnanceur ou historique obligatoire.
+une frontière sans balayage. Seuls le profil et l'état courant sont conservés.
+
+## Utilisation
+
+Exécuter `python3 -m examples.functional_reserve` depuis le dépôt pour
+[l'exemple autonome](../examples/functional_reserve.py).
+Exemple conceptuel non simulé : dans une colonie abstraite, un fournisseur
+autorisé peut signaler le besoin d'entretien à un opérateur. Une intervention
+prévue puis interrompue sans effet laisse la réserve inchangée à cet instant.
+Seul un résultat effectivement obtenu permet de créditer des points.
