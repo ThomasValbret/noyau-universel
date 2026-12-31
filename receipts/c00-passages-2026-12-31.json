@@ -19,6 +19,7 @@
   "reviewed": {
     "V": {"pr": 45, "sha": "eefe17cdb22679e4a7d48eb582568def35d3e786", "autonomous": 14, "receipt_at_sha": "proposed_contract_only"},
     "D": {"pr": 47, "sha": "1a6d5e2c206eade5ab92f10668dc603ea21982af", "autonomous": 12, "native_C05k_test_binding": 2, "C05k": "6e9098523bc1e6a8555442a720b3059f8af40c22"},
+    "M1": {"pr": 49, "sha": "7d5e2006824211941032f1b2ab36884ab375f2e1", "C04a": "6e9098523bc1e6a8555442a720b3059f8af40c22", "tests_with_mechanics": 37, "vectors_per_function": 9, "provider_admitted": false},
     "M": {"pr": 43, "sha": "aaba340f533ca92b476cc6053e6bfd61e662efc1", "reserve_tests": 34, "ci_success": 52916986009, "admitted": false},
     "X": {"pr": 46, "sha": "116004f85828c4597b8124682d1f424a982888bc", "status": "proposed_acceptance_only"}
   },
@@ -26,8 +27,9 @@
   "executed": [
     {"on": "V", "commands": ["python3 -m unittest discover -s tests -p '*functional_reserve*.py' -v", "python3 -m examples.functional_reserve"]},
     {"on": "D", "commands": ["python3 -m unittest discover -s tests -p 'test_decisions*.py' -v", "python3 -m examples.limited_decision"]},
+    {"on": "M1", "commands": ["python3 -S -m examples.m1_coriolis", "python3 -S -m unittest tests.test_m1_coriolis tests.test_mechanics -v", "python3 -I -S scripts/check_m1_coriolis.py"]},
     {"on": "M", "commands": ["python3 -S -m unittest discover -s inventaire/tests -v"]},
-    {"on": "coordination", "commands": ["python3 -m unittest discover -s tests -p test_front_paths.py -v", "python3 scripts/check_front_paths.py 6e90985 eefe17c 1a6d5e2 aaba340 116004f"], "tests_passed": 3, "shared_paths": 0}
+    {"on": "coordination", "commands": ["python3 -m unittest discover -s tests -p test_front_paths.py -v", "python3 scripts/check_front_paths.py 6e90985 eefe17c 1a6d5e2 7d5e200 116004f aaba340"], "tests_passed": 3, "shared_paths": 0}
   ],
   "limits": [
     "No V/D/F06/X1 end-to-end execution at these SHAs",
