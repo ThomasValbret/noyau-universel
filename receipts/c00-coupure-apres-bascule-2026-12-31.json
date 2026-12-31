@@ -1,0 +1,80 @@
+{
+  "increment": "C00-coupure-après-bascule-X1",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/c00-coupure-apres-bascule",
+  "base_commit": "a7fd6c991b1e7533d6ebe99c53ba61f705502019",
+  "base_tree": "bd2c6a29d8669345361cdda1f5cadbf85472aef5",
+  "scope": "Contrôle indépendant de coordination hors CI sur l’hôte et le point d’entrée D fusionnés. Une tentative close et un destinataire.",
+  "note": "https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8262668433",
+  "partners": {
+    "X_host": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X_recovery": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_stream": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "D_reference": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "X_partial_document": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "X_partial_reference": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "X_second_interruption": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "D_resume": "c1402cade868cfa6378d2b68396843ae2229a745"
+  },
+  "checks": {
+    "command": "PYTHONPATH=tests \"$py\" -S -m unittest -v tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "cross_process": [
+      "3.12 → 3.13 → 3.12",
+      "3.13 → 3.12 → 3.13"
+    ],
+    "series": 16,
+    "outcomes": [
+      "completed",
+      "cancelled",
+      "refused",
+      "saturated"
+    ],
+    "phases": [
+      "adoption",
+      "acknowledgement"
+    ],
+    "process_exits": 32,
+    "recoveries": 16,
+    "fixture_next_bytes": 121,
+    "partial_prefix_bytes": 60,
+    "first_stop": "Banc de #66, préfixe vidé dans next, sortie 25",
+    "saturation": {
+      "open_capture": "issuer_open",
+      "final_credit": 0,
+      "excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "stock": 2,
+      "reserved": 0,
+      "open_transit": false
+    },
+    "base_ci": 53012803750,
+    "targeted_per_python": 134,
+    "second_stop": "Enveloppe de os.replace dans le second écrivain. Appel réel, contrôle de current et de l’absence de next, os._exit(28) avant retour à ReportHost.",
+    "recovery_tick": 11,
+    "adoption": {
+      "first_published_receipt_tick": 10,
+      "reason": "duplicate",
+      "replacements": 1,
+      "head": "adopted awaiting acknowledgement"
+    },
+    "acknowledgement": {
+      "first_published_receipt_tick": 9,
+      "reason": "already_acknowledged",
+      "replacements": 0,
+      "head": "none",
+      "files_identical_after_read": true
+    }
+  },
+  "limits": [
+    "Valeurs et tailles propres aux fixtures de cette version.",
+    "Stockage privé local mono-écrivain. Aucune preuve de durabilité physique, de détection d’un recul cohérent ou de reprise du monde."
+  ]
+}

@@ -124,6 +124,17 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Seconde coupure après remplacement de `current`
+
+**[O] Contrôle de coordination sur [`a7fd6c9`](https://github.com/ThomasValbret/noyau-universel/commit/a7fd6c991b1e7533d6ebe99c53ba61f705502019).** Une première coupure laisse un préfixe de `next`. Au second essai, l’écrivain remplace réellement `current` et s’arrête avant de rendre un résultat à l’appelant. Le nouveau `current` désigne le document publié et `next` a disparu. Le [point d’entrée D](F09_2D_REPRISE_PUBLICATION.md) relit la lignée avec l’adresse d’origine. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8262668433) · [Reçu](../receipts/c00-coupure-apres-bascule-2026-12-31.json)
+
+| Publication du second écrivain | Lecture après arrêt | Reprise au tic F01 11 |
+| --- | --- | --- |
+| Adoption au tic 10 | Rang adopté, toujours en tête | `duplicate`, première réception à 10. Un remplacement pour acquitter avec la réponse fraîche. |
+| Acquittement après adoption au tic 9 | File vide, rang toujours consultable | `already_acknowledged`, première réception à 9. Aucun remplacement et fichiers identiques. |
+
+**[O] Raccord.** Seize séries sur les contrats réels de X, D, V et F06, dont quatre à crédit nul, avec deux arrêts par série et deux séquences entre Python 3.12 et 3.13. La clé, les documents et la connaissance D correspondent au témoin à première réception publiée égale. Les acquis V et F06 sont conservés. Une tentative close, un destinataire, une publication initiale valide et un remplacement atomique local. Tics et soldes propres au banc. Durabilité physique et reprise du monde hors périmètre.
+
 ### Seconde coupure après vérification de `next`
 
 **[O] Contrôle sur [`cfc382f`](https://github.com/ThomasValbret/noyau-universel/commit/cfc382fba6e6ca7c3af7754caf36df4891030a63).** Une première coupure laisse un préfixe de `next`. Au tic F01 10, un autre processus réécrit puis relit la référence complète. Il s’arrête à l’entrée du remplacement de `current`. La réouverture depuis la lignée attendue retrouve la même tête et le même document actif après chaque coupure. Seul le remplacement de `current` publie. [Critères de revue](https://github.com/ThomasValbret/noyau-universel/pull/66#issuecomment-8261353112) · [Reçu](../receipts/c00-seconde-coupure-next-2026-12-31.json)
