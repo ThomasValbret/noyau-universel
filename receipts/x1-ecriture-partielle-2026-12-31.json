@@ -1,0 +1,137 @@
+{
+  "increment": "X1/partial write and inactive slot reuse",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-ecriture-partielle",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/63",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_ECRITURE_PARTIELLE.md",
+  "base_commit": "88e768e52acc430ee102102300060f9a76f1b38b",
+  "base_tree": "29fdec132e81ee142eb1e83c610f406a31cc1135",
+  "validated_source_commit": "a22a6ee995652371720d4247adb76bdedcd6ee80",
+  "validated_source_tree": "69ff86ef29d3cf86e56b94f54c5825c30c231564",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "coordination_PR62": "afa919d71b1fcd2c81363a7790f0254c35b649fe"
+  },
+  "provided": [
+    "tests/test_intake_partial_write.py",
+    "Process termination during inactive file write, then reuse by the unchanged local host"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "F00 JSON and F01 local ticks"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "assembly": "Clean git archive of validated_source_commit",
+      "interpreters": [
+        "CPython 3.12.14",
+        "CPython 3.13.5"
+      ],
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 126,
+      "including_new_methods": 2,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_cross_interpreter_runs",
+      "assembly": "Same archive, reproduction in contract",
+      "directions": [
+        "3.12.14 to 3.13.5",
+        "3.13.5 to 3.12.14"
+      ],
+      "methods": [
+        "test_partial_adoption_then_reuse",
+        "test_partial_acknowledgement_then_reuse"
+      ],
+      "per_direction": {
+        "methods": 2,
+        "writer_exits": 18,
+        "fresh_resumptions": 6,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "prefix_bytes_in_order": [
+      "N - 1",
+      "N // 2",
+      "1"
+    ],
+    "N": "Length in UTF-8 bytes of the interrupted candidate",
+    "exit": "os._exit(24) after writing and flushing each strict prefix, file open, before readback or next",
+    "facts": [
+      {
+        "outcome": "completed",
+        "tick": 6,
+        "rank": 3,
+        "points": 8,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0
+      },
+      {
+        "outcome": "cancelled",
+        "tick": 3,
+        "rank": 3,
+        "points": 7,
+        "cursor": 1,
+        "items": 3,
+        "reserved": 0
+      },
+      {
+        "outcome": "refused",
+        "tick": 2,
+        "rank": 1,
+        "points": 4,
+        "cursor": 0,
+        "items": 4,
+        "reserved": 0
+      }
+    ],
+    "retry_tick": 10,
+    "cases": [
+      {
+        "interrupted": "adoption at 9",
+        "reused": "1.json",
+        "answer": "applied",
+        "first_published_receipt": 10
+      },
+      {
+        "interrupted": "ack following published adoption at 9",
+        "reused": "0.json",
+        "answer": "duplicate",
+        "first_published_receipt": 9,
+        "detached_answer": "wrong_ack"
+      }
+    ],
+    "oracles": [
+      "Exact prefix without stale suffix, current and active bytes unchanged across each stop and read",
+      "Same pending rank resolved by D, adoption state preserved, publication checked before ack",
+      "Same rewritten bytes, final key, pointer, active bytes and recipient state as uninterrupted at equal first published receipt",
+      "Empty final queue, rank still readable, native V and F06 balances unchanged, recovery without world modules"
+    ]
+  },
+  "limits": [
+    "Single serialized local test host after initial publication, one closed attempt and one recipient",
+    "Fault injected in the file write with real process exit. No interruption within a system call, power-loss, concurrent-writer or rollback guarantee. No world recovery.",
+    "Final documentation, PR head and full CI verified separately on PR 63."
+  ]
+}
