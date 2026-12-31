@@ -1,0 +1,181 @@
+{
+  "increment": "X1/refuse rank 3 until fresh acknowledgement of published rank 2",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-coupure-adoption-rang-2",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/79",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_REPRISE_ADOPTION_RANG_2.md",
+  "base_commit": "57368b0e8101c3269237ae202349d812ba708f78",
+  "base_tree": "de97bed366f391290b2fde3353b3518c3a83a0b0",
+  "validated_source_commit": "f4a7310bd9cf48ab84358a500572ca52e052ffcd",
+  "validated_source_tree": "6d7ec698d04e293ccf812861c1baa7734f5756ff",
+  "combined": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "coordination_PR62": "afa919d71b1fcd2c81363a7790f0254c35b649fe",
+    "X1_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "coordination_PR64": "79a2dbca73f0e428ff0ada32884885b2198afb50",
+    "X1_partial_next_PR66": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "coordination_PR68": "d0b8f99d57c601d17c48ceb9ae30dfcfb68fa22f",
+    "X1_before_replace_PR69": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "D_F09_2d_PR71": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "X1_after_replace_PR73": "2c48b5ef0028a7d664e15319db24f9384fb28bdf",
+    "coordination_PR74": "c42f6e9c17ce4a31d31f469749cc84633509c24e",
+    "D_replay_PR75": "2a93f3b7abab39850e1346bdceb1a6668a9b5f08",
+    "X1_successor_PR76": "b91ddbadd4ce65ffffa31d43f28ff037b3bd25d2",
+    "coordination_PR78": "1bd0db08fd21eae92ea91ab20ec271505465709a",
+    "D_terminal_replay_PR77": "7c2f5da8db1d65a88aa98ae90e6b1d89c201ad9d"
+  },
+  "provided": [
+    "tests/test_intake_second_rank_awaiting_ack.py",
+    "Two interrupted drivers on one lineage and the refusal-to-admission transition for rank 3"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report and main from D2d",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "F00 JSON and F01 local ticks"
+  ],
+  "assembly": "Clean git archive of validated_source_commit",
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 138,
+      "including_new_methods": 1,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "cross_interpreter_runs",
+      "reproduction": "Bash block in contract",
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "new_method": "test_terminal_rank_waits_for_fresh_ack_of_published_start",
+      "per_sequence": {
+        "methods": 15,
+        "attempts_for_this_increment": 3,
+        "writer_exits_for_this_increment": 6,
+        "zero_credit_attempts_for_this_increment": 1,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "issued": [
+      "accepted",
+      "running",
+      "terminal"
+    ],
+    "rank_1_acknowledged_at": 8,
+    "rank_2_private_adoption_tick": 9,
+    "rank_2_published_adoption_tick": 11,
+    "first_exit": "os._exit(25) after write and flush of the strict prefix, next open",
+    "second_exit": "os._exit(27) inside the replacement hook after real os.replace, equality of published current and absence of next verified",
+    "facts": [
+      {
+        "outcome": "completed",
+        "fact_ticks": [
+          2,
+          2,
+          6
+        ],
+        "points": 8,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0
+      },
+      {
+        "outcome": "cancelled",
+        "fact_ticks": [
+          2,
+          2,
+          3
+        ],
+        "points": 7,
+        "cursor": 1,
+        "items": 3,
+        "reserved": 0
+      },
+      {
+        "outcome": "completed_with_zero_credit",
+        "fact_ticks": [
+          0,
+          0,
+          4
+        ],
+        "points": 12,
+        "cursor": 2,
+        "items": 2,
+        "reserved": 0,
+        "final_credit": 0,
+        "excess": 8
+      }
+    ],
+    "ordered_requests": [
+      {
+        "rank": 3,
+        "tick": 12,
+        "error": "report_not_head",
+        "replacements": 0,
+        "head_after": 2
+      },
+      {
+        "rank": 2,
+        "operation": "acknowledge a detached equal-value answer",
+        "error": "wrong_ack",
+        "replacements": 0,
+        "head_after": 2
+      },
+      {
+        "rank": 2,
+        "tick": 12,
+        "answer": "duplicate",
+        "receipt_tick": 11,
+        "replacements": 1,
+        "head_after": 3
+      },
+      {
+        "rank": 3,
+        "tick": 13,
+        "answer": "applied",
+        "receipt_tick": 13,
+        "replacements": 2,
+        "head_after": null
+      }
+    ],
+    "oracles": [
+      "Strict next prefix and unchanged publication after first stop",
+      "Second stop after actual successful replacement with verified publication of rank 2 adoption",
+      "Rank 2 remains the adopted head and rank 3 is refused in a process guarded against writes",
+      "An equal-value detached answer from the uninterrupted witness cannot publish",
+      "The only replacement at rank 2 retry acknowledges the already published adoption",
+      "Rank 3 is presented by a separate request. Published files, key, knowledge and empty queue match the uninterrupted witness",
+      "Native V and F06 balances and confirmation unchanged"
+    ]
+  },
+  "limits": [
+    "Single serialized local test host after initial publication, one closed attempt and one recipient",
+    "Application-level injections with real process exits. No power-loss, concurrent-writer or rollback guarantee. No world recovery.",
+    "Final documentation, PR head and full CI verified separately on PR 79."
+  ]
+}
