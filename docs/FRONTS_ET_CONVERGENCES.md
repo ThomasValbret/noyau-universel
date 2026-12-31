@@ -124,6 +124,17 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Réutilisation de l’emplacement inactif
+
+**[O] Contrôle de coordination sur [`88e768e`](https://github.com/ThomasValbret/noyau-universel/commit/88e768e52acc430ee102102300060f9a76f1b38b) après les PR 61 et 62.** Avec l’[hôte de X](X1_PUBLICATION_ACQUITTEMENT.md) inchangé, la coordination a interrompu le processus écrivain pendant l’écriture du document inactif. Dans chacune des douze séries, il a laissé successivement presque tout le document, un seul octet, puis la moitié. Chaque préfixe a remplacé le précédent. La référence courante et les octets actifs sont restés intacts. La réouverture n’a rien réparé ni publié. [Reçu](../receipts/c00-ecriture-partielle-2026-12-31.json) · [Comparaison indépendante de la PR 63](https://github.com/ThomasValbret/noyau-universel/pull/63#issuecomment-8259051565).
+
+| Écriture interrompue | Reprise explicite au tic F01 10 | Témoin à utiliser |
+| --- | --- | --- |
+| Adoption encore privée | Présenter la tête d’origine, obtenir `applied`, publier puis acquitter. | Première réception à 10 |
+| Acquittement après adoption publiée | Présenter la même tête, obtenir `duplicate` et acquitter avec la nouvelle réponse. | Première réception à 9 |
+
+**[O] Raccord.** Fin, annulation et refus dans les deux sens entre Python 3.12 et 3.13. L’emplacement interrompu a été intégralement réécrit. Une fois la file vide, la clé X, la connaissance de D et les fichiers correspondent aux témoins de ces essais. Le [rejeu à saturation de V](https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8259066260) confirme que les points et le curseur V ainsi que le stock et les réservations F06 restent inchangés même à crédit final nul. Les dates et longueurs des préfixes appartiennent aux fixtures. Seul le document désigné par `current` fait foi. Les limites de l’hôte local ci-dessous restent applicables.
+
 ### Publication de l’acquittement terminal
 
 **[O] Revue du 31 décembre 2026.** [Preuve de raccord](https://github.com/ThomasValbret/noyau-universel/pull/61#issuecomment-8256800200) sur l’arbre de `main` à [`1048990`](https://github.com/ThomasValbret/noyau-universel/commit/1048990f191a293550786660d0f629645dc96eef) combiné avec [X à `85c32c7`](https://github.com/ThomasValbret/noyau-universel/commit/85c32c7bd69402a99a5fcac8e4918017b61e7260). Nouvel essai sur la [tête documentée `d04e034`](https://github.com/ThomasValbret/noyau-universel/blob/d04e0347bba4cebee5fc22e050f2dffc0c7ed7f1/docs/X1_PUBLICATION_ACQUITTEMENT.md) avec les mêmes résultats. Le [reçu de coordination](../receipts/c00-acquittement-x1-2026-12-31.json) distingue cette revue de la fusion de la [PR 61](https://github.com/ThomasValbret/noyau-universel/pull/61). Une tentative close, un destinataire et un hôte local. Le dernier rapport est déjà adopté et cette adoption publiée. L’hôte écrit l’acquittement dans l’emplacement inactif. Seul le remplacement de la référence courante le publie.
