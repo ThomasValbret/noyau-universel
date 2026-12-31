@@ -124,6 +124,19 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Seconde coupure après acquittement d’un rang non terminal
+
+**[O] Contrôle de coordination sur [`fbf7609`](https://github.com/ThomasValbret/noyau-universel/commit/fbf7609652814cd3126cddd1ff82f8cd0de6b6aa).** Une première coupure laisse un préfixe de `next` pendant la préparation de l’acquittement du rang 1. Le second écrivain effectue réellement le remplacement, vérifie `current` et la disparition de `next`, puis s’arrête. Le [lecteur D](F09_2D_REPRISE_PUBLICATION.md) retrouve le rang 2 en tête de la file. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8266214540) · [Reçu](../receipts/c00-coupure-rang-non-terminal-2026-12-31.json)
+
+| Demande à la reprise | Résultat et publication |
+| --- | --- |
+| Rang 1 acquitté | `already_acknowledged`, première réception à 8 tant que ce rang est le dernier adopté. Consultation seule. |
+| Rang 3 prématuré | `report_not_head`. Fichiers et file intacts. |
+| Rang 2 au tic F01 11 | `applied`, puis acquittement du seul rang 2. Le rang 3 reste en tête. |
+| Nouvelle consultation du rang 1 | `already_acknowledged`, même fait. La date de réception n’est plus disponible après adoption du rang 2. |
+
+**[O] Raccord.** Six séries avec les vrais partenaires, fin, annulation et fin à crédit nul dans les deux sens entre Python 3.12 et 3.13. Deux arrêts par série, vérification des références intermédiaires et des fichiers avec le témoin. Les consultations et le refus sont vérifiés sans ouverture en écriture. Les acquis V et F06 restent ceux du témoin. Une tentative close, un destinataire et un stockage local privé avec opérations sérialisées. Les dates et soldes sont des valeurs de test. Panne physique et reprise du monde hors périmètre.
+
 ### Seconde coupure après remplacement de `current`
 
 **[O] Contrôle de coordination sur [`a7fd6c9`](https://github.com/ThomasValbret/noyau-universel/commit/a7fd6c991b1e7533d6ebe99c53ba61f705502019).** Une première coupure laisse un préfixe de `next`. Au second essai, l’écrivain remplace réellement `current` et s’arrête avant de rendre un résultat à l’appelant. Le nouveau `current` désigne le document publié et `next` a disparu. Le [point d’entrée D](F09_2D_REPRISE_PUBLICATION.md) relit la lignée avec l’adresse d’origine. [Critères](https://github.com/ThomasValbret/noyau-universel/pull/73#issuecomment-8262668433) · [Reçu](../receipts/c00-coupure-apres-bascule-2026-12-31.json)
