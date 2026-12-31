@@ -124,6 +124,17 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Seconde coupure après vérification de `next`
+
+**[O] Contrôle sur [`cfc382f`](https://github.com/ThomasValbret/noyau-universel/commit/cfc382fba6e6ca7c3af7754caf36df4891030a63).** Une première coupure laisse un préfixe de `next`. Au tic F01 10, un autre processus réécrit puis relit la référence complète. Il s’arrête à l’entrée du remplacement de `current`. La réouverture depuis la lignée attendue retrouve la même tête et le même document actif après chaque coupure. Seul le remplacement de `current` publie. [Critères de revue](https://github.com/ThomasValbret/noyau-universel/pull/66#issuecomment-8261353112) · [Reçu](../receipts/c00-seconde-coupure-next-2026-12-31.json)
+
+| Publication interrompue | État lu après chaque coupure | Reprise au tic F01 11 |
+| --- | --- | --- |
+| Adoption tentée à 9 puis 10 | Rang encore à livrer | `applied`. Les clés préparées à 9 et à 10 sont écartées. Adoption à 11, puis acquittement. |
+| Acquittement après adoption publiée à 9 | Même rang adopté et en attente d’acquittement | `duplicate`. Première réception à 9. Acquittement avec la réponse locale fraîche. |
+
+**[O] Raccord.** Seize séries sur les contrats réels de X, D, V et F06. Fin, annulation, refus et fin à crédit nul, dans les deux sens entre Python 3.12 et 3.13. Deux arrêts et une reprise par série. Après chaque arrêt, une lecture laisse les fichiers intacts et le rang stable. Après reprise, les références observées à chaque bascule, les deux documents et la connaissance rejoignent le témoin à première réception publiée égale. Tics et soldes propres au banc. Répertoire privé mono-écrivain, publication initiale valide et remplacement atomique local. Panne machine et restauration du monde hors périmètre.
+
 ### Écriture partielle de la référence préparée `next`
 
 **[O] Revue indépendante sur [`45351da`](https://github.com/ThomasValbret/noyau-universel/commit/45351dac0d29ef8565e744d9a58255e869160dfd) après #63.** L’[hôte de X](X1_PUBLICATION_ACQUITTEMENT.md) a déjà écrit et vérifié le document inactif quand commence l’écriture de `next`. Même complet, ce document reste privé. Seul le remplacement de `current` publie. Après chaque arrêt, rouvrir avec la lignée attendue. La lecture laisse le préfixe de `next` en place. Ne promouvoir aucun candidat si `current` est invalide.
