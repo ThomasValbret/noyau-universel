@@ -23,3 +23,7 @@ Contrat : [guide](C05R_SUPERVISION_ACTIVITES.md). Exécutions : [reçu](../recei
 [R] Commencer par une composition consommatrice, pas une réécriture des moteurs. Un résultat partiel temporel doit indiquer la date réellement atteinte et sa cause, sans annoncer que la cible finale a été atteinte. La conservation des règles de supervision et leur divulgation située restent des capacités distinctes à justifier par les clients.
 
 [O] Pas de sûreté physique, de perception, de transport, de panne ou de modèle de productivité déduit d'un booléen. Aucun scénario métier, essai humain, benchmark matériel cible ou transaction distribuée acquis par ce lot.
+
+## Passage à C05s
+
+La suite autorisée est développée dans le [plan C05s](PLAN_C05S_ET_SUITES.md) et son [guide de progression supervisée](C05S_PROGRESSION_SUPERVISEE.md). Les exécutions restent consignées séparément dans son reçu et sa PR ; ce lien ne réécrit pas la validation de C05r.

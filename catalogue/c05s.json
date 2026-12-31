@@ -4,7 +4,7 @@
   "modules": ["noyau/supervised_progress.py"],
   "documents": ["docs/C05S_PROGRESSION_SUPERVISEE.md", "docs/PLAN_C05S_ET_SUITES.md"],
   "examples": ["examples/bounded_supervision.py"],
-  "tests": ["tests/progress_support.py", "tests/test_supervised_progress.py", "tests/test_supervised_progress_oracle.py", "tests/test_supervised_progress_docs.py"],
+  "tests": ["tests/progress_support.py", "tests/test_supervised_progress.py", "tests/test_supervised_progress_oracle.py", "tests/test_supervised_progress_docs.py", "tests/test_supervised_progress_review.py"],
   "receipt": "receipts/c05s-2026-12-31.json",
   "requires": ["C05r", "C05m", "C05h", "C05i"],
   "implicit_dispatch": false,
