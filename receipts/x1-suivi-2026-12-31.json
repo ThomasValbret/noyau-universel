@@ -1,0 +1,8 @@
+{
+  "increment": "X1/F09.2",
+  "branch": "codex/x1-suivi-intention",
+  "base_commit": "294493590bbc763f23db27ce38561dc718de7221",
+  "reviewed_d2": "7a552fceac2317cdf705144630bf808a3cded33c",
+  "status": "proposed_acceptance_only",
+  "executed": []
+}
