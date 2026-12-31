@@ -124,6 +124,21 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Publication de l’acquittement terminal
+
+**[O] Revue du 31 décembre 2026.** [Preuve de raccord](https://github.com/ThomasValbret/noyau-universel/pull/61#issuecomment-8256800200) sur l’arbre de `main` à [`1048990`](https://github.com/ThomasValbret/noyau-universel/commit/1048990f191a293550786660d0f629645dc96eef) combiné avec [X à `85c32c7`](https://github.com/ThomasValbret/noyau-universel/commit/85c32c7bd69402a99a5fcac8e4918017b61e7260). Nouvel essai sur la [tête documentée `d04e034`](https://github.com/ThomasValbret/noyau-universel/blob/d04e0347bba4cebee5fc22e050f2dffc0c7ed7f1/docs/X1_PUBLICATION_ACQUITTEMENT.md) avec les mêmes résultats. Le [reçu de coordination](../receipts/c00-acquittement-x1-2026-12-31.json) distingue cette revue de la fusion de la [PR 61](https://github.com/ThomasValbret/noyau-universel/pull/61). Une tentative close, un destinataire et un hôte local. Le dernier rapport est déjà adopté et cette adoption publiée. L’hôte écrit l’acquittement dans l’emplacement inactif. Seul le remplacement de la référence courante le publie.
+
+| Arrêt du processus | État lu par D après ouverture | Action autorisée à l’hôte |
+| --- | --- | --- |
+| Avant remplacement | Le rang terminal adopté reste en tête. L’ancienne réponse est inutilisable. | Présenter à nouveau cette tête. Sur `duplicate`, conserver la première réception et publier l’acquittement avec la réponse locale. |
+| Après remplacement | File vide. Le rang reste consultable à la même adresse D. | Lire sans livraison. Refuser toute nouvelle présentation de ce rang. |
+
+**[O] Comparaison au témoin sans arrêt.** Fin, annulation après un acquis et refus, dans les deux sens entre Python 3.12 et 3.13. Même connaissance, même référence finale et mêmes octets du document désigné. Les faits de la fixture X sont datés respectivement des tics F01 6, 3 et 2. La première réception publiée reste à 9, même en cas de présentation à 10. Les points et le curseur V, le stock et les réservations F06 restent inchangés. La coupure pendant l’adoption, décrite plus bas, a un autre résultat si la réception n’est pas encore publiée.
+
+**[Déc* — LOGICAL_DELEGATION] Limites.** La référence courante est confiée à l’hôte. En cas d’absence ou d’incohérence, arrêter la reprise sans choisir un autre fichier. Ce banc ne couvre ni les écritures concurrentes, ni la panne machine, ni un retour à une paire ancienne cohérente. Aucun redémarrage du monde.
+
+**[O] Réemploi indépendant.** Après [M3](M3_PORTS_C05B.md), [M4](M4_USURE_C05M.md) et [M5](M5_CHEMIN_C04C2.md) ont rejoint `main` à [`b9daf01`](https://github.com/ThomasValbret/noyau-universel/commit/b9daf018a0d6ecd139873048a248c18c204e7172) puis `1048990`. L’avis d’usure pour une nouvelle admission C05m ne réserve rien. Le parcours C04c.2 reste une prévision. Aucun des deux ne publie de rapport X. Les comparaisons aux fournisseurs de la [réserve](https://github.com/ThomasValbret/noyau-universel/pull/43) sont facultatives et hors CI. Ces exemples restent hors paquet et les droits des fournisseurs restent à établir.
+
 ### Reprise des rapports X1 et F09.2
 
 **[O] 31 décembre 2026.** Sur [`fb58e5a`](https://github.com/ThomasValbret/noyau-universel/commit/fb58e5a1b6b6e910cdbd0266705e22f88fb622f8), une tentative et un destinataire. Une fois l’émission close et publiée, un autre processus peut terminer la livraison des rapports sans recharger la simulation. Les trois PR ont été intégrées successivement sur `main` après contrôle de leurs têtes et des arbres. Le [reçu de coordination](../receipts/c00-reprise-x1-2026-12-31.json) distingue les CI des PR, les essais locaux et les limites.
