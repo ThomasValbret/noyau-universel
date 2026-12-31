@@ -1,0 +1,56 @@
+{
+  "increment": "C00-passages",
+  "date": "2026-12-31",
+  "branch": "codex/c00-tableau-passages",
+  "base_commit": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+  "base_tree": "24b0e69df338b75127ad03372eb8e3a857869336",
+  "scope": "Coordination, revue des contrats et contrôle local des chemins Git. Aucun moteur de domaine.",
+  "pr44": {
+    "base": "cc9f6e0994276c7941548baa1124bdb1a89018fa",
+    "head": "773c643b5d50656f81301306b86b01f597a8592d",
+    "tested_merge": "6af8611aa7bf866e8d304cee3f72bfbf8d499e4b",
+    "ci": 52908681022,
+    "logs_checked": {"3.12": 163800600338, "3.13": 163800600475, "graphics-native": 163800600441},
+    "tests_per_python": 1811,
+    "merge_verified": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "checks": ["document sha256", "listed source blobs", "C05s prefix", "parents", "same tree as head", "branch retained"],
+    "main_ci_success": 52923159815
+  },
+  "reviewed": {
+    "V": {"pr": 45, "sha": "eefe17cdb22679e4a7d48eb582568def35d3e786", "autonomous": 14, "receipt_at_sha": "proposed_contract_only"},
+    "D": {"pr": 47, "sha": "1a6d5e2c206eade5ab92f10668dc603ea21982af", "autonomous": 12, "native_C05k_test_binding": 2, "C05k": "6e9098523bc1e6a8555442a720b3059f8af40c22"},
+    "M1": {"pr": 49, "sha": "7d5e2006824211941032f1b2ab36884ab375f2e1", "C04a": "6e9098523bc1e6a8555442a720b3059f8af40c22", "tests_with_mechanics": 37, "vectors_per_function": 9, "provider_admitted": false},
+    "M": {"pr": 43, "sha": "aaba340f533ca92b476cc6053e6bfd61e662efc1", "reserve_tests": 34, "ci_success": 52916986009, "admitted": false},
+    "X": {"pr": 46, "sha": "116004f85828c4597b8124682d1f424a982888bc", "status": "proposed_acceptance_only"}
+  },
+  "combined_review": {
+    "main_after_pr49": "a5ce1c0b013810b74272f8d0658990c5972ec847",
+    "coordination": "562889c3b7a7f7ea22a7a546c00c03ad07254b06",
+    "V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X": "a156cbad31b528dc2c23a0884a3fe3e3c3ea3ac3",
+    "tree": "cca604e482697cb43f5be4c665b9456afd4f4700",
+    "commands_in_detached_worktree": [
+      "git merge --no-ff --no-commit 562889c 4636263 c3d52ec a156cba",
+      "git write-tree",
+      "python3 -m unittest discover -s tests -p 'test_intake*.py' -v",
+      "python3 -m examples.intake_session"
+    ],
+    "passed": 23,
+    "skipped": 0,
+    "scope": "Native C05e, real V and D, scripted path, separate injected faults. In memory only."
+  },
+  "local_python": "3.12.14",
+  "executed": [
+    {"on": "V", "commands": ["python3 -m unittest discover -s tests -p '*functional_reserve*.py' -v", "python3 -m examples.functional_reserve"]},
+    {"on": "D", "commands": ["python3 -m unittest discover -s tests -p 'test_decisions*.py' -v", "python3 -m examples.limited_decision"]},
+    {"on": "M1", "commands": ["python3 -S -m examples.m1_coriolis", "python3 -S -m unittest tests.test_m1_coriolis tests.test_mechanics -v", "python3 -I -S scripts/check_m1_coriolis.py"]},
+    {"on": "M", "commands": ["python3 -S -m unittest discover -s inventaire/tests -v"]},
+    {"on": "coordination", "commands": ["python3 -m unittest discover -s tests -p test_front_paths.py -v", "python3 scripts/check_front_paths.py 6e90985 4636263 c3d52ec 7d5e200 a156cba aaba340"], "tests_passed": 3, "shared_paths": 0}
+  ],
+  "limits": [
+    "The initial X snapshot only describes acceptance. The combined review uses later commits.",
+    "Path comparison does not certify interface compatibility",
+    "Full suite and final head checks tracked in the coordination PR"
+  ]
+}
