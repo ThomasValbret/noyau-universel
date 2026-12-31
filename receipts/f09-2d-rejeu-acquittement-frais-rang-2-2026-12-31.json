@@ -1,0 +1,144 @@
+{
+  "increment": "F09.2d",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f09-2d-rejeu-acquittement-frais-rang-2",
+  "scope": "Rejeu D/X après publication de l’acquittement frais du rang 2, consultation seule et rang 3 seul en tête",
+  "composition": {
+    "main": "4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576",
+    "main_tree": "366ca78e9f655441e9cdc41bdfa5e0e401d3b5c2",
+    "X_PR82_head": "a630957659cd687323f35808ff6a695df6ce610e",
+    "X_PR82_base": "56c72bfaca8f504e036be4fcfaec05ca26f064d0",
+    "X_PR82_head_tree": "98abc671712ae6711b98dbbae6d521239245ac5d",
+    "tested_tree": "ed63345c4f8e6311009107d2f2ff3ed875dfebb6",
+    "tree_command": "git merge-tree --write-tree 4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576 a630957659cd687323f35808ff6a695df6ce610e",
+    "archive_command": "git archive ed63345c4f8e6311009107d2f2ff3ed875dfebb6 | tar -xf - -C DIRECTORY",
+    "observed_difference_since_X_base": "Only the receipt of PR 83 was added to main."
+  },
+  "partners": {
+    "D_PR83_head": "8ddfde8f54e7dae957d6023e9a04820a2f4c60b8",
+    "D_PR83_merge": "4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576",
+    "X_PR79_head": "6688449c57a8a4915dc516508b15bb93154b6ae8",
+    "X_PR76_head": "b91ddbadd4ce65ffffa31d43f28ff037b3bd25d2",
+    "X_PR73_head": "2c48b5ef0028a7d664e15319db24f9384fb28bdf",
+    "D_PR71_head": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "X_PR61_head": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_source_witness": "6e9098523bc1e6a8555442a720b3059f8af40c22"
+  },
+  "F06_source_witness_scope": [
+    "noyau/stocks.py",
+    "noyau/reservations.py",
+    "noyau/activities.py",
+    "noyau/resource_activities.py",
+    "noyau/resource_actions.py"
+  ],
+  "contracts_consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report de #71",
+    "noyau.report_reference/v1",
+    "noyau.intake_recovery/v1",
+    "noyau.report_stream/v1",
+    "F01 Instant"
+  ],
+  "interfront_notes": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8266994492",
+    "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8267224267",
+    "https://github.com/ThomasValbret/noyau-universel/pull/83#issuecomment-8267016982",
+    "https://github.com/ThomasValbret/noyau-universel/pull/84",
+    "https://github.com/ThomasValbret/noyau-universel/pull/82#issuecomment-8267224267",
+    "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267243052"
+  ],
+  "PR84_scope_observed": {
+    "head": "6fe21ccb9f50867f2bdb9a6ebb6d37cfa2f7cc9d",
+    "scope": "Next campaign: explicitly present rank 3 and observe its first published receipt.",
+    "included_in_tested_tree": false,
+    "head_at_receipt_preparation": "060fd66609fe0309a8b19da733551287e030e224"
+  },
+  "executed_on_archive": {
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "docs": {
+      "command": "python -S scripts/check_doc_examples.py docs/F09_2_SUIVI_INTENTION.md docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md docs/X1_REPRISE_RAPPORT.md docs/X1_PUBLICATION_ACQUITTEMENT.md",
+      "standalone_examples_per_interpreter": 7,
+      "relative_links_checked_per_interpreter": 1054
+    },
+    "double_lookup_D": {
+      "command": "Run FreshAckRestartTests with its CLI child called twice for the final lookup, at fixture ticks 13 and 14, with the original no-write audit. See the reproduction attached to the PR.",
+      "sequences": [
+        "3.12.14 → 3.13.5 → 3.12.14",
+        "3.13.5 → 3.12.14 → 3.13.5"
+      ],
+      "outcomes": [
+        "completed",
+        "cancelled",
+        "saturated"
+      ],
+      "series": 6,
+      "process_exits": 12,
+      "consultations": 12,
+      "series_at_zero_final_credit": 2,
+      "stop_codes": [
+        27,
+        27
+      ],
+      "checks": [
+        "Real replacement publishes rank 2 adoption at fixture tick 11, then the first writer exits.",
+        "A fresh duplicate result keeps receipt tick 11. One real replacement publishes acknowledgement at fixture tick 12 and the second writer exits.",
+        "Both CLI reads return already_acknowledged with the same rank 2 fact and the same receipt tick 11.",
+        "The original audit rejects write opens and replacements during both reads.",
+        "Current, keys, decoded knowledge and all publication bytes remain equal to the witness.",
+        "Rank 3 is the only pending rank and remains at the head. No automatic presentation or acknowledgement.",
+        "Native V and F06 states remain unchanged."
+      ],
+      "state_after_fresh_ack_stop": {
+        "acknowledged": 2,
+        "pending": [
+          3
+        ],
+        "latest_adopted": 2,
+        "awaiting_ack": false
+      }
+    },
+    "focused": {
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "tests_per_interpreter": 139,
+      "skipped": 0
+    },
+    "cross_X": {
+      "command": "Bash reproduction block of docs/X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_2.md, run verbatim",
+      "sequences": [
+        "3.12.14 → 3.13.5 → 3.12.14",
+        "3.13.5 → 3.12.14 → 3.13.5"
+      ],
+      "test_methods_per_sequence": 16,
+      "scenarios_per_sequence_for_this_cut": 3,
+      "skipped": 0
+    }
+  },
+  "existing_github_actions_read": {
+    "main": {
+      "commit": "4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53048824606",
+      "tests_per_interpreter": 2020
+    },
+    "X_PR82": {
+      "candidate": "76627e88f4e55e90d782c2a209f1470a243ef52d",
+      "run": "https://github.com/ThomasValbret/noyau-universel/actions/runs/53048183611",
+      "tests_per_interpreter": 2021
+    },
+    "skipped": 0,
+    "graphics": [
+      "native",
+      "SVG"
+    ]
+  },
+  "limits": [
+    "One initially published closed attempt with three reports, one recipient and one local serialized writer",
+    "Second stop follows publication of the fresh acknowledgement of rank 2. First reception of rank 3 is tracked by PR 84.",
+    "Process interruption after an atomic local replacement, no physical storage failure qualification"
+  ]
+}
