@@ -35,6 +35,35 @@
       "note": "Fiches de pièces, consommation/production et procédés. Déclarations lisibles; règles de carrière, machines et recettes d'instance encore couplées.",
       "dependencies": "historical; native subset in manifest; remaining imports unresolved",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "construction_work",
+      "family": "F06",
+      "path": "inventaire/f06_processus/construction_work.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "constructible",
+        "equipment_layout"
+      ],
+      "core_dependencies": [
+        "noyau.stocks",
+        "noyau.reservations",
+        "noyau.transformations",
+        "noyau.resource_actions",
+        "noyau.work",
+        "noyau.activity_group",
+        "noyau.exclusive_activities",
+        "noyau.temporal"
+      ],
+      "note": "Adaptation d'un plan en recettes exactes, réservations, activités et moyens exclusifs du noyau ; projection géométrique des jalons effectivement commis.",
+      "verification": "tests/test_inventaire_construction_work.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot05; composition of core authorities and reserve operators"
     }
   ]
 }

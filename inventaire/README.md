@@ -61,3 +61,7 @@ Patrons de construction, ports de réseaux, propriétés d'équipement, projecti
 ## Lot 04 — équipements et assemblages constructibles
 
 [Contrats, choix, exemple et limites](LOT_04.md). Trois opérateurs génériques de réserve (`constructible`, `equipment_layout`, `equipment_view`) et un adaptateur de trois pièces 2155. Les poses, raccordements et démontages sont des propositions locales; aucun stock ni cycle de production n'est adopté implicitement. Les dimensions et ports sont des compléments de conception explicites. Le statut des tests de ce lot est consigné séparément.
+
+## Lot 05 — fabrication et mise en service
+
+[Contrats, démonstration et limites](LOT_05.md). Deux adaptateurs génériques de réserve délèguent aux propriétaires du noyau (stocks, réservations, recettes, temps, travail, moyens exclusifs, réseaux), et un programme spécialisé 2155 compose les trois locaux. Aucun nouveau registre de stock ni horloge parallèle. La remise est un essai technique fini avec inspection, pas une preuve d'habitabilité ou de fonctionnement permanent. Les résultats d'exécution sont consignés dans les reçus de qualification.

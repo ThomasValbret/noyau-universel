@@ -126,6 +126,36 @@
         "societe/pieces.py:MACHINES[banc]"
       ],
       "overlays": "LOT_04.md"
+    },
+    {
+      "id": "construction_program_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/construction_program.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "constructible_rooms_2155",
+        "construction_work",
+        "commissioning"
+      ],
+      "core_dependencies": [
+        "noyau.temporal"
+      ],
+      "note": "Programme des trois locaux et cinq équipements du lot 04 ; heures natives pour quatre équipements, conventions déclarées pour banc, câbles et inspection.",
+      "verification": "tests/test_inventaire_construction_work.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot05; composition of core authorities and reserve operators",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "chantier/contenu.py:TUILES.heures",
+        "chantier/vaisseau.py:recette",
+        "inventaire/LOT_04.md"
+      ],
+      "overlays": "LOT_05.md"
     }
   ]
 }

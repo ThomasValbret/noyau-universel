@@ -116,6 +116,32 @@
       "note": "Adaptation du principe exponentiel: échange analytique isolé à deux capacités, répartition de puissance; pas de solveur global.",
       "verification": "inventaire/tests/test_extractions.py",
       "admission": "reserve_not_core"
+    },
+    {
+      "id": "commissioning",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/commissioning.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "construction_work",
+        "connection_geometry"
+      ],
+      "core_dependencies": [
+        "noyau.networks",
+        "noyau.network_stocks",
+        "noyau.resource_actions",
+        "noyau.exclusive_activities",
+        "noyau.work"
+      ],
+      "note": "Essai fini d'un domaine à source directe, livraison réelle de quantités comptées, pénurie diagnostiquée sans débit, inspection datée et remise technique conditionnelle.",
+      "verification": "tests/test_inventaire_construction_work.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot05; composition of core authorities and reserve operators"
     }
   ]
 }
