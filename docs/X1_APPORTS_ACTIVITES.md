@@ -63,8 +63,10 @@ Seule `portion_activity` fonctionne avec la base seule. Elle construit une
 occurrence C05e prête, dont chaque export est à livrer par son hôte.
 `IntakeSession` requiert V. Le mode agent requiert en plus D. Importer D
 échoue s'il manque en mode agent. Toute panne remonte sans bascule de mode.
-Fusionner X après revue des deux dépendances, puis revérifier la combinaison
-effectivement retenue, y compris si une tête partenaire change.
+[O] Les deux dépendances sont entrées dans `main` aux révisions éprouvées
+par les fusions `540eae9a4a042e4913ee596c48c8805c476698e3` (V) puis
+`c44dc2aaa169646f0a9fe956eb101e93cda4937c` (D). La branche X garde
+sa base propre. Rejouer les essais sur toute nouvelle combinaison.
 
 ### Autorités, données et durée de validité
 
@@ -161,9 +163,16 @@ Sur une arborescence déjà réunie, lancer directement les commandes Python.
 La CI standard de X sans V garde les quatre essais [F06](../tests/test_intake_activity.py)
 et signale explicitement le module [croisé](../tests/test_intake_session.py)
 ignoré. Sans D, ses cas agent sont ignorés. Exiger le banc et les 23 tests
-X1 sans omission pour la combinaison. Les injections de panne et d'arrêt
+X1 sans omission pour la combinaison. Sur la base intégrant V et D,
+aucun de ces sauts n'est attendu. Les injections de panne et d'arrêt
 anticipé complètent les cas réels. Le contrôle indépendant par tic emploie
 36 configurations dans une méthode. Il reste limité au test.
+
+[O] Les deux suites complètes sur les archives ci-dessus donnent chacune
+1 862 tests réussis sans omission (Python 3.12.14 et 3.13.5). Elles
+précèdent les ajouts M1 et coordination des PR 49 et 48. Les 23 tests X1
+et les 10 tests de ces deux ajouts ont aussi réussi ensemble sur la base
+intégrant ces ajouts avec les mêmes partenaires.
 
 Dans le banc, le besoin apparaît au tic 2. Les portions réalisées aux tics 3
 et 6 font passer la valeur de 3 à 7 puis de 4 à 8. Le second jalon coïncide
