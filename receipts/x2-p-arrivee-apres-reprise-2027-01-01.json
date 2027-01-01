@@ -1,0 +1,48 @@
+{
+  "receipt": "x2-p-arrivee-apres-reprise-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-arrivee-apres-reprise",
+  "base_x120": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+  "main_at_start": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "new_route_x120": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "post_stop_advance_x117": "963c29fd96e51da30b01243893c6112cbb9401fb",
+    "published_stop_p115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b"
+  },
+  "contract": {
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. L’arrivée porte mode et movement_mode à arrived, la pose à l’accès et arrived_at au tic atteint. La dernière portion validée reste décrite.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Tics sur l’horloge logique F01, sans conversion en secondes. Le rejeu Tk possède sa propre horloge. La publication d’arrivée est présentée pendant la première moitié de la durée du rejeu de la portion 4 → 5.",
+    "authority_and_publication": "L’hôte X soumet le nouveau parcours et publie le tic effectivement atteint par C04c.4. C04c possède la pose. F06 et V restent propriétaires de l’activité et de la réserve. P reçoit le document courant et contrôle uniquement le dessin et la planification Tk.",
+    "validity": "Le banc demande le tic 8 et atteint la frontière d’arrivée au tic 6. La dernière portion 5 → 6 reste dans la publication, tandis que P affiche directement la pose d’arrivée. Relire le document au tic 6 conserve la pose et la géométrie après échéance de présentation.",
+    "errors_and_retry": "Le nouveau départ reste soumis aux refus et à la révision du port X #120. Une arrivée n’engage pas le travail F06. Sur ce flux local ordonné, la relecture passive réutilise la même publication. Toute nouvelle action passe par une commande explicite de l’hôte.",
+    "scope": "Un acteur, un accès, un parcours après arrêt, lecteurs script et agent. Aucun changement de format ou d’interface dans cette preuve."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 13,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "En script et en agent, X2 publie l’arrêt au tic 2, avance au tic 4, admet un nouveau parcours et publie la portion 4 → 5. À mi-rejeu de cette portion, la pose dessinée est (4, 1) m et un rappel Tk est en attente.",
+      "Sur une demande d’avance au tic 8, X2 publie arrived au tic réellement atteint, le tic 6. Tk affiche Arrivé · tic 6, dessine (4, 4) m et supprime le rappel précédent de la file Tcl/Tk.",
+      "Une relecture et deux durées de présentation supplémentaires préservent la géométrie, les octets et les états X2, F06 et V. F06 reste prêt et aucun transit n’est en attente."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, autoriser le rejeu de la portion finale publiée avec arrived maintient la pose à (4, 2) m à réception de l’arrivée. Le test échoue en script et en agent.",
+      "Sur une archive jetable, laisser le rappel précédent dans la file Tcl/Tk à l’arrivée échoue dans les deux modes, même si la référence locale au minuteur a été effacée."
+    ]
+  }
+}
