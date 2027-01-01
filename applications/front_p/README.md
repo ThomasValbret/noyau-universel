@@ -30,15 +30,33 @@ huit segments. Le contour prédéfini est un jeu de points de passage fourni
 pour la scène initiale. Un chemin fourni après un autre déplacement est
 soumis aux mêmes contrôles spatiaux.
 
+## Lire une projection X2
+
+Ce mode conserve uniquement le rôle de présentation. Depuis une
+projection JSON publiée par X2, exporter la pose et le point d’accès
+avec le statut de déplacement, le tic et la révision. Un refus est
+affiché à partir du mode public `blocked`, avec la dernière pose publiée.
+
+```bash
+python3 -S -m applications.front_p --projection projection.json --svg position.svg
+```
+
+Le rendu statique de cette lecture et l’animation Tk de la scène locale
+utilisent tous deux C10a. Le premier consomme un document `x2.projection`
+v1 et fonctionne sans fenêtre ni producteur X2 chargé dans le processus.
+
 ## Note de passage P → X, coordination et lot 07
 
-**reçu**. Le [cadrage X2](../../docs/FRONTS_ET_CONVERGENCES.md) décrit un
+**reçu**. Le [cadrage de coordination #101](https://github.com/ThomasValbret/noyau-universel/pull/101)
+et la [projection X2 #100](https://github.com/ThomasValbret/noyau-universel/pull/100)
+choisissent la position publiée par C04c.3 dans C04c.4. Le [guide des fronts](../../docs/FRONTS_ET_CONVERGENCES.md) décrit un
 parcours facultatif et distingue arrivée, accessibilité et autorisation.
 Le [lot 07](https://github.com/ThomasValbret/noyau-universel/blob/221a6071108b2efb9f3c98cbb3e02f99791878bc/inventaire/LOT_07.md)
 possède ses cellules, ses accès et son transport. Sa fiche réserve
 l’animation interactive à un consommateur.
 
-**compatible** avec les contrats existants en mode direct. P consomme
+**compatible**. La scène Tk conserve le mode direct pour exercer les
+commandes locales de mouvement. P consomme
 `SpatialRouteExecution.state.position`, la position C04c.3 publiée avec
 l’occupation C04c.4. Le point est l’ancre de l’acteur dans le repère XY du
 plan, en mètres. L’occupation garde son épaisseur Z. Le profil de scène
@@ -54,11 +72,13 @@ de 3 m/s. Ces paramètres appartiennent à cette scène préparée.
 | Refus | Un refus tel que `blocked_contact` abandonne la portion préparée et garde la dernière pose et le dernier tic publiés. Le client affiche le diagnostic et accepte une autre consigne explicite. |
 | Lecture | Sélection, rendu, caméra et choix de destination en brouillon ne publient aucun état C04c. La cadence de rafraîchissement est propre à l’interface. |
 
-**à vérifier avec X**. Prendre ce couple **position publiée + date F01**
-comme frontière de lecture quand X2 sera disponible. Si X2 expose une
-portion validée, elle pourra également alimenter l’animation. Question de
-compatibilité pour la tranche X2, sans blocage pour le client direct.
-La preuve couvre une scène statique et un acteur avec un obstacle.
+La lecture v1 a été vérifiée sur de vraies projections X2 de refus et
+d’arrivée à la tête `05447dcc679a9d4074449ef9e54cf59514bedaa8`.
+Les champs d’activité et les diagnostics privés restent chez leurs
+producteurs. **À vérifier avec X** dans la tranche suivante. Relier une
+vue native en lecture seule aux portions validées publiées par X2 et à
+leurs révocations. Le client direct reste utilisable pendant ce raccord.
+La preuve couvre une scène statique et un acteur avec des obstacles stationnaires.
 Navigation, transport, arbitrages d’activité et reprise durable relèvent
 de leurs fournisseurs respectifs.
 
@@ -69,7 +89,7 @@ depuis le point publié. La vue peut être déplacée pendant cette pause.
 ## Vérification
 
 ```bash
-python3 -S -m unittest tests.test_front_p -v
+python3 -S -m unittest tests.test_front_p tests.test_front_p_projection -v
 python3 -m unittest discover -s tests -v
 ```
 
