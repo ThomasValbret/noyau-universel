@@ -1,8 +1,8 @@
-"""Read-only projection of the public spatial fields of X2 v1."""
+"""Read-only presentation of the public spatial and result fields of X2 v1."""
 
 from html import escape
 
-from noyau.contracts import ContractError
+from noyau.contracts import ContractError, parse_integer, require_fields
 from noyau.graphics import Scene, box_brick
 from noyau.graphics_view import RenderCache, Viewport
 from noyau.spatial import Point
@@ -20,7 +20,7 @@ MODE_LABELS = {
 
 
 def render_projection(record, *, access=None):
-    """Render a published pose with an optional, separately supplied access."""
+    """Render the published pose and any confirmed result."""
     if (type(record) is not dict or record.get("schema") != "x2.projection"
             or type(record.get("version")) is not int or record["version"] != 1):
         raise ContractError("unsupported_projection", "Expected x2.projection v1")
@@ -39,6 +39,19 @@ def render_projection(record, *, access=None):
     if type(mode) is not str or mode not in MODE_LABELS:
         raise ContractError("invalid_movement_mode", "Expected a published X2 mode")
     at = Instant.from_wire(record.get("at"))
+    outcome = ""
+    if record.get("result") is not None:
+        result = require_fields(record["result"], {"at", "credited_points"}, "confirmed result")
+        confirmed_at = Instant.from_wire(result["at"])
+        if confirmed_at.compare(at) > 0:
+            raise ContractError("future_result", "The confirmed result is newer than the projection")
+        points = parse_integer(result["credited_points"], "credited_points", 0)
+        unit = "point" if points <= 1 else "points"
+        caption = f"Apport confirmé · tic {confirmed_at.ticks} · {points} {unit}"
+        outcome = (
+            '<text x="24" y="66" font-family="sans-serif" font-size="16" fill="#16243b">'
+            f'{caption}</text>\n'
+        )
 
     scene = Scene()
     scene.catalogue.define(box_brick(ACTOR, ACTOR_SIZE, "#406ee9"))
@@ -65,6 +78,7 @@ def render_projection(record, *, access=None):
     title = escape(f"{MODE_LABELS[mode]} · tic {at.ticks}")
     labels = (
         f'<text x="24" y="38" font-family="sans-serif" font-size="22" fill="#16243b">{title}</text>\n'
+        f'{outcome}'
         f'<text x="24" y="374" font-family="sans-serif" font-size="16" fill="#50627e">{legend}</text>\n'
     )
     return cache.to_svg().replace("</svg>", labels + "</svg>")
