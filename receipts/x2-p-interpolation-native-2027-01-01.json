@@ -1,0 +1,43 @@
+{
+  "receipt": "x2-p-interpolation-native-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-interpolation-native",
+  "main_at_start": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa",
+  "partners": {
+    "native_reader_p110": "e641a453aa7fbebe92acc76d88bf6b7da7b1a16f",
+    "passive_proof_x111": "643994a7c204fd139ac128957412a36e784442b9",
+    "producer_x100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "confirmed_result_x108": "3e5c73d432eba871972c0ba15807395e1335cac4"
+  },
+  "contract": {
+    "input": "Projection X2 v1 du vrai hôte. at et position forment la pose publiée. portion porte les deux extrémités de la dernière portion mobile contrôlée.",
+    "units_and_clock": "Points dans le même repère XY et la même unité que la pose publiée. Le banc utilise des mètres. start, finish et at appartiennent à la même horloge F01. Les 600 ms du rejeu et les échéances Tk de 25 ms relèvent de l’affichage.",
+    "validity": "Rejouer uniquement une portion de durée positive en mode travelling dont la destination égale la pose publiée et dont la fin égale at. Les images restent entre les extrémités. Relire le même segment ne le rejoue pas.",
+    "publication": "C04c possède la pose exécutée et la révision spatiale. X publie les documents. P anime sa scène locale en lecture seule. La publication courante remplace le rejeu précédent. Annulation, refus ou arrivée figent immédiatement la dernière pose publiée.",
+    "errors_and_recovery": "Une portion active invalide est refusée par le décodeur natif. Relire un document valide publié par X. Le lecteur SVG conserve la pose publiée.",
+    "scope": "Fenêtre Tk et flux local de publications ordonnées par l’hôte. Un acteur et un trajet fourni."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_native_motion tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 3,
+    "headless_command": "python -S -m unittest -v tests.test_x2_p_motion_projection tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "headless_passed_per_interpreter": 23,
+    "cases": [
+      "Sans portion publiée, la fenêtre reste à l’origine et aucun rejeu n’est programmé.",
+      "Le vrai trajet publie (4, 0) m au tic 2. À mi-rejeu Tk dessine (2, 0) m. La pose X et les états de C04c, F06 et V sont préservés.",
+      "La relecture conserve la progression visuelle. À la fin du rejeu, la pose reste à (4, 0) m. Une nouvelle portion valide le rejeu suivant. L’arrivée montre la pose effective (4, 4) m.",
+      "Dans les modes script et agent, annulation et refus au même tic coupent le rejeu même si le document conserve la portion. Les nouvelles lectures, le redimensionnement et les événements Tk ultérieurs conservent la pose effective.",
+      "Le lecteur natif refuse les dates, horloges, repères, unités ou destinations incohérents. L’export SVG conserve son rendu de la pose publiée."
+    ],
+    "negative_control": "Le rejeu artificiellement autorisé pour les publications d’arrêt fait échouer le contrôle d’annulation et de refus dans les deux modes, dans une archive locale jetable.",
+    "captures": {
+      "x2-p-portion-interpolee.png": "d9522ca824edab3489d936931a9ba8d9919b0094c386b4618215b89128cf8a1a",
+      "x2-p-pose-arretee.png": "574fb2448e94e3e20bd9856cb2d27ea5f5940ad1ce2708b43af6e483d89912e6"
+    }
+  }
+}

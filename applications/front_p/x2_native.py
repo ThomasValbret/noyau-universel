@@ -1,13 +1,19 @@
 """Native consumer of the published X2 projection and its recipe controls."""
 
 from dataclasses import replace
+from time import monotonic_ns
 import tkinter as tk
 from tkinter import ttk
 
 from noyau.graphics_view import CanvasRenderer
 
+from .movement import ACTOR
 from .projection import prepare_projection
 from .x2_recipe import X2Recipe
+
+
+PORTION_REPLAY_NS = 600_000_000
+FRAME_MS = 25
 
 
 def _label(parent, *, text="", size=11, bold=False, background="white", wraplength=0):
@@ -19,23 +25,33 @@ def _label(parent, *, text="", size=11, bold=False, background="white", wrapleng
 class ProjectionPane:
     """The drawing and result labels consume only a publication."""
 
-    def __init__(self, parent):
+    def __init__(self, parent, *, now_ns=monotonic_ns):
         self._view = None
+        self._now_ns = now_ns
+        self._started_ns = None
+        self._frame_job = None
         self.title = _label(parent, size=17, bold=True)
         self.title.pack(fill="x", pady=(0, 10))
         self.canvas = tk.Canvas(parent, width=620, height=365, bg="#f4f6fb", highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
         self.renderer = CanvasRenderer(self.canvas)
         self.canvas.bind("<Configure>", self._draw)
+        self.canvas.bind("<Destroy>", self._stop_replay)
         self.legend = _label(parent, size=10)
         self.legend.pack(fill="x", pady=(6, 8))
         self.result = _label(parent, background="#e2ece9", wraplength=570)
         self.result.configure(padx=12, pady=10)
 
     def display(self, record):
-        self._view = prepare_projection(record)
+        view = prepare_projection(record, with_motion=True)
+        previous = self._view.portion if self._view is not None else None
+        if view.portion != previous:
+            self._stop_replay()
+            if view.portion is not None:
+                self._started_ns = self._now_ns()
+        self._view = view
         self.title.configure(text=self._view.title)
-        self.legend.configure(text=self._view.legend.replace("     ", "   |   "))
+        self._show_legend()
         if self._view.outcome:
             self.result.configure(text="\n".join(self._view.outcome))
             self.result.pack(fill="x")
@@ -43,10 +59,42 @@ class ProjectionPane:
             self.result.configure(text="")
             self.result.pack_forget()
         self._draw()
+        self._schedule_frame()
+
+    def _show_legend(self):
+        text = self._view.legend.replace("     ", "   |   ")
+        if self._started_ns is not None:
+            text = text.replace("position publiée", "lecture de la portion validée")
+        self.legend.configure(text=text)
+
+    def _stop_replay(self, _event=None):
+        self._started_ns = None
+        if self._frame_job is not None:
+            self.canvas.after_cancel(self._frame_job)
+            self._frame_job = None
+
+    def _schedule_frame(self):
+        if self._started_ns is not None and self._frame_job is None:
+            self._frame_job = self.canvas.after(FRAME_MS, self._frame)
+
+    def _frame(self):
+        self._frame_job = None
+        self._draw()
+        self._schedule_frame()
 
     def _draw(self, _event=None):
         if self._view is None:
             return
+        if self._started_ns is not None:
+            elapsed = max(0, self._now_ns() - self._started_ns)
+            phase = min(1.0, elapsed / PORTION_REPLAY_NS)
+            portion = self._view.portion
+            coordinates = tuple((1 - phase) * a + phase * b
+                                for a, b in zip(portion.origin.coordinates, portion.destination.coordinates))
+            self._view.scene.update(ACTOR, at=(*coordinates, 0))
+            if phase == 1:
+                self._stop_replay()
+                self._show_legend()
         viewport = self._view.viewport
         width = self.canvas.winfo_width()
         height = self.canvas.winfo_height()

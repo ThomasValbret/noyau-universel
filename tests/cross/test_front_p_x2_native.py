@@ -18,7 +18,7 @@ class NativeX2WindowTests(TestCase):
         view = window.projection
         self.assertEqual(view.title["text"], "Prêt · tic 0")
         self.assertTrue(view.canvas.find_all())
-        for _ in range(6):
+        for _ in range(7):
             window.advance_button.invoke()
             root.update()
             self.assertFalse(view.result.winfo_ismapped())

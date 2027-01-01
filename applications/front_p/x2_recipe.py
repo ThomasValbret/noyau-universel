@@ -15,6 +15,7 @@ class X2Recipe:
         self._steps = (
             ("Demander le travail hors du poste", partial(self._start, "not_present")),
             ("Lancer le trajet fourni", self._depart),
+            ("Publier la première portion validée", partial(self._advance, 2)),
             ("Atteindre le point d’accès", partial(self._advance, 4, arrived=True)),
             ("Démarrer le travail F06", partial(self._start, "allowed")),
             ("Atteindre le premier jalon", partial(self._advance, 5, confirmation=True)),

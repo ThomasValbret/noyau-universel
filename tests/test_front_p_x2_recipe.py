@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from applications.front_p.projection import prepare_projection
 from applications.front_p.x2_recipe import X2Recipe
-from examples.x2_route_intake import ACCESS, CLOCK, ORIGIN
+from examples.x2_route_intake import ACCESS, CLOCK, CORNER, ORIGIN
 from noyau.codec import dumps
 from noyau.contracts import StableId
 
@@ -21,6 +21,7 @@ class X2NativeRecipeTests(TestCase):
         expected = (
             (0, "idle", ORIGIN, None),
             (0, "travelling", ORIGIN, None),
+            (2, "travelling", CORNER, None),
             (4, "arrived", ACCESS, None),
             (4, "working", ACCESS, None),
             (5, "working", ACCESS, None),
@@ -44,7 +45,7 @@ class X2NativeRecipeTests(TestCase):
 
     def test_read_and_prepare_preserve_the_host_and_input(self):
         recipe = X2Recipe()
-        for _ in range(7):
+        for _ in range(8):
             recipe.advance_one()
         host = recipe._host
         before = (host.project(), host.spatial_revision, host._intake.work, host._intake.read())

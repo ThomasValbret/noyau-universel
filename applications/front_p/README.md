@@ -68,8 +68,16 @@ de commande. Le lecteur de la fenêtre reçoit la projection v1 et le
 contexte de scène. Il utilise le même décodage de l’état et du résultat
 que l’export SVG.
 
+Au tic 2, la fenêtre rejoue la portion validée par X2 de (0, 0) à
+(4, 0) m. Les 600 ms de rejeu sont un choix d’affichage Tk, indépendant
+des tics F01. Un redessin ou une relecture du même document ne relance
+pas ce rejeu. À l’arrivée, au refus du trajet ou à l’arrêt, le panneau
+interrompt ses images programmées et se fige à la pose publiée.
+L’export SVG montre la pose à la date publiée.
+
 | Tic de la vue dans le banc | Publication visible |
 | --- | --- |
+| 2, trajet actif | Rejeu borné de la dernière portion validée. |
 | 4, arrivée au point d’accès | L’arrivée précède le démarrage distinct de F06. |
 | 5, confirmation refusée | Le premier transit reste en attente, sans résultat confirmé. |
 | 5, premier apport confirmé | `x1.activity/1`, tic du fait 5, 4 points. |
@@ -79,16 +87,19 @@ que l’export SVG.
 C04c.3 dans C04c.4 porte la pose en mètres dans le repère du banc. X
 publie la projection à la date atteinte sur son horloge F01. F06 porte
 l’occurrence et le tic du jalon, et V le crédit en points fonctionnels.
-Le lecteur affiche le résultat publié et n’extrapole pas la pose entre
-deux commandes. Si une commande inattendue échoue, la recette interrompt
-ses commandes. La relire passe par l’état publié ou par une nouvelle
-tentative locale. Ce banc qualifie une fenêtre à frontières explicites.
+Le lecteur affiche le résultat publié. La pose interpolée reste entre les
+deux extrémités de la portion. Une portion active incohérente avec l’horloge,
+le repère, l’unité, la date ou la pose publiée est refusée. Une correction
+peut être relue dès publication d’un document valide. Si une commande
+inattendue échoue, la recette interrompt ses commandes. Ce banc qualifie
+une fenêtre à frontières explicites.
 
 Depuis le dépôt, avec Tk et un affichage disponible :
 
 ```bash
 python3 -S -m unittest tests.test_front_p_x2_recipe -v
-python3 -S -m unittest tests.cross.test_front_p_x2_native -v
+python3 -S -m unittest tests.test_x2_p_motion_projection -v
+xvfb-run -a python3 -S -m unittest tests.cross.test_front_p_x2_native tests.cross.test_x2_p_native_motion -v
 ```
 
 Le test natif actionne les boutons Tk, vérifie les libellés, puis relit la

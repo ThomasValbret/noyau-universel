@@ -22,15 +22,37 @@ MODE_LABELS = {
 
 
 @dataclass(frozen=True)
+class PublishedPortion:
+    start: Instant
+    finish: Instant
+    origin: Point
+    destination: Point
+
+    @classmethod
+    def from_wire(cls, value, at, position):
+        row = require_fields(value, {"start", "finish", "origin", "destination"}, "validated portion")
+        start = Instant.from_wire(row["start"])
+        finish = Instant.from_wire(row["finish"])
+        origin = Point.from_wire(row["origin"])
+        destination = Point.from_wire(row["destination"])
+        if (start.compare(finish) >= 0 or finish.compare(at) != 0
+                or destination != position or origin.frame != position.frame
+                or origin.unit != position.unit or len(origin.coordinates) != 2):
+            raise ContractError("invalid_portion", "Expected a validated portion ending at the published pose and date")
+        return cls(start, finish, origin, destination)
+
+
+@dataclass(frozen=True)
 class ProjectionView:
     scene: Scene
     viewport: Viewport
     title: str
     legend: str
     outcome: tuple[str, ...]
+    portion: PublishedPortion | None = None
 
 
-def prepare_projection(record, *, access=None):
+def prepare_projection(record, *, access=None, with_motion=False):
     """Build the same read-only scene and labels for each renderer."""
     if (type(record) is not dict or record.get("schema") != "x2.projection"
             or type(record.get("version")) is not int or record["version"] != 1):
@@ -50,6 +72,9 @@ def prepare_projection(record, *, access=None):
     if type(mode) is not str or mode not in MODE_LABELS:
         raise ContractError("invalid_movement_mode", "Expected a published X2 mode")
     at = Instant.from_wire(record.get("at"))
+    portion = None
+    if with_motion and mode == "travelling" and record.get("portion") is not None:
+        portion = PublishedPortion.from_wire(record["portion"], at, position)
     outcome = ()
     result = record.get("result")
     if result is not None:
@@ -89,7 +114,7 @@ def prepare_projection(record, *, access=None):
     viewport = Viewport(width=700, height=400 + result_height, scale=scale,
                         origin=(350 - (mx - my) * scale, 210 - (mx + my) * scale / 2),
                         background="#f4f6fb")
-    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend, outcome)
+    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend, outcome, portion)
 
 
 def render_projection(record, *, access=None):
