@@ -1,0 +1,148 @@
+{
+  "increment": "X2 v1 / execute a supplied route and confirm work at the access point",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/x2-parcours-apport-sans-rendu",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/100",
+  "status": "example_and_real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X2_PARCOURS_ET_APPORT.md",
+  "base_commit": "59c2da634af242c1da49e9ddc2114cc45d4bbb61",
+  "base_tree": "32639f2ae971fbad4efa5cddc9b878f49d3d1e9b",
+  "validated_source_commit": "58aa2c6e1047e0537a689a689b8f8ea927238151",
+  "validated_source_tree": "c7539e9b4a84ba248a7006b00d8eb382ea10a815",
+  "integrated_partners": {
+    "C04c2_routes": "9a52e794d7990ca48305330eed202df74a76bb29",
+    "C04c3_route_execution": "20a525c76e58e6a06d8c8fdb6cee4a50a5ebecd8",
+    "C04c4_route_admission": "37a9c6459c66d8561d2ae392252327da58d4158f",
+    "F00_F01_F06_KEEP": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "F06_resource_activities": "182615e560fd5c0fb8ea17c8cb489949ec5c3a6a",
+    "F07_1_V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F09_1_D": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1_intake_session": "23e9b3972b99b6d45d66b3976d51ed57eaa2a7a3",
+    "M5_supplied_route": "b799e3322a81422129fc9d3db054afadbf930e8c"
+  },
+  "read_only_reserve": {
+    "lot07": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+    "lot07_handoff": "073fca2c412813e44a0b75c844237a8a6677a09a",
+    "role": "Reviewed source profile. No code imported and no new provider required.",
+    "handoff_sha": "073fca2c412813e44a0b75c844237a8a6677a09a"
+  },
+  "x1_handoff": {
+    "PR88": "397e8f990a909d6f365c10ba9495e1fd19e2de12",
+    "PR91": "85a5a1e4641f54a5d07adcbea1b0fdba23e8df8d",
+    "PR93": "4769e8309ceb5db9f8c7da32fc6d79cf37a85542",
+    "PR95": "78a8e44d6a833633349f351e43636c1d6511666c",
+    "PR98": "74abb6c252dfb212840557220af41eb05c9fe534",
+    "role": "Open recovery variants and their CI were handed to coordination in PR100. X2 uses integrated X1 only."
+  },
+  "provided": [
+    "examples/x2_route_intake.py",
+    "tests/test_x2_route_intake.py",
+    "x2.projection v1, a minimal passive view and an explicit scene-context export for the F16 reader"
+  ],
+  "consumed": [
+    "C04c.2 prescribed steps, C04c.3 execution and C04c.4 admission with C02d",
+    "F01 clock, C02a point, frame and unit",
+    "X1 IntakeSession, F06 C05e ResourceActivity, F07.1 FunctionalReserve and optional F09.1",
+    "The proposed C00 X2 / P position and projection contract in PR101"
+  ],
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "headless_demo",
+      "command": "python -S -m examples.x2_route_intake [--scene-context]",
+      "assembly": "Clean archive of validated_source_commit",
+      "conclusion": "success",
+      "observer_modes": [
+        "arrived",
+        "working",
+        "working",
+        "completed"
+      ],
+      "observer_ticks": [
+        4,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "kind": "targeted",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_x2_route_intake.py tests/test_route*.py tests/test_locomotion*.py tests/test_intake*.py tests/test_functional_reserve.py tests/test_decisions*.py tests/test_resource_activities.py",
+      "assembly": "Clean archive of validated_source_commit",
+      "methods_per_interpreter": 278,
+      "new_methods": 6,
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_composition_C00_V_M_P",
+      "tree": "6a47110db28a80f3867bfa2f488c4962b8dcc31e",
+      "heads": {
+        "X_PR100": "58aa2c6e1047e0537a689a689b8f8ea927238151",
+        "C00_PR101": "fdceb7bbc50b6b4b70e3a1d01e28898c7eb97508",
+        "V_PR102": "7ca8d90f7cfbf1215a6af0e1321ac1caef0d5ad2",
+        "M_PR103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
+        "P_PR104": "b78369bd0bc25663d678a8707addfc7301b66f91"
+      },
+      "assembly": "Overlay the files introduced by X, C00, V, M and P on the branch base in a private Git index",
+      "command": "python -S -m unittest tests.test_x2_route_intake tests.test_spatial_reserve_profile tests.test_x2_supplied_passage tests.test_front_p tests.test_front_p_projection",
+      "methods_per_interpreter": 24,
+      "additional_native_check": "Construct the reserve with the factory of V PR102, run the X2 host with script and agent, confirm the first milestone and preserve it on cancellation.",
+      "conclusion": "success",
+      "additional_reader_check": "Feed real X2 blocked and arrived records to the F16 SVG reader; repeat the read and check that the provider state and JSON are unchanged."
+    },
+    {
+      "kind": "documentation",
+      "command": "python -S scripts/check_doc_examples.py docs/X2_PARCOURS_ET_APPORT.md docs/X1_APPORTS_ACTIVITES.md docs/C04C3_EXECUTION_ET_INTERRUPTION.md docs/C04C4_ADMISSION_SPATIALE.md docs/M5_CHEMIN_C04C2.md",
+      "examples_per_interpreter": 6,
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "coordinates_metres": {
+      "origin": [
+        0,
+        0
+      ],
+      "corner": [
+        4,
+        0
+      ],
+      "access": [
+        4,
+        4
+      ]
+    },
+    "per_leg_ticks": 2,
+    "clock_epoch": "x2:epoch",
+    "initial_stock_portions": 4,
+    "initial_reserve_points": 8,
+    "need_threshold_points": 4,
+    "spend_points_per_tick": 1,
+    "active_stage_ticks": [
+      1,
+      3
+    ],
+    "confirmed_points_per_portion": 4,
+    "oracles": [
+      "The supplied route reaches the corner, then a late blocker refuses the next whole advance.",
+      "The confirmed pose and date remain authoritative and a fresh explicit attempt uses the amended world.",
+      "En-route cancellation keeps the physically reached intermediate point.",
+      "Opening, arrival, current spatial revision, permission and starting the work are separately checked.",
+      "The threshold, actual arrival and external rendezvous share tick 4. No site effect before a separate admitted start.",
+      "The first milestone is due at tick 5. Confirmation refused once retains the transit and does not publish an intake result.",
+      "Closure at the confirmed milestone keeps the acquired first effect and releases the remaining reservation.",
+      "Both command origins use the same spatial and resource rules. The read-only projection omits private diagnostics."
+    ]
+  },
+  "limits": [
+    "One local actor, one access point, one supplied route, stationary obstacles during preparation and one activity attempt.",
+    "No reserve acquired at a distance for this profile. Portions are local to the activity source at the access.",
+    "In-memory, host-serialized composition. No new persistence, transport, navigation or rendering dependency.",
+    "The CPU reader was tested on real blocked and arrived views. A continuous native view and graphical commands remain outside this tranche.",
+    "Final PR head and remote CI confirmation are recorded on PR100."
+  ]
+}
