@@ -100,6 +100,7 @@ class RouteIntake:
             raise TypeError("Expected an explicit access state")
         self._movement = movement
         self._reserve = reserve
+        self._source = source
         self._intake = IntakeSession(reserve, resources, source=source, durations=durations,
                                      points=points, agent=agent)
         self._agent = agent
@@ -114,6 +115,11 @@ class RouteIntake:
     def spatial_revision(self) -> int:
         """Local revision for host commands, outside the presentation projection."""
         return self._movement.state.revision
+
+    def source_inventory(self) -> tuple[int, int]:
+        """Read the actual and reserved source portions from the F06 owner."""
+        book = self._intake.work.state.resources
+        return book.stock.bin(self._source).quantity, book.reserved(self._source)
 
     def project(self) -> Projection:
         state = self._movement.state.execution
@@ -280,9 +286,12 @@ RULE = DurationRule(CLOCK.duration(2))
 AGENT = StableId("x2", "operator")
 
 
-def make_demo(*, agent: StableId | None = None) -> RouteIntake:
+def make_demo(*, agent: StableId | None = None, obstacle: bool = False) -> RouteIntake:
     actor = Occupant("actor", (Bounds.from_size((1, 1, 1)),))
     index = OccupancyIndex(Bounds((-1, -1, -1), (12, 12, 12))).with_occupant(actor)
+    if obstacle:
+        barrier = Occupant("obstacle-de-recette", (Bounds.from_size((1, 1, 1), at=(4, 2, 0)),))
+        index = index.with_occupant(barrier)
     movement = SpatialRouteExecution(RouteExecution(CLOCK, ORIGIN), InteractionWorld(index),
                                      actor.id, metre=METRE)
     profile = ReserveProfile(StableId("x2", "reserve"), StableId("x1.bin", "source"),

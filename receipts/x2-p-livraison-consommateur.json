@@ -1,0 +1,51 @@
+{
+  "receipt": "x2-p-livraison-consommateur",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/x2-p-livraison-consommateur",
+  "base": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "coordination": "https://github.com/ThomasValbret/noyau-universel/pull/101#issuecomment-8291922027",
+  "scope": "Un ordre, un acteur, un trajet local fourni, une activité d’apport et un destinataire. Une fenêtre ouvre une tentative.",
+  "reused": {
+    "118": {
+      "head": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+      "part": "Révision observée dans la recette et défaut de soumission sur ancienne vue, avec les essais."
+    },
+    "131": {
+      "head": "866a4f5e172ef7067eb1c9940035a75ef19a10a8",
+      "part": "Cas Tk d’arrêt refusé à révision périmée puis accepté après relecture et nouvelle commande."
+    }
+  },
+  "reviewed_separate": {
+    "120": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "121": "721573e48310317bf1db900246d8689e5e77bdea",
+    "123": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "125": "3d0971c66a63b73bddbea255726b333abe1fa549",
+    "127": "e0b3242d801a14d41e2fd2b48837b4434e1feb4e",
+    "129": "8aa3c6e917bd24caf36f319ae866d8caaa4ac4f6",
+    "decision": "Le nouveau départ après stopped ouvre un autre contrat. Les preuves empilées restent consultables. La livraison éprouve l’arrivée, l’admission distincte, le transit, le refus et la confirmation sur le premier ordre qui lui est propre."
+  },
+  "historical_replays": {
+    "122": "fbf6f0a5243bf1f1eb155e8ef742c045df2819a0",
+    "124": "ae442206baa1393a875ee2fd8c09cf6e29ad1b35",
+    "126": "3d3cbf31e06a8f297ebb349d88cd55c94304a666",
+    "128": "50568261eaad51889e24f0009afdbf9f71cdf95b",
+    "130": "5fd0659b03712a82797f36277e7542094713c244"
+  },
+  "contract": {
+    "data": "X2 v1 publie pose XY et portion en mètres dans le repère du banc. Le relevé du poste ajoute le stock réservé et la baisse réelle de stock en portions et le total des crédits confirmés en points fonctionnels.",
+    "clock": "F01 fixe les dates du trajet et du travail. Le délai Tk cadence les appels de l’hôte et le rejeu, sans conversion en tics.",
+    "authority": "C04c.3 et C04c.4 possèdent la pose. L’hôte X soumet les commandes et publie. F06 réalise les prélèvements. V répond aux confirmations. P lit et dessine les publications.",
+    "boundary": "Un ordre lance le trajet fourni. À l’arrivée, une commande hôte distincte vérifie l’accès et le mandat. Chaque tentative de confirmation porte le transit réel de son jalon. L’arrêt ou le refus conserve les acquisitions déjà réalisées.",
+    "errors_and_retry": "La révision obsolète demande une relecture et une nouvelle soumission explicite. Le passage refusé ou l’arrêt termine l’ordre. Le refus de confirmation garde le transit, sa portion prélevée et le crédit antérieur. Une nouvelle séance ouvre une tentative.",
+    "limits": "Un acteur, un poste fixe, une configuration locale d’accès et de confirmation. Le trajet est fourni. Le profil de lancement ne fournit pas de navigation générale, de reprise de séance ni de transport."
+  },
+  "verification": {
+    "commands": [
+      "python -S -m unittest discover -s tests -q",
+      "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+      "python -S scripts/check_doc_examples.py"
+    ],
+    "launch": "python3 -S -m applications.front_p --x2-order",
+    "obstacle": "python3 -S -m applications.front_p --x2-order --obstacle"
+  }
+}

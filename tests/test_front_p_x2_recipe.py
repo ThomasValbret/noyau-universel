@@ -6,11 +6,40 @@ from applications.front_p.projection import prepare_projection
 from applications.front_p.x2_recipe import X2Recipe
 from examples.x2_route_intake import ACCESS, CLOCK, CORNER, ORIGIN
 from noyau.codec import dumps
-from noyau.contracts import StableId
+from noyau.contracts import ContractError, StableId
+from noyau.occupancy import Bounds, Occupant
 from noyau.spatial import Point
 
 
 class X2NativeRecipeTests(TestCase):
+    def test_outdated_revision_cannot_admit_work_even_if_pose_and_time_match(self):
+        recipe = X2Recipe()
+        for _ in range(5):
+            recipe.advance_one(expected_revision=int(recipe.read()["revision"]))
+        observed = recipe.read()
+        self.assertEqual((observed["mode"], observed["position"], observed["at"]),
+                         ("arrived", ACCESS.to_wire(), CLOCK.instant(4).to_wire()))
+
+        host = recipe._host
+        obstacle = Occupant("far-obstacle", (Bounds.from_size((1, 1, 1), at=(8, 8, 0)),))
+        host.set_world(host._movement.state.world.with_occupant(obstacle))
+        current = recipe.read()
+        self.assertEqual(current, {**observed, "revision": str(int(observed["revision"]) + 1)})
+        before = (host._movement.state, host._intake.work, host._intake.read())
+        pending = recipe.next_command
+        with self.assertRaises(ContractError) as caught:
+            recipe.advance_one(expected_revision=int(observed["revision"]))
+        self.assertEqual(caught.exception.code, "revision_conflict")
+        self.assertEqual(recipe.next_command, pending)
+        self.assertEqual(recipe.read(), current)
+        self.assertIs(host._movement.state, before[0])
+        self.assertIs(host._intake.work, before[1])
+        self.assertIs(host._intake.read(), before[2])
+
+        recipe.advance_one(expected_revision=int(current["revision"]))
+        self.assertEqual(recipe.read()["mode"], "working")
+        self.assertIs(host._movement.state, before[0])
+
     def test_explicit_commands_reach_the_confirmed_result(self):
         recipe = X2Recipe()
         first = {
