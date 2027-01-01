@@ -35,7 +35,7 @@ en portions. Le trajet ne transporte aucune quantité.
 ## Exemple et contrat fourni à P
 
 [O] Le [consommateur](../examples/x2_route_intake.py) est un hôte privé
-sérialisé, sans rendu, avec un départ et une tentative de travail.
+sérialisé, sans rendu, avec un parcours actif à la fois et une tentative de travail.
 `python3 -S -m examples.x2_route_intake` émet un document JSON projeté
 pour les modes script et agent. Dans la fixture, les deux modes utilisent
 le même parcours et le même stock local. Le trajet atteint le poste
@@ -84,8 +84,18 @@ La pose, le tic, la dernière portion parcourue et l’éventuel résultat
 confirmé sont conservés. Le travail F06 et la réserve V gardent leurs
 états. L’hôte refuse une révision obsolète (`revision_conflict`), un
 arrêt hors trajet actif (`invalid_transition`) ou un transit en attente
-(`pending_intake`). Le trajet s’arrête pour cette tentative locale.
+(`pending_intake`). La commande ferme le trajet courant.
 `cancel()` reste la commande qui publie `cancelled`.
+
+Après `stopped`, l’hôte peut soumettre un nouveau parcours fourni avec
+`depart_after_stop(steps, rule, expected_revision=…)`. Le port réutilise
+l’admission C04c.4 depuis la pose et le tic courants. Le parcours doit
+aboutir au même accès. Une révision obsolète, une destination étrangère,
+un transit à confirmer ou un état autre que `stopped` empêchent la
+publication. Une annulation reste définitive pour cette tentative.
+L’adoption réussie publie le nouveau mode sans portion et conserve la
+pose au tic de départ. Seule une avance ultérieure peut produire une
+nouvelle portion validée. La tentative de travail reste distincte.
 
 Le lecteur effectif [P #104](https://github.com/ThomasValbret/noyau-universel/pull/104)
 attend aussi le contexte de sa scène. L’hôte peut lui fournir
