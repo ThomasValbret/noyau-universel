@@ -1,0 +1,62 @@
+{
+  "increment": "M8/v1 resume an ongoing measurement without the active setting reference",
+  "date": "2027-01-01",
+  "branch": "codex/m8-mesure-engagee-c05m",
+  "observed_main": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+  "base_commit": "15e60e218dbed8485384f3006142e5278f334615",
+  "base_tree": "70760aa3ba696569bc0d28bffd85894eb7225cf2",
+  "base_pull_request": 94,
+  "tested_source_commit": "90ede63205955783c907a8190ca7a3c42b81b3e1",
+  "tested_source_tree": "1bfa709b8000a98978223a6543deab3e800b6227",
+  "contract": "docs/M8_MESURE_ENGAGEE_C05M.md",
+  "status": "ongoing_measurement_recovery_tested_outside_package",
+  "decision": "LOGICAL_DELEGATION",
+  "consumer": {
+    "revision": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+    "host_revision": "f47bc6c0ca36c66e57d56e6580a27cabdfa8ec3a",
+    "recovery_revision": "15e60e218dbed8485384f3006142e5278f334615",
+    "contracts": [
+      "M8/v1 restore_without_active_reference",
+      "C05m export_conditioned and ConditionedAssignments",
+      "C05c reservation claims and C05i exclusive means",
+      "F01 instants, C05a stocks and F06 milestones"
+    ]
+  },
+  "reference": {
+    "pull_request": 43,
+    "revision": "7787759c2c5a8730c58a19be151f544185358100",
+    "operator": "inventaire.f05_reseaux.atmosphere.partial_pressures",
+    "operator_blob": "1b694c85ef55d717cd5ae20c39089810787a0dd4",
+    "rights": "pending",
+    "admitted": false
+  },
+  "fixture": {
+    "volume_m3": 2,
+    "pressure_pa": 11250,
+    "gas_grams": 250,
+    "start_tick": 3,
+    "first_milestone_tick": 5,
+    "restore_tick": 6,
+    "work_stock_after_restore": 39,
+    "pieces_after_restore": 1,
+    "work_stock_reserved_after_restore": 1,
+    "completion_tick": 8,
+    "work_stock_after_completion": 38,
+    "pieces_after_completion": 2,
+    "work_stock_reserved_after_completion": 0,
+    "next_request": "waiting"
+  },
+  "executed_per_interpreter": {
+    "versions": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest discover -s tests -p test_m8_running_measurement_recovery.py -v",
+    "independent_methods": 1,
+    "reference_command": "python -I -S scripts/check_m8_running_measurement_recovery.py",
+    "reference_methods": 1,
+    "reference_outside_ci": true
+  },
+  "limits": [
+    "Canonical JSON checkpoints in memory, one running measurement and one waiting admission.",
+    "Pressure evidence gates admission. Continuous supervision and physical recovery of the measurement are outside this proof.",
+    "Final head, composed-tree checks and CI are reported in the pull request."
+  ]
+}
