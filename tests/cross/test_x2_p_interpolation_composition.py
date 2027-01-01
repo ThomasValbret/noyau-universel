@@ -447,3 +447,53 @@ class NativeInterpolationCompositionTests(TestCase):
         self.assertEqual(dumps(rejected), document)
         self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
         self.assertEqual(published_state(host), owners)
+
+        self.check_confirmation_after_refusal(host, transit, rejected)
+
+    def check_confirmation_after_refusal(self, host, transit, rejected):
+        session = host._intake
+        work, reserve = session.work, session.read()
+        spatial = host._movement.state
+        self.assertIs(session.pending, transit)
+        effect = host.confirm(accepted=True)
+        credited = session.read()
+
+        self.assertIsNone(session.pending)
+        self.assertIs(session.work, work)
+        self.assertIs(host._movement.state, spatial)
+        self.assertEqual((credited.now, credited.last_occurrence),
+                         (reserve.now, transit.intake.occurrence))
+        self.assertEqual(credited.value, reserve.value + 4)
+        self.assertEqual((effect.occurrence, effect.at, effect.credited_points),
+                         (transit.activity, transit.milestone.at, credited.value - reserve.value))
+
+        confirmed = host.project_for_scene(access_id=ACCESS_ID)
+        self.assertEqual(confirmed, {
+            **rejected,
+            "result": {
+                "occurrence": transit.activity.to_wire(),
+                "at": transit.milestone.at.to_wire(),
+                "credited_points": str(credited.value - reserve.value),
+            },
+        })
+        document = dumps(confirmed)
+        owners = published_state(host)
+        label = ("Apport confirmé · tic 7 · 4 points\n"
+                 f"Occurrence {transit.activity.namespace}/{transit.activity.value}")
+
+        self.pane.display(confirmed)
+        self.root.update_idletasks()
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertEqual(self.pose(), (4, 4, 0))
+        self.assertTrue(self.pane.result.winfo_ismapped())
+        self.assertEqual(self.pane.result["text"], label)
+        self.assertIsNone(self.pane._timer)
+
+        self.pane.display(host.project_for_scene(access_id=ACCESS_ID))
+        self.assert_frozen((4, 4, 0))
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertTrue(self.pane.result.winfo_ismapped())
+        self.assertEqual(self.pane.result["text"], label)
+        self.assertEqual(dumps(confirmed), document)
+        self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
+        self.assertEqual(published_state(host), owners)
