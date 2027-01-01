@@ -35,9 +35,10 @@ soumis aux mêmes contrôles spatiaux.
 Ce mode conserve uniquement le rôle de présentation. Depuis une
 projection JSON publiée par X2, exporter la pose, le tic et le mode public.
 Un refus s’affiche à partir de `blocked`, avec la dernière pose publiée.
-Pour afficher le point d’accès, fournir séparément un document `Point`
-F02 dans le même repère et la même unité que la pose. La révision reste
-chez l’hôte X2.
+Pour afficher l’accès, fournir un document `Point` F02 dans le même
+repère et la même unité que la pose, ou utiliser la sortie X enrichie par
+son contexte de scène. Si les deux accès sont présents, ils doivent
+coïncider. La révision de commande reste chez l’hôte X2.
 
 ```bash
 python3 -S -m applications.front_p --projection projection.json --access acces.json --svg position.svg
@@ -75,7 +76,7 @@ de 3 m/s. Ces paramètres appartiennent à cette scène préparée.
 | Lecture | Sélection, rendu, caméra et choix de destination en brouillon ne publient aucun état C04c. La cadence de rafraîchissement est propre à l’interface. |
 
 La lecture v1 a été vérifiée sur de vraies projections X2 de refus et
-d’arrivée à la tête `31ee3afed56fdd0245ff00786dc654e42a2878be`.
+d’arrivée, avec vue minimale et contexte de scène, à la tête `7d974b0e6cdf3198b9e0493cfc86eba888e33348`.
 Les champs d’activité et les diagnostics privés restent chez leurs
 producteurs. **À vérifier avec X** dans la tranche suivante. Relier une
 vue native en lecture seule aux portions validées publiées par X2 et à

@@ -27,9 +27,16 @@ class ReadOnlyProjectionTests(TestCase):
     def test_draws_spatial_status_actor_and_optional_access_without_editing_record(self):
         record = fixture()
         before = deepcopy(record)
-        for access, expected in ((None, {"actor"}), (point(4, 4), {"actor", "access"})):
-            with self.subTest(access=access):
-                root = ElementTree.fromstring(render_projection(record, access=access))
+        access = point(4, 4)
+        context = {**record, "access": access.to_wire()}
+        cases = (
+            (record, None, {"actor"}),
+            (record, access, {"actor", "access"}),
+            (context, None, {"actor", "access"}),
+        )
+        for payload, supplied_access, expected in cases:
+            with self.subTest(access=supplied_access, expected=expected):
+                root = ElementTree.fromstring(render_projection(payload, access=supplied_access))
                 labels = [element.text for element in root.findall("{*}text")]
                 boxes = {element.get("data-instance") for element in root.findall("{*}polygon")}
                 self.assertIn("Passage refusé · tic 12", labels)
@@ -45,3 +52,7 @@ class ReadOnlyProjectionTests(TestCase):
         with self.assertRaises(ContractError) as error:
             render_projection(fixture(), access=other_access)
         self.assertEqual(error.exception.code, "incompatible_projection")
+        context = {**fixture(), "access": local_access.to_wire()}
+        with self.assertRaises(ContractError) as error:
+            render_projection(context, access=point(3, 3))
+        self.assertEqual(error.exception.code, "conflicting_access")

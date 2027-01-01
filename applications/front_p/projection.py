@@ -25,6 +25,11 @@ def render_projection(record, *, access=None):
             or type(record.get("version")) is not int or record["version"] != 1):
         raise ContractError("unsupported_projection", "Expected x2.projection v1")
     position = Point.from_wire(record.get("position"))
+    if "access" in record:
+        scene_access = Point.from_wire(record["access"])
+        if access is not None and access != scene_access:
+            raise ContractError("conflicting_access", "The supplied access differs from the scene context")
+        access = scene_access
     if len(position.coordinates) != 2 or (access is not None and (
         type(access) is not Point or len(access.coordinates) != 2
         or position.frame != access.frame or position.unit != access.unit
