@@ -1,0 +1,240 @@
+{
+  "increment": "C00-convergence-spatiale",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/c00-convergence-spatiale",
+  "base_commit": "59c2da634af242c1da49e9ddc2114cc45d4bbb61",
+  "base_tree": "32639f2ae971fbad4efa5cddc9b878f49d3d1e9b",
+  "scope": "Triage des preuves X et M8. Contrat local v1 proposé pour le déplacement commandé et sa projection F16. Démarrage coordonné des fronts.",
+  "partners": {
+    "M5_merge": "1048990f191a293550786660d0f629645dc96eef",
+    "X1_publication_merge": "f1f76407bf961107b16053ae8f936a00018c181f",
+    "C04c4_merge": "01235aab07091a8a76324274e35e3a0d3bbe294e",
+    "lot_07_reference": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+    "lot_07_handoff": "073fca2c412813e44a0b75c844237a8a6677a09a"
+  },
+  "triage": {
+    "heads": [
+      {
+        "pr": 88,
+        "head": "397e8f990a909d6f365c10ba9495e1fd19e2de12",
+        "base_ref": "main",
+        "decision": "Preuve complémentaire prête"
+      },
+      {
+        "pr": 91,
+        "head": "85a5a1e4641f54a5d07adcbea1b0fdba23e8df8d",
+        "base_ref": "main",
+        "decision": "Preuve complémentaire prête"
+      },
+      {
+        "pr": 93,
+        "head": "4769e8309ceb5db9f8c7da32fc6d79cf37a85542",
+        "base_ref": "main",
+        "decision": "Extension de couverture différable"
+      },
+      {
+        "pr": 95,
+        "head": "78a8e44d6a833633349f351e43636c1d6511666c",
+        "base_ref": "main",
+        "decision": "Extension de couverture différable"
+      },
+      {
+        "pr": 98,
+        "head": "74abb6c252dfb212840557220af41eb05c9fe534",
+        "base_ref": "main",
+        "decision": "Extension de couverture différable"
+      },
+      {
+        "pr": 87,
+        "head": "6d1eebeb1bedd82cec09b02e8638510c162bdb54",
+        "base_ref": "main",
+        "decision": "Preuve complémentaire prête"
+      },
+      {
+        "pr": 90,
+        "head": "f47bc6c0ca36c66e57d56e6580a27cabdfa8ec3a",
+        "base_ref": "main",
+        "decision": "Défaut d’hôte M8 démontré"
+      },
+      {
+        "pr": 92,
+        "head": "8bb8f0d1fe7a517b80260d360db4668ea8114b4b",
+        "base_ref": "codex/m8-constat-tardif-c05m",
+        "decision": "Preuve complémentaire dépendante"
+      },
+      {
+        "pr": 94,
+        "head": "15e60e218dbed8485384f3006142e5278f334615",
+        "base_ref": "codex/m8-constat-tardif-c05m",
+        "decision": "Défaut d’hôte M8 démontré"
+      },
+      {
+        "pr": 96,
+        "head": "f817f1faeb7a3e00bfc3d88161887808197d40ee",
+        "base_ref": "codex/m8-reference-absente-c05m",
+        "decision": "Extension de couverture différable"
+      },
+      {
+        "pr": 97,
+        "head": "7188d753436beaa4d457c141cbb9b064fe443c2b",
+        "base_ref": "codex/m8-mesure-engagee-c05m",
+        "decision": "Extension de couverture différable"
+      }
+    ],
+    "combined_local_tree": "bbd2dc98e1156319017f49d3402d045cdb58bc8c",
+    "tests_per_python": 14,
+    "test_files": [
+      "tests/test_intake_foreign_rank_after_terminal_ack.py",
+      "tests/test_intake_historical_rank_after_terminal_ack.py",
+      "tests/test_intake_restart_after_terminal_ack.py",
+      "tests/test_intake_terminal_awaiting_ack.py",
+      "tests/test_intake_unknown_issuance_after_terminal_ack.py",
+      "tests/test_m8_late_pressure_report.py",
+      "tests/test_m8_loaded_measurement_cancellation.py",
+      "tests/test_m8_missing_setting_reference.py",
+      "tests/test_m8_pressure_recovery.py",
+      "tests/test_m8_returned_volume.py",
+      "tests/test_m8_running_measurement_recovery.py"
+    ],
+    "python_versions": [
+      "3.12.14",
+      "3.13.5"
+    ],
+    "branch_dependencies": [
+      [
+        90,
+        92
+      ],
+      [
+        90,
+        94
+      ],
+      [
+        94,
+        96
+      ],
+      [
+        96,
+        97
+      ]
+    ]
+  },
+  "checks": {
+    "targeted_main_tests_per_python": 142,
+    "front_paths_tests_per_python": 3,
+    "executed_doc_examples_per_python": 8,
+    "relative_links_per_python": 1079,
+    "lot_07_CI": 53053175337,
+    "lot_07_tests_per_python": 18,
+    "lot_07_CI_suite_per_python": 2142,
+    "lot_07_handoff_fixture": {
+      "command": "python -S inventaire/examples/passage_transport.py",
+      "elapsed_ticks": 6,
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ]
+    },
+    "X_100_projection_fixture": {
+      "command": "python -S -m examples.x2_route_intake",
+      "schema": "x2.projection v1",
+      "script_modes": [
+        "arrived",
+        "working",
+        "working",
+        "completed"
+      ],
+      "script_fixture_ticks": [
+        4,
+        4,
+        5,
+        8
+      ],
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ]
+    }
+  },
+  "limits": [
+    "Le déplacement et la lecture SVG minimale sont raccordés aux nouvelles têtes X/P. Le résultat F06 visible et l’animation native sur le fournisseur X restent à éprouver.",
+    "La géométrie de rendu et le dernier jalon du profil discret du lot 07 ont leurs propres garanties.",
+    "Les droits de réutilisation de la réserve restent à clarifier avant admission du code."
+  ],
+  "active_fronts": {
+    "X_100": "05447dcc679a9d4074449ef9e54cf59514bedaa8",
+    "V_102": "7ca8d90f7cfbf1215a6af0e1321ac1caef0d5ad2",
+    "M_103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
+    "local_tree": "c237697eb8b245221fb2257b63cc41e204cf6252",
+    "tests_per_python": 22,
+    "P_status": "Raccord de lecture constaté sur une tête X enrichie antérieure. La tête X minimale courante doit être raccordée au lecteur P.",
+    "initial_X_100": "229fc4aa50e2c9619f10e7d55dd1dd6c67e8315f",
+    "initial_XMV_tree": "241037b63ab3e89edd22a4e613fc7d1032e3503e",
+    "initial_XMV_tests_per_python": 18,
+    "P_branch": "codex/f16-consommateur-spatial",
+    "P_head": "b78369bd0bc25663d678a8707addfc7301b66f91",
+    "initial_P_head": "87a6e361d92390f0754d3a5fdb6e9d5bb6b341fe",
+    "P_104": "b78369bd0bc25663d678a8707addfc7301b66f91",
+    "XP_read_only": {
+      "combined_tree": "5aaaf2cf78226eb144007a39150b55fbe98f4ca8",
+      "tests_per_python": 12,
+      "exports_per_python": 2,
+      "export_command": "python -S -m applications.front_p --projection projection.json --svg position.svg",
+      "blocked": {
+        "position_m": [
+          4,
+          0
+        ],
+        "tick": 2,
+        "revision": 3
+      },
+      "arrived": {
+        "position_m": [
+          4,
+          4
+        ],
+        "tick": 4,
+        "revision": 5
+      },
+      "checks": [
+        "SVG contains the public movement state, dates and revisions",
+        "Input JSON bytes and producer state are unchanged",
+        "Private obstacle identity is absent"
+      ]
+    },
+    "interface_at_cutoff": {
+      "X_100": "31ee3afed56fdd0245ff00786dc654e42a2878be",
+      "P_104": "b78369bd0bc25663d678a8707addfc7301b66f91",
+      "combined_tree": "e3de763a4c7e8165c8d20b513e895b556a4388ae",
+      "error": "invalid_record on access Point parsing",
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ],
+      "decision": "X2 v1 minimal keeps at, position, portion, mode, action and result. Scene configuration supplies the actor and access point. Host command port owns spatial_revision and expected_revision.",
+      "follow_up": "P adapts and repeats actual SVG exports from the pinned X head. The P direct scene remains independent.",
+      "status": "Historical mismatch, resolved at the pinned heads recorded below."
+    },
+    "XP_restored": {
+      "X_100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+      "P_104": "7d2ecba9ebe7a52f992604d2c50baa140de9469f",
+      "combined_tree": "8a6021a37f8316a672f5255cc15263f259dadf37",
+      "tests_per_python": 12,
+      "exports_per_python": 4,
+      "cases": [
+        "blocked",
+        "arrived"
+      ],
+      "scene_forms": [
+        "minimal projection plus host access file",
+        "projection with context supplied by X"
+      ],
+      "checks": [
+        "Published pose and F01 tick match both scene forms",
+        "Input JSON bytes and producer state are unchanged",
+        "Private obstacle identity is absent"
+      ]
+    }
+  }
+}
