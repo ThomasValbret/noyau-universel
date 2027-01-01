@@ -51,9 +51,10 @@ class NativeX2WindowTests(TestCase):
         self.assertEqual(recipe.read(), before)
         self.assertIn("tic 8", view.result["text"])
 
-    def test_window_freezes_an_active_animation_on_refusal_and_interruption(self):
+    def test_window_freezes_an_active_animation_on_refusal_interruption_or_stop(self):
         for scenario, title in (("refus", "Passage refusé · tic 2"),
-                                ("interruption", "Annulé · tic 2")):
+                                ("interruption", "Annulé · tic 2"),
+                                ("arret", "Arrêté · tic 2")):
             with self.subTest(scenario=scenario):
                 root = tk.Tk()
                 try:

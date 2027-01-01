@@ -21,6 +21,7 @@ class X2Recipe:
         endings = {
             "refus": (("Présenter la suite avec un obstacle", self._block_route),),
             "interruption": (("Interrompre le trajet au point atteint", self._interrupt_route),),
+            "arret": (("Arrêter le déplacement au point atteint", self._stop_route),),
             "complet": (
                 ("Publier le début de la seconde portion", partial(self._advance, 3)),
                 ("Atteindre le point d’accès", partial(self._advance, 4, arrived=True)),
@@ -69,6 +70,10 @@ class X2Recipe:
     def _interrupt_route(self):
         self._host.cancel()
         return "Trajet interrompu par X2."
+
+    def _stop_route(self):
+        self._host.stop_route(expected_revision=self._host.spatial_revision)
+        return "Déplacement arrêté par X2."
 
     def _start(self, expected):
         actual = self._host.start_work(permitted=True, expected_revision=self._host.spatial_revision)

@@ -63,7 +63,7 @@ Le JSON suit les représentations exactes de ces valeurs.
 | `at` | Date logique effectivement atteinte. Une demande refusée peut rendre un changement de mode à la même date. |
 | `position` | Point exécuté par C04c.3 sous admission C04c.4 à `at`. L’occupation est dérivée par C04c.4. |
 | `portion` | Dernière portion mobile de la dernière avance de temps publiée, ou `null`. `start`, `finish`, `origin` et `destination` décrivent une seule portion linéaire effectivement contrôlée. P peut interpoler à l’intérieur de cet intervalle, fins comprises. Cette portion ne remplace ni la pose publiée ni les autres segments et n’autorise aucune extrapolation. |
-| `mode` | `idle`, `travelling`, `blocked`, `arrived`, `working`, `completed` ou `cancelled`. `completed` attend la confirmation du dernier apport. |
+| `mode` | `idle`, `travelling`, `blocked`, `arrived`, `working`, `completed`, `stopped` ou `cancelled`. `completed` attend la confirmation du dernier apport. |
 | `action` | `travel` pendant un trajet actif ou bloqué, `intake` pendant le travail ou l’attente de confirmation, sinon `null`. |
 | `result` | Dernier apport confirmé. `occurrence` est le `StableId` d’activité du transit F06 confirmé, `at` est la date F01 de son jalon et `credited_points` est le crédit en points fonctionnels, encodé en texte. `null` avant la première confirmation. Une annulation conserve le dernier résultat confirmé. |
 
@@ -77,6 +77,15 @@ C04c.4 et le monde spatial. L’accès logique et le mandat sont relus à la
 commande. P peut s’appuyer sur les données projetées
 pour une présentation passive et obtenir les commandes autorisées
 auprès de son propre raccord.
+
+`stop_route(expected_revision=…)` arrête un trajet actif à la date
+atteinte et publie le mode `stopped` avec une nouvelle révision spatiale.
+La pose, le tic, la dernière portion parcourue et l’éventuel résultat
+confirmé sont conservés. Le travail F06 et la réserve V gardent leurs
+états. L’hôte refuse une révision obsolète (`revision_conflict`), un
+arrêt hors trajet actif (`invalid_transition`) ou un transit en attente
+(`pending_intake`). Le trajet s’arrête pour cette tentative locale.
+`cancel()` reste la commande qui publie `cancelled`.
 
 Le lecteur effectif [P #104](https://github.com/ThomasValbret/noyau-universel/pull/104)
 attend aussi le contexte de sa scène. L’hôte peut lui fournir

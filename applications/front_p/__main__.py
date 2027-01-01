@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--access", type=Path, help="optional scene access Point JSON")
     parser.add_argument("--svg", type=Path, help="SVG destination for a read-only projection")
     parser.add_argument("--x2-native", action="store_true", help="run the native recipe on the X2 host")
-    parser.add_argument("--scenario", choices=("complet", "refus", "interruption"),
+    parser.add_argument("--scenario", choices=("complet", "refus", "interruption", "arret"),
                         help="select the scenario for --x2-native")
     options = parser.parse_args()
     if options.scenario is not None and not options.x2_native:

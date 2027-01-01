@@ -100,14 +100,18 @@ projection terminée. Les têtes X et P, les captures et les tests sont
 ```bash
 python3 -S -m applications.front_p --x2-native --scenario refus
 python3 -S -m applications.front_p --x2-native --scenario interruption
+python3 -S -m applications.front_p --x2-native --scenario arret
 ```
 
 Dans chaque scénario, envoyer les trois premières commandes jusqu’à
-« En déplacement · tic 2 ». La dernière commande demande à X2 de
-franchir un passage fermé ou d’interrompre le trajet. L’envoyer pendant
-la relecture, puis cliquer sur **Relire la projection**. La légende
+« En déplacement · tic 2 ». La dernière commande exerce un passage
+refusé, l’annulation de la tentative ou l’arrêt du déplacement.
+L’envoyer pendant la relecture, puis cliquer sur **Relire la projection**. La légende
 revient à « position publiée » et l’acteur reste à la pose du tic 2.
-Le scénario par défaut poursuit vers l’arrivée et le résultat F06.
+`arret` affiche « Arrêté » à partir de la publication `stopped` de
+la commande X2 `stop_route()`. Le scénario `interruption` affiche
+« Annulé » à partir de `cancelled`. Le scénario par défaut poursuit
+vers l’arrivée et le résultat F06.
 
 La vue Tk rejoue la dernière portion parcourue et validée que X2 publie
 en mode `travelling`. Les deux points ont le même repère XY et la même
