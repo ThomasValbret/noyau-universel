@@ -2,7 +2,7 @@
 import unittest
 
 from examples.x2_route_intake import (
-    ACCESS, ACCESS_ID, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
+    ACCESS, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
 )
 from noyau.contracts import ContractError
 from noyau.occupancy import Bounds, Occupant
@@ -88,15 +88,14 @@ class RouteIntakeTests(unittest.TestCase):
                 reached = host.advance(CLOCK.instant(20), external=CLOCK.instant(1))
                 self.assertEqual(reached.at, CLOCK.instant(1))
                 self.assertTrue(reached.external_due)
-                en_route_revision = host.project().revision
+                en_route_revision = host.spatial_revision
                 host.set_access(opened=False)
                 arrival = host.advance(CLOCK.instant(20))
                 self.assertEqual(arrival.at, CLOCK.instant(4))
                 self.assertTrue(arrival.arrived)
                 arrived = host.project()
                 self.assertEqual(arrived.position, ACCESS)
-                self.assertEqual((arrived.actor, arrived.access_id, arrived.access), ("actor", ACCESS_ID, ACCESS))
-                self.assertEqual(arrived.arrived_at, CLOCK.instant(4))
+                self.assertEqual(host._movement.state.execution.arrived_at, CLOCK.instant(4))
                 with self.assertRaises(ContractError) as stale:
                     host.start_work(permitted=True, expected_revision=en_route_revision)
                 self.assertEqual(stale.exception.code, "revision_conflict")
@@ -105,7 +104,7 @@ class RouteIntakeTests(unittest.TestCase):
                 self.assertEqual(host.start_work(permitted=False), "permission_denied")
                 self.assert_stock(host, 4, 0, 0)
                 self.assertIsNone(host._intake.work.activity.started_at)
-                self.assertEqual(host.start_work(permitted=True, expected_revision=arrived.revision), "allowed")
+                self.assertEqual(host.start_work(permitted=True, expected_revision=host.spatial_revision), "allowed")
                 self.assertEqual(host._intake.work.activity.started_at, CLOCK.instant(4))
                 self.assert_stock(host, 4, 2, 0)
 
@@ -138,14 +137,8 @@ class RouteIntakeTests(unittest.TestCase):
         self.assertEqual([row["at"]["ticks"] for row in script], ["4", "4", "5", "8"])
         self.assertEqual([row["mode"] for row in script], ["arrived", "working", "working", "completed"])
         self.assertEqual(script[-1]["result"]["credited_points"], "4")
-        self.assertEqual(script[2]["result"]["state"], "milestone")
-        self.assertEqual(script[-1]["result"]["state"], "completed")
-        self.assertEqual(script[-1]["arrived_at"]["ticks"], "4")
-        self.assertEqual(script[-1]["movement_mode"], "arrived")
-        self.assertEqual(set(script[-1]), {
-            "schema", "version", "actor", "access_id", "access", "at", "revision",
-            "position", "movement_mode", "arrived_at", "portion", "mode", "action", "result",
-        })
+        self.assertEqual(set(script[-1]), {"schema", "version", "at", "position", "portion",
+                                          "mode", "action", "result"})
 
     def test_closure_at_a_jalon_preserves_the_acquired_effect_and_releases_the_rest(self):
         for agent in (None, AGENT):

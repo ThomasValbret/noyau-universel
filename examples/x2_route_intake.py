@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from noyau.codec import dumps
-from noyau.contracts import ContractError, StableId, checked_id, checked_int
+from noyau.contracts import ContractError, StableId, checked_int
 from noyau.functional_reserve import FunctionalReserve, ReserveProfile
 from noyau.intake_activity import PORTION
 from noyau.intake_session import IntakeSession
@@ -38,28 +38,17 @@ class ValidatedPortion:
 
 @dataclass(frozen=True, slots=True)
 class ConfirmedEffect:
-    occurrence: StableId
     at: Instant
-    state: str
     credited_points: int
 
     def to_wire(self) -> dict:
-        return {
-            "occurrence": self.occurrence.to_wire(), "at": self.at.to_wire(),
-            "state": self.state, "credited_points": str(self.credited_points),
-        }
+        return {"at": self.at.to_wire(), "credited_points": str(self.credited_points)}
 
 
 @dataclass(frozen=True, slots=True)
 class Projection:
-    actor: str
-    access_id: StableId
-    access: Point
     at: Instant
-    revision: int
     position: Point
-    movement_mode: str
-    arrived_at: Instant | None
     portion: ValidatedPortion | None
     mode: str
     action: str | None
@@ -68,11 +57,7 @@ class Projection:
     def to_wire(self) -> dict:
         return {
             "schema": "x2.projection", "version": 1,
-            "actor": self.actor, "access_id": self.access_id.to_wire(),
-            "access": self.access.to_wire(), "at": self.at.to_wire(),
-            "revision": str(self.revision), "position": self.position.to_wire(),
-            "movement_mode": self.movement_mode,
-            "arrived_at": self.arrived_at.to_wire() if self.arrived_at is not None else None,
+            "at": self.at.to_wire(), "position": self.position.to_wire(),
             "portion": self.portion.to_wire() if self.portion is not None else None,
             "mode": self.mode, "action": self.action,
             "result": self.result.to_wire() if self.result is not None else None,
@@ -94,7 +79,7 @@ class RouteIntake:
     """Serialize calls and transfer exclusive use of movement and reserve."""
 
     def __init__(self, movement: SpatialRouteExecution, reserve: FunctionalReserve,
-                 resources: ResourceState, *, access_id: StableId, access: Point, access_open: bool,
+                 resources: ResourceState, *, access: Point, access_open: bool,
                  source: str, durations: tuple[int, int], points: int,
                  agent: StableId | None = None):
         state = movement.state.execution
@@ -112,7 +97,6 @@ class RouteIntake:
         self._intake = IntakeSession(reserve, resources, source=source, durations=durations,
                                      points=points, agent=agent)
         self._agent = agent
-        self._access_id = checked_id(access_id, "access")
         self._access = access
         self._access_open = access_open
         self._cancelled = False
@@ -120,10 +104,13 @@ class RouteIntake:
         self._portion = None
         self._result = None
 
+    @property
+    def spatial_revision(self) -> int:
+        """Local revision for host commands, outside the presentation projection."""
+        return self._movement.state.revision
+
     def project(self) -> Projection:
-        spatial = self._movement.state
-        state = spatial.execution
-        movement_mode = "blocked" if self._blocked and state.mode == "running" else state.mode
+        state = self._movement.state.execution
         activity = self._intake.work.activity
         if self._cancelled:
             mode, action = "cancelled", None
@@ -135,11 +122,7 @@ class RouteIntake:
             mode, action = ("blocked" if self._blocked else "travelling"), "travel"
         else:
             mode, action = state.mode, None
-        return Projection(
-            self._movement.anchor.occupant.id, self._access_id, self._access,
-            state.now, spatial.revision, state.position, movement_mode, state.arrived_at,
-            self._portion, mode, action, self._result,
-        )
+        return Projection(state.now, state.position, self._portion, mode, action, self._result)
 
     def _require_settled(self):
         if self._intake.pending is not None:
@@ -226,9 +209,7 @@ class RouteIntake:
     def confirm(self, *, accepted: bool) -> ConfirmedEffect:
         """Confirm the actual local milestone. A refusal keeps X1's transit."""
         result = self._intake.confirm(self._intake.pending, accepted=accepted)
-        state = "completed" if self._intake.work.activity.mode == "completed" else "milestone"
-        self._result = ConfirmedEffect(result.transit.activity, result.transit.milestone.at,
-                                       state, result.credited)
+        self._result = ConfirmedEffect(result.transit.milestone.at, result.credited)
         return self._result
 
     def set_world(self, world: InteractionWorld) -> None:
@@ -265,7 +246,6 @@ METRE = Unit(StableId("x2", "metre"), StableId("x2", "length"))
 ORIGIN = Point(FRAME, (0, 0), METRE)
 CORNER = Point(FRAME, (4, 0), METRE)
 ACCESS = Point(FRAME, (4, 4), METRE)
-ACCESS_ID = StableId("x2", "intake-access")
 STEPS = (MoveTo(CORNER), MoveTo(ACCESS))
 RULE = DurationRule(CLOCK.duration(2))
 AGENT = StableId("x2", "operator")
@@ -281,7 +261,7 @@ def make_demo(*, agent: StableId | None = None) -> RouteIntake:
     reserve = FunctionalReserve(profile, now=CLOCK.instant(0), value=8, rate=1)
     stock = StockBook([PORTION], [StockBin("source", PORTION.id, 4, 8)])
     state = ResourceState(ReservationBook(stock), {})
-    return RouteIntake(movement, reserve, state, access_id=ACCESS_ID, access=ACCESS, access_open=True,
+    return RouteIntake(movement, reserve, state, access=ACCESS, access_open=True,
                        source="source", durations=(1, 3), points=4, agent=agent)
 
 
@@ -293,7 +273,7 @@ def demo(agent: StableId | None) -> list[dict]:
     if not (arrived.arrived and arrived.external_due and arrived.entered_need):
         raise RuntimeError("The route did not reach the shared arrival boundary")
     rows = [host.project().to_wire()]
-    if host.start_work(permitted=True, expected_revision=host.project().revision) != "allowed":
+    if host.start_work(permitted=True, expected_revision=host.spatial_revision) != "allowed":
         raise RuntimeError("The local activity did not start")
     rows.append(host.project().to_wire())
     for _ in range(2):
