@@ -8,6 +8,7 @@ from applications.front_p.x2_animation import PLAYBACK_NS
 from applications.front_p.x2_native import ProjectionPane
 from examples.x2_route_intake import ACCESS, ACCESS_ID, AGENT, CLOCK, RULE, STEPS, make_demo
 from noyau.codec import dumps
+from noyau.contracts import ContractError
 from noyau.occupancy import Bounds, Occupant
 from noyau.routes import MoveTo
 
@@ -422,5 +423,27 @@ class NativeInterpolationCompositionTests(TestCase):
         self.assertEqual(self.pane.result["text"], "")
         self.assertFalse(self.pane.result.winfo_ismapped())
         self.assertEqual(dumps(pending), document)
+        self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
+        self.assertEqual(published_state(host), owners)
+
+        with self.assertRaises(ContractError) as refused:
+            host.confirm(accepted=False)
+        self.assertEqual(refused.exception.code, "intake_refused")
+        self.assertIs(session.pending, transit)
+        self.assertIs(session.work.state.resources, book)
+        self.assertIs(session.read(), reserve)
+        self.assertEqual(published_state(host), owners)
+
+        rejected = host.project_for_scene(access_id=ACCESS_ID)
+        self.assertEqual(dumps(rejected), document)
+        self.pane.display(rejected)
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertEqual(self.canvas_geometry(), frozen)
+        self.assertEqual(self.pane.result["text"], "")
+        self.assert_frozen((4, 4, 0))
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertEqual(self.pane.result["text"], "")
+        self.assertFalse(self.pane.result.winfo_ismapped())
+        self.assertEqual(dumps(rejected), document)
         self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
         self.assertEqual(published_state(host), owners)

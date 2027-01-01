@@ -1,0 +1,49 @@
+{
+  "receipt": "x2-p-refus-premier-apport-f06-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-refus-premier-apport-f06",
+  "base_x125": "3d0971c66a63b73bddbea255726b333abe1fa549",
+  "main_at_start": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "pending_milestone_proof_x125": "3d0971c66a63b73bddbea255726b333abe1fa549",
+    "explicit_start_proof_x123": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "arrival_proof_x121": "721573e48310317bf1db900246d8689e5e77bdea",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+    "prior_replay_receipt_p126": "3d3cbf31e06a8f297ebb349d88cd55c94304a666"
+  },
+  "contract": {
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. Après intake_refused, le document est identique à celui du jalon en attente. Il porte working, movement_mode arrived, action intake, portion null et result null.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Le refus reste au tic F01 7 et la date d’arrivée au tic 6. Le stock utilise les portions du banc et V ses points fonctionnels. L’horloge de présentation Tk est indépendante.",
+    "authority_and_publication": "C04c.4 possède la pose. F06 a débité la portion au jalon. X1 conserve le même transit local après refus. V refuse la confirmation et conserve son état et son occurrence de crédit. X2 conserve sa projection. P lit ce document et possède seulement son dessin.",
+    "validity": "P affiche En activité · tic 7 à (4, 4) m. La géométrie demeure fixe, le bandeau d’apport reste vide et masqué et le minuteur de rejeu reste arrêté, y compris après relecture et attente en temps de présentation.",
+    "errors_and_retry": "confirm(accepted=False) retourne le code intake_refused par exception. Le débit acquis et l’objet de transit restent disponibles dans le périmètre X1. Toute reprise relève d’une confirmation explicite sur ce transit, dans le budget de X1. Le scénario se termine après le premier refus.",
+    "scope": "Flux local ordonné, un acteur, un accès, script et agent. La preuve porte sur la première confirmation refusée après le jalon F06."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 13,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "En script et en agent, la commande de refus conserve par identité le transit du premier jalon, le livre de ressources après débit et l’état V.",
+      "La projection publiée après le refus reste identique octet pour octet. P affiche le même titre et la même géométrie à la pose publiée. Le libellé d’apport reste vide et son bandeau masqué.",
+      "Après relecture et deux durées de présentation, la pose, le minuteur, les octets et les états publiés X2, F06 et V restent identiques."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, effacer le transit quand la confirmation est refusée fait échouer la preuve d’identité dans les deux modes.",
+      "Sur une archive jetable, publier un apport dans X2 malgré l’exception de refus fait échouer la preuve de conservation de l’état publié dans les deux modes."
+    ]
+  }
+}
