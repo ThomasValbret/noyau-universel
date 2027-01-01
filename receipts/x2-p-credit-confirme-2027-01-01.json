@@ -23,8 +23,8 @@
     "scope": "Date et crédit du v1 publié, pour une activité. L’identité facultative du résultat et le raccord natif ont leurs propres recettes."
   },
   "verification": {
-    "baseline_tree": "39633aee7d10acf2b53da84903d7be5bc3b1ea4b",
-    "baseline_observation": "Le résultat confirmé est présent dans la vraie projection de X au tic 8. Le lecteur de pose intégré par #104 ne l’affiche pas.",
+    "baseline_tree": "39633aee7d10acf2b11f2f2395b809c238a91cd3",
+    "baseline_observation": "Le résultat confirmé est présent dans la vraie projection de X. Les deux nouvelles méthodes échouent sur le lecteur de pose intégré par #104 à l’assertion de présence de la légende.",
     "python": ["3.12.14", "3.13.5"],
     "command": "python -S -m unittest -v tests.test_x2_p_confirmed_credit tests.test_x2_route_intake tests.test_front_p tests.test_front_p_projection tests.test_spatial_reserve_profile tests.test_x2_supplied_passage",
     "passed_per_version": 29,
@@ -35,7 +35,8 @@
       "Le second transit et son refus au tic 8 laissent visible le premier crédit du tic 5. Après confirmation, la vue au tic 9 affiche le crédit du tic 8.",
       "Les lectures répétées préservent la projection, les octets d’entrée et la révision spatiale. Les deux modes de fourniture du point d’accès donnent le même SVG.",
       "La commande d’export du lecteur P affiche le crédit du tic 8 à partir du vrai document X2, avec le même SVG sous les deux Python."
-    ]
+    ],
+    "separate_occurrence_check": "La recette croisée d’identité livrée par P attend ConfirmedEffect.occurrence. Cet attribut est absent du producteur v1 épinglé, le test d’identité échoue donc hors de la recette date et crédit."
   },
   "prior_proposal": {
     "pr": 105,
