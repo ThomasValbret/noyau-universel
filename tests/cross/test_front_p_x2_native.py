@@ -5,6 +5,7 @@ from unittest import TestCase
 
 from applications.front_p.x2_native import RecipeWindow
 from applications.front_p.x2_recipe import X2Recipe
+from examples.x2_route_intake import CLOCK
 
 
 class NativeX2WindowTests(TestCase):
@@ -46,3 +47,29 @@ class NativeX2WindowTests(TestCase):
         root.update()
         self.assertEqual(recipe.read(), before)
         self.assertIn("tic 8", view.result["text"])
+
+    def test_confirmed_result_fits_the_minimum_window_after_interruption(self):
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        recipe = X2Recipe()
+        window = RecipeWindow(root, recipe)
+        root.update()
+        for _ in range(7):
+            window.advance_button.invoke()
+        host = recipe._host
+        host.set_access(opened=False)
+        host.advance(CLOCK.instant(7))
+        published = recipe.read()
+
+        root.geometry("890x560")
+        root.update()
+        self.assertEqual((root.winfo_width(), root.winfo_height()), (890, 560))
+        window.read_button.invoke()
+        root.update()
+
+        view = window.projection
+        self.assertEqual(view.title["text"], "Annulé · tic 7")
+        self.assertEqual(view.result["text"], "Apport confirmé · tic 5 · 4 points\nOccurrence x1.activity/1")
+        self.assertTrue(view.result.winfo_ismapped())
+        self.assertGreaterEqual(view.result.winfo_height(), view.result.winfo_reqheight())
+        self.assertEqual(recipe.read(), published)

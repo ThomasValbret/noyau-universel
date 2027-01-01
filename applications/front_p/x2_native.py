@@ -21,16 +21,20 @@ class ProjectionPane:
 
     def __init__(self, parent):
         self._view = None
+        parent.columnconfigure(0, weight=1)
+        parent.rowconfigure(1, weight=1)
         self.title = _label(parent, size=17, bold=True)
-        self.title.pack(fill="x", pady=(0, 10))
+        self.title.grid(row=0, column=0, sticky="ew", pady=(0, 10))
         self.canvas = tk.Canvas(parent, width=620, height=365, bg="#f4f6fb", highlightthickness=0)
-        self.canvas.pack(fill="both", expand=True)
+        self.canvas.grid(row=1, column=0, sticky="nsew")
         self.renderer = CanvasRenderer(self.canvas)
         self.canvas.bind("<Configure>", self._draw)
         self.legend = _label(parent, size=10)
-        self.legend.pack(fill="x", pady=(6, 8))
+        self.legend.grid(row=2, column=0, sticky="ew", pady=(6, 8))
         self.result = _label(parent, background="#e2ece9", wraplength=570)
         self.result.configure(padx=12, pady=10)
+        self.result.grid(row=3, column=0, sticky="ew")
+        self.result.grid_remove()
 
     def display(self, record):
         self._view = prepare_projection(record)
@@ -38,10 +42,10 @@ class ProjectionPane:
         self.legend.configure(text=self._view.legend.replace("     ", "   |   "))
         if self._view.outcome:
             self.result.configure(text="\n".join(self._view.outcome))
-            self.result.pack(fill="x")
+            self.result.grid()
         else:
             self.result.configure(text="")
-            self.result.pack_forget()
+            self.result.grid_remove()
         self._draw()
 
     def _draw(self, _event=None):
@@ -50,6 +54,9 @@ class ProjectionPane:
         viewport = self._view.viewport
         width = self.canvas.winfo_width()
         height = self.canvas.winfo_height()
+        wraplength = max(1, width - 24)
+        if int(self.result["wraplength"]) != wraplength:
+            self.result.configure(wraplength=wraplength)
         x, y = viewport.origin
         view = replace(viewport, width=width, height=height,
                        origin=(x + (width - 700) / 2, y + (height - 400) / 2))
