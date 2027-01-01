@@ -1,0 +1,46 @@
+{
+  "increment": "P/F16 — Consommateur spatial animé",
+  "date_utc": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f16-consommateur-spatial",
+  "base_and_tested_providers": "59c2da634af242c1da49e9ddc2114cc45d4bbb61",
+  "references": {
+    "C04c3_route_execution": "20a525c76e58e6a06d8c8fdb6cee4a50a5ebecd8",
+    "C04c4_route_admission": "37a9c6459c66d8561d2ae392252327da58d4158f",
+    "C10a_graphics_view": "5f79aff85bf457ff651557b93a417c47b53978b6",
+    "lot_07_read_at_PR43_head": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+    "interfront_notes": "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "coordination": "docs/FRONTS_ET_CONVERGENCES.md"
+  },
+  "consumed": [
+    "C04c.4 SpatialRouteExecution (prescribed-route/block/v1)",
+    "C04c.3 RouteExecution, C04c.2 RoutePlan.sample",
+    "C04c.1 SpeedRule, F01 Clock, F02 Point and occupancy",
+    "C10a Scene, CanvasRenderer, Viewport"
+  ],
+  "provided": "Client source F16 hors paquet noyau. Scène statique, sélection, destination ou chemin fourni, départ, pause, reprise et diagnostic de refus.",
+  "handoff_to_X": "Position autoritaire et tic publiés par C04c.4. Raccord direct éprouvé en attendant une interface de lecture X2. Proposition de compatibilité ouverte à X.",
+  "checks_executed": {
+    "command": "python -S -m unittest tests.test_front_p -v",
+    "interpreters": ["3.12.14", "3.13.5"],
+    "tests_per_interpreter": 4,
+    "render_parity": {
+      "render_read_intervals_in_local_ticks": [25, 140],
+      "comparison": "Même état d’exécution, révision et occupation à chaque publication qu’en exécution sans rendu."
+    },
+    "native": {
+      "command": "python3 -S -m applications.front_p",
+      "interpreter": "3.13.5",
+      "display": "Fenêtre Tk visible sur le bureau Cloud",
+      "actions_observed": ["sélection", "refus direct", "départ du contour", "pause", "reprise", "arrivée"],
+      "direct": {"reason": "blocked_contact", "position_metres": [2, 2], "published_tick": 0},
+      "paused": {"published_tick": 1554, "displayed_position_metres_rounded": [2, 6.66]},
+      "arrived": {"position_metres": [15, 2], "published_tick": 8334}
+    }
+  },
+  "workspace_captures": {
+    "atelier-spatial.mp4": "sha256:2f4395e33e14e6d90bed587d07286da47a5e7eca15a151a6e3192b4760204c8d",
+    "atelier-spatial.png": "sha256:2f87211dcff10cb9b3b4016fb4932b80760a9694a6f197da8c31a86d80c43f8e"
+  },
+  "limits": "Un acteur, un obstacle fixe, des points de passage fournis et une horloge locale de déplacement. Les états et chiffres sont ceux de la scène préparée."
+}
