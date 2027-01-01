@@ -123,13 +123,12 @@ le [reçu](../../receipts/f16-consommateur-spatial-2027-01-01.json).
 
 ## Rejouer le résultat confirmé X2/P
 
-Depuis la branche P, épingler `x_head` au SHA du complément producteur qui
-publie l’occurrence dans le vrai banc. Le reçu indique la composition
-vérifiée. La commande extrait un arbre combiné dans un répertoire
-temporaire.
+Depuis la branche P, récupérer le commit du complément producteur #108.
+La commande extrait un arbre combiné dans un répertoire temporaire. [Reçu du raccord](../../receipts/f16-x2-resultat-f06-2027-01-01.json)
 
 ```bash
 set -eo pipefail
+x_head=3e5c73d432eba871972c0ba15807395e1335cac4
 tree=$(git merge-tree --write-tree HEAD "$x_head")
 work=$(mktemp -d)
 git archive "$tree" | tar -xf - -C "$work"

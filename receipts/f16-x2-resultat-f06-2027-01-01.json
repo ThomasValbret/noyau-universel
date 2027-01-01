@@ -1,0 +1,110 @@
+{
+  "increment": "P/F16 — Résultat F06 confirmé dans la vue X2",
+  "date_utc": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f16-x2-resultat-f06",
+  "composition": {
+    "main": "aefce0d57871f20fdcc4c2b14894845457939eff",
+    "P_code": "2ea293e74ae6f2c62413760c464393cf60300404",
+    "X_producer_proposal": "3e5c73d432eba871972c0ba15807395e1335cac4",
+    "tested_tree": "00f9970c1f026381707476cd2bf43374c7b56df1",
+    "provider_integrated_from_PR100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "C00_PR101": "08eae665bb7600003932f83dfa3919dfeca74e52",
+    "P_PR104": "7d2ecba9ebe7a52f992604d2c50baa140de9469f",
+    "P_reused_from_PR105": "44f01fa5a7fef6ca0376a6382d88eb88a1d32da7",
+    "V_PR102": "7ca8d90f7cfbf1215a6af0e1321ac1caef0d5ad2",
+    "M_PR103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
+    "tree_command": "git merge-tree --write-tree 2ea293e74ae6f2c62413760c464393cf60300404 3e5c73d432eba871972c0ba15807395e1335cac4"
+  },
+  "interfront_notes_read": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/100#issuecomment-8270407724",
+    "https://github.com/ThomasValbret/noyau-universel/pull/104#issuecomment-8270409558",
+    "https://github.com/ThomasValbret/noyau-universel/pull/105#issuecomment-8270408459",
+    "https://github.com/ThomasValbret/noyau-universel/pull/106#issuecomment-8270454282"
+  ],
+  "handoff": {
+    "from": "P/F16",
+    "to": [
+      "X",
+      "F06",
+      "V",
+      "coordination"
+    ],
+    "contract": "Projection passive x2.projection v1. Le résultat historique a un tic et un crédit. Quand elle est publiée, l’occurrence est l’identité StableId issue de Delivery.transit.activity.",
+    "units_and_clock": "Points fonctionnels non négatifs et tic F01 du jalon sur la même horloge que le tic de la vue. L’occurrence est valide dans la tentative locale présentée.",
+    "write_authorities": "F06 fournit le transit et son jalon. V confirme le crédit. X publie le dernier résultat confirmé. P présente ces données en SVG.",
+    "publication": "L’arrivée, la commande de démarrage et le transit en attente précèdent la publication du résultat. Le refus de confirmation laisse la projection du résultat telle qu’elle était. Un résultat confirmé reste lisible après annulation.",
+    "errors_and_retry": "Le lecteur refuse les résultats mal formés, d’une autre horloge ou postérieurs à la date de vue. Corriger la cause chez le producteur et relire le document publié. L’export ne possède aucune reprise d’exécution.",
+    "limits": "Un résultat confirmé dans la vue locale par document. La validation concerne l’export SVG en lecture seule."
+  },
+  "verification": {
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "targeted_per_interpreter": 35,
+    "targeted_command": "python -S -m unittest tests.test_front_p tests.test_front_p_projection tests.test_x2_route_intake tests.cross.test_x2_p_confirmed_intake tests.test_x2_supplied_passage tests.test_functional_reserve",
+    "cli_exports_per_interpreter": 12,
+    "scenarios": [
+      {
+        "mode": "arrived",
+        "view_tick": 4,
+        "result": null
+      },
+      {
+        "mode": "working",
+        "view_tick": 4,
+        "result": null
+      },
+      {
+        "mode": "working",
+        "view_tick": 5,
+        "phase": "confirmation refusée",
+        "result": null
+      },
+      {
+        "mode": "working",
+        "view_tick": 5,
+        "occurrence": "x1.activity/1",
+        "result_tick": 5,
+        "credited_points": 4
+      },
+      {
+        "mode": "cancelled",
+        "view_tick": 7,
+        "occurrence": "x1.activity/1",
+        "result_tick": 5,
+        "credited_points": 4
+      },
+      {
+        "mode": "completed",
+        "view_tick": 9,
+        "occurrence": "x1.activity/1",
+        "result_tick": 8,
+        "credited_points": 4
+      }
+    ],
+    "modes": [
+      "script",
+      "agent"
+    ],
+    "read_only": "L’état publié par X, la révision spatiale, les observations V/F06, le transit éventuel et les octets JSON ont été comparés avant et après lecture et export.",
+    "controlled_fixtures": [
+      "compatibilité v1 sans occurrence",
+      "crédit nul",
+      "identité invalide",
+      "date future et horloge divergente"
+    ]
+  },
+  "workspace_exports": {
+    "script-fin.svg": "sha256:01a5c808b49535d1c406c217fba157b287e73d903aa8e59b02f3a91acbc8a9c6",
+    "script-annulation.svg": "sha256:0c8f0a75952d8bebb453c2ee15c2ca21c6a77fb4618ced1184f930f631f23786"
+  },
+  "next_bounded_slice": "Rejouer les vues X2 en fenêtre native passive avec les portions validées et le résultat confirmé.",
+  "scope": {
+    "reader_PR": "https://github.com/ThomasValbret/noyau-universel/pull/106",
+    "producer_change_PR": "https://github.com/ThomasValbret/noyau-universel/pull/108",
+    "integration": "Deux propositions distinctes pour revue. Étendre le producteur permet au lecteur de montrer l’identité du transit confirmé."
+  }
+}
