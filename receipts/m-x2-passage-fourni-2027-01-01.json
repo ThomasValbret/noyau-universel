@@ -1,0 +1,46 @@
+{
+  "scope": "M / X2 supplied passage with existing spatial admission",
+  "date": "2027-01-01",
+  "branch": "codex/m-x2-parcours-fourni",
+  "base_commit": "59c2da634af242c1da49e9ddc2114cc45d4bbb61",
+  "base_tree": "32639f2ae971fbad4efa5cddc9b878f49d3d1e9b",
+  "decision": "LOGICAL_DELEGATION",
+  "status": "tested_example_with_native_spatial_owner",
+  "contract": "docs/M_PASSAGE_FOURNI_X2.md",
+  "consumer": {
+    "profile": "prescribed-route/block/v1",
+    "provider": "noyau-universel 0.1.0a34 at base_commit",
+    "contracts": ["F01 Clock", "C02d InteractionWorld", "C04c.2 MoveTo", "C04c.3 RouteExecution", "C04c.4 SpatialRouteExecution"],
+    "pose_authority": "C04c.3 inside C04c.4, with occupancy as projection",
+    "partner_proposal": {"pull_request": 100, "commit": "59fcf4b9060a8bd7a11359271e6252dda9327382", "integration_executed": false}
+  },
+  "references": {
+    "m5_merge": "1048990f191a293550786660d0f629645dc96eef",
+    "m8_merge": "79e01a42109f35b9e32b5d3937a79119d9926e48",
+    "m8_open_group_handoff": "https://github.com/ThomasValbret/noyau-universel/pull/72#issuecomment-8269779151",
+    "reserve": {
+      "pull_request": 43,
+      "lot_07_commit": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+      "lot_07_tree": "a5f8777fc6745d51a2025a66436af3430ef7632f",
+      "navigation_blob": "7ec36af8ed1001a8f24ef2ba4c9281f579e9fd14",
+      "handoff_commit": "073fca2c412813e44a0b75c844237a8a6677a09a",
+      "rights": "pending",
+      "admitted": false
+    }
+  },
+  "verifications": {
+    "versions": ["3.12.14", "3.13.5"],
+    "per_interpreter": [
+      {"command": "python -S -m examples.x2_supplied_passage", "observed": "narrow cart reached x=7 m; wide cart was blocked at x=1 m"},
+      {"command": "python -S -m unittest discover -s tests -p test_x2_supplied_passage.py -v", "passed": 4},
+      {"command": "python -I -S scripts/check_m5_path.py", "passed": 4, "comparison": "Pinned M5 provider only, outside package"},
+      {"command": "python -S scripts/check_doc_examples.py docs/M_PASSAGE_FOURNI_X2.md", "examples": 1}
+    ],
+    "exact_head_and_ci": "Evidence recorded in the pull request."
+  },
+  "limits": [
+    "In the fixture, the host has already allowed access to the supplied route.",
+    "No external route search, reserve provider, partner activity or P projection used at execution.",
+    "The fixture values describe a geometry and a clock, not empirical measurements."
+  ]
+}
