@@ -128,3 +128,68 @@ class NativeInterpolationCompositionTests(TestCase):
                     self.assert_frozen((2 * tick, 0, 0))
                     self.assertEqual(dumps(stopped), document)
                     self.assertEqual(published_state(host), before)
+
+    def test_refusal_resumes_on_the_new_validated_portion_in_both_modes(self):
+        for agent in (None, AGENT):
+            with self.subTest(agent=agent):
+                self.open_pane()
+                host = make_demo(agent=agent)
+                host.depart(STEPS, RULE)
+                self.assertEqual(host.advance(CLOCK.instant(2)).at, CLOCK.instant(2))
+                active = host.project_for_scene(access_id=ACCESS_ID)
+                self.pane.display(active)
+                self.render_frames(PLAYBACK_NS // 2)
+                self.assertEqual(self.pose(), (2, 0, 0))
+
+                free_world = host._movement.state.world
+                barrier = Occupant("barrier", (Bounds.from_size((1, 1, 1), at=(4, 2, 0)),))
+                host.set_world(free_world.with_occupant(barrier))
+                refusal = host.advance(CLOCK.instant(4))
+                self.assertEqual((refusal.at, refusal.reason), (CLOCK.instant(2), "movement_refused"))
+                blocked = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(blocked["portion"], active["portion"])
+                self.pane.display(blocked)
+                self.assertEqual(self.pane.title["text"], "Passage refusé · tic 2")
+                self.assert_frozen((4, 0, 0))
+
+                host.set_world(free_world)
+                cleared = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(cleared["at"], blocked["at"])
+                self.assertNotEqual(cleared["revision"], blocked["revision"])
+                self.assertEqual(cleared["mode"], "blocked")
+                self.assertEqual(cleared["portion"], blocked["portion"])
+                before = published_state(host)
+                cleared_bytes = dumps(cleared)
+                self.pane.display(cleared)
+                self.pane.display(cleared)
+                self.assert_frozen((4, 0, 0))
+                self.assertEqual(dumps(cleared), cleared_bytes)
+                self.assertEqual(published_state(host), before)
+
+                self.assertEqual(host.advance(CLOCK.instant(3)).at, CLOCK.instant(3))
+                resumed = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(resumed["mode"], "travelling")
+                self.assertEqual(resumed["portion"], {
+                    "start": blocked["at"],
+                    "finish": CLOCK.instant(3).to_wire(),
+                    "origin": blocked["position"],
+                    "destination": resumed["position"],
+                })
+                self.assertEqual(host.project().position.coordinates, (4, 2))
+                before = published_state(host)
+                resumed_bytes = dumps(resumed)
+
+                self.pane.display(resumed)
+                self.assertEqual(self.pane.title["text"], "En déplacement · tic 3")
+                self.assertEqual(self.pose(), (4, 0, 0))
+                initial_pixels = self.canvas_geometry()
+                self.render_frames(PLAYBACK_NS // 2)
+                self.assertEqual(self.pose(), (4, 1, 0))
+                self.assertNotEqual(self.canvas_geometry(), initial_pixels)
+                self.pane.display(resumed)
+                self.assertEqual(self.pose(), (4, 1, 0))
+                self.render_frames(PLAYBACK_NS)
+                self.pane.display(resumed)
+                self.assert_frozen((4, 2, 0))
+                self.assertEqual(dumps(resumed), resumed_bytes)
+                self.assertEqual(published_state(host), before)
