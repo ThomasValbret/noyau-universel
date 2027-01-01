@@ -1,0 +1,48 @@
+{
+  "receipt": "x2-p-demarrage-f06-apres-arrivee-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-demarrage-f06-apres-arrivee",
+  "base_x121": "721573e48310317bf1db900246d8689e5e77bdea",
+  "main_at_start": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "arrival_proof_x121": "721573e48310317bf1db900246d8689e5e77bdea",
+    "new_route_x120": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+    "prior_replay_receipt_p122": "fbf6f0a5243bf1f1eb155e8ef742c045df2819a0"
+  },
+  "contract": {
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. L’arrivée publie arrived sans action. Le démarrage autorisé publie working et action intake, avec movement_mode arrived. La date d’arrivée, la portion finale, la pose, le tic et la révision spatiale sont conservés.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Tics sur l’horloge F01 sans conversion en secondes. L’arrivée et le démarrage explicite ont lieu au tic 6 du banc. Le rejeu Tk utilise une horloge de présentation indépendante. Le stock utilise les portions du banc.",
+    "authority_and_publication": "L’hôte X vérifie la présence, l’accès, la permission et la révision avant de déléguer à F06. C04c.4 possède la pose. F06 possède la réservation et l’état de travail. V possède la réserve. X publie la projection après la commande admise. P affiche le mode et la pose du document courant et contrôle uniquement le dessin et la planification Tk.",
+    "validity": "Au tic 6, ni l’arrivée ni les relectures ne démarrent le travail. La commande admise réserve deux portions du stock de quatre sans les consommer. F06 est running avec elapsed à zéro. Le transit et le résultat restent absents. Tcl/Tk ne reçoit aucun rappel de rejeu sur working.",
+    "errors_and_retry": "Sans permission, le port retourne permission_denied avant écriture. Le document et les états propriétaires restent identiques. Une nouvelle commande avec permission et révision courante peut être admise au même tic. Le raccord de lecture reste passif.",
+    "scope": "Flux local ordonné, un acteur, un accès, un parcours après arrêt et un démarrage sur commande au point d’accès. Script et agent."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 13,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "L’arrivée coupe le rejeu actif et place P à (4, 4) m au tic 6. La relecture et la demande sans permission laissent P sur Arrivé · tic 6 et F06 prêt.",
+      "La commande hôte admise démarre F06 au tic 6. P affiche En activité · tic 6 à la réception de working. La portion finale 5 → 6 reste dans la projection et la géométrie Tk reste sur la pose arrivée sans minuteur.",
+      "La relecture de working et l’écoulement de la présentation préservent les octets et les états X2, F06 et V. Les seules réservations observées au démarrage appartiennent à F06."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, démarrer F06 automatiquement au retour de l’avance d’arrivée produit working au lieu de arrived. Le scénario échoue en script et en agent.",
+      "Sur une archive jetable, réarmer le rejeu de la portion conservée lors de working au même tic dessine (4, 2) m à la place de (4, 4) m. Le scénario échoue dans les deux modes."
+    ]
+  }
+}
