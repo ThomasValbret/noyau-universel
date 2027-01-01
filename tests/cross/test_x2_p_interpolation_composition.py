@@ -264,3 +264,65 @@ class NativeInterpolationCompositionTests(TestCase):
                 self.assertEqual(dumps(fresh), wire)
                 self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), wire)
                 self.assertEqual(published_state(host), before)
+
+    def test_arrival_after_new_route_interrupts_the_active_replay(self):
+        for agent in (None, AGENT):
+            with self.subTest(agent=agent):
+                self.open_pane()
+                host = make_demo(agent=agent)
+                host.depart(STEPS, RULE)
+                self.assertEqual(host.advance(CLOCK.instant(2)).at, CLOCK.instant(2))
+                host.stop_route(expected_revision=host.spatial_revision)
+                self.pane.display(host.project_for_scene(access_id=ACCESS_ID))
+                self.assertEqual(self.pane.title["text"], "Arrêté · tic 2")
+                self.assertEqual(host.advance(CLOCK.instant(4)).at, CLOCK.instant(4))
+                self.pane.display(host.project_for_scene(access_id=ACCESS_ID))
+                self.assertEqual(self.pane.title["text"], "Arrêté · tic 4")
+                host.depart_after_stop((MoveTo(ACCESS),), RULE,
+                                       expected_revision=host.spatial_revision)
+
+                self.assertEqual(host.advance(CLOCK.instant(5)).at, CLOCK.instant(5))
+                travelling = host.project_for_scene(access_id=ACCESS_ID)
+                self.pane.display(travelling)
+                self.render_frames(PLAYBACK_NS // 2)
+                self.assertEqual(self.pose(), (4, 1, 0))
+                replay_timer = self.pane._timer
+                self.assertIsNotNone(replay_timer)
+                intermediate = self.canvas_geometry()
+
+                boundary = host.advance(CLOCK.instant(8))
+                self.assertEqual(boundary.at, CLOCK.instant(6))
+                self.assertTrue(boundary.arrived)
+                arrival = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual((arrival["mode"], arrival["movement_mode"], arrival["action"]),
+                                 ("arrived", "arrived", None))
+                self.assertEqual(arrival["at"], boundary.at.to_wire())
+                self.assertEqual(arrival["arrived_at"], arrival["at"])
+                self.assertEqual(arrival["position"], ACCESS.to_wire())
+                self.assertEqual(arrival["portion"], {
+                    "start": travelling["at"],
+                    "finish": arrival["at"],
+                    "origin": travelling["position"],
+                    "destination": arrival["position"],
+                })
+                self.assertIsNone(arrival["result"])
+                self.assertEqual(host._intake.work.activity.mode, "ready")
+                self.assertIsNone(host._intake.pending)
+                before = published_state(host)
+                document = dumps(arrival)
+
+                self.pane.display(arrival)
+                self.assertEqual(self.pane.title["text"], "Arrivé · tic 6")
+                self.assertEqual(self.pose(), (4, 4, 0))
+                self.assertIsNone(self.pane._timer)
+                pending_timers = self.root.tk.splitlist(self.root.tk.call("after", "info"))
+                self.assertNotIn(replay_timer, pending_timers)
+                self.assertNotEqual(self.canvas_geometry(), intermediate)
+
+                latest = host.project_for_scene(access_id=ACCESS_ID)
+                self.pane.display(latest)
+                self.assert_frozen((4, 4, 0))
+                self.assertEqual(dumps(latest), document)
+                self.assertEqual(dumps(arrival), document)
+                self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
+                self.assertEqual(published_state(host), before)
