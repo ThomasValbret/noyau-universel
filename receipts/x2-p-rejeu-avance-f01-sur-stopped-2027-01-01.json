@@ -1,0 +1,95 @@
+{
+  "increment": "P/X — Rejeu sur main d’une avance F01 après stopped",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_integrated_main",
+  "branch": "codex/px-rejeu-avance-f01-main-117",
+  "main_replayed": {
+    "commit": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "tree": "c49ce76f4affd3a5f313182dd6d6c000f5037d81",
+    "first_parent": "167885b9b11d5d30ceb118138b250b5047a7203c",
+    "verification": "La tête et la fusion de #117 sont ancêtres de ce main. Depuis la fusion de #117, seul le reçu de #119 a été ajouté."
+  },
+  "partners": {
+    "X_PR117_head": "963c29fd96e51da30b01243893c6112cbb9401fb",
+    "X_PR117_merge": "167885b9b11d5d30ceb118138b250b5047a7203c",
+    "X_PR116_head": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb",
+    "X_PR116_merge": "4af5a08a6c4424c9cb3f98f1d065a7ef7ea84edd",
+    "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
+    "P_PR115_merge": "bf36acbecd20a2973e7ff99b17485c85d00103ce",
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "P_PR119_head": "3976069d601e852c4cf9a19bfc7a4f9aa0460326",
+    "X2_PR100_head": "7d974b0e6cdf3198b9e0493cfc86eba888e33348"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/117#issuecomment-8276557920",
+    "https://github.com/ThomasValbret/noyau-universel/pull/117#issuecomment-8276731023",
+    "https://github.com/ThomasValbret/noyau-universel/pull/119#issuecomment-8276767845",
+    "https://github.com/ThomasValbret/noyau-universel/pull/120#issuecomment-8276827363"
+  ],
+  "contract_handoff": {
+    "data": "x2.projection v1. La pose XY exprimée en mètres appartient au repère du banc. La portion date le dernier déplacement validé. Les tics proviennent de l’horloge F01 de X2.",
+    "authority": "C04c possède la pose. X2 publie l’instant, le mode et la portion. V possède les points de réserve et F06 les états du travail et du transit. P détient le dessin C10a et le minuteur de présentation.",
+    "publication_boundary": "L’arrêt publie stopped au dernier point atteint tout en conservant la portion précédente. Une avance F01 à un tic ultérieur publie stopped au même point avec portion nulle. L’avance explicite peut faire évoluer V. Relire le document et faire progresser le temps de présentation sont des lectures de X2.",
+    "errors_and_retry": "Les refus du port d’arrêt gardent leurs préconditions et leurs diagnostics. Un document arrêté reste relisible. P ne réarme un rejeu que pour une nouvelle portion publiée en mode travelling.",
+    "scope": "Un trajet et un acteur du banc, en script et en agent. Le scénario vérifie l’avance et la relecture jusqu’au seuil V, sans qualification d’un nouveau départ."
+  },
+  "observed": {
+    "execution_modes": ["script", "agent"],
+    "travelling_before_stop": {
+      "f01_tick": 2,
+      "published_pose_xy_m": [4, 0],
+      "mid_replay_drawn_pose": [2, 0, 0],
+      "timer_active": true
+    },
+    "stopped": {
+      "f01_tick": 2,
+      "pose_xy_m": [4, 0],
+      "portion_present": true,
+      "timer_active": false,
+      "reserve_points": 6
+    },
+    "after_explicit_f01_advance": {
+      "f01_tick": 4,
+      "mode": "stopped",
+      "label": "Arrêté · tic 4",
+      "pose_xy_m": [4, 0],
+      "portion": null,
+      "timer_active": false,
+      "reserve_points": 4,
+      "work_mode": "ready",
+      "transit_open": false
+    },
+    "after_reread_and_two_playback_durations": {
+      "f01_tick": 4,
+      "drawn_pose": [4, 0, 0],
+      "timer_active": false,
+      "geometry_unchanged": true,
+      "serialized_projection_unchanged": true,
+      "spatial_f06_and_v_snapshots_preserved_by_reread": true
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive ff7be6218f72c827a8789d08ead768c5b5cd0868 | tar -xf - -C DIRECTORY",
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "headless": {
+      "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_per_interpreter": 27
+    },
+    "native": {
+      "command": "python -S -m unittest -v tests.cross.test_x2_p_stopped tests.cross.test_front_p_x2_native tests.cross.test_x2_p_passive_native tests.cross.test_x2_p_interpolation_composition",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_per_interpreter": 9
+    },
+    "trace": {
+      "file": "trace.json",
+      "sha256": "0d64f1fe2a5345e0b289e8753b8bcc256278a58f1978babaec31450437e047f5",
+      "interpreter": "CPython 3.13.5, Tk sur Xvfb"
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
