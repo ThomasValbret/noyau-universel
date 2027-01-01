@@ -15,11 +15,11 @@ from noyau.contracts import ContractError
 
 def labels(svg):
     root = ElementTree.fromstring(svg)
-    return [element.text for element in root.findall("{*}text")]
+    return [element.text for element in root.iterfind(".//{*}text")]
 
 
 class ConfirmedIntakeProjectionTests(TestCase):
-    def assert_publication(self, host, title, outcome=None):
+    def assert_publication(self, host, title, outcome=None, occurrence=None):
         view = host.project()
         revision = host.spatial_revision
         record = view.to_wire()
@@ -34,6 +34,8 @@ class ConfirmedIntakeProjectionTests(TestCase):
         self.assertIn(title, text)
         self.assertEqual([line for line in text if line.startswith("Apport confirmé")],
                          [] if outcome is None else [outcome])
+        self.assertEqual([line for line in text if line.startswith("Occurrence")],
+                         [] if occurrence is None else [f"Occurrence {occurrence.namespace}/{occurrence.value}"])
 
     def test_confirmation_is_visible_and_its_date_survives_interruption(self):
         for agent in (None, AGENT):
@@ -54,12 +56,16 @@ class ConfirmedIntakeProjectionTests(TestCase):
                 self.assertEqual(refused.exception.code, "intake_refused")
                 self.assert_publication(host, "En activité · tic 5")
 
+                transit = host._intake.pending
                 result = host.confirm(accepted=True)
-                self.assertEqual((result.at, result.credited_points), (CLOCK.instant(5), 4))
-                self.assert_publication(host, "En activité · tic 5", "Apport confirmé · tic 5 · 4 points")
+                self.assertEqual((result.occurrence, result.at, result.credited_points),
+                                 (transit.activity, CLOCK.instant(5), 4))
+                self.assert_publication(host, "En activité · tic 5",
+                                        "Apport confirmé · tic 5 · 4 points", result.occurrence)
                 host.set_access(opened=False)
                 self.assertEqual(host.advance(CLOCK.instant(7)).at, CLOCK.instant(7))
-                self.assert_publication(host, "Annulé · tic 7", "Apport confirmé · tic 5 · 4 points")
+                self.assert_publication(host, "Annulé · tic 7",
+                                        "Apport confirmé · tic 5 · 4 points", result.occurrence)
 
     def test_svg_command_exports_the_latest_confirmed_milestone(self):
         host = make_demo()
@@ -70,8 +76,10 @@ class ConfirmedIntakeProjectionTests(TestCase):
             pending = host.advance(CLOCK.instant(tick))
             self.assertEqual((pending.at, pending.reason),
                              (CLOCK.instant(tick), "confirmation_required"))
-            host.confirm(accepted=True)
-        self.assert_publication(host, "Activité terminée · tic 8", "Apport confirmé · tic 8 · 4 points")
+            result = host.confirm(accepted=True)
+        self.assertEqual(host.advance(CLOCK.instant(9)).at, CLOCK.instant(9))
+        self.assert_publication(host, "Activité terminée · tic 9",
+                                "Apport confirmé · tic 8 · 4 points", result.occurrence)
 
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -88,6 +96,7 @@ class ConfirmedIntakeProjectionTests(TestCase):
             )
             self.assertEqual(source.read_bytes(), before)
             text = labels(target.read_text(encoding="utf-8"))
-            self.assertIn("Activité terminée · tic 8", text)
+            self.assertIn("Activité terminée · tic 9", text)
+            self.assertIn("Occurrence x1.activity/1", text)
             self.assertEqual([line for line in text if line.startswith("Apport confirmé")],
                              ["Apport confirmé · tic 8 · 4 points"])

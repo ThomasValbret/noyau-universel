@@ -63,9 +63,24 @@ class ReadOnlyProjectionTests(TestCase):
         record["action"] = None
         record["result"] = {"at": CLOCK.instant(9).to_wire(), "credited_points": "0"}
         root = ElementTree.fromstring(render_projection(record))
-        labels = [element.text for element in root.findall("{*}text")]
-        self.assertIn("Activité terminée · tic 12", labels)
-        self.assertIn("Apport confirmé · tic 9 · 0 point", labels)
+        self.assertIn("Activité terminée · tic 12", [element.text for element in root.findall("{*}text")])
+        card = root.find("{*}g[@id='confirmed-f06-result']")
+        self.assertEqual([element.text for element in card.findall("{*}text")],
+                         ["Apport confirmé · tic 9 · 0 point"])
+
+    def test_shows_confirmed_occurrence_and_date_after_cancellation(self):
+        record = {**fixture(), "mode": "cancelled", "result": {
+            "occurrence": identity("work-17").to_wire(),
+            "at": CLOCK.instant(5).to_wire(),
+            "credited_points": "1",
+        }}
+        before = deepcopy(record)
+        root = ElementTree.fromstring(render_projection(record))
+        self.assertIn("Annulé · tic 12", [element.text for element in root.findall("{*}text")])
+        card = root.find("{*}g[@id='confirmed-f06-result']")
+        self.assertEqual([element.text for element in card.findall("{*}text")],
+                         ["Apport confirmé · tic 5 · 1 point", "Occurrence front-p/work-17"])
+        self.assertEqual(record, before)
 
     def test_rejects_invalid_confirmation_values(self):
         date = CLOCK.instant(9).to_wire()
@@ -76,6 +91,7 @@ class ReadOnlyProjectionTests(TestCase):
             ({"at": date, "credited_points": "-1"}, "integer_range"),
             ({"at": other_clock, "credited_points": "4"}, "clock_mismatch"),
             ({"at": CLOCK.instant(13).to_wire(), "credited_points": "4"}, "future_result"),
+            ({"at": date, "credited_points": "4", "occurrence": None}, "invalid_record"),
         )
         for result, code in cases:
             with self.subTest(result=result), self.assertRaises(ContractError) as error:
