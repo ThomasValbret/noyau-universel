@@ -158,7 +158,7 @@
     }
   },
   "limits": [
-    "La preuve SVG couvre les têtes antérieures épinglées. Le format v1 minimal doit être rejoué avec P après adaptation.",
+    "Le déplacement et la lecture SVG minimale sont raccordés aux nouvelles têtes X/P. Le résultat F06 visible et l’animation native sur le fournisseur X restent à éprouver.",
     "La géométrie de rendu et le dernier jalon du profil discret du lot 07 ont leurs propres garanties.",
     "Les droits de réutilisation de la réserve restent à clarifier avant admission du code."
   ],
@@ -213,7 +213,28 @@
         "3.13.5"
       ],
       "decision": "X2 v1 minimal keeps at, position, portion, mode, action and result. Scene configuration supplies the actor and access point. Host command port owns spatial_revision and expected_revision.",
-      "follow_up": "P adapts and repeats actual SVG exports from the pinned X head. The P direct scene remains independent."
+      "follow_up": "P adapts and repeats actual SVG exports from the pinned X head. The P direct scene remains independent.",
+      "status": "Historical mismatch, resolved at the pinned heads recorded below."
+    },
+    "XP_restored": {
+      "X_100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+      "P_104": "7d2ecba9ebe7a52f992604d2c50baa140de9469f",
+      "combined_tree": "8a6021a37f8316a672f5255cc15263f259dadf37",
+      "tests_per_python": 12,
+      "exports_per_python": 4,
+      "cases": [
+        "blocked",
+        "arrived"
+      ],
+      "scene_forms": [
+        "minimal projection plus host access file",
+        "projection with context supplied by X"
+      ],
+      "checks": [
+        "Published pose and F01 tick match both scene forms",
+        "Input JSON bytes and producer state are unchanged",
+        "Private obstacle identity is absent"
+      ]
     }
   }
 }
