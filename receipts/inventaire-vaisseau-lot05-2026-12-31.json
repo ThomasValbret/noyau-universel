@@ -1,0 +1,35 @@
+{
+  "qualification": "RESERVE_CONSTRUCTION_WORK_CANDIDATE",
+  "parent_commit": "764dade8c404430af7ff4dc1efd3a7284f4fdb1f",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "previous_ci": {
+    "head": "764dade8c404430af7ff4dc1efd3a7284f4fdb1f",
+    "run": 52928707305,
+    "conclusion": "success"
+  },
+  "inventory": {
+    "entries": 66,
+    "families": 14,
+    "generic": 26,
+    "specialized_profiles": 8,
+    "specialized_adapters": 3,
+    "historical_references": 29
+  },
+  "new_modules": [
+    "inventaire/f06_processus/construction_work.py",
+    "inventaire/f05_reseaux/commissioning.py",
+    "inventaire/f13_generation/profils/lost_humanity_2155/construction_program.py"
+  ],
+  "example": "inventaire/examples/construction_2155.py",
+  "test_file": "tests/test_inventaire_construction_work.py",
+  "test_methods": 20,
+  "test_status": "authored; no execution claimed at receipt creation",
+  "keep": "Only reserve indexes and documentation updated; noyau and historical profile source files unchanged.",
+  "limitations": [
+    "No local Git access (DNS)",
+    "Prepared shell; scripted work assignment, no travel or intermediate manufacture",
+    "Finite commissioning test; no fuel conversion, sustained service or habitability",
+    "Inspection but no physical maintenance",
+    "Licence unresolved"
+  ]
+}

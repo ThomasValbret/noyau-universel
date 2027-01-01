@@ -1,0 +1,22 @@
+{
+  "family": "F01",
+  "entries": [
+    {
+      "id": "historical:chantier/horloge.py",
+      "family": "F01",
+      "path": "reemploi/vaisseau/F01-temps/sources/chantier/horloge.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/horloge.py",
+      "source_blob": "594c88795c6eb95eb021516213ba808d634f837a",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Échéances et coordination, calendrier carrière à découpler",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

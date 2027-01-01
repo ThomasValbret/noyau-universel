@@ -1,0 +1,104 @@
+{
+  "family": "F07",
+  "entries": [
+    {
+      "id": "historical:chantier/besoins.py",
+      "family": "F07",
+      "path": "reemploi/vaisseau/F07-vivant/sources/chantier/besoins.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/besoins.py",
+      "source_blob": "1da211ac9a0e484be3596411f014af91c32258d3",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Besoins agrégés, conventions de jeu",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/sante.py",
+      "family": "F07",
+      "path": "reemploi/vaisseau/F07-vivant/sources/chantier/sante.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/sante.py",
+      "source_blob": "169b8ae28ca0924844b23ef9195fd10bbb248bf0",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Anatomie et lésions, paramètres non cliniques",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "need_response",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/need_response.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/besoins.py:_glisser,humeur"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Approche bornée d'une cible et résumé des manques; paramètres ludiques, pas de diagnostic ni de physiologie complète.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "living_profile_2155",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 6,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Anatomie, alimentation, besoins, psychologie : déclarations initiales exportables. Modèles complets de jeu conservés, non cliniques.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "habitat_environment",
+      "family": "F07",
+      "path": "inventaire/f07_vivant/habitat_environment.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology",
+        "atmosphere",
+        "thermal_exchange",
+        "service_distribution"
+      ],
+      "core_dependencies": [
+        "noyau.stocks",
+        "noyau.transformations",
+        "noyau.reserved_transformations"
+      ],
+      "note": "Zone de gaz connectée, bilan exact de masses comptées, pression partielle, chaleur réduite et seuils d'habitabilité fournis par le profil.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators"
+    }
+  ]
+}

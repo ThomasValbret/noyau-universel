@@ -1,0 +1,175 @@
+{
+  "family": "F03",
+  "entries": [
+    {
+      "id": "degradation",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/degradation.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "objets/physique.py:abime"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Perte de condition paramétrable; pas de seuil ni matériau imposé.",
+      "verification": "inventaire/tests/test_units.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/capacites3d.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/chantier/capacites3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/capacites3d.py",
+      "source_blob": "52d394536282d2afaf36b1516222c7144d4e602a",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Fiches et capacités déclaratives",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/physique.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/physique.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/physique.py",
+      "source_blob": "8046a6a4566fa803de45fabea6c25f63def73013",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Propriétés, usure et feu, paramètres de jeu",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/configurations.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/configurations.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/configurations.py",
+      "source_blob": "55d30f69955b3a48f0cc797e5da61dd059082983",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Montages, appuis et régimes",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:objets/catalogue.py",
+      "family": "F03",
+      "path": "reemploi/vaisseau/F03-matiere/sources/objets/catalogue.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "objets/catalogue.py",
+      "source_blob": "a920a6c222ee063913bac130068c1d83922d8ae5",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Lecture de fiches, format à découpler des technologies",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "capability_fields",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/capability_fields.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/capacites3d.py:valider,fiche"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Schéma déclaratif, validation de propriétés, surcharges explicites même nulles; pas de conversion ni exécution de services.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "material_geometry",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/material_geometry.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/parois.py:fiche_face"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Masse géométrique de couche homogène à partir de densité, épaisseur, aire nette et accessoires déclarés; pas de résistance.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "objects_materials_2155",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 35,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Catalogue d'objets complet, fiches, propriétés physiques et catalogue de matériaux/tuiles. Export natif du sous-ensemble déclaré.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "constructible",
+      "family": "F03",
+      "path": "inventaire/f03_matiere/constructible.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "cell_topology",
+        "capability_fields",
+        "prerequisites"
+      ],
+      "note": "Déclaration d'équipement, emprise et volume occupé distincts du volume de matière, masse, appuis, ports, capacités avec unités, prérequis. Contrat nouveau inspiré des fiches et montages historiques.",
+      "verification": "tests/test_inventaire_constructible.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot04; composition of reserve operators, no claim of exact historical extraction"
+    }
+  ]
+}

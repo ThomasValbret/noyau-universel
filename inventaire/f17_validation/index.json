@@ -1,0 +1,73 @@
+{
+  "family": "F17",
+  "entries": [
+    {
+      "id": "historical:tests/test_spatial3d.py",
+      "family": "F17",
+      "path": "reemploi/vaisseau/F17-validation/sources/tests/test_spatial3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "tests/test_spatial3d.py",
+      "source_blob": "5c42ada216950742542ec8f2faeaf83ff2f6cc62",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Cas historiques espace et dynamique",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:tests/test_construction.py",
+      "family": "F17",
+      "path": "reemploi/vaisseau/F17-validation/sources/tests/test_construction.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "tests/test_construction.py",
+      "source_blob": "bb102530eca9237929052e1c5090c946f4bc087c",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Cas historiques construction",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:tests/test_physique.py",
+      "family": "F17",
+      "path": "reemploi/vaisseau/F17-validation/sources/tests/test_physique.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "tests/test_physique.py",
+      "source_blob": "a6793a6c3906460d98ea63ed0c5dde67f227a1f4",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Cas historiques matière",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:tests/test_desktop_3d.py",
+      "family": "F17",
+      "path": "reemploi/vaisseau/F17-validation/sources/tests/test_desktop_3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "tests/test_desktop_3d.py",
+      "source_blob": "33d2d550c8353ba34341cf25dfeb90b28f07b333",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Cas historiques rendu",
+      "admission": "reserve_not_core"
+    }
+  ]
+}

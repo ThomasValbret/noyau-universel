@@ -1,0 +1,158 @@
+{
+  "family": "F16",
+  "entries": [
+    {
+      "id": "historical:vaisseau/desktop_3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_3d.py",
+      "source_blob": "1c6b57b720e0ea980409ecbdb3a72e2534ba7ca6",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Projection et sélection Qt, client fortement couplé",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:vaisseau/desktop_textures3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_textures3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_textures3d.py",
+      "source_blob": "99fc68b409bb59817d4ca6375f39f401433fe26d",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Textures et projection Qt",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:vaisseau/desktop_sprites3d.py",
+      "family": "F16",
+      "path": "reemploi/vaisseau/F16-presentation/sources/vaisseau/desktop_sprites3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "vaisseau/desktop_sprites3d.py",
+      "source_blob": "7875617175cd65b43e813df390f1f40f59a9b299",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Sprites procéduraux Qt",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "orthographic",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/orthographic.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "vaisseau/desktop_3d.py:projection locale lignes 213-225"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Projection orthographique, rectangles orientés, profondeur moyenne; pas de rendu ni solveur de visibilité.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "texture_noise",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/texture_noise.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology"
+      ],
+      "sources": [
+        "vaisseau/desktop_textures3d.py:bruit"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Bruit déterministe par coordonnées, sans palette ou moteur graphique; comparaison exacte sur les cas testés.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "animation",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/animation.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "vaisseau/desktop_3d.py:_position_visuelle, sélection des poses"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Interpolation visuelle à continuité explicitement déclarée et séquence de frames, sans modifier la simulation.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "appearance_profile_2155",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 6,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Textures, sprites et mobilier 3D, versions JavaScript et Qt. Palettes exportables sans Qt; rendu complet non testé.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "equipment_view",
+      "family": "F16",
+      "path": "inventaire/f16_presentation/equipment_view.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "equipment_layout",
+        "orthographic"
+      ],
+      "note": "Plan SVG orthographique dérivé des emprises et raccordements, sans moteur graphique obligatoire.",
+      "verification": "tests/test_inventaire_constructible.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot04; composition of reserve operators, no claim of exact historical extraction"
+    }
+  ]
+}

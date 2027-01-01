@@ -1,0 +1,56 @@
+{
+  "qualification": "RESERVE_HABITAT_OPERATION_CANDIDATE",
+  "parent_commit": "f6e302add7c3ab969d1f7d1c0a84b1778055e86b",
+  "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+  "previous_ci": {
+    "head": "f6e302add7c3ab969d1f7d1c0a84b1778055e86b",
+    "run": 52959137480,
+    "conclusion": "success"
+  },
+  "inventory": {
+    "entries": 70,
+    "families": 14,
+    "generic": 29,
+    "specialized_profiles": 8,
+    "specialized_adapters": 4,
+    "historical_references": 29
+  },
+  "new_modules": [
+    "inventaire/f05_reseaux/service_distribution.py",
+    "inventaire/f07_vivant/habitat_environment.py",
+    "inventaire/f06_processus/habitat_operation.py",
+    "inventaire/f13_generation/profils/lost_humanity_2155/habitable_program.py"
+  ],
+  "example": "inventaire/examples/habitable_2155.py",
+  "test_file": "tests/test_inventaire_habitat_operation.py",
+  "test_methods": 21,
+  "test_status": "authored; no execution claimed at receipt creation",
+  "keep": "Only reserve indexes and documentation updated; noyau and historical profile source files unchanged.",
+  "limitations": [
+    "CI required; no local run claimed",
+    "One gas zone and direct single-source circuits; reduced thermal and gas model",
+    "Finite service reserve, no physical fuel simulation",
+    "Scripted construction, named residents without agent movement",
+    "Accelerated wear and game thresholds; not empirical",
+    "Licence unresolved"
+  ],
+  "review_followup": {
+    "parent": "ad6cc7222a2b3dbc7e9e70a192a4bc3f3dc576f8",
+    "initial_ci_run": 52984390712,
+    "changes": "Refus des enveloppes ouvertes, circuit correspondant à la cible, unités de stock et vérification des ressources ; 2 tests de plus."
+  },
+  "initial_ci": {
+    "run": 52984390712,
+    "head": "ad6cc7222a2b3dbc7e9e70a192a4bc3f3dc576f8",
+    "python313": {
+      "lot06_passed": 17,
+      "lot06_error": 1,
+      "native_scenario": "all three tests passed",
+      "error": "ambiguous_rule at full group checkpoint"
+    }
+  },
+  "correction": {
+    "parent": "f3703452005231c1dd4ae683752e1a6c3a511def",
+    "changes": "Reuse one EffectRule callable per manifest in construction, inspection and maintenance; preserve core checkpoint strictness; add identity regression."
+  }
+}

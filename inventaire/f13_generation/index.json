@@ -1,0 +1,224 @@
+{
+  "family": "F13",
+  "entries": [
+    {
+      "id": "historical:chantier/constructeur3d.py",
+      "family": "F13",
+      "path": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/constructeur3d.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/constructeur3d.py",
+      "source_blob": "3b3f88fa78a4f9f4fc98c85b1f5e64cab3e1cfa3",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Composition de patrons, catalogue à découpler",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/amenagement.py",
+      "family": "F13",
+      "path": "reemploi/vaisseau/F13-generation/Construction et objets en 3 dimensions/sources/chantier/amenagement.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/amenagement.py",
+      "source_blob": "87db9cbefa735f0689a02704aa31ba2dc595ee8d",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Placement et aménagement",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "construction_patterns",
+      "family": "F13",
+      "path": "inventaire/f13_generation/construction_patterns.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "cell_topology"
+      ],
+      "sources": [
+        "chantier/constructeur3d.py:composer",
+        "chantier/spatial3d.py:Plan3D.ajouter_niveau,Plan3D.poser"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Patrons rectangulaires, transformation, jointure explicite, proposition d'emprise complète.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "habitat_models_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 8,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Modèles de véhicules 3D/anciens, types et objectifs d'habitats, pièces et équipements. Export natif du programme; constructeur historique conservé, pas de plan physique admis.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "equipment_layout",
+      "family": "F13",
+      "path": "inventaire/f13_generation/equipment_layout.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "constructible",
+        "cell_topology",
+        "vector3",
+        "surface_support",
+        "connection_geometry"
+      ],
+      "note": "Propositions immuables de pose, déplacement et démontage; accès, support, collisions d'emprises, routes de réseau et budget nominal par source. Pas de propriétaire de stock ni simulation de service.",
+      "verification": "tests/test_inventaire_constructible.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot04; composition of reserve operators, no claim of exact historical extraction"
+    },
+    {
+      "id": "constructible_rooms_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/constructible_rooms.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "catalogue_export_2155",
+        "constructible",
+        "equipment_layout",
+        "construction_patterns",
+        "capability_fields",
+        "prerequisites"
+      ],
+      "note": "Trois pièces de démonstration (atelier, dortoir, laboratoire) et cinq équipements; géométrie, ports et capacités non présentes dans les sources explicitement déclarés.",
+      "verification": "tests/test_inventaire_constructible.py",
+      "admission": "reserve_not_core",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "chantier/contenu.py:TUILES,MATERIAUX",
+        "chantier/pieces.txt",
+        "chantier/vaisseau.py:recette",
+        "societe/pieces.py:MACHINES[banc]"
+      ],
+      "overlays": "LOT_04.md"
+    },
+    {
+      "id": "construction_program_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/construction_program.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "constructible_rooms_2155",
+        "construction_work",
+        "commissioning"
+      ],
+      "core_dependencies": [
+        "noyau.temporal"
+      ],
+      "note": "Programme des trois locaux et cinq équipements du lot 04 ; heures natives pour quatre équipements, conventions déclarées pour banc, câbles et inspection.",
+      "verification": "tests/test_inventaire_construction_work.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot05; composition of core authorities and reserve operators",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "chantier/contenu.py:TUILES.heures",
+        "chantier/vaisseau.py:recette",
+        "inventaire/LOT_04.md"
+      ],
+      "overlays": "LOT_05.md"
+    },
+    {
+      "id": "habitable_program_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/habitable_program.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "constructible_rooms_2155",
+        "construction_program_2155",
+        "construction_work",
+        "commissioning",
+        "service_distribution",
+        "habitat_environment",
+        "habitat_operation"
+      ],
+      "core_dependencies": [
+        "noyau.temporal"
+      ],
+      "note": "Sept équipements et six liaisons : le recycleur et la réserve d'eau natifs complètent les trois locaux. Paramètres de services, rations, chaleur, panne et réparations déclarés comme conventions.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "chantier/contenu.py:TUILES.recycleur, TUILES.reserve_eau",
+        "chantier/pieces.txt",
+        "inventaire/LOT_05.md"
+      ],
+      "overlays": "LOT_06.md"
+    },
+    {
+      "id": "embodied_program_2155",
+      "family": "F13",
+      "path": "inventaire/f13_generation/profils/lost_humanity_2155/embodied_program.py",
+      "kind": "universe_profile_adapter",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "dependencies": [
+        "habitable_program_2155",
+        "embodied_actions",
+        "agent_navigation"
+      ],
+      "core_dependencies": [
+        "noyau.temporal"
+      ],
+      "note": "Six agents nommés sur le plan construit du lot 06, accès au laboratoire, transport d'échantillon, repos, recherche, intervention physique. Paramètres et rôle déclarés pour la démonstration.",
+      "verification": "tests/test_inventaire_embodied_actions.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot07; composition of core authorities and reserve operators",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "sources": [
+        "inventaire/LOT_04.md",
+        "inventaire/LOT_06.md"
+      ],
+      "overlays": "LOT_07.md"
+    }
+  ]
+}

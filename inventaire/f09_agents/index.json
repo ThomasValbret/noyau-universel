@@ -1,0 +1,50 @@
+{
+  "family": "F09",
+  "entries": [
+    {
+      "id": "personality_profile_2155",
+      "family": "F09",
+      "path": "inventaire/f09_agents/profils/lost_humanity_2155",
+      "kind": "universe_profile",
+      "status": "original_package_preserved",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "source_file_count": 2,
+      "manifest": "inventaire/f08_information/profils/lost_humanity_2155/manifest_lot03.json",
+      "access": "inventaire/f08_information/profils/lost_humanity_2155/export_catalogue.py",
+      "note": "Traits, attributs, idées et compétences historiques. Tables littérales sélectionnées exportables; génération complète couplée.",
+      "dependencies": "historical; native subset in manifest; remaining imports unresolved",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "embodied_actions",
+      "family": "F09",
+      "path": "inventaire/f09_agents/embodied_actions.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "agent_navigation",
+        "habitat_operation",
+        "construction_work"
+      ],
+      "core_dependencies": [
+        "noyau.activities",
+        "noyau.exclusive_activities",
+        "noyau.assignments",
+        "noyau.resource_actions",
+        "noyau.locomotion"
+      ],
+      "note": "Agents situés, trajets réservés, transport d'identités, activités au poste, choix ordonné, interruption et reprise ; faits commis dans ResourceState.",
+      "verification": "tests/test_inventaire_embodied_actions.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot07; composition of core authorities and reserve operators"
+    }
+  ]
+}

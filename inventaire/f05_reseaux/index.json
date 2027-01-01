@@ -1,0 +1,172 @@
+{
+  "family": "F05",
+  "entries": [
+    {
+      "id": "historical:chantier/reseaux.py",
+      "family": "F05",
+      "path": "reemploi/vaisseau/F05-reseaux/sources/chantier/reseaux.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/reseaux.py",
+      "source_blob": "8578463b6bf2c365d4504cf7d252c47b1fde225c",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Ports et conduites ; référence historique, KEEP réseau du noyau",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/conduites.py",
+      "family": "F05",
+      "path": "reemploi/vaisseau/F05-reseaux/sources/chantier/conduites.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/conduites.py",
+      "source_blob": "832481e0d8b53184395424f26463c5d8c30ba698",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Projection du réseau depuis les parois",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "historical:chantier/climat.py",
+      "family": "F05",
+      "path": "reemploi/vaisseau/F05-reseaux/sources/chantier/climat.py",
+      "kind": "source_reference",
+      "status": "preserved_not_standalone",
+      "world_genres": [
+        "science_fiction_spatiale"
+      ],
+      "universe": "lost_humanity_2155",
+      "source_path": "chantier/climat.py",
+      "source_blob": "125f7a65fdbec6bf459985daac7740d4f395d7cf",
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "dependencies": "historical; see imports",
+      "note": "Bilan thermique et circuit",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "connection_geometry",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/connection_geometry.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric",
+        "vector3"
+      ],
+      "sources": [
+        "chantier/reseaux.py:Reseau.ajouter_port,Reseau.ajouter_segment"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Ports, compatibilité de domaine et sens, tracé et géométrie de conduit indépendante de la grille; pas de solveur de débit.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "atmosphere",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/atmosphere.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "chantier/simulation3d.py:pression,oxygene,_melanger"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Gaz parfaits, pressions partielles et mélange isotherme selon volumes, sans espèces implicites ni dynamique de flux.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "thermal_exchange",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/thermal_exchange.py",
+      "kind": "operator",
+      "status": "executable_local_tests",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "numeric"
+      ],
+      "sources": [
+        "fiches/equilibre.py:pas",
+        "chantier/climat.py:_bilan"
+      ],
+      "source_commit": "9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe",
+      "note": "Adaptation du principe exponentiel: échange analytique isolé à deux capacités, répartition de puissance; pas de solveur global.",
+      "verification": "inventaire/tests/test_extractions.py",
+      "admission": "reserve_not_core"
+    },
+    {
+      "id": "commissioning",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/commissioning.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "construction_work",
+        "connection_geometry"
+      ],
+      "core_dependencies": [
+        "noyau.networks",
+        "noyau.network_stocks",
+        "noyau.resource_actions",
+        "noyau.exclusive_activities",
+        "noyau.work"
+      ],
+      "note": "Essai fini d'un domaine à source directe, livraison réelle de quantités comptées, pénurie diagnostiquée sans débit, inspection datée et remise technique conditionnelle.",
+      "verification": "tests/test_inventaire_construction_work.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot05; composition of core authorities and reserve operators"
+    },
+    {
+      "id": "service_distribution",
+      "family": "F05",
+      "path": "inventaire/f05_reseaux/service_distribution.py",
+      "kind": "operator",
+      "status": "executable_ci_recipe",
+      "world_genres": [
+        "all"
+      ],
+      "universe": null,
+      "dependencies": [
+        "connection_geometry"
+      ],
+      "core_dependencies": [
+        "noyau.networks",
+        "noyau.network_stocks",
+        "noyau.stocks",
+        "noyau.reservations",
+        "noyau.resource_actions"
+      ],
+      "note": "Circuit direct à une source finie, priorités explicites, livraisons et dépense par fenêtre ; proposition de transfert réadmise par le livre de réservations.",
+      "verification": "tests/test_inventaire_habitat_operation.py",
+      "admission": "reserve_not_core",
+      "design_origin": "lot06; composition of core authorities and reserve operators"
+    }
+  ]
+}
