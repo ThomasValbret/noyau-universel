@@ -1,0 +1,50 @@
+{
+  "receipt": "x2-p-occurrence-confirmee-2027-01-01",
+  "status": "raccord_svg_eprouve",
+  "branch": "codex/x2-p-recette-occurrence",
+  "base": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa",
+  "base_tree": "d773d94aa6e0a8dd20518b0871c845ffb951a7c9",
+  "partners": {
+    "p_reader": {
+      "pr": 106,
+      "head": "e4599d5b63c9fb8c6bfeaba4f01efa82e0937488",
+      "merge": "874bfe0eef44b9bc086b42f0a7e3a9b77fd92995"
+    },
+    "x_producer": {
+      "pr": 108,
+      "head": "3e5c73d432eba871972c0ba15807395e1335cac4",
+      "merge": "123b8c1fcab1d56a5acd2acf960c5f6aff70706b"
+    },
+    "x_date_and_credit_proof": {
+      "pr": 107,
+      "head": "d4f1002b57e898a6e502693d3f90bbb19f0cd7f9",
+      "merge": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa"
+    }
+  },
+  "contract": {
+    "schema": "x2.projection v1",
+    "occurrence": "StableId de l’activité du transit F06 confirmé, commun aux deux jalons de l’activité. V numérote séparément les apports.",
+    "time_and_units": "result.at est l’Instant F01 du jalon source, sur la même horloge que le tic de la vue. Il peut être antérieur au tic de lecture. result.credited_points est le crédit non négatif confirmé par V, en points de réserve du profil X.",
+    "publication": "X publie ensemble l’occurrence, le tic et le crédit après confirmation. P lit et exporte en SVG. Le refus du premier apport ne publie aucun résultat. Le refus du second conserve le résultat confirmé du premier.",
+    "errors_and_recovery": "P refuse un document mal formé, un résultat futur ou d’une autre horloge. La lecture peut reprendre à partir d’une projection valide. Une projection v1 historique conserve son affichage de date et crédit.",
+    "scope": "Lecture SVG de l’activité locale X2. La fenêtre native raccordée a sa propre recette."
+  },
+  "verification": {
+    "python": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest -v tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake tests.test_x2_route_intake tests.test_front_p tests.test_front_p_projection tests.test_spatial_reserve_profile tests.test_x2_supplied_passage",
+    "passed_per_version": 31,
+    "ordinary_methods_strengthened": 2,
+    "cases": [
+      "Le résultat est absent avant la confirmation du premier transit et après son refus, en script et en agent.",
+      "Le SVG de la vue annulée au tic 7 conserve l’occurrence F06 et les 4 points du jalon au tic 5.",
+      "Au tic 8, le second transit et son refus laissent visible le résultat du tic 5. Après confirmation, la vue au tic 9 affiche 4 points du jalon au tic 8 et la même occurrence F06. Le numéro de l’apport de V a avancé.",
+      "Les lectures répétées préservent les octets du document, la projection et la révision spatiale. Les deux modes de fourniture du point d’accès rendent le même SVG.",
+      "Quatre exports CLI par version, en script et en agent après annulation ou achèvement, produisent des SVG identiques entre versions."
+    ],
+    "negative_control": {
+      "scope": "Archive locale jetable uniquement.",
+      "change": "Remplacer dans le producteur l’identité du transit par le numéro de l’apport de V, converti dans le même espace de noms.",
+      "result": "La confirmation du second jalon est rejetée par le test dans les deux modes. La valeur 2 ne correspond pas à l’identité d’activité 1."
+    }
+  }
+}
