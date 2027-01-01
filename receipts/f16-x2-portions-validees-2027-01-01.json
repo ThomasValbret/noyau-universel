@@ -1,0 +1,62 @@
+{
+  "increment": "P/F16 — Rejouer les portions validées de la projection X2",
+  "date_utc": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "Implémenté, testé en isolation, raccordé et exercé en fenêtre sur le vrai hôte X2",
+  "branch": "codex/f16-x2-portions-validees",
+  "base_main": "f7fd4f05c0619841cda2916643f9d64239629f0a",
+  "executable_head": "dd9ed105d29c4dae4431720c54fa939c902106c5",
+  "tested_executable_tree": "90ec60911750d359fe401dd46d26b8a4f93a0d35",
+  "partners": {
+    "X2_projection_PR100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "X2_result_occurrence_PR108": "3e5c73d432eba871972c0ba15807395e1335cac4",
+    "X_proof_PR109": "6e7acc56611b7f081ddb988507fbdd8c7f1b9f48",
+    "X_proof_PR109_on_main": "2f4149183ea83499d2a79d9990f7741c2751ef6d",
+    "P_native_PR110": "3ab8c802bb739094ec5ab8068634d285b343640d",
+    "X_passive_PR111_reviewed": "643994a7c204fd139ac128957412a36e784442b9"
+  },
+  "interfront_notes_read": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/109#issuecomment-8271563471",
+    "https://github.com/ThomasValbret/noyau-universel/pull/110#issuecomment-8271544874",
+    "https://github.com/ThomasValbret/noyau-universel/pull/110#issuecomment-8271585450",
+    "https://github.com/ThomasValbret/noyau-universel/pull/110#issuecomment-8271643044"
+  ],
+  "contracts": {
+    "consumed": [
+      "x2.projection v1, soit at, mode, position, portion et result, avec le point d’accès fourni par la scène",
+      "F01 Instant, F02 Point et C10a CanvasRenderer"
+    ],
+    "provided": "Relecture cosmétique de la dernière portion parcourue et validée, dans la fenêtre Tk.",
+    "meaning_and_validity": "En mode travelling, la portion a une durée F01 strictement positive. Sa fin est égale à la date et à la pose de la vue. Ses points distincts partagent repère XY, unité et horloge de la tentative. L’interpolation reste entre les points.",
+    "units_and_clocks": "Positions en mètres dans le repère XY du banc. Dates des publications et des faits en tics F01 de X2. Horloge monotone de présentation en nanosecondes, avec 2,4 secondes de relecture par portion. Le flottant sert uniquement au dessin. Le crédit reste en points fonctionnels et garde le tic du fait F06.",
+    "authority_and_publication": "C04c.3 dans C04c.4 porte la pose. X publie la portion réellement parcourue, la pose, le mode et le résultat confirmé. F06 fournit le jalon et l’occurrence, V confirme le crédit. P écrit la scène graphique locale. Seules les commandes explicites de la recette sollicitent l’hôte X.",
+    "errors_and_retry": "Refus, arrivée, pause, arrêt, annulation et portion absente ou invalide interrompent la relecture. Le lecteur revient à la pose publiée. La répétition du même instant ne lance pas une nouvelle relecture. Une portion admissible à un tic ultérieur permet la reprise. Une nouvelle tentative locale ouvre un nouveau lecteur.",
+    "limit": "Un flux local x2.projection v1, sur un acteur, dans le banc à commandes explicites. Le cadrage automatique suit la pose publiée et le SVG reste une lecture fixe."
+  },
+  "fixture_observations": {
+    "portion_at_tick_2": {"start_tick": 0, "finish_tick": 2, "origin_m": [0, 0], "destination_m": [4, 0]},
+    "native_test_at_half_playback": {"shown_m": [2, 0], "published_m": [4, 0]},
+    "refusal": {"mode": "blocked", "view_tick": 2, "shown_m": [4, 0], "timer_active": false},
+    "interruption": {"mode": "cancelled", "view_tick": 2, "shown_m": [4, 0], "timer_active": false},
+    "unchanged_on_reread": true,
+    "native_completed": {"view_tick": 9, "result_tick": 8, "occurrence": "x1.activity/1", "credited_points": 4}
+  },
+  "tests_executed": {
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted_headless_command": "python -S -m unittest tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit -v",
+    "targeted_headless_per_interpreter": 22,
+    "native_command": "python -S -m unittest tests.cross.test_front_p_x2_native -v",
+    "native_per_interpreter": 3,
+    "capture_commands": [
+      "python3 -S -m applications.front_p --x2-native --scenario refus",
+      "python3 -S -m applications.front_p --x2-native --scenario interruption"
+    ],
+    "capture_method": "Boutons Tk actionnés sur le bureau Cloud sous CPython 3.13.5. Capture vidéo H.264 de la fenêtre seule, 1180 × 812, 9 secondes par scénario. Les images décodées montrent successivement la portion en mouvement et la pose stable après une relecture."
+  },
+  "capture_sha256": {
+    "refus.mp4": "c3678f64243dbd402c52f5d17a51a57c708aa0fe22fcce74673f06505cdab970",
+    "interruption.mp4": "cffab91953697a2211847d8a48bfe37ec4ebe10915ff49e8b65aceb3908e9694"
+  },
+  "next_slice": "Revue croisée X sur le lecteur P publié. Avant d’élargir le banc, exercer séparément la reprise visuelle sur une nouvelle portion publiée après reprise autorisée."
+}

@@ -1,12 +1,15 @@
 """Native consumer of the published X2 projection and its recipe controls."""
 
 from dataclasses import replace
+from time import monotonic_ns
 import tkinter as tk
 from tkinter import ttk
 
 from noyau.graphics_view import CanvasRenderer
 
+from .movement import ACTOR
 from .projection import prepare_projection
+from .x2_animation import PortionPlayback
 from .x2_recipe import X2Recipe
 
 
@@ -19,8 +22,11 @@ def _label(parent, *, text="", size=11, bold=False, background="white", wrapleng
 class ProjectionPane:
     """The drawing and result labels consume only a publication."""
 
-    def __init__(self, parent):
+    def __init__(self, parent, *, presentation_clock=monotonic_ns):
         self._view = None
+        self._clock = presentation_clock
+        self._playback = PortionPlayback()
+        self._timer = None
         parent.columnconfigure(0, weight=1)
         parent.rowconfigure(1, weight=1)
         self.title = _label(parent, size=17, bold=True)
@@ -29,6 +35,7 @@ class ProjectionPane:
         self.canvas.grid(row=1, column=0, sticky="nsew")
         self.renderer = CanvasRenderer(self.canvas)
         self.canvas.bind("<Configure>", self._draw)
+        self.canvas.bind("<Destroy>", self._cancel_timer)
         self.legend = _label(parent, size=10)
         self.legend.grid(row=2, column=0, sticky="ew", pady=(6, 8))
         self.result = _label(parent, background="#e2ece9", wraplength=570)
@@ -37,16 +44,37 @@ class ProjectionPane:
         self.result.grid_remove()
 
     def display(self, record):
-        self._view = prepare_projection(record)
+        try:
+            view = prepare_projection(record)
+        except ValueError:
+            self._playback.stop()
+            self._redraw()
+            raise
+        self._view = view
+        self._playback.observe(view, record.get("portion"), self._clock())
         self.title.configure(text=self._view.title)
-        self.legend.configure(text=self._view.legend.replace("     ", "   |   "))
         if self._view.outcome:
             self.result.configure(text="\n".join(self._view.outcome))
             self.result.grid()
         else:
             self.result.configure(text="")
             self.result.grid_remove()
+        self._redraw()
+
+    def _cancel_timer(self, _event=None):
+        if self._timer is not None:
+            self.canvas.after_cancel(self._timer)
+            self._timer = None
+
+    def _redraw(self):
+        self._cancel_timer()
+        self._frame()
+
+    def _frame(self):
+        self._timer = None
         self._draw()
+        if self._playback.active:
+            self._timer = self.canvas.after(20, self._frame)
 
     def _draw(self, _event=None):
         if self._view is None:
@@ -60,13 +88,20 @@ class ProjectionPane:
         x, y = viewport.origin
         view = replace(viewport, width=width, height=height,
                        origin=(x + (width - 700) / 2, y + (height - 400) / 2))
+        position = self._playback.position(self._view.position, self._clock())
+        self._view.scene.update(ACTOR, at=(*(float(value) for value in position), 0))
+        legend = self._view.legend.replace("     ", "   |   ")
+        if self._playback.active:
+            legend = legend.replace("position publiée", "portion validée en relecture", 1)
+        if legend != self.legend["text"]:
+            self.legend.configure(text=legend)
         self.renderer.update(self._view.scene, view)
 
 
 class RecipeWindow:
-    def __init__(self, root, recipe):
+    def __init__(self, root, recipe, *, presentation_clock=monotonic_ns):
         self.recipe = recipe
-        root.title("P / X2 — Recette native")
+        root.title("P / X2 — Animation de portions")
         root.geometry("1000x655")
         root.minsize(890, 560)
         root.configure(bg="white")
@@ -87,7 +122,7 @@ class RecipeWindow:
         commands.pack_propagate(False)
         content = tk.Frame(body, bg="white")
         content.pack(side="left", fill="both", expand=True, padx=(0, 16))
-        self.projection = ProjectionPane(content)
+        self.projection = ProjectionPane(content, presentation_clock=presentation_clock)
 
         _label(commands, text="Commandes X2", size=14, bold=True,
                background="#f4f6fb").pack(fill="x", pady=(0, 14))
@@ -125,7 +160,7 @@ class RecipeWindow:
         self._show_next()
 
 
-def launch():
+def launch(scenario="complet"):
     root = tk.Tk()
-    RecipeWindow(root, X2Recipe())
+    RecipeWindow(root, X2Recipe(scenario))
     root.mainloop()

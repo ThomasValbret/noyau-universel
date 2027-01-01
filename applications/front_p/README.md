@@ -79,8 +79,8 @@ que l’export SVG.
 C04c.3 dans C04c.4 porte la pose en mètres dans le repère du banc. X
 publie la projection à la date atteinte sur son horloge F01. F06 porte
 l’occurrence et le tic du jalon, et V le crédit en points fonctionnels.
-Le lecteur affiche le résultat publié et n’extrapole pas la pose entre
-deux commandes. Si une commande inattendue échoue, la recette interrompt
+Le lecteur affiche le résultat publié et peut rejouer une portion déjà
+parcourue. Si une commande inattendue échoue, la recette interrompt
 ses commandes. La relire passe par l’état publié ou par une nouvelle
 tentative locale. Ce banc qualifie une fenêtre à frontières explicites.
 
@@ -94,6 +94,46 @@ python3 -S -m unittest tests.cross.test_front_p_x2_native -v
 Le test natif actionne les boutons Tk, vérifie les libellés, puis relit la
 projection terminée. Les têtes X et P, les captures et les tests sont
 épinglés dans le [reçu natif](../../receipts/f16-x2-recette-native-2027-01-01.json).
+
+## Animer les portions X2 en fenêtre
+
+```bash
+python3 -S -m applications.front_p --x2-native --scenario refus
+python3 -S -m applications.front_p --x2-native --scenario interruption
+```
+
+Dans chaque scénario, envoyer les trois premières commandes jusqu’à
+« En déplacement · tic 2 ». La dernière commande demande à X2 de
+franchir un passage fermé ou d’interrompre le trajet. L’envoyer pendant
+la relecture, puis cliquer sur **Relire la projection**. La légende
+revient à « position publiée » et l’acteur reste à la pose du tic 2.
+Le scénario par défaut poursuit vers l’arrivée et le résultat F06.
+
+La vue Tk rejoue la dernière portion parcourue et validée que X2 publie
+en mode `travelling`. Les deux points ont le même repère XY et la même
+unité que la pose. La fin de la portion coïncide avec la pose et le tic
+F01 publiés. Le banc exprime les positions en mètres. Tk interpole
+entre ces deux points pendant 2,4 secondes de son horloge monotone
+locale, indépendamment de la durée F01. Les coordonnées restent bornées
+aux extrémités de la portion. Le cadrage automatique dépend de la pose
+publiée et du point d’accès, comme dans la vue fixe.
+
+Une arrivée, un refus, une pause, un arrêt ou une annulation interrompt
+la relecture et affiche immédiatement la pose publiée. Une portion
+absente, incohérente ou déjà lue laisse la même pose. Une relecture
+identique pendant l’animation conserve son échéance initiale. Un retour
+à l’animation nécessite une nouvelle portion valide à un tic ultérieur
+de l’horloge de cette tentative. L’export SVG affiche la pose publiée.
+Le compte rendu F06 garde son occurrence et le tic du fait confirmé.
+La cadence Tk et la consultation ne publient aucun état chez X, F06 ou V.
+
+```bash
+python3 -S -m unittest tests.test_front_p_x2_animation tests.test_front_p_x2_recipe -v
+python3 -S -m unittest tests.cross.test_front_p_x2_native -v
+```
+
+Le [reçu des portions validées](../../receipts/f16-x2-portions-validees-2027-01-01.json)
+épingle les producteurs et les preuves de l’arrêt en fenêtre.
 
 ## Note de passage P → X, coordination et lot 07
 
