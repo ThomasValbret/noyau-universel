@@ -2,7 +2,7 @@
 import unittest
 
 from examples.x2_route_intake import (
-    ACCESS, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
+    ACCESS, ACCESS_ID, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
 )
 from noyau.contracts import ContractError
 from noyau.occupancy import Bounds, Occupant
@@ -47,6 +47,17 @@ class RouteIntakeTests(unittest.TestCase):
                 self.assertEqual((observed.mode, observed.position), ("blocked", CORNER))
                 self.assertEqual(observed.portion, travelled.portion)
                 self.assertNotIn("hidden-barrier", repr(observed.to_wire()))
+                scene = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(scene["movement_mode"], "blocked")
+                self.assertEqual(scene["position"], CORNER.to_wire())
+                self.assertEqual(scene["access"], ACCESS.to_wire())
+                self.assertEqual(scene["actor"], "actor")
+                self.assertEqual(scene["access_id"], ACCESS_ID.to_wire())
+                self.assertEqual(scene["revision"], str(before.revision))
+                self.assertIsNone(scene["arrived_at"])
+                self.assertNotIn("hidden-barrier", repr(scene))
+                self.assertIs(host._movement.state, before)
+                self.assertEqual(host.project(), observed)
                 self.assertEqual(host.start_work(permitted=True), "not_present")
                 self.assert_stock(host, 4, 0, 0)
 
@@ -139,6 +150,10 @@ class RouteIntakeTests(unittest.TestCase):
         self.assertEqual(script[-1]["result"]["credited_points"], "4")
         self.assertEqual(set(script[-1]), {"schema", "version", "at", "position", "portion",
                                           "mode", "action", "result"})
+        scene = demo(None, scene_context=True)
+        self.assertEqual(scene[0]["arrived_at"], CLOCK.instant(4).to_wire())
+        self.assertEqual(scene[-1]["movement_mode"], "arrived")
+        self.assertEqual([{name: row[name] for name in script[0]} for row in scene], script)
 
     def test_closure_at_a_jalon_preserves_the_acquired_effect_and_releases_the_rest(self):
         for agent in (None, AGENT):

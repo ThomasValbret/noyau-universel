@@ -1,10 +1,11 @@
 """A headless X2 host for one prescribed route and one intake at its endpoint."""
 from __future__ import annotations
 
+import argparse
 from dataclasses import dataclass
 
 from noyau.codec import dumps
-from noyau.contracts import ContractError, StableId, checked_int
+from noyau.contracts import ContractError, StableId, checked_id, checked_int
 from noyau.functional_reserve import FunctionalReserve, ReserveProfile
 from noyau.intake_activity import PORTION
 from noyau.intake_session import IntakeSession
@@ -123,6 +124,19 @@ class RouteIntake:
         else:
             mode, action = state.mode, None
         return Projection(state.now, state.position, self._portion, mode, action, self._result)
+
+    def project_for_scene(self, *, access_id: StableId) -> dict:
+        """Add the context required by the local F16 scene reader."""
+        checked_id(access_id, "access")
+        view = self.project()
+        state = self._movement.state.execution
+        return {
+            **view.to_wire(), "actor": self._movement.anchor.occupant.id,
+            "access_id": access_id.to_wire(), "access": self._access.to_wire(),
+            "movement_mode": "blocked" if view.mode == "blocked" else state.mode,
+            "revision": str(self.spatial_revision),
+            "arrived_at": state.arrived_at.to_wire() if state.arrived_at is not None else None,
+        }
 
     def _require_settled(self):
         if self._intake.pending is not None:
@@ -246,6 +260,7 @@ METRE = Unit(StableId("x2", "metre"), StableId("x2", "length"))
 ORIGIN = Point(FRAME, (0, 0), METRE)
 CORNER = Point(FRAME, (4, 0), METRE)
 ACCESS = Point(FRAME, (4, 4), METRE)
+ACCESS_ID = StableId("x2", "intake-access")
 STEPS = (MoveTo(CORNER), MoveTo(ACCESS))
 RULE = DurationRule(CLOCK.duration(2))
 AGENT = StableId("x2", "operator")
@@ -265,24 +280,34 @@ def make_demo(*, agent: StableId | None = None) -> RouteIntake:
                        source="source", durations=(1, 3), points=4, agent=agent)
 
 
-def demo(agent: StableId | None) -> list[dict]:
+def demo(agent: StableId | None, *, scene_context: bool = False) -> list[dict]:
     host = make_demo(agent=agent)
+
+    def read():
+        return host.project_for_scene(access_id=ACCESS_ID) if scene_context else host.project().to_wire()
+
     target = CLOCK.instant(20)
     host.depart(STEPS, RULE)
     arrived = host.advance(target, external=CLOCK.instant(4))
     if not (arrived.arrived and arrived.external_due and arrived.entered_need):
         raise RuntimeError("The route did not reach the shared arrival boundary")
-    rows = [host.project().to_wire()]
+    rows = [read()]
     if host.start_work(permitted=True, expected_revision=host.spatial_revision) != "allowed":
         raise RuntimeError("The local activity did not start")
-    rows.append(host.project().to_wire())
+    rows.append(read())
     for _ in range(2):
         if host.advance(target).reason != "confirmation_required":
             raise RuntimeError("Missing milestone at the next useful date")
         host.confirm(accepted=True)
-        rows.append(host.project().to_wire())
+        rows.append(read())
     return rows
 
 
 if __name__ == "__main__":
-    print(dumps({"script": demo(None), "agent": demo(AGENT)}))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scene-context", action="store_true", help="Include the context for the F16 reader")
+    arguments = parser.parse_args()
+    print(dumps({
+        "script": demo(None, scene_context=arguments.scene_context),
+        "agent": demo(AGENT, scene_context=arguments.scene_context),
+    }))
