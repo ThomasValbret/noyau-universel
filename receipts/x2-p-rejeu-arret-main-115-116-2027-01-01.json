@@ -1,0 +1,116 @@
+{
+  "increment": "P/X — Rejeu de l’arrêt publié sur le premier main commun",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_first_common_main",
+  "branch": "codex/px-rejeu-arret-main-115-116",
+  "first_common_main": {
+    "commit": "4af5a08a6c4424c9cb3f98f1d065a7ef7ea84edd",
+    "tree": "f32d70dee09c7adeed14a3b248728e295538e935",
+    "first_parent": "bf36acbecd20a2973e7ff99b17485c85d00103ce",
+    "main_at_replay": "4af5a08a6c4424c9cb3f98f1d065a7ef7ea84edd",
+    "verification": "Les deux fusions et têtes sont ancêtres du commit. Son premier parent contient #115 et précède la tête de #116."
+  },
+  "partners": {
+    "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
+    "P_PR115_merge": "bf36acbecd20a2973e7ff99b17485c85d00103ce",
+    "X_PR116_head": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb",
+    "X_PR116_merge": "4af5a08a6c4424c9cb3f98f1d065a7ef7ea84edd",
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "X_PR114_head": "4ab83d1a67e3b5ad405ffe8bd28ad2d8e15e63da",
+    "X2_PR100_head": "7d974b0e6cdf3198b9e0493cfc86eba888e33348"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/115#pullrequestreview-6581444341",
+    "https://github.com/ThomasValbret/noyau-universel/pull/115#issuecomment-8276499106",
+    "https://github.com/ThomasValbret/noyau-universel/pull/116#issuecomment-8274372201",
+    "https://github.com/ThomasValbret/noyau-universel/pull/116#issuecomment-8274424996",
+    "https://github.com/ThomasValbret/noyau-universel/pull/116#issuecomment-8276591961"
+  ],
+  "contract_handoff": {
+    "data": "x2.projection v1, pose XY en mètres dans le repère du banc, dernier segment exécuté et tic sur l’horloge F01 de X2. Les points fonctionnels et le seuil du cas appartiennent à la fixture V.",
+    "authority": "C04c.3 et C04c.4 possèdent la pose et la révision spatiale. X2 publie le mode à la date atteinte. F06 et V gardent leurs propres états. P écrit sa scène et pilote son minuteur monotone de présentation.",
+    "boundary": "Un arrêt accepté publie stopped avec une nouvelle révision spatiale au même tic. P revient à la pose publiée. Le port cancel conserve la publication cancelled.",
+    "errors_and_retry": "Une ancienne révision sur un trajet actif produit revision_conflict avant publication. Relire la révision puis soumettre une commande sur la révision courante. Le trajet arrêté est clos pour la tentative locale.",
+    "scope": "Un trajet et un acteur du banc X2. Le test d’arrêt accepté porte sur un travail F06 en ready avant arrivée. Un transit en attente et un trajet inactif sont couverts par des tests de refus."
+  },
+  "fixtures_observed": {
+    "same_tick_revision_conflict_and_stop": {
+      "execution_modes": [
+        "script",
+        "agent"
+      ],
+      "tick": 4,
+      "position_xy_m": [
+        "4",
+        "4/3"
+      ],
+      "world_revision_changes_from": 2,
+      "revision_before_stop": 3,
+      "stale_revision_tried": 2,
+      "stale_reply": "revision_conflict",
+      "serialized_publication_preserved_on_refusal": true,
+      "accepted_revision": 3,
+      "published_revision_after_stop": 4,
+      "published_mode_after_stop": "stopped",
+      "remaining_functional_points": 4,
+      "f06_mode_before_and_after": "ready",
+      "f06_resources_and_v_state_preserved": true,
+      "pending_transit": null
+    },
+    "native_stop_and_cancel": {
+      "execution_modes": [
+        "script",
+        "agent"
+      ],
+      "tick": 2,
+      "mid_replay_position_xy_m": [
+        2,
+        0
+      ],
+      "published_position_xy_m": [
+        4,
+        0
+      ],
+      "accepted_modes": [
+        "stopped",
+        "cancelled"
+      ],
+      "position_after_redraw_xy_m": [
+        4,
+        0
+      ],
+      "timer_active_after_redraw": false
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive 4af5a08a6c4424c9cb3f98f1d065a7ef7ea84edd | tar -xf - -C DIRECTORY",
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "headless": {
+      "command": "PYTHONPATH=WITNESS_DIRECTORY python -S -m unittest -v test_stop_route_review tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_3_12_then_3_13": [
+        27,
+        27
+      ],
+      "witness_file": "test_stop_route_review.py",
+      "witness_sha256": "7cb28a86720f48d13778e220505edb376ecc7ebac9e21b72e7a35ea519a06a51",
+      "witness_origin": "Test local remis lors de la revue X de #115 et rejoué sans modification."
+    },
+    "native": {
+      "command": "python -S -m unittest -v tests.cross.test_x2_p_stopped tests.cross.test_front_p_x2_native tests.cross.test_x2_p_passive_native tests.cross.test_x2_p_interpolation_composition",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_3_12_then_3_13": [
+        9,
+        9
+      ]
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
