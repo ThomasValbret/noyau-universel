@@ -124,6 +124,21 @@ Sources : [F07](families/F07-vivant.md), [F09](families/F09-agents.md), [couplag
 
 ## Passages
 
+### Première réception publiée du rang 3
+
+**[O] Rejeu de coordination sur [`b2312ec`](https://github.com/ThomasValbret/noyau-universel/commit/b2312ecadf742e26d33fec724a8e461cbfcb6d87).** Un arrêt suit la publication de l’acquittement frais du rang 2. À la réouverture, le rang 3 est seul en tête. Une demande distincte fixe sa première réception dès le remplacement de `current` qui publie l’adoption, avant l’acquittement. [Banc X](X1_PREMIERE_RECEPTION_RANG_3.md) · [Reçu D](../receipts/f09-2d-rejeu-premiere-reception-rang-3-2026-12-31.json) · [Reçu de coordination](../receipts/c00-premiere-reception-rang-3-2027-01-01.json)
+
+| Observation | Résultat et publication |
+| --- | --- |
+| Demande du rang 3 à 17 ou 21 selon la séquence | `applied`. Première réception au tic de demande. Le fait garde son tic F01 d’origine, 6, 3 ou 4 selon le cas de fixture. |
+| Relecture après le premier remplacement | Rang 3 adopté et encore en tête, rang 2 dernier acquitté. Les deux dates sont déjà publiées. |
+| Relecture après le second remplacement | Rang 3 acquitté, file vide. |
+| Deux consultations ultérieures | `already_acknowledged`, mêmes dates et mêmes fichiers, sans écriture. |
+
+**[O] Raccord.** Six séries indépendantes, trois par sens entre Python 3.12 et 3.13, dont deux à crédit final nul. Fichiers, clé, connaissance et acquis V/F06 concordent avec le témoin. Une tentative close, un destinataire et un stockage local privé avec opérations sérialisées. Les tics et soldes sont propres au banc. Panne physique et restauration du monde hors périmètre.
+
+**[R] Prochaine preuve.** Couper entre l’adoption publiée et l’acquittement du rang 3. Vérifier la réception héritée et l’unique publication de l’acquittement frais.
+
 ### Coupure après acquittement frais publié du rang 2
 
 **[O] Rejeu de coordination sur [`4c88e25`](https://github.com/ThomasValbret/noyau-universel/commit/4c88e25d2e6f7acc31e2043ce4ad3223a6e7b576).** Rang 1 acquitté. Le premier écrivain s’arrête après publication de l’adoption du rang 2 au tic F01 10. Le deuxième obtient `duplicate` au tic 11 avec la réponse locale fraîche, publie l’acquittement par remplacement réel de `current` et s’arrête avant retour. [Banc X](X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_2.md) · [Reçu](../receipts/c00-acquittement-frais-rang-2-2026-12-31.json)
