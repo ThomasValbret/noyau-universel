@@ -1,0 +1,31 @@
+{
+  "scope": "X2/P — Commande native à la révision spatiale observée",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/x2-p-commandes-revision",
+  "base_commit": "bf36acbecd20a2973e7ff99b17485c85d00103ce",
+  "base_tree": "135e68701e88c7c6c4eae8912f5d69c8302f89f9",
+  "partners": {
+    "x2_pr100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "p_pr112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "stop_pr115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "separate_stop_proof_pr116": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb"
+  },
+  "contracts": {
+    "consumed": "x2.projection v1 avec contexte de scène et révision spatiale, RouteIntake du banc X2, C04c.3 dans C04c.4 et F01.",
+    "provided": "La recette native soumet sa commande courante avec expected_revision, égale à la révision de la dernière projection affichée.",
+    "data_and_validity": "Position dans le repère local XY en mètres. Date réellement atteinte sur l’horloge F01. La révision désigne l’état spatial de l’instance X2. L’animation de P utilise son propre temps de présentation.",
+    "publication": "X2 sérialise les commandes et garde la pose publiée, le monde et la progression. P garde la révision observée et dessine la projection. Travail, transit et crédit continuent de relever de F06, X et V.",
+    "error_and_retry": "Le port de recette refuse revision_conflict avant de lancer une commande. Il conserve la pose, le tic, la portion, F06, V et l’étape à envoyer. Relire la projection réactive l’envoi. Un nouveau clic est requis.",
+    "compatibility": "Le schéma v1 et les méthodes de RouteIntake restent utilisables. La projection historique sans contexte spatial reste lisible par l’export hors commandes. Les appels directs de recette sans révision explicite continuent à fonctionner en mode script local."
+  },
+  "fixture_cases": [
+    "Au tic 2 à (4, 0) m, le monde change de révision sans changer la pose. Le bouton Tk refuse l’avance périmée. Après relecture et nouveau clic, X publie (4, 2) m au tic 3.",
+    "Au tic 4 au point d’accès, la révision change sans changement de pose. Une ancienne commande de travail conserve les états et l’étape. Une commande fraîche peut démarrer le travail."
+  ],
+  "reproduction": [
+    "python3 -S -m unittest discover -s tests -p test_front_p_x2_recipe.py -v",
+    "xvfb-run -a python3 -S -m unittest discover -s tests/cross -p test_x2_p_command_revision.py -v"
+  ],
+  "qualification": "Les résultats locaux, l’arbre candidat et la CI de la tête exacte sont consignés sur la PR.",
+  "reserve_code": "Le lot 07 reste une référence. Droits en attente. Aucun code de la réserve utilisé."
+}

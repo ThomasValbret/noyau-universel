@@ -62,11 +62,16 @@ python3 -m applications.front_p --x2-native
 Utiliser **Envoyer cette commande** pour exercer la frontière indiquée,
 du refus de travail hors du poste à la dernière confirmation. Chaque
 commande va au vrai hôte du banc `examples.x2_route_intake`. La recette
-enchaîne les commandes à la demande dans une tentative locale.
-**Relire la projection** affiche la même publication X2 sans lui envoyer
-de commande. Le lecteur de la fenêtre reçoit la projection v1 et le
-contexte de scène. Il utilise le même décodage de l’état et du résultat
-que l’export SVG.
+enchaîne les commandes à la demande dans une tentative locale. Elle
+transmet au port du banc la révision spatiale de la dernière projection
+affichée. Si cette révision a changé chez X, le port refuse la commande
+avant tout effet et conserve l’étape à envoyer.
+
+**Relire la projection** affiche la publication X2 courante sans lui
+envoyer de commande. Après un conflit, cette lecture réactive l’envoi.
+Un nouveau clic soumet la même demande depuis la nouvelle révision.
+Le lecteur reçoit la projection v1 et le contexte de scène. Il utilise
+le même décodage de l’état et du résultat que l’export SVG.
 
 | Tic de la vue dans le banc | Publication visible |
 | --- | --- |
@@ -80,20 +85,23 @@ C04c.3 dans C04c.4 porte la pose en mètres dans le repère du banc. X
 publie la projection à la date atteinte sur son horloge F01. F06 porte
 l’occurrence et le tic du jalon, et V le crédit en points fonctionnels.
 Le lecteur affiche le résultat publié et peut rejouer une portion déjà
-parcourue. Si une commande inattendue échoue, la recette interrompt
-ses commandes. La relire passe par l’état publié ou par une nouvelle
-tentative locale. Ce banc qualifie une fenêtre à frontières explicites.
+parcourue. Le minuteur de présentation ne renouvelle aucune révision
+observée. Une erreur inattendue interrompt les commandes de la recette.
+Ce banc qualifie une fenêtre à frontières explicites.
 
 Depuis le dépôt, avec Tk et un affichage disponible :
 
 ```bash
 python3 -S -m unittest tests.test_front_p_x2_recipe -v
 python3 -S -m unittest tests.cross.test_front_p_x2_native -v
+python3 -S -m unittest tests.cross.test_x2_p_command_revision -v
 ```
 
 Le test natif actionne les boutons Tk, vérifie les libellés, puis relit la
 projection terminée. Les têtes X et P, les captures et les tests sont
 épinglés dans le [reçu natif](../../receipts/f16-x2-recette-native-2027-01-01.json).
+Le [reçu des commandes](../../receipts/x2-p-commandes-revision-2027-01-01.json)
+décrit le conflit de révision au même tic et le rejeu après lecture.
 
 ## Animer les portions X2 en fenêtre
 
