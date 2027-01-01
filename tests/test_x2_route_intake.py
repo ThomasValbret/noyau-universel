@@ -4,7 +4,7 @@ import unittest
 from examples.x2_route_intake import (
     ACCESS, ACCESS_ID, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
 )
-from noyau.contracts import ContractError
+from noyau.contracts import ContractError, StableId
 from noyau.occupancy import Bounds, Occupant
 from noyau.routes import MoveTo
 from noyau.spatial import Point
@@ -147,7 +147,12 @@ class RouteIntakeTests(unittest.TestCase):
         self.assertEqual(autonomous, script)
         self.assertEqual([row["at"]["ticks"] for row in script], ["4", "4", "5", "8"])
         self.assertEqual([row["mode"] for row in script], ["arrived", "working", "working", "completed"])
-        self.assertEqual(script[-1]["result"]["credited_points"], "4")
+        self.assertEqual([row["result"] for row in script[:2]], [None, None])
+        occurrence = StableId("x1.activity", "1")
+        self.assertEqual([row["result"] for row in script[2:]], [
+            {"occurrence": occurrence.to_wire(), "at": CLOCK.instant(5).to_wire(), "credited_points": "4"},
+            {"occurrence": occurrence.to_wire(), "at": CLOCK.instant(8).to_wire(), "credited_points": "4"},
+        ])
         self.assertEqual(set(script[-1]), {"schema", "version", "at", "position", "portion",
                                           "mode", "action", "result"})
         scene = demo(None, scene_context=True)
@@ -177,8 +182,11 @@ class RouteIntakeTests(unittest.TestCase):
                 self.assertEqual(refused.exception.code, "intake_refused")
                 self.assertIsNone(host.project().result)
                 self.assert_stock(host, 3, 1, 0)
+                transit = host._intake.pending
                 receipt = host.confirm(accepted=True)
-                self.assertEqual((receipt.at, receipt.credited_points), (CLOCK.instant(5), 4))
+                self.assertEqual((receipt.occurrence, receipt.at, receipt.credited_points),
+                                 (transit.activity, transit.milestone.at, 4))
+                self.assertEqual(receipt.at, CLOCK.instant(5))
                 self.assertEqual(host._intake.read().value, 7)
                 host.set_access(opened=False)
                 view = host.project()

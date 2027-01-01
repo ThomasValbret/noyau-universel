@@ -65,7 +65,7 @@ Le JSON suit les représentations exactes de ces valeurs.
 | `portion` | Dernière portion mobile de la dernière avance de temps publiée, ou `null`. `start`, `finish`, `origin` et `destination` décrivent une seule portion linéaire effectivement contrôlée. P peut interpoler à l’intérieur de cet intervalle, fins comprises. Cette portion ne remplace ni la pose publiée ni les autres segments et n’autorise aucune extrapolation. |
 | `mode` | `idle`, `travelling`, `blocked`, `arrived`, `working`, `completed` ou `cancelled`. `completed` attend la confirmation du dernier apport. |
 | `action` | `travel` pendant un trajet actif ou bloqué, `intake` pendant le travail ou l’attente de confirmation, sinon `null`. |
-| `result` | Dernier apport confirmé, avec `at` du jalon et `credited_points` entiers encodés en texte. `null` avant la première confirmation. Une annulation conserve les résultats déjà confirmés. |
+| `result` | Dernier apport confirmé. `occurrence` est le `StableId` d’activité du transit F06 confirmé, `at` est la date F01 de son jalon et `credited_points` est le crédit en points fonctionnels, encodé en texte. `null` avant la première confirmation. Une annulation conserve le dernier résultat confirmé. |
 
 Lire la projection n’avance aucun propriétaire. Elle exclut les contacts,
 les identités d’obstacle, l’état d’accès et du mandat, le stock, le
