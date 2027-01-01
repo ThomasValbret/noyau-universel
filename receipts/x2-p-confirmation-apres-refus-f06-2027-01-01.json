@@ -1,0 +1,49 @@
+{
+  "receipt": "x2-p-confirmation-apres-refus-f06-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-confirmation-apres-refus-f06",
+  "base_x127": "e0b3242d801a14d41e2fd2b48837b4434e1feb4e",
+  "main_at_start": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "refusal_proof_x127": "e0b3242d801a14d41e2fd2b48837b4434e1feb4e",
+    "pending_milestone_proof_x125": "3d0971c66a63b73bddbea255726b333abe1fa549",
+    "start_proof_x123": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+    "prior_replay_receipt_p128": "50568261eaad51889e24f0009afdbf9f71cdf95b"
+  },
+  "contract": {
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. Après confirmation, result porte l’occurrence F06 du transit, le tic de son jalon et le crédit adopté par V. Les autres champs de la projection sont conservés.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Le jalon, le refus et la confirmation ont lieu au tic F01 7, après l’arrivée au tic 6. Le stock utilise les portions du banc et V ses points fonctionnels. L’horloge de présentation Tk est indépendante.",
+    "authority_and_publication": "C04c.4 possède la pose. F06 a débité la portion avant la confirmation. X1 confirme le transit conservé auprès de V. V adopte seul le crédit et l’occurrence. X1 clôt le transit et X2 expose le résultat confirmé. P lit la projection et possède seulement son dessin.",
+    "validity": "La vraie confirmation du transit refusé crédite 4 points dans la fixture. P affiche Apport confirmé · tic 7 · 4 points et l’occurrence F06 d’origine à la pose (4, 4) m. La vue reste en activité et la relecture conserve le résultat sans rejeu.",
+    "errors_and_retry": "Le premier refus intake_refused conserve le transit. La confirmation explicite suivante porte sur ce même transit et le clôt. La relecture reste passive à cette frontière. Le scénario s’arrête à la publication du premier crédit.",
+    "scope": "Flux local ordonné, un acteur, un accès, script et agent. Premier crédit adopté après un seul refus explicite."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 13,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "En script et en agent, l’hôte confirme le même objet de transit après refus. V adopte son occurrence et crédite 4 points, X1 retire le transit. La pose C04c et l’état de travail F06 restent les mêmes objets.",
+      "Le seul changement de projection est le résultat confirmé. Il contient l’occurrence d’origine, le tic 7 et les 4 points adoptés par V. Tk montre le bandeau de résultat à la pose publiée et conserve le mode En activité · tic 7.",
+      "Après relecture et deux durées de présentation, la pose, le bandeau, les octets et les états publiés X2, F06 et V sont préservés."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, modifier le crédit publié par X2 en l’augmentant d’un point fait échouer sa comparaison au crédit effectivement adopté par V dans les deux modes.",
+      "Sur une archive jetable, présenter dans P le tic d’arrivée 6 à la place du tic confirmé 7 fait échouer le contrôle du bandeau en script et en agent."
+    ]
+  }
+}
