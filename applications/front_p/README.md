@@ -53,6 +53,48 @@ Le paramètre `--access` est facultatif. Le rendu statique de cette lecture et l
 utilisent tous deux C10a. Le premier consomme un document `x2.projection`
 v1 et fonctionne sans fenêtre ni producteur X2 chargé dans le processus.
 
+## Ouvrir la recette native sur X2
+
+```bash
+python3 -m applications.front_p --x2-native
+```
+
+Utiliser **Envoyer cette commande** pour exercer la frontière indiquée,
+du refus de travail hors du poste à la dernière confirmation. Chaque
+commande va au vrai hôte du banc `examples.x2_route_intake`. La recette
+enchaîne les commandes à la demande dans une tentative locale.
+**Relire la projection** affiche la même publication X2 sans lui envoyer
+de commande. Le lecteur de la fenêtre reçoit la projection v1 et le
+contexte de scène. Il utilise le même décodage de l’état et du résultat
+que l’export SVG.
+
+| Tic de la vue dans le banc | Publication visible |
+| --- | --- |
+| 4, arrivée au point d’accès | L’arrivée précède le démarrage distinct de F06. |
+| 5, confirmation refusée | Le premier transit reste en attente, sans résultat confirmé. |
+| 5, premier apport confirmé | `x1.activity/1`, tic du fait 5, 4 points. |
+| 8, second transit en attente | Même résultat confirmé au tic 5. |
+| 9, vue après la dernière confirmation | `x1.activity/1`, tic du fait 8, 4 points. |
+
+C04c.3 dans C04c.4 porte la pose en mètres dans le repère du banc. X
+publie la projection à la date atteinte sur son horloge F01. F06 porte
+l’occurrence et le tic du jalon, et V le crédit en points fonctionnels.
+Le lecteur affiche le résultat publié et n’extrapole pas la pose entre
+deux commandes. Si une commande inattendue échoue, la recette interrompt
+ses commandes. La relire passe par l’état publié ou par une nouvelle
+tentative locale. Ce banc qualifie une fenêtre à frontières explicites.
+
+Depuis le dépôt, avec Tk et un affichage disponible :
+
+```bash
+python3 -S -m unittest tests.test_front_p_x2_recipe -v
+python3 -S -m unittest tests.cross.test_front_p_x2_native -v
+```
+
+Le test natif actionne les boutons Tk, vérifie les libellés, puis relit la
+projection terminée. Les têtes X et P, les captures et les tests sont
+épinglés dans le [reçu natif](../../receipts/f16-x2-recette-native-2027-01-01.json).
+
 ## Note de passage P → X, coordination et lot 07
 
 **reçu**. Le [cadrage de coordination #101](https://github.com/ThomasValbret/noyau-universel/pull/101)

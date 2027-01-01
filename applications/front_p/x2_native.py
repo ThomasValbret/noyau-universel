@@ -1,0 +1,131 @@
+"""Native consumer of the published X2 projection and its recipe controls."""
+
+from dataclasses import replace
+import tkinter as tk
+from tkinter import ttk
+
+from noyau.graphics_view import CanvasRenderer
+
+from .projection import prepare_projection
+from .x2_recipe import X2Recipe
+
+
+def _label(parent, *, text="", size=11, bold=False, background="white", wraplength=0):
+    return tk.Label(parent, text=text, bg=background, fg="#16243b",
+                    font=("DejaVu Sans", size, "bold" if bold else "normal"),
+                    justify="left", anchor="w", wraplength=wraplength)
+
+
+class ProjectionPane:
+    """The drawing and result labels consume only a publication."""
+
+    def __init__(self, parent):
+        self._view = None
+        parent.columnconfigure(0, weight=1)
+        parent.rowconfigure(1, weight=1)
+        self.title = _label(parent, size=17, bold=True)
+        self.title.grid(row=0, column=0, sticky="ew", pady=(0, 10))
+        self.canvas = tk.Canvas(parent, width=620, height=365, bg="#f4f6fb", highlightthickness=0)
+        self.canvas.grid(row=1, column=0, sticky="nsew")
+        self.renderer = CanvasRenderer(self.canvas)
+        self.canvas.bind("<Configure>", self._draw)
+        self.legend = _label(parent, size=10)
+        self.legend.grid(row=2, column=0, sticky="ew", pady=(6, 8))
+        self.result = _label(parent, background="#e2ece9", wraplength=570)
+        self.result.configure(padx=12, pady=10)
+        self.result.grid(row=3, column=0, sticky="ew")
+        self.result.grid_remove()
+
+    def display(self, record):
+        self._view = prepare_projection(record)
+        self.title.configure(text=self._view.title)
+        self.legend.configure(text=self._view.legend.replace("     ", "   |   "))
+        if self._view.outcome:
+            self.result.configure(text="\n".join(self._view.outcome))
+            self.result.grid()
+        else:
+            self.result.configure(text="")
+            self.result.grid_remove()
+        self._draw()
+
+    def _draw(self, _event=None):
+        if self._view is None:
+            return
+        viewport = self._view.viewport
+        width = self.canvas.winfo_width()
+        height = self.canvas.winfo_height()
+        wraplength = max(1, width - 24)
+        if int(self.result["wraplength"]) != wraplength:
+            self.result.configure(wraplength=wraplength)
+        x, y = viewport.origin
+        view = replace(viewport, width=width, height=height,
+                       origin=(x + (width - 700) / 2, y + (height - 400) / 2))
+        self.renderer.update(self._view.scene, view)
+
+
+class RecipeWindow:
+    def __init__(self, root, recipe):
+        self.recipe = recipe
+        root.title("P / X2 — Recette native")
+        root.geometry("1000x655")
+        root.minsize(890, 560)
+        root.configure(bg="white")
+        style = ttk.Style(root)
+        style.theme_use("clam")
+        style.configure("X2.TButton", font=("DejaVu Sans", 10), padding=(8, 8))
+
+        header = tk.Frame(root, bg="white", padx=24, pady=16)
+        header.pack(fill="x")
+        _label(header, text="Recette native X2", size=22, bold=True).pack(anchor="w")
+        _label(header, text="Projection publiée par X · Hôte local à commandes explicites").pack(anchor="w")
+        tk.Frame(root, bg="#d4ddeb", height=1).pack(fill="x")
+
+        body = tk.Frame(root, bg="white", padx=24, pady=16)
+        body.pack(fill="both", expand=True)
+        commands = tk.Frame(body, bg="#f4f6fb", width=265, padx=14, pady=12)
+        commands.pack(side="right", fill="y")
+        commands.pack_propagate(False)
+        content = tk.Frame(body, bg="white")
+        content.pack(side="left", fill="both", expand=True, padx=(0, 16))
+        self.projection = ProjectionPane(content)
+
+        _label(commands, text="Commandes X2", size=14, bold=True,
+               background="#f4f6fb").pack(fill="x", pady=(0, 14))
+        self.next_label = _label(commands, background="#f4f6fb", wraplength=230)
+        self.next_label.configure(height=2)
+        self.next_label.pack(fill="x", pady=(0, 8))
+        self.advance_button = ttk.Button(commands, text="Envoyer cette commande",
+                                         style="X2.TButton", command=self.advance)
+        self.advance_button.pack(fill="x", pady=(0, 8))
+        self.read_button = ttk.Button(commands, text="Relire la projection",
+                                      style="X2.TButton", command=self.read)
+        self.read_button.pack(fill="x", pady=(0, 14))
+        self.feedback = _label(commands, background="#f4f6fb", wraplength=230)
+        self.feedback.pack(fill="x")
+        self.read()
+        self._show_next()
+
+    def read(self):
+        self.projection.display(self.recipe.read())
+
+    def _show_next(self):
+        command = self.recipe.next_command
+        self.next_label.configure(text=command or "Recette terminée.")
+        self.advance_button.state(["!disabled" if command else "disabled"])
+
+    def advance(self):
+        try:
+            feedback = self.recipe.advance_one()
+        except (ValueError, RuntimeError) as error:
+            self.feedback.configure(text=str(error))
+            self.advance_button.state(["disabled"])
+            return
+        self.feedback.configure(text=feedback or "")
+        self.read()
+        self._show_next()
+
+
+def launch():
+    root = tk.Tk()
+    RecipeWindow(root, X2Recipe())
+    root.mainloop()
