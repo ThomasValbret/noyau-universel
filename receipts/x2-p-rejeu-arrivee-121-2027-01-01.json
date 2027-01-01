@@ -15,7 +15,7 @@
     "verification": "Le candidat GitHub assemble le parent #120 et la tête #121. Le calcul merge-tree entre main et la tête #121 reproduit son arbre. #121 était ouverte au rejeu."
   },
   "partners": {
-    "P_PR112_head": "93eec66fec157092fdaa8d84a41f7ecae25a61",
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
     "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
     "X_PR117_merge": "167885b9b11d5d30ceb118138b250b5047a7203c",
     "P_PR119_merge": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
@@ -36,11 +36,20 @@
     "scope": "Un acteur, un accès et un parcours fourni après arrêt. Le rejeu s’arrête à la publication d’arrivée et à sa relecture."
   },
   "observed": {
-    "execution_modes": ["script", "agent"],
+    "execution_modes": [
+      "script",
+      "agent"
+    ],
     "active_replay_before_arrival": {
       "f01_tick": 5,
-      "displayed_portion": [4, 5],
-      "drawn_midpoint_xy_m": [4, 1],
+      "displayed_portion": [
+        4,
+        5
+      ],
+      "drawn_midpoint_xy_m": [
+        4,
+        1
+      ],
       "timer_active": true,
       "old_callback_present_in_tcl_queue": true
     },
@@ -50,15 +59,27 @@
       "arrived_at_f01_tick": 6,
       "mode": "arrived",
       "label": "Arrivé · tic 6",
-      "published_pose_xy_m": [4, 4],
-      "drawn_pose_xy_m": [4, 4],
-      "retained_portion": [5, 6],
+      "published_pose_xy_m": [
+        4,
+        4
+      ],
+      "drawn_pose_xy_m": [
+        4,
+        4
+      ],
+      "retained_portion": [
+        5,
+        6
+      ],
       "timer_active": false,
       "old_callback_present_in_tcl_queue": false,
       "f06_mode": "ready"
     },
     "after_reread_and_two_playback_durations": {
-      "drawn_pose_xy_m": [4, 4],
+      "drawn_pose_xy_m": [
+        4,
+        4
+      ],
       "timer_active": false,
       "old_callback_present_in_tcl_queue": false,
       "tcl_canvas_geometry_preserved": true,
@@ -67,7 +88,10 @@
   },
   "executed_on_archive": {
     "archive_command": "git archive 116a35af572e365ab6a9e059dab4e2828fc14f82 | tar -xf - -C DIRECTORY",
-    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
     "targeted": {
       "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
       "passed_per_interpreter": 29
