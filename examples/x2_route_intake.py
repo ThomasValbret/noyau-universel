@@ -1,0 +1,277 @@
+"""A headless X2 host for one prescribed route and one intake at its endpoint."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from noyau.codec import dumps
+from noyau.contracts import ContractError, StableId
+from noyau.functional_reserve import FunctionalReserve, ReserveProfile
+from noyau.intake_activity import PORTION
+from noyau.intake_session import IntakeSession
+from noyau.interactions import InteractionWorld
+from noyau.locomotion import DurationRule
+from noyau.occupancy import Bounds, OccupancyIndex, Occupant
+from noyau.reservations import ReservationBook
+from noyau.resource_actions import ResourceState
+from noyau.route_admission import SpatialRouteExecution
+from noyau.route_execution import RouteExecution
+from noyau.routes import MoveTo
+from noyau.spatial import Point
+from noyau.stocks import StockBin, StockBook
+from noyau.temporal import Clock, Instant
+from noyau.values import Unit
+
+
+@dataclass(frozen=True, slots=True)
+class ValidatedPortion:
+    start: Instant
+    finish: Instant
+    origin: Point
+    destination: Point
+
+    def to_wire(self) -> dict:
+        return {
+            "start": self.start.to_wire(), "finish": self.finish.to_wire(),
+            "origin": self.origin.to_wire(), "destination": self.destination.to_wire(),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class ConfirmedEffect:
+    at: Instant
+    credited_points: int
+
+    def to_wire(self) -> dict:
+        return {"at": self.at.to_wire(), "credited_points": str(self.credited_points)}
+
+
+@dataclass(frozen=True, slots=True)
+class Projection:
+    at: Instant
+    position: Point
+    portion: ValidatedPortion | None
+    mode: str
+    action: str | None
+    result: ConfirmedEffect | None
+
+    def to_wire(self) -> dict:
+        return {
+            "schema": "x2.projection", "version": 1,
+            "at": self.at.to_wire(), "position": self.position.to_wire(),
+            "portion": self.portion.to_wire() if self.portion is not None else None,
+            "mode": self.mode, "action": self.action,
+            "result": self.result.to_wire() if self.result is not None else None,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class Boundary:
+    """Host feedback for one advance. The presentation only receives Projection."""
+
+    at: Instant
+    reason: str
+    entered_need: bool = False
+    arrived: bool = False
+    external_due: bool = False
+
+
+class RouteIntake:
+    """Serialize calls and transfer exclusive use of movement and reserve."""
+
+    def __init__(self, movement: SpatialRouteExecution, reserve: FunctionalReserve,
+                 resources: ResourceState, *, access: Point, access_open: bool,
+                 source: str, durations: tuple[int, int], points: int,
+                 agent: StableId | None = None):
+        state = movement.state.execution
+        if state.mode != "idle":
+            raise ContractError("route_active", "Bind an idle route controller")
+        if movement.clock != reserve.read().profile.clock or state.now != reserve.read().now:
+            raise ContractError("unaligned_owners", "Start both owners on the same clock and date")
+        if (access.frame != state.position.frame or access.unit != state.position.unit
+                or len(access.coordinates) != len(state.position.coordinates)):
+            raise ContractError("invalid_access", "Use the route point's frame, unit and dimensions")
+        if type(access_open) is not bool:
+            raise TypeError("Expected an explicit access state")
+        self._movement = movement
+        self._reserve = reserve
+        self._intake = IntakeSession(reserve, resources, source=source, durations=durations,
+                                     points=points, agent=agent)
+        self._agent = agent
+        self._access = access
+        self._access_open = access_open
+        self._cancelled = False
+        self._blocked = False
+        self._portion = None
+        self._result = None
+
+    def project(self) -> Projection:
+        state = self._movement.state.execution
+        activity = self._intake.work.activity
+        if self._cancelled:
+            mode, action = "cancelled", None
+        elif activity.mode == "running" or self._intake.pending is not None:
+            mode, action = "working", "intake"
+        elif activity.mode == "completed":
+            mode, action = "completed", None
+        elif state.mode == "running":
+            mode, action = ("blocked" if self._blocked else "travelling"), "travel"
+        else:
+            mode, action = state.mode, None
+        return Projection(state.now, state.position, self._portion, mode, action, self._result)
+
+    def _require_settled(self):
+        if self._intake.pending is not None:
+            raise ContractError("pending_intake", "Confirm the current export first")
+
+    def depart(self, steps, rule=None) -> None:
+        """Submit a prescribed route once, at the current date."""
+        self._require_settled()
+        if self._cancelled or self._movement.state.execution.mode != "idle":
+            raise ContractError("departure_closed", "No further departure in this attempt")
+        plan = self._movement.prepare_start(steps, rule)
+        if not plan.accepted:
+            raise ContractError(plan.reason, "Route start refused")
+        state = plan.after.execution
+        endpoint = state.route.destination if state.route is not None else state.position
+        if endpoint != self._access:
+            raise ContractError("wrong_destination", "The prescribed route must end at the access point")
+        self._movement.commit(plan)
+
+    def start_work(self, *, permitted: bool, disclose: bool = True, budget: int = 1) -> str:
+        """A separate command. Physical admission is common to both origins."""
+        self._require_settled()
+        if type(permitted) is not bool:
+            raise TypeError("Expected an explicit permission")
+        if self._cancelled or self._intake.work.activity.mode != "ready":
+            return "not_ready"
+        state = self._movement.state.execution
+        if state.mode != "arrived" or state.position != self._access:
+            return "not_present"
+        if not self._access_open:
+            return "access_closed"
+        if not permitted:
+            return "permission_denied"
+        if self._agent is None:
+            return self._intake.script(permitted=permitted)
+        decision = self._intake.choose(disclose=disclose, budget=budget)
+        if decision.proposal is None:
+            return decision.reason
+        return self._intake.submit(decision.proposal, permitted=permitted, disclose=disclose)
+
+    def advance(self, target: Instant, *, external: Instant | None = None) -> Boundary:
+        """Reach one useful date. Apply an external input separately at that date."""
+        self._require_settled()
+        before = self._movement.state.execution
+        now = before.now
+        if now.compare(target) > 0 or (external is not None and now.compare(external) > 0):
+            raise ContractError("past_time", "Past targets or rendezvous are invalid")
+        arrival = None
+        if before.mode == "running":
+            end_tick = now.ticks + before.route.duration.ticks - before.elapsed.ticks
+            arrival = self._movement.clock.instant(end_tick)
+        dates = (target, external, arrival, self._reserve.next_due(),
+                 self._intake.work.activity.next_event_at)
+        at = min((date for date in dates if date is not None), key=lambda date: date.ticks)
+        plan = self._movement.prepare_advance(at)
+        if not plan.accepted:
+            self._blocked = True
+            return Boundary(now, "movement_refused")
+
+        step = self._intake.advance(at)
+        if step.balance is None:
+            return Boundary(step.reached_at, step.reason)
+        # Serialization and the due dates of both exact partners make this an
+        # invariant. Never publish a spatial candidate for a different date.
+        if step.reached_at != at:
+            raise ContractError("unexpected_frontier", "The intake stopped at an unplanned date")
+        reached = self._movement.commit(plan).execution
+        if reached.now != now:
+            self._blocked = False
+            self._portion = None
+            if plan.checks and plan.checks[-1].portion.moving:
+                part = plan.checks[-1].portion
+                self._portion = ValidatedPortion(part.start, part.finish, part.origin, part.destination)
+        arrived = before.mode == "running" and reached.mode == "arrived"
+        reason = "confirmation_required" if step.transit is not None else step.reason
+        return Boundary(reached.now, reason, step.balance.entered_need, arrived, reached.now == external)
+
+    def confirm(self, *, accepted: bool) -> ConfirmedEffect:
+        """Confirm the actual local milestone. A refusal keeps X1's transit."""
+        result = self._intake.confirm(self._intake.pending, accepted=accepted)
+        self._result = ConfirmedEffect(result.transit.milestone.at, result.credited)
+        return self._result
+
+    def set_world(self, world: InteractionWorld) -> None:
+        """Adopt obstacles at the current reached date through C04c.4."""
+        self._require_settled()
+        self._movement.set_world(world)
+
+    def set_access(self, *, opened: bool) -> None:
+        """Close at the current date after settling any due export."""
+        self._require_settled()
+        if type(opened) is not bool:
+            raise TypeError("Expected an explicit access state")
+        if not opened and self._intake.work.activity.mode == "running":
+            self.cancel()
+        self._access_open = opened
+
+    def cancel(self) -> None:
+        self._require_settled()
+        work = self._intake.work.activity
+        if work.mode == "completed":
+            raise ContractError("activity_complete", "Completed work cannot be cancelled")
+        if work.mode == "running":
+            self._intake.cancel(self._intake.occurrence)
+        if self._movement.state.execution.mode == "running":
+            stopped = self._movement.stop()
+            if not stopped.accepted:
+                raise ContractError(stopped.reason, "Stop refused")
+        self._cancelled = True
+
+
+CLOCK = Clock(StableId("x2", "clock"), StableId("x2", "epoch"))
+FRAME = StableId("x2", "room")
+METRE = Unit(StableId("x2", "metre"), StableId("x2", "length"))
+ORIGIN = Point(FRAME, (0, 0), METRE)
+CORNER = Point(FRAME, (4, 0), METRE)
+ACCESS = Point(FRAME, (4, 4), METRE)
+STEPS = (MoveTo(CORNER), MoveTo(ACCESS))
+RULE = DurationRule(CLOCK.duration(2))
+AGENT = StableId("x2", "operator")
+
+
+def make_demo(*, agent: StableId | None = None) -> RouteIntake:
+    actor = Occupant("actor", (Bounds.from_size((1, 1, 1)),))
+    index = OccupancyIndex(Bounds((-1, -1, -1), (12, 12, 12))).with_occupant(actor)
+    movement = SpatialRouteExecution(RouteExecution(CLOCK, ORIGIN), InteractionWorld(index),
+                                     actor.id, metre=METRE)
+    profile = ReserveProfile(StableId("x2", "reserve"), StableId("x1.bin", "source"),
+                             StableId("x2", "point"), CLOCK, capacity=12, threshold=4)
+    reserve = FunctionalReserve(profile, now=CLOCK.instant(0), value=8, rate=1)
+    stock = StockBook([PORTION], [StockBin("source", PORTION.id, 4, 8)])
+    state = ResourceState(ReservationBook(stock), {})
+    return RouteIntake(movement, reserve, state, access=ACCESS, access_open=True,
+                       source="source", durations=(1, 3), points=4, agent=agent)
+
+
+def demo(agent: StableId | None) -> list[dict]:
+    host = make_demo(agent=agent)
+    target = CLOCK.instant(20)
+    host.depart(STEPS, RULE)
+    arrived = host.advance(target, external=CLOCK.instant(4))
+    if not (arrived.arrived and arrived.external_due and arrived.entered_need):
+        raise RuntimeError("The route did not reach the shared arrival boundary")
+    rows = [host.project().to_wire()]
+    if host.start_work(permitted=True) != "allowed":
+        raise RuntimeError("The local activity did not start")
+    rows.append(host.project().to_wire())
+    for _ in range(2):
+        if host.advance(target).reason != "confirmation_required":
+            raise RuntimeError("Missing milestone at the next useful date")
+        host.confirm(accepted=True)
+        rows.append(host.project().to_wire())
+    return rows
+
+
+if __name__ == "__main__":
+    print(dumps({"script": demo(None), "agent": demo(AGENT)}))
