@@ -28,6 +28,9 @@ class ProjectionView:
     title: str
     legend: str
     outcome: tuple[str, ...]
+    position: Point
+    at: Instant
+    mode: str
 
 
 def prepare_projection(record, *, access=None):
@@ -89,7 +92,8 @@ def prepare_projection(record, *, access=None):
     viewport = Viewport(width=700, height=400 + result_height, scale=scale,
                         origin=(350 - (mx - my) * scale, 210 - (mx + my) * scale / 2),
                         background="#f4f6fb")
-    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend, outcome)
+    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend,
+                          outcome, position, at, mode)
 
 
 def render_projection(record, *, access=None):
