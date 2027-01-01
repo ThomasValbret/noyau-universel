@@ -1,0 +1,46 @@
+{
+  "receipt": "x2-p-avance-apres-arret-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-avance-apres-arret",
+  "pr_base_x116": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb",
+  "main_at_start": "5965772be98999c51fb45e96766974552ccf8ab1",
+  "main_after_p115": "bf36acbecd20a2973e7ff99b17485c85d00103ce",
+  "partners": {
+    "published_stop_p115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "host_x100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "confirmed_result_x108": "3e5c73d432eba871972c0ba15807395e1335cac4"
+  },
+  "contract": {
+    "input": "Projection x2.projection v1 du vrai hôte. at date la pose publiée. Le premier document stopped garde la portion validée. Lors d’une avance F01 à un tic ultérieur, la projection reste stopped et portion devient nulle.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Tics sur l’horloge logique F01 de X2. Les échéances du rejeu relèvent de l’horloge de présentation Tk.",
+    "authority_and_publication": "C04c possède la pose et la révision spatiale. X2 publie la pose exécutée et le tic réellement atteint. V possède la réserve et peut atteindre son seuil pendant l’avance. F06 conserve l’autorité sur l’activité et les effets. P lit la projection et possède son dessin et son minuteur.",
+    "validity": "Après l’arrêt à (4, 0) m au tic 2, l’avance atteint le seuil V au tic 4. La pose et le résultat publié sont conservés. Le document courant affiche Arrêté au tic 4 dans P, sans minuteur ni rejeu de la portion précédente.",
+    "errors_and_retry": "Les refus de stop_route et leurs préconditions restent couverts par la PR 116. Relire le document au tic 4 est en lecture seule. La reprise reste celle d’une nouvelle publication X2 sur le flux local ordonné.",
+    "scope": "Fenêtre Tk et projections locales ordonnées, avec un acteur, un trajet fourni et le même scénario en script et en agent."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels. Horloge de présentation injectée.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_stopped tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 4,
+    "headless_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "headless_passed_per_interpreter": 27,
+    "cases": [
+      "Le vrai port stop_route publie stopped au tic 2 à la pose (4, 0) m. La projection de cet arrêt contient encore la dernière portion validée.",
+      "La vraie avance F01 atteint le tic 4 et le seuil du banc V à 4 points. Le monde spatial, la pose, le résultat et l’état ready de F06 sont conservés. La publication ne porte ni arrivée, ni action, ni portion. Aucun transit n’est en attente.",
+      "P affiche Arrêté · tic 4. La pose 3D de scène (4, 0, 0) et la géométrie du dessin restent fixes après relecture et au-delà de deux fenêtres de rejeu. Les octets de la projection et les états propriétaires restent identiques à la lecture."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, conserver la portion lors de l’avance d’un trajet stopped fait échouer la preuve du port en script et en agent.",
+      "Sur une archive jetable, réutiliser dans P la portion antérieure après sa disparition ramène le dessin à l’origine du trajet. La preuve Tk échoue dans les deux cas stopped. Les cas cancelled continuent à passer."
+    ],
+    "capture": {
+      "file": "x2-p-arret-apres-avance.png",
+      "sha256": "54ea95f8d3a0b262e0b5736b0a0821ce24243487bef81d6660f0ce6c535393d4"
+    }
+  }
+}
