@@ -11,7 +11,7 @@
     "lot_07_read_at_PR43_head": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
     "interfront_notes": "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
     "coordination": "docs/FRONTS_ET_CONVERGENCES.md",
-    "X2_PR100_head": "05447dcc679a9d4074449ef9e54cf59514bedaa8",
+    "X2_PR100_head": "31ee3afed56fdd0245ff00786dc654e42a2878be",
     "C00_PR101_contract_read_at": "72951d6a44046220d6069911de68565840057a2f",
     "M_PR103_head": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
     "lot_07_passage_sheet": "073fca2c412813e44a0b75c844237a8a6677a09a"
@@ -24,7 +24,7 @@
     "x2.projection v1 pour l’export SVG en lecture seule"
   ],
   "provided": "Client source F16 hors paquet noyau. Scène statique, sélection, destination ou chemin fourni, départ, pause, reprise et diagnostic de refus.",
-  "handoff_to_X": "Position et tic publiés par C04c.4, conformément au choix de X et C00. Lecture de vraies projections X2 d’arrivée et de refus. Raccord interactif direct pour les commandes, avec projection SVG de X2 en lecture seule.",
+  "handoff_to_X": "Position et tic publiés par C04c.4 conformément à X et C00. Lecture de vraies projections X2 d’arrivée et de refus. Le point d’accès est fourni séparément et la révision reste chez l’hôte. Raccord interactif direct pour les commandes, avec projection SVG de X2 en lecture seule.",
   "checks_executed": {
     "command": "python -S -m unittest tests.test_front_p tests.test_front_p_projection -v",
     "interpreters": [
@@ -84,8 +84,7 @@
             4,
             0
           ],
-          "tick": 2,
-          "revision": 3
+          "tick": 2
         },
         {
           "mode": "arrived",
@@ -93,8 +92,7 @@
             4,
             4
           ],
-          "tick": 4,
-          "revision": 5
+          "tick": 4
         }
       ],
       "observations": "Même état du producteur et mêmes octets JSON avant et après lecture et export C10a."

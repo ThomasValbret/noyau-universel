@@ -33,15 +33,17 @@ soumis aux mêmes contrôles spatiaux.
 ## Lire une projection X2
 
 Ce mode conserve uniquement le rôle de présentation. Depuis une
-projection JSON publiée par X2, exporter la pose et le point d’accès
-avec le statut de déplacement, le tic et la révision. Un refus est
-affiché à partir du mode public `blocked`, avec la dernière pose publiée.
+projection JSON publiée par X2, exporter la pose, le tic et le mode public.
+Un refus s’affiche à partir de `blocked`, avec la dernière pose publiée.
+Pour afficher le point d’accès, fournir séparément un document `Point`
+F02 dans le même repère et la même unité que la pose. La révision reste
+chez l’hôte X2.
 
 ```bash
-python3 -S -m applications.front_p --projection projection.json --svg position.svg
+python3 -S -m applications.front_p --projection projection.json --access acces.json --svg position.svg
 ```
 
-Le rendu statique de cette lecture et l’animation Tk de la scène locale
+Le paramètre `--access` est facultatif. Le rendu statique de cette lecture et l’animation Tk de la scène locale
 utilisent tous deux C10a. Le premier consomme un document `x2.projection`
 v1 et fonctionne sans fenêtre ni producteur X2 chargé dans le processus.
 
@@ -73,7 +75,7 @@ de 3 m/s. Ces paramètres appartiennent à cette scène préparée.
 | Lecture | Sélection, rendu, caméra et choix de destination en brouillon ne publient aucun état C04c. La cadence de rafraîchissement est propre à l’interface. |
 
 La lecture v1 a été vérifiée sur de vraies projections X2 de refus et
-d’arrivée à la tête `05447dcc679a9d4074449ef9e54cf59514bedaa8`.
+d’arrivée à la tête `31ee3afed56fdd0245ff00786dc654e42a2878be`.
 Les champs d’activité et les diagnostics privés restent chez leurs
 producteurs. **À vérifier avec X** dans la tranche suivante. Relier une
 vue native en lecture seule aux portions validées publiées par X2 et à

@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from noyau.codec import loads
+from noyau.spatial import Point
 
 from .projection import render_projection
 
@@ -11,18 +12,23 @@ from .projection import render_projection
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--projection", type=Path, help="published x2.projection v1 JSON")
+    parser.add_argument("--access", type=Path, help="optional scene access Point JSON")
     parser.add_argument("--svg", type=Path, help="SVG destination for a read-only projection")
     options = parser.parse_args()
-    if options.projection is None and options.svg is None:
+    if options.projection is None and options.svg is None and options.access is None:
         from .window import main as launch
         launch()
     else:
         if options.projection is None or options.svg is None:
             parser.error("--projection and --svg must be provided together")
-        if options.projection.resolve() == options.svg.resolve():
-            parser.error("keep the input projection and SVG output in separate files")
+        inputs = (path.resolve() for path in (options.projection, options.access) if path is not None)
+        if options.svg.resolve() in inputs:
+            parser.error("keep the input documents and SVG output in separate files")
         try:
-            svg = render_projection(loads(options.projection.read_text(encoding="utf-8")))
+            access = None
+            if options.access is not None:
+                access = Point.from_wire(loads(options.access.read_text(encoding="utf-8")))
+            svg = render_projection(loads(options.projection.read_text(encoding="utf-8")), access=access)
             options.svg.write_text(svg, encoding="utf-8")
         except (ValueError, OSError) as error:
             parser.error(str(error))
