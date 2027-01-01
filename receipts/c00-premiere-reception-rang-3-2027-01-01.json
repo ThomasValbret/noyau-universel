@@ -1,0 +1,123 @@
+{
+  "increment": "C00-premiere-reception-rang-3",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/c00-premiere-reception-rang-3",
+  "base_commit": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+  "base_tree": "77b890af443b6cbdd8f07108af5dba52411a2f24",
+  "publication_branch_base": "8d47266ae9b1b2455a3a792ba99276ea669b4c1e",
+  "scope": "Contrôle indépendant au point d’entrée D, avec un arrêt de processus sur l’acquittement frais du rang 2 puis première réception du rang 3. Une tentative close et un destinataire.",
+  "references": {
+    "criterion": "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267408015",
+    "X": "https://github.com/ThomasValbret/noyau-universel/pull/84#issuecomment-8267394014",
+    "D": "https://github.com/ThomasValbret/noyau-universel/pull/89#issuecomment-8267533614",
+    "V": "https://github.com/ThomasValbret/noyau-universel/pull/45#issuecomment-8267444442"
+  },
+  "partners": {
+    "X_publication": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X_recovery": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_reader": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "D_reference": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "D_stream": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F06_source_witness": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "predecessor_X": "a630957659cd687323f35808ff6a695df6ce610e",
+    "X_bank": "908de8d4ccbdf7397646bdb7395c3f19703d505a",
+    "D_receipt": "4b15b0feb1c602365e7c1a05892a111957d439c3"
+  },
+  "composition": {
+    "X": {
+      "merge": "d635350e1f2f62044c9fcb7979cd4dcb1dd55e03",
+      "tree": "8d8b98cfa77184814198ba2c729985a5b4455495",
+      "CI": 53050798475
+    },
+    "D": {
+      "merge": "8d47266ae9b1b2455a3a792ba99276ea669b4c1e",
+      "tree": "bdd576aa585c468ed1ba6603a5b1706c65287372",
+      "CI": 53052279873
+    }
+  },
+  "checks": {
+    "interpreters": [
+      "3.12.14",
+      "3.13.5"
+    ],
+    "cases": [
+      {
+        "outcome": "completed",
+        "fact_tick": 6
+      },
+      {
+        "outcome": "cancelled",
+        "fact_tick": 3
+      },
+      {
+        "outcome": "saturated",
+        "fact_tick": 4
+      }
+    ],
+    "sequences": [
+      {
+        "processes": [
+          "3.12",
+          "3.13",
+          "3.12"
+        ],
+        "first_receipt_tick": 17,
+        "lookup_ticks": [
+          18,
+          19
+        ]
+      },
+      {
+        "processes": [
+          "3.13",
+          "3.12",
+          "3.13"
+        ],
+        "first_receipt_tick": 21,
+        "lookup_ticks": [
+          22,
+          23
+        ]
+      }
+    ],
+    "series": 6,
+    "stops": 6,
+    "stop_code": 38,
+    "admission_ack_tick": 8,
+    "start_receipt_tick": 10,
+    "start_ack_tick": 11,
+    "rank_3_present_result": "applied",
+    "rank_3_read_result": "already_acknowledged",
+    "terminal_replacements": 2,
+    "checks_between_replacements": [
+      "Acknowledged rank is still 2",
+      "Rank 3 is adopted, pending and at the head",
+      "Original fact and first receipt both readable from the published current"
+    ],
+    "checks_after_acknowledgement": [
+      "Rank 3 acknowledged and the report queue is empty",
+      "Two consultations without write opens or mutations",
+      "Original fact, first receipt, key and files match the uninterrupted witness"
+    ],
+    "saturation_fixture": {
+      "capture_while_open": "issuer_open",
+      "final_credit": 0,
+      "excess": 8,
+      "points": 12,
+      "cursor": 2,
+      "portions": 2,
+      "reserved": 0,
+      "transit": null
+    },
+    "X_targeted_tests_per_python": 140,
+    "X_crossed_methods_per_sequence": 16,
+    "D_double_consultation_series": 6
+  },
+  "limits": [
+    "Private serialized local writer, valid first publication, atomic local replacement.",
+    "Physical durability, concurrent writers, and restoration of the active world are outside the contract.",
+    "Ticks and balances are fixture parameters. A stop after adoption of rank 3 is the next slice."
+  ]
+}
