@@ -1,5 +1,6 @@
 """Run explicitly with a display to exercise the real Tk widgets and X2 host."""
 
+from time import monotonic, sleep
 import tkinter as tk
 from unittest import TestCase
 
@@ -102,7 +103,12 @@ class NativeX2WindowTests(TestCase):
         published = recipe.read()
 
         root.geometry("890x560")
-        root.update()
+        deadline = monotonic() + 2
+        while monotonic() < deadline:
+            root.update()
+            if (root.winfo_width(), root.winfo_height()) == (890, 560):
+                break
+            sleep(0.01)
         self.assertEqual((root.winfo_width(), root.winfo_height()), (890, 560))
         window.read_button.invoke()
         root.update()

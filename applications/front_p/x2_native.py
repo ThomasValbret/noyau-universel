@@ -101,7 +101,7 @@ class ProjectionPane:
 class RecipeWindow:
     def __init__(self, root, recipe, *, presentation_clock=monotonic_ns):
         self.recipe = recipe
-        root.title("P / X2 — Recette native")
+        root.title("P / X2 — Animation de portions")
         root.geometry("1000x655")
         root.minsize(890, 560)
         root.configure(bg="white")
