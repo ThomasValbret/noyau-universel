@@ -49,8 +49,8 @@ class X2PortionTests(TestCase):
         self.assertFalse(animation.active)
         self.assertEqual(animation.position(view.position, 10 + 3 * PLAYBACK_NS), ACCESS.coordinates)
 
-    def test_refusal_and_interruption_stop_even_with_the_same_published_portion(self):
-        for scenario, mode in (("refus", "blocked"), ("interruption", "cancelled")):
+    def test_refusal_interruption_and_stop_keep_the_published_pose(self):
+        for scenario, mode in (("refus", "blocked"), ("interruption", "cancelled"), ("arret", "stopped")):
             with self.subTest(scenario=scenario):
                 recipe = X2Recipe(scenario)
                 animation = PortionPlayback()

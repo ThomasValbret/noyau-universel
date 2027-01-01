@@ -68,6 +68,49 @@ class RouteIntakeTests(unittest.TestCase):
                 self.assertEqual(host.project().position, ACCESS)
                 self.assert_stock(host, 4, 0, 0)
 
+    def test_stop_publishes_the_reached_pose_and_retains_the_validated_portion(self):
+        for agent in (None, AGENT):
+            with self.subTest(agent=agent):
+                host = make_demo(agent=agent)
+                host.depart(STEPS, RULE)
+                old_revision = host.spatial_revision
+                host.advance(CLOCK.instant(2))
+                before = host.project()
+                revision = host.spatial_revision
+                world = host._movement.state.world
+                reserve = host._intake.read()
+                work = host._intake.work
+                self.assertEqual((before.mode, before.position), ("travelling", CORNER))
+                self.assertIsNotNone(before.portion)
+
+                with self.assertRaises(ContractError) as stale:
+                    host.stop_route(expected_revision=old_revision)
+                self.assertEqual(stale.exception.code, "revision_conflict")
+                self.assertEqual(host.project(), before)
+                self.assertEqual(host.spatial_revision, revision)
+
+                host.stop_route(expected_revision=revision)
+                stopped = host.project()
+                self.assertEqual((stopped.mode, stopped.action), ("stopped", None))
+                self.assertEqual((stopped.at, stopped.position, stopped.portion, stopped.result),
+                                 (before.at, before.position, before.portion, before.result))
+                self.assertEqual(host.spatial_revision, revision + 1)
+                scene = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(scene["mode"], "stopped")
+                self.assertEqual(scene["movement_mode"], "stopped")
+                self.assertIsNone(scene["arrived_at"])
+                self.assertIs(host._movement.state.world, world)
+                self.assertIs(host._intake.read(), reserve)
+                self.assertIs(host._intake.work, work)
+                self.assertIsNone(host._intake.pending)
+                self.assertEqual(host.start_work(permitted=True), "not_present")
+
+                with self.assertRaises(ContractError) as repeated:
+                    host.stop_route()
+                self.assertEqual(repeated.exception.code, "invalid_transition")
+                self.assertEqual(host.project(), stopped)
+                self.assertEqual(host.spatial_revision, revision + 1)
+
     def test_cancel_en_route_keeps_the_executed_partial_position(self):
         for agent in (None, AGENT):
             with self.subTest(agent=agent):

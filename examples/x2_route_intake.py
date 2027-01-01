@@ -247,6 +247,15 @@ class RouteIntake:
             self.cancel()
         self._access_open = opened
 
+    def stop_route(self, *, expected_revision: int | None = None) -> None:
+        """Stop the active route at the reached date, without cancelling work."""
+        self._require_settled()
+        if self._movement.state.execution.mode != "running":
+            raise ContractError("invalid_transition", "Only an active route can be stopped")
+        stopped = self._movement.stop(expected_revision=expected_revision)
+        if not stopped.accepted:
+            raise ContractError(stopped.reason, "Stop refused")
+
     def cancel(self) -> None:
         self._require_settled()
         work = self._intake.work.activity
@@ -255,9 +264,7 @@ class RouteIntake:
         if work.mode == "running":
             self._intake.cancel(self._intake.occurrence)
         if self._movement.state.execution.mode == "running":
-            stopped = self._movement.stop()
-            if not stopped.accepted:
-                raise ContractError(stopped.reason, "Stop refused")
+            self.stop_route()
         self._cancelled = True
 
 
