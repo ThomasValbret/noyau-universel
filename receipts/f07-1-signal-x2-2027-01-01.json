@@ -1,0 +1,46 @@
+{
+  "increment": "F07.1 / V signal for X2",
+  "date": "2027-01-01",
+  "decision": "LOGICAL_DELEGATION",
+  "branch": "codex/v-x2-signal-fonctionnel",
+  "base_commit": "59c2da634af242c1da49e9ddc2114cc45d4bbb61",
+  "base_tree": "32639f2ae971fbad4efa5cddc9b878f49d3d1e9b",
+  "status": "real_integrated_partners_tested_locally_review_and_merge_separate",
+  "profile": "spatial-reserve/v1",
+  "contract": "docs/F07_1_SIGNAL_X2.md",
+  "files": [
+    "noyau/spatial_reserve_profile.py",
+    "examples/spatial_reserve.py",
+    "tests/test_spatial_reserve_profile.py"
+  ],
+  "partners": {
+    "F00_F01_F06": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "F07_1_V": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "F09_1_D": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X_intake_session": "294493590bbc763f23db27ce38561dc718de7221",
+    "C04c4_spatial_route": "37a9c6459c66d8561d2ae392252327da58d4158f"
+  },
+  "fixture": {
+    "initial_points": 8,
+    "capacity_points": 12,
+    "need_at_or_below_points": 4,
+    "spend_points_per_local_tick": 1,
+    "points_per_exported_portion": 12
+  },
+  "verified": {
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "commands_per_interpreter": [
+      "python -B -S -m examples.spatial_reserve",
+      "python -B -S -m unittest -v tests.test_spatial_reserve_profile",
+      "python -B -S scripts/check_doc_examples.py docs/F07_1_SIGNAL_X2.md"
+    ],
+    "passed_test_methods_per_interpreter": 8,
+    "executed_doc_examples_per_interpreter": 1
+  },
+  "limits": [
+    "Single supplied approach, one reserve and one serialized host.",
+    "F06 and V retain their own publication boundaries. No new save format.",
+    "The production engines and existing interfaces are unchanged.",
+    "Partner review and exact-head CI evidence are recorded in the PR."
+  ]
+}
