@@ -1,0 +1,33 @@
+{
+  "scope": "X2/P — Arrêt depuis la fenêtre native avec une révision périmée",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "Preuve de composition sur la recette Tk et le vrai hôte X2",
+  "branch": "codex/x2-p-preuve-arret-revision",
+  "base_commit": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+  "base_pr": 118,
+  "main_consulte": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "x2_stop_port_pr115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "x2_stop_proof_pr116": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb",
+    "x2_after_stop_pr117": "963c29fd96e51da30b01243893c6112cbb9401fb",
+    "post_merge_receipt_pr119": "3976069d601e852c4cf9a19bfc7a4f9aa0460326"
+  },
+  "contract": {
+    "consumed": "RouteIntake.stop_route et C04c.3 sous C04c.4, port révisé X2/P de #118, x2.projection v1 et contexte de scène.",
+    "data_and_validity": "La révision locale X2 qualifie la commande issue de la dernière projection lue. La pose est en mètres dans le repère XY déclaré. Le tic F01 est le tic atteint par l’hôte. L’horloge de présentation de Tk est indépendante et pilotée par la fixture.",
+    "authority_and_publication": "X2 garde le mouvement, la date et la révision. F06 et V gardent leurs données. P affiche la projection et peut rejouer une portion déjà validée. Un clic périmé conserve les octets et les états propriétaires. Le second clic valide un arrêt à la pose atteinte et publie stopped.",
+    "error_and_retry": "revision_conflict conserve l’étape à envoyer. Relire la projection actualise la révision du bouton. L’arrêt est publié sur un nouveau clic explicite. Le lecteur fige la pose publiée et retire son rappel Tcl/Tk.",
+    "compatibility": "Preuve limitée à la recette locale arret, avec le clic Tk et le vrai hôte de la recette. Le contrat v1 et le code d’exécution restent ceux de #115 et #118."
+  },
+  "fixture": {
+    "tick_f01": 2,
+    "published_position_m": [4, 0],
+    "rendered_position_before_stop_m": [2, 0],
+    "rendered_position_after_stop_m": [4, 0],
+    "trigger": "Ajout d’un obstacle distant à la pose et au tic engagés, pendant que la fenêtre tient la révision précédente.",
+    "accepted_publication": "Une révision de plus que le document relu, mode stopped, portion et tic conservés."
+  },
+  "reproduction": "xvfb-run -a python -S -m unittest tests.cross.test_x2_p_command_revision -v",
+  "qualification": "Les commandes, résultats locaux et candidats exacts sont consignés sur la PR.",
+  "reserve_code": "Lot 07 en référence, droits en attente."
+}
