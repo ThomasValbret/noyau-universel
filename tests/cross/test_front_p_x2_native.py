@@ -1,0 +1,48 @@
+"""Run explicitly with a display to exercise the real Tk widgets and X2 host."""
+
+import tkinter as tk
+from unittest import TestCase
+
+from applications.front_p.x2_native import RecipeWindow
+from applications.front_p.x2_recipe import X2Recipe
+
+
+class NativeX2WindowTests(TestCase):
+    def test_native_recipe_and_read_only_refresh(self):
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        recipe = X2Recipe()
+        window = RecipeWindow(root, recipe)
+        root.update()
+
+        view = window.projection
+        self.assertEqual(view.title["text"], "Prêt · tic 0")
+        self.assertTrue(view.canvas.find_all())
+        for _ in range(6):
+            window.advance_button.invoke()
+            root.update()
+            self.assertFalse(view.result.winfo_ismapped())
+        self.assertIn("Confirmation refusée", window.feedback["text"])
+
+        window.advance_button.invoke()
+        root.update()
+        self.assertTrue(view.result.winfo_ismapped())
+        self.assertEqual(view.result["text"], "Apport confirmé · tic 5 · 4 points\nOccurrence x1.activity/1")
+
+        window.advance_button.invoke()
+        root.update()
+        self.assertEqual(view.title["text"], "En activité · tic 8")
+        self.assertEqual(view.result["text"], "Apport confirmé · tic 5 · 4 points\nOccurrence x1.activity/1")
+
+        for _ in range(2):
+            window.advance_button.invoke()
+            root.update()
+        self.assertEqual(view.title["text"], "Activité terminée · tic 9")
+        self.assertEqual(view.result["text"], "Apport confirmé · tic 8 · 4 points\nOccurrence x1.activity/1")
+        self.assertTrue(window.advance_button.instate(["disabled"]))
+
+        before = recipe.read()
+        window.read_button.invoke()
+        root.update()
+        self.assertEqual(recipe.read(), before)
+        self.assertIn("tic 8", view.result["text"])

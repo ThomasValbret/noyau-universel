@@ -1,5 +1,6 @@
 """Read-only presentation of the public spatial and result fields of X2 v1."""
 
+from dataclasses import dataclass
 from html import escape
 from textwrap import wrap
 
@@ -20,8 +21,17 @@ MODE_LABELS = {
 }
 
 
-def render_projection(record, *, access=None):
-    """Render the published pose and any confirmed result."""
+@dataclass(frozen=True)
+class ProjectionView:
+    scene: Scene
+    viewport: Viewport
+    title: str
+    legend: str
+    outcome: tuple[str, ...]
+
+
+def prepare_projection(record, *, access=None):
+    """Build the same read-only scene and labels for each renderer."""
     if (type(record) is not dict or record.get("schema") != "x2.projection"
             or type(record.get("version")) is not int or record["version"] != 1):
         raise ContractError("unsupported_projection", "Expected x2.projection v1")
@@ -79,19 +89,26 @@ def render_projection(record, *, access=None):
     viewport = Viewport(width=700, height=400 + result_height, scale=scale,
                         origin=(350 - (mx - my) * scale, 210 - (mx + my) * scale / 2),
                         background="#f4f6fb")
+    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend, outcome)
+
+
+def render_projection(record, *, access=None):
+    """Export the published pose and any confirmed result as SVG."""
+    view = prepare_projection(record, access=access)
     cache = RenderCache()
-    cache.update(scene, viewport)
-    title = escape(f"{MODE_LABELS[mode]} · tic {at.ticks}")
+    cache.update(view.scene, view.viewport)
+    title = escape(view.title)
     labels = (
         f'<text x="24" y="38" font-family="sans-serif" font-size="22" fill="#16243b">{title}</text>\n'
-        f'<text x="24" y="374" font-family="sans-serif" font-size="16" fill="#50627e">{legend}</text>\n'
+        f'<text x="24" y="374" font-family="sans-serif" font-size="16" fill="#50627e">{view.legend}</text>\n'
     )
-    if outcome:
+    if view.outcome:
+        result_height = view.viewport.height - 400
         labels += (
             '<g id="confirmed-f06-result">\n'
             f'<rect x="24" y="400" width="652" height="{result_height - 12}" rx="8" fill="#e2ece9"/>\n'
         )
-        for index, line in enumerate(outcome):
+        for index, line in enumerate(view.outcome):
             family = "monospace" if index else "sans-serif"
             weight = ' font-weight="bold"' if index == 0 else ""
             labels += (

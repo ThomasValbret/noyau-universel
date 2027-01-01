@@ -1,0 +1,54 @@
+{
+  "increment": "P/F16 — Recette native sur la vraie projection X2",
+  "date_utc": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "branch": "codex/f16-x2-recette-native",
+  "base": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa",
+  "base_tree": "d773d94aa6e0a8dd20518b0871c845ffb951a7c9",
+  "partner_sources_and_merges": {
+    "P_PR106_head": "e4599d5b63c9fb8c6bfeaba4f01efa82e0937488",
+    "P_PR106_merge": "874bfe0eef44b9bc086b42f0a7e3a9b77fd92995",
+    "X_PR108_head": "3e5c73d432eba871972c0ba15807395e1335cac4",
+    "X_PR108_merge": "123b8c1fcab1d56a5acd2acf960c5f6aff70706b",
+    "X_PR107_head": "d4f1002b57e898a6e502693d3f90bbb19f0cd7f9",
+    "X_PR107_merge": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa"
+  },
+  "interfront_notes_read": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/106#issuecomment-8270635059",
+    "https://github.com/ThomasValbret/noyau-universel/pull/107#issuecomment-8270634402",
+    "https://github.com/ThomasValbret/noyau-universel/pull/108#issuecomment-8270635768"
+  ],
+  "contracts": {
+    "consumed": ["x2.projection v1 et contexte de scène X2", "F01 Instant", "F02 Point", "C10a CanvasRenderer et RenderCache"],
+    "provided": "Recette native locale à commandes explicites sur le vrai hôte X2. Vue de lecture et contrôles du banc séparés.",
+    "authority": "C04c.3 dans C04c.4 possède la pose. F06 fournit l’occurrence et le jalon du transit. V confirme le crédit. X publie la projection. P affiche ces données.",
+    "units_and_validity": "Pose métrique XY dans le repère de la scène hôte. Date de vue et date du fait en tics de l’horloge F01 de X2. Crédit en points fonctionnels. L’occurrence est l’identité locale du transit F06 confirmé.",
+    "publication": "La confirmation seule fait apparaître le nouvel apport. Une vue ultérieure garde la date du fait confirmé. Le bouton de lecture et le dessin consomment une projection publiée.",
+    "errors_and_retry": "Le refus hors poste et le refus de confirmation sont exercés séparément. La séquence s’interrompt en cas de réponse inattendue. Relire l’état publié ou rouvrir le banc pour une nouvelle tentative locale.",
+    "limit": "Un banc en mémoire pour un acteur et un accès fourni, guidé par frontières explicites."
+  },
+  "observed_in_tk": [
+    {"view_tick": 0, "phase": "démarrage hors poste refusé", "result": null},
+    {"view_tick": 4, "phase": "arrivée avant démarrage", "result": null},
+    {"view_tick": 5, "phase": "confirmation refusée", "result": null},
+    {"view_tick": 8, "phase": "second transit en attente", "occurrence": "x1.activity/1", "result_tick": 5, "credit_points": 4},
+    {"view_tick": 9, "phase": "activité terminée après relecture", "occurrence": "x1.activity/1", "result_tick": 8, "credit_points": 4}
+  ],
+  "tests_executed": {
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted_headless_command": "python -S -m unittest tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit",
+    "targeted_headless_per_interpreter": 19,
+    "native_command": "python -S -m unittest tests.cross.test_front_p_x2_native -v",
+    "native_per_interpreter": 1,
+    "native_app_command": "python3 -S -m applications.front_p --x2-native",
+    "native_app_interpreter": "CPython 3.13.5 sous Tk 8.6",
+    "native_app_input": "Boutons réels actionnés sur le bureau Cloud. Relecture aux tics de vue 5 et 9.",
+    "capture_method": "Capture PNG de la seule fenêtre Tk pendant la recette."
+  },
+  "capture_sha256": {
+    "avant-confirmation.png": "4b526d8d8554e2767069c5a4cca9c4d2408113a44579ac9f7883dcb7f38924bb",
+    "premier-apport.png": "9a52704a724e03e0e9bcf8c7c9026bc233281bfb839f1541699a008ffa151900",
+    "resultat-confirme.png": "7a8564c9103a12ca7d5e99e7d4afc7b20721dcff59c30dfb405b4ae377daed02"
+  }
+}

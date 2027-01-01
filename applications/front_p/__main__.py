@@ -14,8 +14,14 @@ def main():
     parser.add_argument("--projection", type=Path, help="published x2.projection v1 JSON")
     parser.add_argument("--access", type=Path, help="optional scene access Point JSON")
     parser.add_argument("--svg", type=Path, help="SVG destination for a read-only projection")
+    parser.add_argument("--x2-native", action="store_true", help="run the native recipe on the X2 host")
     options = parser.parse_args()
-    if options.projection is None and options.svg is None and options.access is None:
+    if options.x2_native:
+        if options.projection or options.access or options.svg:
+            parser.error("--x2-native opens its own live projection")
+        from .x2_native import launch
+        launch()
+    elif options.projection is None and options.svg is None and options.access is None:
         from .window import main as launch
         launch()
     else:
