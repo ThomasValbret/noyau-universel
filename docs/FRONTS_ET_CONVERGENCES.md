@@ -1,10 +1,21 @@
 # Fronts de développement et convergences
 
-## Point courant — convergence spatiale
+## Point courant — livraison du consommateur X2/P
+
+**[Déc* — LOGICAL_DELEGATION]** Une seule livraison regroupe le consommateur
+spatial et ses preuves. Depuis un ordre utilisateur, l’hôte conduit l’acteur
+au poste et soumet l’activité F06. La vue montre les portions prélevées et le
+crédit confirmé. Le diagnostic reste disponible, ainsi que l’obstacle et
+l’arrêt. Les fronts répondent aux besoins de cette remise. La suite attend
+le retour de Quentin. [Consigne de coordination](https://github.com/ThomasValbret/noyau-universel/pull/101#issuecomment-8291922027) ·
+[Lancement et limites](../applications/front_p/README.md) ·
+[Reçu agrégé](../receipts/x2-p-livraison-consommateur.json)
+
+## Repère de lancement — convergence spatiale
 
 **1ᵉʳ janvier 2027 · [Déc* — LOGICAL_DELEGATION]** Base relue [`59c2da6`](https://github.com/ThomasValbret/noyau-universel/commit/59c2da634af242c1da49e9ddc2114cc45d4bbb61), suivi [§13.49](https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2). V1, D1, F09.2 et X1 sont utilisables dans leur périmètre. [M5 #59](https://github.com/ThomasValbret/noyau-universel/pull/59) est une adaptation hors paquet du chemin fourni. [X #61](https://github.com/ThomasValbret/noyau-universel/pull/61) est la publication locale de l’acquittement. Les deux PR sont déjà fusionnées. Les suites proposées dans les passages datés restent des options.
 
-Le jalon courant vise un personnage qui rejoint un accès sur commande, réalise une activité sur place et laisse un résultat visible. **X travaille sur le déplacement commandé dans [#100](https://github.com/ThomasValbret/noyau-universel/pull/100). P/F16 a démarré la présentation dans [#104](https://github.com/ThomasValbret/noyau-universel/pull/104), avec une scène C04c en mode direct et un premier essai SVG sur une tête X épinglée.** La présence et le démarrage séparé suivent, puis l’autonomie V/D. [Contrat spatial v1](X2_POSITION_ET_PROJECTION.md)
+Le jalon initial visait un personnage qui rejoint un accès sur commande, réalise une activité sur place et laisse un résultat visible. **X a livré le déplacement commandé dans [#100](https://github.com/ThomasValbret/noyau-universel/pull/100). P/F16 a démarré la présentation dans [#104](https://github.com/ThomasValbret/noyau-universel/pull/104), avec une scène C04c en mode direct et un premier essai SVG sur une tête X épinglée.** La présence et le démarrage séparé faisaient partie du passage prévu. [Contrat spatial v1](X2_POSITION_ET_PROJECTION.md)
 
 ### Triage de la file ouverte
 

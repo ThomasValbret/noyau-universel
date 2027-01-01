@@ -14,17 +14,26 @@ def main():
     parser.add_argument("--projection", type=Path, help="published x2.projection v1 JSON")
     parser.add_argument("--access", type=Path, help="optional scene access Point JSON")
     parser.add_argument("--svg", type=Path, help="SVG destination for a read-only projection")
-    parser.add_argument("--x2-native", action="store_true", help="run the native recipe on the X2 host")
+    native = parser.add_mutually_exclusive_group()
+    native.add_argument("--x2-order", action="store_true", help="run one user order on the X2 host")
+    native.add_argument("--x2-native", action="store_true", help="step through the X2 diagnostic")
+    parser.add_argument("--obstacle", action="store_true", help="block the supplied route in --x2-order")
     parser.add_argument("--scenario", choices=("complet", "refus", "interruption", "arret"),
                         help="select the scenario for --x2-native")
     options = parser.parse_args()
     if options.scenario is not None and not options.x2_native:
         parser.error("--scenario requires --x2-native")
-    if options.x2_native:
+    if options.obstacle and not options.x2_order:
+        parser.error("--obstacle requires --x2-order")
+    if options.x2_order or options.x2_native:
         if options.projection or options.access or options.svg:
-            parser.error("--x2-native opens its own live projection")
-        from .x2_native import launch
-        launch(options.scenario or "complet")
+            parser.error("an X2 window opens its own live projection")
+        if options.x2_order:
+            from .x2_native import launch_order
+            launch_order(obstacle=options.obstacle)
+        else:
+            from .x2_native import launch
+            launch(options.scenario or "complet")
     elif options.projection is None and options.svg is None and options.access is None:
         from .window import main as launch
         launch()
