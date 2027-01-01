@@ -1,0 +1,98 @@
+{
+  "increment": "P/X — Rejeu du premier jalon F06 avant confirmation",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_exact_pr_candidate",
+  "branch": "codex/px-rejeu-premier-jalon-f06-125",
+  "source": {
+    "main_observed": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "main_tree": "c49ce76f4affd3a5f313182dd6d6c000f5037d81",
+    "X_PR125_branch": "codex/x2-p-preuve-premier-jalon-f06",
+    "X_PR125_head": "3d0971c66a63b73bddbea255726b333abe1fa549",
+    "X_PR123_dependency": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "candidate": "aa25c10f25f40d63a0ba90a25dd4d088483c8dca",
+    "candidate_tree": "f32f443f3a0b5cbfe215da6437ffaef4c56b487c",
+    "verification": "Le candidat GitHub assemble le parent #123 et la tête #125. Le calcul merge-tree entre main et la tête #125 reproduit le même arbre. #125 était ouverte au rejeu."
+  },
+  "partners": {
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "X_PR121_head": "721573e48310317bf1db900246d8689e5e77bdea",
+    "P_PR126_replay": "3d3cbf31e06a8f297ebb349d88cd55c94304a666",
+    "P_PR128_replay": "50568261eaad51889e24f0009afdbf9f71cdf95b"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/125#issuecomment-8278759163",
+    "https://github.com/ThomasValbret/noyau-universel/pull/123#issuecomment-8278088207",
+    "https://github.com/ThomasValbret/noyau-universel/pull/128#issuecomment-8279074783",
+    "https://github.com/ThomasValbret/noyau-universel/pull/127#issuecomment-8278996463"
+  ],
+  "contract_handoff": {
+    "data": "Projection x2.projection v1, pose XY en mètres dans le repère du banc, arrivée au tic F01 6 et premier jalon au tic atteint 7. Le stock utilise les portions. V utilise les points fonctionnels et Tk une horloge de présentation indépendante.",
+    "authority": "C04c possède la pose. F06 réalise le jalon et débite la portion réservée. X1 tient le transit privé. V possède la réserve et le crédit d’apport. X publie la projection courante. P lit cette publication et possède son dessin et son minuteur.",
+    "publication_boundary": "L’avance demandée au tic 8 atteint le jalon first au tic 7 et répond confirmation_required. X2 publie working, movement_mode arrived, action intake, portion nulle et result nul. Le transit et les données de stock restent privés. Tk affiche En activité · tic 7 avec le bandeau d’apport masqué.",
+    "errors_and_retry": "La reprise de l’avance passe par une commande explicite de confirmation selon X1. La relecture de P préserve le transit, le stock et V. Le rejeu s’arrête à la frontière avant confirmation.",
+    "scope": "Un acteur, un accès et une activité du banc, en script et en agent."
+  },
+  "observed": {
+    "execution_modes": ["script", "agent"],
+    "advance_requested_f01_tick": 8,
+    "reached_f01_tick": 7,
+    "advance_response": "confirmation_required",
+    "private_pending_transit": {
+      "stage": "first",
+      "f01_tick": 7,
+      "portions": 1
+    },
+    "public_projection": {
+      "mode": "working",
+      "movement_mode": "arrived",
+      "action": "intake",
+      "arrived_at_f01_tick": 6,
+      "pose_xy_m": [4, 4],
+      "portion": null,
+      "result": null
+    },
+    "owner_snapshots": {
+      "source_stock_before_after": [4, 3],
+      "reserved_before_after": [2, 1],
+      "reserve_v_points_before_after": [2, 1],
+      "reserve_credit_occurrence_preserved": true
+    },
+    "tk_at_milestone_and_after_reread": {
+      "label": "En activité · tic 7",
+      "result_text": "",
+      "result_visible": false,
+      "timer_active": false,
+      "geometry_preserved": true,
+      "projection_and_owners_preserved_by_reread": true
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive aa25c10f25f40d63a0ba90a25dd4d088483c8dca | tar -xf - -C DIRECTORY",
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted": {
+      "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_per_interpreter": 29
+    },
+    "cross": {
+      "command": "python -S -m unittest discover -s tests/cross -v",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_per_interpreter": 13
+    },
+    "trace": {
+      "file": "trace.json",
+      "sha256": "ebf09997c73282126052478ade9ed5c697500cf8b36fbbba64904f2babe58e44",
+      "interpreter": "CPython 3.13.5, Tk sur Xvfb"
+    },
+    "negative_control": {
+      "change": "Affichage artificiel d’un bandeau d’apport au tic 7 dans une copie jetable du lecteur Tk.",
+      "command": "python -S -m unittest -v tests.cross.test_x2_p_interpolation_composition.NativeInterpolationCompositionTests.test_arrival_after_new_route_interrupts_the_active_replay",
+      "observed": "L’assertion du bandeau vide échoue en script et en agent."
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
