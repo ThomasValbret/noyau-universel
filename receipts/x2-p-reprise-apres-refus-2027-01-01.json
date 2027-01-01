@@ -1,0 +1,44 @@
+{
+  "receipt": "x2-p-reprise-apres-refus-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-reprise-apres-refus",
+  "pr_base_x113": "e039f9f4b8a0d97a978e4983f6567d6df3c578f9",
+  "main_at_start": "dccd4287642ea0a9141cdb0b16ddb0b13542ee53",
+  "partners": {
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "passive_proof_x111": "643994a7c204fd139ac128957412a36e784442b9",
+    "producer_x100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "confirmed_result_x108": "3e5c73d432eba871972c0ba15807395e1335cac4"
+  },
+  "contract": {
+    "input": "Projection X2 v1 du vrai hôte. at et position datent la pose publiée. portion contient les extrémités de la dernière portion parcourue et validée.",
+    "units_and_clock": "Points XY en mètres dans le repère du banc. Tics sur l’horloge logique F01 de X2. Les 2,4 secondes de rejeu appartiennent à l’horloge de présentation Tk.",
+    "validity": "Après refus, la portion conservée ne réarme pas la lecture. Le retrait de l’obstacle change la révision spatiale, au même tic et avec le même mode bloqué. La reprise du rejeu attend une publication travelling plus récente avec une portion admise.",
+    "publication": "L’hôte X2 demande le changement du monde puis une nouvelle avance. C04c possède la pose et la révision. P n’écrit que son dessin et son minuteur. La projection, le transit, le travail F06 et la réserve V sont préservés à la lecture.",
+    "errors_and_retry": "Un refus gèle la vue à la dernière pose publiée. La correction de l’obstacle est explicite et ne valide aucune portion. Un nouvel échec de l’avance laisse la vue bloquée. La réussite fournit la nouvelle portion.",
+    "scope": "Fenêtre Tk et projections locales ordonnées, avec un acteur et un trajet fourni."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels. Horloge de présentation injectée.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_interpolation_composition tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 6,
+    "new_cross_methods": 1,
+    "headless_command": "python -S -m unittest -v tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "headless_passed_per_interpreter": 24,
+    "cases": [
+      "En script et en agent, la première portion relie l’origine à (4, 0) m. Un refus coupe sa lecture au tic 2 et fige le panneau à (4, 0) m.",
+      "Retirer l’obstacle change la révision spatiale en conservant le tic 2, le mode blocked et l’ancienne portion. Deux lectures du document laissent le panneau immobile.",
+      "L’hôte avance au tic 3 et valide la portion de (4, 0) à (4, 2) m. P repart de (4, 0) m et dessine (4, 1) m à mi-rejeu, sans réarmer le rejeu à la relecture. Le panneau se fige à (4, 2) m à la fin.",
+      "Les octets du document, la projection et les états propriétaires restent stables pendant les lectures et redessins."
+    ],
+    "negative_controls": "Deux archives locales jetables remplacent la nouvelle portion par l’ancienne, ou neutralisent le rejeu après refus. Le nouveau test détecte chaque défaut en script et en agent.",
+    "captures": {
+      "x2-p-refus-fige.png": "b64de1fca9e0ba0cca075c9effcd96e95b2efb07188c4c0e6e33dcc1635e4a1d",
+      "x2-p-reprise-nouvelle-portion.png": "508e4c0aabf23ec39ccb2fcd45e45564c27f40d721712a8ec2b57ffb2281cb40"
+    }
+  }
+}
