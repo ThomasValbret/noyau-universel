@@ -1,0 +1,88 @@
+{
+  "increment": "P/X — Rejeu du nouveau départ après stopped",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_exact_pr_candidate",
+  "branch": "codex/px-rejeu-nouveau-depart-120",
+  "source": {
+    "main_observed": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "main_tree": "c49ce76f4affd3a5f313182dd6d6c000f5037d81",
+    "X_PR120_branch": "codex/x2-p-preuve-reprise-apres-arret",
+    "X_PR120_head": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "candidate": "16d9c0617c79a2224c034e91d53215e154e3a2cf",
+    "candidate_tree": "245e0aa0a161a4adbe89385c9c50462cac5eaa25",
+    "verification": "Le candidat GitHub a main et la tête exacte de #120 pour parents. Le calcul merge-tree reproduit son arbre, identique à celui de la tête X. La PR 120 était ouverte au rejeu."
+  },
+  "partners": {
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
+    "X_PR116_head": "2c2ddb16d8dcc63f8801224099ca87c3aaa5a6fb",
+    "X_PR117_merge": "167885b9b11d5d30ceb118138b250b5047a7203c",
+    "P_PR119_merge": "ff7be6218f72c827a8789d08ead768c5b5cd0868"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/120#issuecomment-8276827363",
+    "https://github.com/ThomasValbret/noyau-universel/pull/117#issuecomment-8276731023",
+    "https://github.com/ThomasValbret/noyau-universel/pull/119#issuecomment-8276767845",
+    "https://github.com/ThomasValbret/noyau-universel/pull/118#issuecomment-8276725584",
+    "https://github.com/ThomasValbret/noyau-universel/pull/121#issuecomment-8277266464"
+  ],
+  "contract_handoff": {
+    "data": "x2.projection v1, pose XY en mètres dans le repère du banc. at et les extrémités datées de portion sont des tics sur l’horloge F01 de X2. L’horloge de présentation Tk est indépendante.",
+    "authority": "C04c possède la pose, le monde et la révision spatiale. X2 valide et publie le parcours fourni puis ses portions. F06 et V conservent leurs états propriétaires lors de la lecture de P. P contrôle le dessin et le minuteur local.",
+    "publication_boundary": "depart_after_stop adopte le parcours au tic atteint, conserve la pose et publie travelling avec portion nulle. L’avance F01 publie la portion passée au contrôle spatial. Le mode, la pose, les dates et la nouvelle portion identifient le segment à rejouer.",
+    "errors_and_retry": "La révision, le mode arrêté, le transit éventuel et la destination sont contrôlés par X. Le refus conserve la publication courante. Une nouvelle soumission explicite utilise la pose et la révision courantes.",
+    "scope": "Un acteur, un accès et un parcours fourni. La vue est en lecture seule. La qualification s’arrête à la première portion de la reprise."
+  },
+  "observed": {
+    "execution_modes": ["script", "agent"],
+    "stopped": {
+      "f01_tick": 2,
+      "pose_xy_m": [4, 0],
+      "historical_portion_present": true,
+      "timer_active": false
+    },
+    "new_departure": {
+      "f01_tick": 4,
+      "mode": "travelling",
+      "published_pose_xy_m": [4, 0],
+      "portion": null,
+      "drawn_pose": [4, 0, 0],
+      "timer_active_after_reread_and_wait": false
+    },
+    "first_new_validated_portion": {
+      "start_f01_tick": 4,
+      "finish_f01_tick": 5,
+      "origin_xy_m": [4, 0],
+      "destination_xy_m": [4, 2],
+      "timer_active_at_publication": true,
+      "drawn_midpoint": [4, 1, 0],
+      "drawn_endpoint": [4, 2, 0],
+      "timer_active_at_end_and_reread": false,
+      "projection_and_owners_preserved_by_reread": true
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive 16d9c0617c79a2224c034e91d53215e154e3a2cf | tar -xf - -C DIRECTORY",
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted": {
+      "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_per_interpreter": 29
+    },
+    "cross": {
+      "command": "python -S -m unittest discover -s tests/cross -v",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_per_interpreter": 12
+    },
+    "trace": {
+      "file": "trace.json",
+      "sha256": "799f956bf59a735e3d3c5d228b4566abf09f926dbf92a49ab9b168836425859f",
+      "interpreter": "CPython 3.13.5, Tk sur Xvfb"
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
