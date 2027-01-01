@@ -163,11 +163,16 @@
     "Les droits de réutilisation de la réserve restent à clarifier avant admission du code."
   ],
   "active_fronts": {
-    "X_100": "229fc4aa50e2c9619f10e7d55dd1dd6c67e8315f",
+    "X_100": "05447dcc679a9d4074449ef9e54cf59514bedaa8",
     "V_102": "7ca8d90f7cfbf1215a6af0e1321ac1caef0d5ad2",
     "M_103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
-    "local_tree": "241037b63ab3e89edd22a4e613fc7d1032e3503e",
-    "tests_per_python": 18,
-    "P_status": "Ouverture de la présentation sur la projection du brouillon #100. Raccord P non exécuté dans ce reçu."
+    "local_tree": "c237697eb8b245221fb2257b63cc41e204cf6252",
+    "tests_per_python": 22,
+    "P_status": "Mode direct C04c/C10a commencé et quatre tests autonomes réussis sur le montage. Le raccord de P au fournisseur X reste à prouver.",
+    "initial_X_100": "229fc4aa50e2c9619f10e7d55dd1dd6c67e8315f",
+    "initial_XMV_tree": "241037b63ab3e89edd22a4e613fc7d1032e3503e",
+    "initial_XMV_tests_per_python": 18,
+    "P_branch": "codex/f16-consommateur-spatial",
+    "P_head": "87a6e361d92390f0754d3a5fdb6e9d5bb6b341fe"
   }
 }
