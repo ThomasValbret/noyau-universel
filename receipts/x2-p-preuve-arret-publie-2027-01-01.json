@@ -1,0 +1,47 @@
+{
+  "receipt": "x2-p-preuve-arret-publie-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-arret-publie",
+  "pr_base_p115": "806b134c95d4783460cc881aac681289fbc535a5",
+  "main_at_start": "5965772be98999c51fb45e96766974552ccf8ab1",
+  "partners": {
+    "published_stop_p115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "passive_proof_x111": "643994a7c204fd139ac128957412a36e784442b9",
+    "native_interpolation_proof_x113": "e039f9f4b8a0d97a978e4983f6567d6df3c578f9",
+    "resume_proof_x114": "4ab83d1a67e3b5ad405ffe8bd28ad2d8e15e63da",
+    "host_x100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "confirmed_result_x108": "3e5c73d432eba871972c0ba15807395e1335cac4"
+  },
+  "contract": {
+    "input": "Projection x2.projection v1 du vrai hôte. at et position datent la pose publiée. portion garde les extrémités de la dernière portion parcourue et validée.",
+    "units_and_clock": "Points XY en mètres dans le repère du banc. Tics sur l’horloge logique F01 de X2. Les 2,4 secondes de rejeu relèvent de l’horloge de présentation Tk.",
+    "authority": "C04c possède la pose et la révision spatiale. X2 publie stopped après stop_route et cancelled après cancel. La pose, le tic, la dernière portion et le résultat publié sont conservés à l’arrêt spatial. P met à jour son dessin et son minuteur.",
+    "validity": "Seule une nouvelle portion admissible en mode travelling est rejouée. Une portion conservée dans un document stopped ne réarme pas la lecture. Le mode publié donne le libellé de la vue.",
+    "errors_and_retry": "La révision obsolète, l’arrêt hors trajet actif et le transit en attente sont refusés avant publication. Un trajet encore actif après un refus peut être arrêté au dernier tic atteint. La commande stop_route termine le trajet de cette tentative locale.",
+    "scope": "Fenêtre Tk et projections locales ordonnées, avec un acteur et un trajet fourni."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels. Horloge de présentation injectée.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_stopped tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 4,
+    "headless_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "headless_passed_per_interpreter": 26,
+    "cases": [
+      "En script et en agent, la vue dessine (2, 0) m à mi-rejeu de la portion F01 publiée au tic 2, dont la pose exécutée vaut (4, 0) m.",
+      "La vraie commande stop_route produit stopped et le libellé Arrêté. La vraie commande cancel produit cancelled et le libellé Annulé. Les deux conservent le tic 2, la pose (4, 0) m et la portion et publient une nouvelle révision spatiale.",
+      "La vue fige (4, 0) m après chaque commande. Après relecture, redimensionnement et échéance de présentation, le minuteur reste arrêté. La géométrie dessinée et les états X2, F06 et V sont préservés à la lecture.",
+      "Le port refuse l’arrêt à l’état initial, après arrivée, pendant le transit F06 et après confirmation du premier apport. Les publications et les états propriétaires restent identiques après refus.",
+      "Un contrôle distinct sous les deux Python suit le refus de passage puis stop_route au tic 2. Il confirme la transition blocked vers stopped avec la pose et la portion conservées."
+    ],
+    "negative_control": "Dans une archive locale jetable, autoriser le rejeu de stopped maintient à tort la pose intermédiaire (2, 0) m. La contre-épreuve échoue en script et en agent. Les cas cancelled continuent à passer.",
+    "capture": {
+      "file": "x2-p-arret-publie.png",
+      "sha256": "3ce89fb979813250dd9c994cc624d1d3d5f5f573fbe9bf9e1efaa071f5c68aba"
+    }
+  }
+}
