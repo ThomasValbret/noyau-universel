@@ -158,7 +158,7 @@
     }
   },
   "limits": [
-    "Le déplacement et la lecture SVG sont raccordés sur les têtes déclarées. Le résultat F06 visible et l’animation native sur le fournisseur X restent à éprouver.",
+    "La preuve SVG couvre les têtes antérieures épinglées. Le format v1 minimal doit être rejoué avec P après adaptation.",
     "La géométrie de rendu et le dernier jalon du profil discret du lot 07 ont leurs propres garanties.",
     "Les droits de réutilisation de la réserve restent à clarifier avant admission du code."
   ],
@@ -168,7 +168,7 @@
     "M_103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
     "local_tree": "c237697eb8b245221fb2257b63cc41e204cf6252",
     "tests_per_python": 22,
-    "P_status": "Mode direct C04c/C10a et lecture SVG raccordée à de vraies projections X2 de refus et d’arrivée. Résultat F06 visible et animation native sur le fournisseur X restent à qualifier.",
+    "P_status": "Raccord de lecture constaté sur une tête X enrichie antérieure. La tête X minimale courante doit être raccordée au lecteur P.",
     "initial_X_100": "229fc4aa50e2c9619f10e7d55dd1dd6c67e8315f",
     "initial_XMV_tree": "241037b63ab3e89edd22a4e613fc7d1032e3503e",
     "initial_XMV_tests_per_python": 18,
@@ -202,6 +202,18 @@
         "Input JSON bytes and producer state are unchanged",
         "Private obstacle identity is absent"
       ]
+    },
+    "interface_at_cutoff": {
+      "X_100": "31ee3afed56fdd0245ff00786dc654e42a2878be",
+      "P_104": "b78369bd0bc25663d678a8707addfc7301b66f91",
+      "combined_tree": "e3de763a4c7e8165c8d20b513e895b556a4388ae",
+      "error": "invalid_record on access Point parsing",
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ],
+      "decision": "X2 v1 minimal keeps at, position, portion, mode, action and result. Scene configuration supplies the actor and access point. Host command port owns spatial_revision and expected_revision.",
+      "follow_up": "P adapts and repeats actual SVG exports from the pinned X head. The P direct scene remains independent."
     }
   }
 }
