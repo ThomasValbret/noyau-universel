@@ -16,7 +16,8 @@ from noyau.exclusive_activity_state import export_exclusive_activity_group
 from test_m8_pressure import CHAMBER, stock
 
 
-def check_running_measurement_recovery(test, provider):
+def running_measurement_at_savepoint(test, provider):
+    """Settle the first milestone and leave the second one scheduled."""
     queue, handles = owner(names=("measure", "next"), means=(0,), amounts=(2, 3), reserve=2, cost=1)
     name = gate(CHAMBER)
     queue, _ = enqueue(queue, handles["measure"], gates=[name])
@@ -38,12 +39,17 @@ def check_running_measurement_recovery(test, provider):
     test.assertEqual(queue.group.state.resources.reserved("raw"), 2)
 
     queue = advance(queue, 6)
+    test.assertEqual(queue.group.read(handles["measure"]).cursor, 1)
+    test.assertEqual(queue.group.state.resources.reserved("raw"), 1)
+    return queue, handles, gas, report
+
+
+def check_running_measurement_recovery(test, provider):
+    queue, _, gas, report = running_measurement_at_savepoint(test, provider)
     saved = dumps(export_conditioned(queue))
     before_group = export_exclusive_activity_group(queue.group)
     before_lease = queue.group.leases["measure"]
     before_reservation = queue.group.group.entries["measure"].ticket
-    test.assertEqual(queue.group.read(handles["measure"]).cursor, 1)
-    test.assertEqual(queue.group.state.resources.reserved("raw"), 1)
 
     loss = origin("active-setting-lost")
 
