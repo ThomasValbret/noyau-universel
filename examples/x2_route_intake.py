@@ -39,11 +39,16 @@ class ValidatedPortion:
 
 @dataclass(frozen=True, slots=True)
 class ConfirmedEffect:
+    occurrence: StableId
     at: Instant
     credited_points: int
 
     def to_wire(self) -> dict:
-        return {"at": self.at.to_wire(), "credited_points": str(self.credited_points)}
+        return {
+            "occurrence": self.occurrence.to_wire(),
+            "at": self.at.to_wire(),
+            "credited_points": str(self.credited_points),
+        }
 
 
 @dataclass(frozen=True, slots=True)
@@ -223,7 +228,9 @@ class RouteIntake:
     def confirm(self, *, accepted: bool) -> ConfirmedEffect:
         """Confirm the actual local milestone. A refusal keeps X1's transit."""
         result = self._intake.confirm(self._intake.pending, accepted=accepted)
-        self._result = ConfirmedEffect(result.transit.milestone.at, result.credited)
+        self._result = ConfirmedEffect(
+            result.transit.activity, result.transit.milestone.at, result.credited,
+        )
         return self._result
 
     def set_world(self, world: InteractionWorld) -> None:
