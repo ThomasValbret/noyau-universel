@@ -35,6 +35,10 @@ soumis aux mêmes contrôles spatiaux.
 Ce mode conserve uniquement le rôle de présentation. Depuis une
 projection JSON publiée par X2, exporter la pose, le tic et le mode public.
 Un refus s’affiche à partir de `blocked`, avec la dernière pose publiée.
+Quand `result` est renseigné, une ligne affiche le tic F01 du jalon
+confirmé et son crédit en points. Cette date peut précéder le tic de la
+vue, notamment après interruption. Un crédit nul confirmé reste visible.
+Un résultat absent ou `null` laisse cette ligne vide.
 Pour afficher l’accès, fournir un document `Point` F02 dans le même
 repère et la même unité que la pose, ou utiliser la sortie X enrichie par
 son contexte de scène. Si les deux accès sont présents, ils doivent
@@ -77,10 +81,17 @@ de 3 m/s. Ces paramètres appartiennent à cette scène préparée.
 
 La lecture v1 a été vérifiée sur de vraies projections X2 de refus et
 d’arrivée, avec vue minimale et contexte de scène, à la tête `7d974b0e6cdf3198b9e0493cfc86eba888e33348`.
-Les champs d’activité et les diagnostics privés restent chez leurs
-producteurs. **À vérifier avec X** dans la tranche suivante. Relier une
-vue native en lecture seule aux portions validées publiées par X2 et à
-leurs révocations. Le client direct reste utilisable pendant ce raccord.
+Sur cette même tête, X2 publie uniquement le dernier résultat confirmé
+par le raccord X1/F06/V. `result.at` est un instant de l’horloge F01 de
+`at`, antérieur ou égal à la date de la vue. `result.credited_points`
+est un entier canonique non négatif encodé en texte, en points de réserve
+du profil X. P lit ces deux valeurs, sans déduire un crédit du mode ni
+publier un état métier. Les diagnostics privés restent chez leurs
+producteurs. Un résultat mal formé, d’une autre horloge ou daté dans le
+futur est refusé avec les erreurs du lecteur. Présenter un autre document
+valide après correction à la source. **À vérifier avec X** dans la tranche
+native. Relier la vue en lecture seule aux portions validées et à leurs
+révocations.
 La preuve couvre une scène statique et un acteur avec des obstacles stationnaires.
 Navigation, transport, arbitrages d’activité et reprise durable relèvent
 de leurs fournisseurs respectifs.
@@ -88,6 +99,9 @@ de leurs fournisseurs respectifs.
 **Exemple conceptuel.** Un opérateur fournit trois jalons autour d’un
 volume fixe. Après une pause entre deux jalons, le même parcours reprend
 depuis le point publié. La vue peut être déplacée pendant cette pause.
+Au poste, une demande autorisée démarre l’activité. Si le premier apport
+est confirmé avant une fermeture, sa date et son crédit restent visibles
+dans la projection de l’activité annulée.
 
 ## Vérification
 
@@ -100,3 +114,28 @@ Le test de parité compare révisions, positions, occupations, modes et dates
 sur les mêmes ordres et échéances logiques sans rendu et avec deux cadences
 de projection C10a. La recette interactive en fenêtre est consignée dans
 le [reçu](../../receipts/f16-consommateur-spatial-2027-01-01.json).
+
+## Rejouer le résultat confirmé X2/P
+
+Depuis la branche de raccord, après avoir récupéré les commits partenaires.
+La commande assemble un arbre de test et l’extrait dans un répertoire
+temporaire. Les branches restent à leurs têtes.
+
+```bash
+set -eo pipefail
+tree=$(git merge-tree --write-tree HEAD 7d974b0e6cdf3198b9e0493cfc86eba888e33348)
+work=$(mktemp -d)
+git archive "$tree" | tar -xf - -C "$work"
+cd "$work"
+for py in python3.12 python3.13; do
+  "$py" -S -m unittest -v tests.test_front_p tests.test_front_p_projection \
+    tests.test_x2_route_intake tests.cross.test_x2_p_confirmed_intake
+done
+```
+
+Le croisement appelle le vrai hôte X2 et le vrai consommateur P. Il
+vérifie l’absence de légende avant confirmation, sa présence après
+confirmation en script et en agent, puis la conservation du tic du
+jalon après interruption. Le dernier jalon est aussi vérifié par la
+commande d’export SVG. Les versions et cas sont consignés dans le
+[reçu du raccord](../../receipts/x2-p-apport-confirme-2027-01-01.json).
