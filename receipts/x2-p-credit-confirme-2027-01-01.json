@@ -1,0 +1,45 @@
+{
+  "receipt": "x2-p-credit-confirme-2027-01-01",
+  "status": "lecture_svg_eprouvee",
+  "branch": "codex/x2-p-recette-credit",
+  "main_base": "aefce0d57871f20fdcc4c2b14894845457939eff",
+  "producer": {
+    "pr": 100,
+    "sha": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "role": "hôte X2 réel avec C04c, X1, F06, réserve V et décision F09.1"
+  },
+  "consumer_and_pr_base": {
+    "pr": 106,
+    "sha": "2ea293e74ae6f2c62413760c464393cf60300404",
+    "source_tree": "e3171419f0b94068a3befbcd0654c2501ec6ec74",
+    "role": "lecteur P et export SVG"
+  },
+  "contract": {
+    "version": "x2.projection v1",
+    "coordination_sha": "08eae665bb7600003932f83dfa3919dfeca74e52",
+    "result": "Dernier apport confirmé. result.at est un Instant F01 sur la même horloge que at. result.credited_points est un entier non négatif en points de réserve, encodé en texte.",
+    "publication": "X1 confirme l’apport auprès de V. X2 publie le résultat dans sa vue. P lit et exporte uniquement un SVG.",
+    "error_and_recovery": "Si le document est invalide, le lecteur refuse le rendu. Le producteur peut publier une projection valide pour une nouvelle lecture. Un crédit nul confirmé est affiché.",
+    "scope": "Date et crédit du v1 publié, pour une activité. L’identité facultative du résultat et le raccord natif ont leurs propres recettes."
+  },
+  "verification": {
+    "baseline_tree": "39633aee7d10acf2b53da84903d7be5bc3b1ea4b",
+    "baseline_observation": "Le résultat confirmé est présent dans la vraie projection de X au tic 8. Le lecteur de pose intégré par #104 ne l’affiche pas.",
+    "python": ["3.12.14", "3.13.5"],
+    "command": "python -S -m unittest -v tests.test_x2_p_confirmed_credit tests.test_x2_route_intake tests.test_front_p tests.test_front_p_projection tests.test_spatial_reserve_profile tests.test_x2_supplied_passage",
+    "passed_per_version": 29,
+    "new_cross_methods": 2,
+    "cases": [
+      "Arrivée au tic 4, puis démarrage distinct. Aucun crédit affiché pendant le premier transit, même après un refus de confirmation.",
+      "Apport confirmé au tic 5, crédit de 4 points en script et en agent. Après fermeture, la vue annulée atteint le tic 7 et continue d’afficher le résultat du tic 5.",
+      "Le second transit et son refus au tic 8 laissent visible le premier crédit du tic 5. Après confirmation, la vue au tic 9 affiche le crédit du tic 8.",
+      "Les lectures répétées préservent la projection, les octets d’entrée et la révision spatiale. Les deux modes de fourniture du point d’accès donnent le même SVG.",
+      "La commande d’export du lecteur P affiche le crédit du tic 8 à partir du vrai document X2, avec le même SVG sous les deux Python."
+    ]
+  },
+  "prior_proposal": {
+    "pr": 105,
+    "sha": "07bffbc6d6f9bbc6b279f7bd3ac95e8a395d82c5",
+    "role": "premier témoin corrigé dont le code de rendu est repris dans la PR P #106"
+  }
+}
