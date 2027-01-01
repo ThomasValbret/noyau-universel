@@ -373,3 +373,54 @@ class NativeInterpolationCompositionTests(TestCase):
                 self.assertEqual(dumps(working), working_document)
                 self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), working_document)
                 self.assertEqual(published_state(host), running)
+
+                self.check_first_milestone_before_confirmation(host, working, frozen)
+
+    def check_first_milestone_before_confirmation(self, host, working, frozen):
+        session = host._intake
+        reserve_before = session.read()
+        book_before = session.work.state.resources
+        boundary = host.advance(CLOCK.instant(8))
+        self.assertEqual((boundary.at, boundary.reason, boundary.arrived),
+                         (CLOCK.instant(7), "confirmation_required", False))
+        transit = session.pending
+        self.assertIsNotNone(transit)
+        self.assertEqual(transit.milestone.stage, "first")
+        self.assertEqual((transit.activity, transit.milestone.at, transit.items),
+                         (session.occurrence, boundary.at, 1))
+        self.assertEqual(session.work.activity.mode, "running")
+        book = session.work.state.resources
+        self.assertEqual(book.stock.bin("source").quantity,
+                         book_before.stock.bin("source").quantity - 1)
+        self.assertEqual(book.reserved("source"), book_before.reserved("source") - 1)
+        reserve = session.read()
+        self.assertEqual((reserve.now, reserve.value, reserve.last_occurrence),
+                         (boundary.at, reserve_before.value - 1, reserve_before.last_occurrence))
+
+        pending = host.project_for_scene(access_id=ACCESS_ID)
+        self.assertEqual((pending["mode"], pending["movement_mode"], pending["action"]),
+                         ("working", "arrived", "intake"))
+        self.assertEqual(pending["at"], boundary.at.to_wire())
+        self.assertEqual(pending["arrived_at"], working["arrived_at"])
+        self.assertEqual(pending["position"], working["position"])
+        self.assertIsNone(pending["portion"])
+        self.assertIsNone(pending["result"])
+        document = dumps(pending)
+        owners = published_state(host)
+
+        self.pane.display(pending)
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertEqual(self.pose(), (4, 4, 0))
+        self.assertEqual(self.canvas_geometry(), frozen)
+        self.assertIsNone(self.pane._timer)
+        self.assertEqual(self.pane.result["text"], "")
+        self.assertFalse(self.pane.result.winfo_ismapped())
+
+        self.pane.display(host.project_for_scene(access_id=ACCESS_ID))
+        self.assert_frozen((4, 4, 0))
+        self.assertEqual(self.pane.title["text"], "En activité · tic 7")
+        self.assertEqual(self.pane.result["text"], "")
+        self.assertFalse(self.pane.result.winfo_ismapped())
+        self.assertEqual(dumps(pending), document)
+        self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
+        self.assertEqual(published_state(host), owners)

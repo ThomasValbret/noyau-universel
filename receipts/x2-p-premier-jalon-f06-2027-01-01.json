@@ -1,0 +1,49 @@
+{
+  "receipt": "x2-p-premier-jalon-f06-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-premier-jalon-f06",
+  "base_x123": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+  "main_at_start": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "explicit_start_proof_x123": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "arrival_proof_x121": "721573e48310317bf1db900246d8689e5e77bdea",
+    "new_route_x120": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b",
+    "prior_replay_receipt_p124": "ae442206baa1393a875ee2fd8c09cf6e29ad1b35"
+  },
+  "contract": {
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. Au premier jalon, X2 publie working, movement_mode arrived, action intake et result null. Le tic atteint vaut 7, la date d’arrivée reste 6, la pose reste (4, 4) m et portion est nulle.",
+    "units_and_clock": "Pose XY en mètres dans le repère du banc. Dates exprimées en tics F01, sans conversion en secondes. Stock en portions, réserve V en points propres au banc. Tk emploie sa propre horloge de présentation.",
+    "authority_and_publication": "C04c.4 possède la pose. F06 réalise le jalon et débite la portion réservée. X1 publie le débit et le transit local ensemble. V avance son état fonctionnel, son occurrence d’apport reste inchangée. X publie la pose et le mode à la date effectivement atteinte. Le transit et les données de stock restent privés. P lit la projection et possède seulement son dessin.",
+    "validity": "La demande d’avance au tic 8 atteint le jalon first au tic 7 et retourne confirmation_required. P affiche En activité · tic 7, garde la géométrie d’arrivée et le libellé de résultat vide et masqué. Aucun rappel de rejeu n’est armé.",
+    "errors_and_retry": "Le transit reste en attente d’une confirmation explicite selon X1. Une relecture de P laisse le document, le transit, le stock et V intacts. Le banc s’arrête à cette frontière de confirmation.",
+    "scope": "Flux local ordonné, un acteur, un accès et une activité. Script et agent exercent les mêmes frontières. La preuve se limite au premier jalon avant confirmation."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 13,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "En script et en agent, la commande explicite démarre F06 au tic 6. L’avance atteint le premier jalon au tic 7, débite une portion et transmet une portion dans le transit privé.",
+      "La réserve V diminue d’un point dans la fixture sous l’effet de son avance et son occurrence de crédit reste inchangée. La projection ne publie aucun résultat.",
+      "P reste en activité à (4, 4) m avec le bandeau de résultat vide et masqué. Le dessin, les octets et les états X2, F06 et V restent identiques après relecture et deux durées de présentation."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, fabriquer un résultat dans X2 au moment du transit fait échouer la preuve du résultat nul en script et en agent.",
+      "Sur une archive jetable, afficher dans Tk un bandeau Apport confirmé alors que le document de travail ne contient aucun résultat fait échouer la preuve du bandeau vide dans les deux modes."
+    ]
+  }
+}
