@@ -10,7 +10,8 @@
     "M5_merge": "1048990f191a293550786660d0f629645dc96eef",
     "X1_publication_merge": "f1f76407bf961107b16053ae8f936a00018c181f",
     "C04c4_merge": "01235aab07091a8a76324274e35e3a0d3bbe294e",
-    "lot_07_reference": "221a6071108b2efb9f3c98cbb3e02f99791878bc"
+    "lot_07_reference": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+    "lot_07_handoff": "073fca2c412813e44a0b75c844237a8a6677a09a"
   },
   "triage": {
     "heads": [
@@ -123,14 +124,50 @@
     "targeted_main_tests_per_python": 142,
     "front_paths_tests_per_python": 3,
     "executed_doc_examples_per_python": 8,
-    "relative_links_per_python": 1082,
+    "relative_links_per_python": 1079,
     "lot_07_CI": 53053175337,
     "lot_07_tests_per_python": 18,
-    "lot_07_CI_suite_per_python": 2142
+    "lot_07_CI_suite_per_python": 2142,
+    "lot_07_handoff_fixture": {
+      "command": "python -S inventaire/examples/passage_transport.py",
+      "elapsed_ticks": 6,
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ]
+    },
+    "X_100_projection_fixture": {
+      "command": "python -S -m examples.x2_route_intake",
+      "schema": "x2.projection v1",
+      "script_modes": [
+        "arrived",
+        "working",
+        "working",
+        "completed"
+      ],
+      "script_fixture_ticks": [
+        4,
+        4,
+        5,
+        8
+      ],
+      "interpreters": [
+        "3.12.14",
+        "3.13.5"
+      ]
+    }
   },
   "limits": [
     "Le contrat reste à éprouver avec les vrais partenaires X et P/F16.",
     "La géométrie de rendu et le dernier jalon du profil discret du lot 07 ont leurs propres garanties.",
     "Les droits de réutilisation de la réserve restent à clarifier avant admission du code."
-  ]
+  ],
+  "active_fronts": {
+    "X_100": "229fc4aa50e2c9619f10e7d55dd1dd6c67e8315f",
+    "V_102": "7ca8d90f7cfbf1215a6af0e1321ac1caef0d5ad2",
+    "M_103": "d343a736b55dcb1a6fcfa9ccee36cd747cc2c5d4",
+    "local_tree": "241037b63ab3e89edd22a4e613fc7d1032e3503e",
+    "tests_per_python": 18,
+    "P_status": "Ouverture de la présentation sur la projection du brouillon #100. Raccord P non exécuté dans ce reçu."
+  }
 }
