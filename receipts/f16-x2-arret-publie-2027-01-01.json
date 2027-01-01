@@ -1,0 +1,57 @@
+{
+  "increment": "P/X — Arrêt spatial publié distinct de l’annulation",
+  "date_utc": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "Implémenté et testé sur le vrai hôte X2. Port proposé à la revue X et à la coordination.",
+  "branch": "codex/f16-x2-arret-publie",
+  "base_P_PR112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+  "main_read": "dccd4287642ea0a9141cdb0b16ddb0b13542ee53",
+  "executable_head": "93776c5d7b5961049d6b822aeadf982b1be57033",
+  "tested_executable_tree": "c8b1492ea48139a55f4fc823d83ed068c43dd692",
+  "executable_tree_with_main": "9bd9f5b8ef5114a30f3115583673215ced4a1bc0",
+  "tested_composition_tree_with_PR114": "ff6e49e230574a7564bdcd316bb6c21f20af70c6",
+  "partner_shas": {
+    "X2_producer_PR100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "X_PR111": "643994a7c204fd139ac128957412a36e784442b9",
+    "X_PR113": "e039f9f4b8a0d97a978e4983f6567d6df3c578f9",
+    "X_PR114": "4ab83d1a67e3b5ad405ffe8bd28ad2d8e15e63da"
+  },
+  "interfront_notes": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/112#issuecomment-8271799810",
+    "https://github.com/ThomasValbret/noyau-universel/pull/113#issuecomment-8271788888",
+    "https://github.com/ThomasValbret/noyau-universel/pull/112#issuecomment-8271939382",
+    "https://github.com/ThomasValbret/noyau-universel/pull/114"
+  ],
+  "contracts": {
+    "consumed": ["Arrêt C04c.3 sous admission C04c.4", "Publication x2.projection v1 et contexte de scène", "F01 Instant et F02 Point", "C10a CanvasRenderer et minuteur Tk de P"],
+    "provided": "stop_route(expected_revision=…) sur le seul hôte de l’exemple. Publication stopped avec action nulle pour un trajet arrêté.",
+    "meaning_units_clock_and_validity": "Pose métrique XY dans le repère du banc. Le tic F01 reste celui atteint avant la commande. La révision spatiale augmente à l’arrêt. La dernière portion est conservée comme fait passé. Le minuteur de présentation utilise une horloge monotone locale.",
+    "writing_authority_and_publication": "X commande C04c.4 au dernier tic atteint et publie le mode de l’état adopté. Au même tic, P abandonne la relecture et dessine la pose publiée. Consultation et dessin restent locaux. Le travail F06, le transit, le résultat confirmé et la réserve V sont préservés.",
+    "errors_and_retry": "revision_conflict refuse une révision obsolète, invalid_transition un trajet inactif, pending_intake un export en attente. L’échec conserve la publication. Le trajet arrêté est clos pour la tentative locale, dont la pose reste relisible. Une nouvelle tentative exige un nouveau trajet.",
+    "versions_and_limits": "Structure x2.projection v1. Le nouveau mode est publié sur commande explicite. Le lecteur de la PR 112 comprend stopped. Le scénario d’annulation et les appels historiques conservent leurs effets. Un acteur, une tentative locale, sans reprise de l’ancien trajet."
+  },
+  "fixture_observations": {
+    "tic": 2,
+    "position_published_m": [4, 0],
+    "position_rendered_at_half_replay_m": [2, 0],
+    "position_rendered_after_stop_and_reread_m": [4, 0],
+    "revision_before_and_after": ["2", "3"],
+    "stopped_projection": {"mode": "stopped", "movement_mode": "stopped", "action": null},
+    "cancelled_projection": {"mode": "cancelled", "movement_mode": "stopped", "action": null}
+  },
+  "tests_executed": {
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted_headless_command": "python -S -m unittest tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit -v",
+    "targeted_headless_per_interpreter": 23,
+    "native_composition_command": "python -S -m unittest tests.cross.test_front_p_x2_native tests.cross.test_x2_p_passive_native tests.cross.test_x2_p_interpolation_composition -v",
+    "native_composition_per_interpreter": 8,
+    "capture_command": "python3 -S -m applications.front_p --x2-native --scenario arret",
+    "capture_method": "Boutons réels actionnés sous Tk sur le bureau Cloud avec CPython 3.13.5. La vidéo H.264 de neuf secondes montre des positions intermédiaires, le mode Arrêté et la stabilité de la pose après relecture. Le PNG est extrait de la vidéo."
+  },
+  "capture_sha256": {
+    "arret-x2.mp4": "1a2c4fa3d8315bc0145219872cb3afec8691fd570619689f61594f0c683c4b07",
+    "arret-x2.png": "eceb467bd2aaa8c3fc30dfab1eaa6dd1bb3f12e7848eb321e07ad959923152bf"
+  },
+  "next_slice": "Revue X du port stop_route et intégration après la PR 112 par la coordination."
+}
