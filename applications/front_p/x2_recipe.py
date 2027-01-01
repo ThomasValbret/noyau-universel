@@ -3,7 +3,7 @@
 from functools import partial
 
 from examples.x2_route_intake import ACCESS_ID, CLOCK, RULE, STEPS, make_demo
-from noyau.contracts import ContractError
+from noyau.contracts import ContractError, checked_int
 from noyau.occupancy import Bounds, Occupant
 
 
@@ -45,9 +45,15 @@ class X2Recipe:
     def read(self):
         return self._host.project_for_scene(access_id=ACCESS_ID)
 
-    def advance_one(self):
+    def advance_one(self, *, expected_revision=None):
+        """Submit the pending recipe command at the client's observed revision."""
         if self.next_command is None:
             return None
+        if expected_revision is not None:
+            checked_int(expected_revision, "spatial revision", 0)
+            if expected_revision != self._host.spatial_revision:
+                # This port and the host run on the same serialized command loop.
+                raise ContractError("revision_conflict", "The observed spatial revision is no longer current")
         _, command = self._steps[self._index]
         feedback = command()
         self._index += 1

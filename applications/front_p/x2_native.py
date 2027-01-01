@@ -5,6 +5,7 @@ from time import monotonic_ns
 import tkinter as tk
 from tkinter import ttk
 
+from noyau.contracts import ContractError, parse_integer
 from noyau.graphics_view import CanvasRenderer
 
 from .movement import ACTOR
@@ -101,6 +102,7 @@ class ProjectionPane:
 class RecipeWindow:
     def __init__(self, root, recipe, *, presentation_clock=monotonic_ns):
         self.recipe = recipe
+        self._observed_revision = None
         root.title("P / X2 — Animation de portions")
         root.geometry("1000x655")
         root.minsize(890, 560)
@@ -138,10 +140,15 @@ class RecipeWindow:
         self.feedback = _label(commands, background="#f4f6fb", wraplength=230)
         self.feedback.pack(fill="x")
         self.read()
-        self._show_next()
 
     def read(self):
-        self.projection.display(self.recipe.read())
+        record = self.recipe.read()
+        revision = parse_integer(record.get("revision"), "spatial revision", 0)
+        self.projection.display(record)
+        needs_enable = self._observed_revision is None
+        self._observed_revision = revision
+        if needs_enable:
+            self._show_next()
 
     def _show_next(self):
         command = self.recipe.next_command
@@ -149,10 +156,16 @@ class RecipeWindow:
         self.advance_button.state(["!disabled" if command else "disabled"])
 
     def advance(self):
+        if self._observed_revision is None:
+            return
         try:
-            feedback = self.recipe.advance_one()
+            feedback = self.recipe.advance_one(expected_revision=self._observed_revision)
         except (ValueError, RuntimeError) as error:
-            self.feedback.configure(text=str(error))
+            message = str(error)
+            if isinstance(error, ContractError) and error.code == "revision_conflict":
+                self._observed_revision = None
+                message = "Révision spatiale périmée. Relisez la projection avant de renvoyer la commande."
+            self.feedback.configure(text=message)
             self.advance_button.state(["disabled"])
             return
         self.feedback.configure(text=feedback or "")
