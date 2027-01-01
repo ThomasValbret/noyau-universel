@@ -1,0 +1,103 @@
+{
+  "increment": "P/X — Rejeu du démarrage F06 après l’arrivée",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_exact_pr_candidate",
+  "branch": "codex/px-rejeu-demarrage-f06-123",
+  "source": {
+    "main_observed": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "main_tree": "c49ce76f4affd3a5f313182dd6d6c000f5037d81",
+    "X_PR123_branch": "codex/x2-p-preuve-demarrage-f06-apres-arrivee",
+    "X_PR123_head": "230451ebd7b474f1e4cf331f4ccb1dee076a9811",
+    "X_PR121_dependency": "721573e48310317bf1db900246d8689e5e77bdea",
+    "candidate": "7902740c032cde0b03794fc49e2219c11419e978",
+    "candidate_tree": "9308fbb10435a8e3eae4639f1ab313594f8cf86b",
+    "verification": "Le candidat GitHub assemble le parent #121 et la tête #123. Le calcul merge-tree entre main et la tête #123 reproduit le même arbre. #123 était ouverte au rejeu."
+  },
+  "partners": {
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
+    "X_PR120_head": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "P_PR126_replay": "3d3cbf31e06a8f297ebb349d88cd55c94304a666"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/123#issuecomment-8278088207",
+    "https://github.com/ThomasValbret/noyau-universel/pull/121#issuecomment-8277266464",
+    "https://github.com/ThomasValbret/noyau-universel/pull/126#issuecomment-8278828427",
+    "https://github.com/ThomasValbret/noyau-universel/pull/125#issuecomment-8278759163"
+  ],
+  "contract_handoff": {
+    "data": "Projection x2.projection v1, pose XY en mètres dans le repère du banc, arrivée et activité au tic logique F01 6. La dernière portion est datée 5 → 6. L’horloge de présentation Tk est indépendante. Le stock utilise des portions et V des points fonctionnels.",
+    "authority": "L’hôte X vérifie présence, accès, permission et révision. F06 porte l’activité et la réservation, C04c la pose, V la réserve. P reçoit le document courant et contrôle uniquement la vue et le minuteur de présentation.",
+    "publication_boundary": "L’arrivée affiche arrived. La nouvelle commande explicite autorisée réserve deux portions et publie working avec action intake au même tic. La pose, la révision spatiale, la date d’arrivée et la portion finale restent publiées. F06 démarre avec un temps écoulé nul et aucun transit.",
+    "errors_and_retry": "Sans permission, le port renvoie permission_denied avant écriture. Une nouvelle commande avec permission et révision courante peut être admise au même tic. Relire le document ne change aucun propriétaire et ne planifie pas de rejeu sur working.",
+    "scope": "Un acteur et un accès dans le banc, après un nouveau parcours, en script et en agent. La qualification s’arrête au démarrage F06."
+  },
+  "observed": {
+    "execution_modes": ["script", "agent"],
+    "arrival": {
+      "f01_tick": 6,
+      "mode": "arrived",
+      "label": "Arrivé · tic 6",
+      "pose_xy_m": [4, 4],
+      "final_portion_f01": [5, 6],
+      "timer_active": false
+    },
+    "permission_denied": {
+      "result": "permission_denied",
+      "publication_bytes_preserved": true,
+      "owners_preserved": true,
+      "label": "Arrivé · tic 6",
+      "F06": "ready",
+      "reserved_portions": 0
+    },
+    "explicit_start_allowed": {
+      "result": "allowed",
+      "mode": "working",
+      "movement_mode": "arrived",
+      "action": "intake",
+      "label": "En activité · tic 6",
+      "pose_xy_m": [4, 4],
+      "final_portion_f01": [5, 6],
+      "F06": "running",
+      "started_at_f01_tick": 6,
+      "elapsed_f06_ticks": 0,
+      "source_stock_portions": 4,
+      "reserved_portions": 2,
+      "reserve_v_points": 2,
+      "transit_present": false,
+      "result_present": false,
+      "timer_active": false,
+      "new_timer_in_tcl_queue": false
+    },
+    "after_reread_and_two_playback_durations": {
+      "label": "En activité · tic 6",
+      "drawn_pose_xy_m": [4, 4],
+      "timer_active": false,
+      "projection_and_owners_preserved_by_reread": true
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive 7902740c032cde0b03794fc49e2219c11419e978 | tar -xf - -C DIRECTORY",
+    "interpreters": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted": {
+      "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_per_interpreter": 29
+    },
+    "cross": {
+      "command": "python -S -m unittest discover -s tests/cross -v",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_per_interpreter": 13
+    },
+    "trace": {
+      "file": "trace.json",
+      "sha256": "b329997b9f85a0a130263a5b2d057b25eccea391ecc88319b268fa3b6c199349",
+      "interpreter": "CPython 3.13.5, Tk sur Xvfb"
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
