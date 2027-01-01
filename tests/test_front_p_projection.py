@@ -56,3 +56,28 @@ class ReadOnlyProjectionTests(TestCase):
         with self.assertRaises(ContractError) as error:
             render_projection(context, access=point(3, 3))
         self.assertEqual(error.exception.code, "conflicting_access")
+
+    def test_confirms_zero_credit_and_keeps_both_dates_distinct(self):
+        record = fixture()
+        record["mode"] = "completed"
+        record["action"] = None
+        record["result"] = {"at": CLOCK.instant(9).to_wire(), "credited_points": "0"}
+        root = ElementTree.fromstring(render_projection(record))
+        labels = [element.text for element in root.findall("{*}text")]
+        self.assertIn("Activité terminée · tic 12", labels)
+        self.assertIn("Apport confirmé · tic 9 · 0 point", labels)
+
+    def test_rejects_invalid_confirmation_values(self):
+        date = CLOCK.instant(9).to_wire()
+        other_clock = {**date, "clock_id": identity("other").to_wire()}
+        cases = (
+            ({"at": date}, "invalid_record"),
+            ({"at": date, "credited_points": 4}, "invalid_integer"),
+            ({"at": date, "credited_points": "-1"}, "integer_range"),
+            ({"at": other_clock, "credited_points": "4"}, "clock_mismatch"),
+            ({"at": CLOCK.instant(13).to_wire(), "credited_points": "4"}, "future_result"),
+        )
+        for result, code in cases:
+            with self.subTest(result=result), self.assertRaises(ContractError) as error:
+                render_projection({**fixture(), "result": result})
+            self.assertEqual(error.exception.code, code)
