@@ -1,0 +1,19 @@
+# Passage lot 07 — M / X / P
+Référence qualifiée 221a6071108b2efb9f3c98cbb3e02f99791878bc, arbre a5f8777fc6745d51a2025a66436af3430ef7632f ; CI 53053175337 : 18/18 dédiés, 2142 tests par Python 3.12 et 3.13, graphique réussi. Réserve, pas admission. PR 43 non fusionnée.
+
+| Pièce | Nature | Propriétaire et dépendances |
+|---|---|---|
+| inventaire/f02_espaces/agent_navigation.py | opérateur générique sous hypothèses | Layout, cell_topology, Point, SpeedRule, RoutePlan, Unit ; chemin BFS et projection, aucune position publiée |
+| inventaire/f09_agents/embodied_actions.py | composition générique liée au profil hôte OperatingHabitat | ResourceState possède cellule atteinte et porteur ; ExclusiveActivityGroup possède temps et moyens ; ActivityDefinition, StageAction, select_assignment, locomotion ; aucun second propriétaire |
+| inventaire/f13_generation/profils/lost_humanity_2155/embodied_program.py | contenu 2155 et conventions hôte | plan lot 06, noms, permissions, fatigue, usages, vitesses et masse déclarés ; ne pas importer pour un autre monde |
+
+Provenance : opérateurs nouveaux composés sur lots 04–06, non extraits tels quels du Vaisseau. Catalogue historique source 9edb7fc67ac38aed5c372ccbd10f91a5c9b2c6fe ; 120 blobs historiques préservés. Licence à clarifier. Tests : tests/test_inventaire_embodied_actions.py (navigation, accès, transport, annulation, reprise, panne, scénario natif) et fixture générique tests/test_inventaire_habitat_operation.py. Unités : cellules entières, centre en mètres rationnels, vitesse m/s exacte, masse portable en grammes entiers, durée en ticks de Clock ; 2155 choisit 0,1 s/tick, cellule 0,5 m, fenêtre 36000 ticks ; fixture générique 1 s/tick. Pas de cadence universelle.
+
+M : examiner Navigation en premier, sans imposer OperatingHabitat ; aucune duplication de position, masse ou stock. X : le cas ci-dessous utilise l'autorité locale existante, pas un raccord V/D/X éprouvé. P : lecture seule de position() ; dernier jalon de cellule fait foi, préfixe visuel abandonné à l'annulation ; verrouillage conservateur de tout le trajet jusqu'à fin/annulation, commandes aux frontières d'exploitation. Ne pas masquer les blocages ni afficher une interpolation comme fait acquis. Pas de collision volumique, foule ou animation certifiée.
+
+V : contrat docs/F07_1_RESERVE_FONCTIONNELLE.md sur codex/f07-1-reserve-fonctionnelle (arbre 4636263b8e8c1434b90a070fcf20605235af02bf). FunctionalReserve possède valeur, dépense datée, seuil, déficit, signal autorisé, apport confirmé. Fatigue locale 0–100 modifiée par usage achevé, sans évolution temporelle autonome : non équivalente, aucune conversion admise.
+D : docs/F09_1_DECISION_ET_INTENTION.md sur codex/f09-1-decision-intention (arbre c3d52ecd23c4609c9dc99819ef43653f0e734b05). decide reçoit vue autorisée datée, validité, complétude, préférences, budget ; propose intention, sans acquisition. choose du lot 07 lit état local et sélectionne premier bundle compatible via C05l ; admission distincte, pas de vue limitée ni suivi d'intention D. Ne pas remplacer D. Aucun raccord commun revendiqué.
+
+## Cas minimal reproductible
+Depuis la racine du dépôt, Python 3.12/3.13 : `python -S inventaire/examples/passage_transport.py`. Réduction de la fixture existante hors 2155, un acteur et un objet, sans village. Le support technique de la fixture conserve ses équipements et stocks ; ce n'est pas une dépendance minimale de bibliothèque. Aller de (0,0,0) à (1,0,0), ramasser, déposer en (2,0,0). Vitesse 1/4 m/s, deux segments de 2 ticks et deux manipulations de 1 tick : attendu 6 ticks. Une identité, 400 g déclarés, aucun transfert de quantités de matériaux. Résultat de ce nouveau harnais à qualifier séparément ; les tests du lot 07 sont déjà éprouvés.
+Décision de consommation attendue de M/X/P avant extension. Aucun nouveau moteur ni fusion.
