@@ -1,0 +1,49 @@
+{
+  "receipt": "x2-p-recette-native-passive-2027-01-01",
+  "status": "raccord_natif_eprouve_en_lecture_seule",
+  "branch": "codex/x2-p-recette-native-passive",
+  "pr_base_p110": "e641a453aa7fbebe92acc76d88bf6b7da7b1a16f",
+  "main_at_start": "7e2914bcf5e5c6aa079d9a51cf20609fb84d87aa",
+  "partners": {
+    "native_reader_p110": {
+      "head": "e641a453aa7fbebe92acc76d88bf6b7da7b1a16f",
+      "tree": "cba3d393ffa18348898f0ab44474ca69dfb4decb"
+    },
+    "producer_x108": {
+      "head": "3e5c73d432eba871972c0ba15807395e1335cac4",
+      "main_merge": "123b8c1fcab1d56a5acd2acf960c5f6aff70706b"
+    },
+    "svg_reader_p106": "e4599d5b63c9fb8c6bfeaba4f01efa82e0937488",
+    "svg_proof_x109": "6e7acc56611b7f081ddb988507fbdd8c7f1b9f48"
+  },
+  "contract": {
+    "input": "Projection X2 v1 réelle avec le contexte de scène fourni par X2, remise au panneau Tk de P. Pose exécutée en mètres dans le repère XY déclaré.",
+    "authority": "C04c possède la pose et la révision spatiale. F06 fournit l’occurrence et le tic de son jalon. V confirme le crédit en points fonctionnels. X publie ces faits. P les présente.",
+    "time_and_validity": "Le tic de vue et le tic du résultat utilisent la même horloge F01. Un résultat confirmé conserve son tic après arrêt ou lors d’une lecture ultérieure.",
+    "publication": "L’hôte exécute les commandes séparément. Le panneau reçoit un document publié. L’affichage, la relecture documentaire et le redessin après redimensionnement préservent les états propriétaires.",
+    "errors_and_retry": "Une confirmation refusée conserve le dernier résultat confirmé, ou laisse le résultat absent au premier transit. Une lecture invalide se reprend avec une projection valide du producteur.",
+    "scope": "Fenêtre Tk passive alimentée par les instantanés d’un hôte local. Une activité, un acteur et un accès fourni."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_passive_native tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 3,
+    "headless_command": "python -S -m unittest -v tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake tests.test_spatial_reserve_profile tests.test_x2_supplied_passage",
+    "headless_passed_per_interpreter": 33,
+    "cases": [
+      "Au tic 4, aucun résultat à l’arrivée. Au tic 5, aucun résultat pendant le premier transit, y compris après une confirmation refusée.",
+      "La vue annulée au tic 7 conserve l’occurrence F06 et les 4 points confirmés au tic 5.",
+      "La vue au tic 8 conserve le résultat du tic 5 pendant le second transit et après son refus. La vue terminée au tic 9 affiche la même occurrence F06 avec les 4 points du tic 8.",
+      "Les deux parcours, script et agent, passent par le seul panneau de lecture de P. Dessin, relecture et redimensionnement préservent le document, la pose, la révision spatiale, l’activité, le transit et la réserve."
+    ],
+    "capture": {
+      "file": "x2-p-occurrence-native.png",
+      "method": "Fenêtre Tk réelle sous Xvfb, Python 3.13.5. Capture ImageMagick de la seule fenêtre.",
+      "sha256": "73671ed3d5a0f6b3c000744bbab7850e2f99a3999a7b4506e4fa4303c5def2e0"
+    }
+  }
+}
