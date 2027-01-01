@@ -6,6 +6,7 @@
   "branch": "codex/f16-x2-arret-publie",
   "base_P_PR112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
   "main_read": "dccd4287642ea0a9141cdb0b16ddb0b13542ee53",
+  "main_after_PR112": "ade8a550f1174fb6499a743cbe2875b5a4fef353",
   "executable_head": "93776c5d7b5961049d6b822aeadf982b1be57033",
   "tested_executable_tree": "c8b1492ea48139a55f4fc823d83ed068c43dd692",
   "executable_tree_with_main": "9bd9f5b8ef5114a30f3115583673215ced4a1bc0",
@@ -21,6 +22,7 @@
     "https://github.com/ThomasValbret/noyau-universel/pull/112#issuecomment-8271799810",
     "https://github.com/ThomasValbret/noyau-universel/pull/113#issuecomment-8271788888",
     "https://github.com/ThomasValbret/noyau-universel/pull/112#issuecomment-8271939382",
+    "https://github.com/ThomasValbret/noyau-universel/pull/112#issuecomment-8272007984",
     "https://github.com/ThomasValbret/noyau-universel/pull/114"
   ],
   "contracts": {
@@ -53,5 +55,5 @@
     "arret-x2.mp4": "1a2c4fa3d8315bc0145219872cb3afec8691fd570619689f61594f0c683c4b07",
     "arret-x2.png": "eceb467bd2aaa8c3fc30dfab1eaa6dd1bb3f12e7848eb321e07ad959923152bf"
   },
-  "next_slice": "Revue X du port stop_route et intégration après la PR 112 par la coordination."
+  "next_slice": "Revue X du port stop_route sur la base main reciblée. L’intégration relève de la coordination."
 }
