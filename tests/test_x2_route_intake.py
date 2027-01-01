@@ -2,7 +2,7 @@
 import unittest
 
 from examples.x2_route_intake import (
-    ACCESS, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
+    ACCESS, ACCESS_ID, AGENT, CLOCK, CORNER, ORIGIN, RULE, STEPS, demo, make_demo,
 )
 from noyau.contracts import ContractError
 from noyau.occupancy import Bounds, Occupant
@@ -88,17 +88,24 @@ class RouteIntakeTests(unittest.TestCase):
                 reached = host.advance(CLOCK.instant(20), external=CLOCK.instant(1))
                 self.assertEqual(reached.at, CLOCK.instant(1))
                 self.assertTrue(reached.external_due)
+                en_route_revision = host.project().revision
                 host.set_access(opened=False)
                 arrival = host.advance(CLOCK.instant(20))
                 self.assertEqual(arrival.at, CLOCK.instant(4))
                 self.assertTrue(arrival.arrived)
-                self.assertEqual(host.project().position, ACCESS)
+                arrived = host.project()
+                self.assertEqual(arrived.position, ACCESS)
+                self.assertEqual((arrived.actor, arrived.access_id, arrived.access), ("actor", ACCESS_ID, ACCESS))
+                self.assertEqual(arrived.arrived_at, CLOCK.instant(4))
+                with self.assertRaises(ContractError) as stale:
+                    host.start_work(permitted=True, expected_revision=en_route_revision)
+                self.assertEqual(stale.exception.code, "revision_conflict")
                 self.assertEqual(host.start_work(permitted=True), "access_closed")
                 host.set_access(opened=True)
                 self.assertEqual(host.start_work(permitted=False), "permission_denied")
                 self.assert_stock(host, 4, 0, 0)
                 self.assertIsNone(host._intake.work.activity.started_at)
-                self.assertEqual(host.start_work(permitted=True), "allowed")
+                self.assertEqual(host.start_work(permitted=True, expected_revision=arrived.revision), "allowed")
                 self.assertEqual(host._intake.work.activity.started_at, CLOCK.instant(4))
                 self.assert_stock(host, 4, 2, 0)
 
@@ -131,8 +138,14 @@ class RouteIntakeTests(unittest.TestCase):
         self.assertEqual([row["at"]["ticks"] for row in script], ["4", "4", "5", "8"])
         self.assertEqual([row["mode"] for row in script], ["arrived", "working", "working", "completed"])
         self.assertEqual(script[-1]["result"]["credited_points"], "4")
-        self.assertEqual(set(script[-1]), {"schema", "version", "at", "position", "portion",
-                                          "mode", "action", "result"})
+        self.assertEqual(script[2]["result"]["state"], "milestone")
+        self.assertEqual(script[-1]["result"]["state"], "completed")
+        self.assertEqual(script[-1]["arrived_at"]["ticks"], "4")
+        self.assertEqual(script[-1]["movement_mode"], "arrived")
+        self.assertEqual(set(script[-1]), {
+            "schema", "version", "actor", "access_id", "access", "at", "revision",
+            "position", "movement_mode", "arrived_at", "portion", "mode", "action", "result",
+        })
 
     def test_closure_at_a_jalon_preserves_the_acquired_effect_and_releases_the_rest(self):
         for agent in (None, AGENT):
@@ -151,6 +164,11 @@ class RouteIntakeTests(unittest.TestCase):
                 with self.assertRaises(ContractError) as pending:
                     host.set_access(opened=False)
                 self.assertEqual(pending.exception.code, "pending_intake")
+                with self.assertRaises(ContractError) as refused:
+                    host.confirm(accepted=False)
+                self.assertEqual(refused.exception.code, "intake_refused")
+                self.assertIsNone(host.project().result)
+                self.assert_stock(host, 3, 1, 0)
                 receipt = host.confirm(accepted=True)
                 self.assertEqual((receipt.at, receipt.credited_points), (CLOCK.instant(5), 4))
                 self.assertEqual(host._intake.read().value, 7)
@@ -165,7 +183,7 @@ class RouteIntakeTests(unittest.TestCase):
                 self.assertEqual(host.project().result, receipt)
                 self.assert_stock(host, 3, 0, 1)
 
-    def test_forged_destination_does_not_start_the_route(self):
+    def test_wrong_destination_does_not_start_the_route(self):
         host = make_demo()
         before = host.project()
         with self.assertRaises(ContractError) as error:
