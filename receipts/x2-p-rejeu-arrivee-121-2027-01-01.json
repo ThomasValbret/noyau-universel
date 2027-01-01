@@ -1,0 +1,119 @@
+{
+  "increment": "P/X — Rejeu de l’arrivée après un nouveau départ X2",
+  "date": "2027-01-01",
+  "authority": "LOGICAL_DELEGATION",
+  "status": "executed_on_exact_pr_candidate",
+  "branch": "codex/px-rejeu-arrivee-121",
+  "source": {
+    "main_observed": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "main_tree": "c49ce76f4affd3a5f313182dd6d6c000f5037d81",
+    "X_PR121_branch": "codex/x2-p-preuve-arrivee-apres-reprise",
+    "X_PR121_head": "721573e48310317bf1db900246d8689e5e77bdea",
+    "X_PR120_dependency": "6406e95f9f214f769e1a2a698eec1b26fb141a55",
+    "candidate": "116a35af572e365ab6a9e059dab4e2828fc14f82",
+    "candidate_tree": "1385abb0a48e653107b96b4f58ec3fde29d3501d",
+    "verification": "Le candidat GitHub assemble le parent #120 et la tête #121. Le calcul merge-tree entre main et la tête #121 reproduit son arbre. #121 était ouverte au rejeu."
+  },
+  "partners": {
+    "P_PR112_head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "P_PR115_head": "806b134c95d4783460cc881aac681289fbc535a5",
+    "X_PR117_merge": "167885b9b11d5d30ceb118138b250b5047a7203c",
+    "P_PR119_merge": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+    "P_PR124_replay": "ae442206baa1393a875ee2fd8c09cf6e29ad1b35"
+  },
+  "read_interfront": [
+    "https://app.notion.com/p/44070f92670b8163b401df1a775ce9c2",
+    "https://github.com/ThomasValbret/noyau-universel/pull/121#issuecomment-8277266464",
+    "https://github.com/ThomasValbret/noyau-universel/pull/120#issuecomment-8278129071",
+    "https://github.com/ThomasValbret/noyau-universel/pull/124#issuecomment-8278167699",
+    "https://github.com/ThomasValbret/noyau-universel/pull/123#issuecomment-8278088207"
+  ],
+  "contract_handoff": {
+    "data": "x2.projection v1. Pose XY en mètres dans le repère du banc. at, arrived_at et les extrémités datées des portions sont exprimés en tics F01 de X2. L’horloge de présentation Tk est indépendante.",
+    "authority": "C04c possède la pose et la frontière atteinte. X2 publie arrived, la pose à l’accès et la dernière portion contrôlée. F06 et V conservent leurs états propriétaires lors de la lecture de P. P contrôle le dessin et la file de rappels de présentation.",
+    "publication_boundary": "L’hôte reçoit une demande d’avance au tic 8 et atteint la frontière d’arrivée au tic 6. La dernière portion 5 → 6 reste dans la publication. Le mode arrived fixe la vue à la pose publiée et arrête le rejeu en cours.",
+    "errors_and_retry": "Le nouveau départ utilise les préconditions X de #120. Une arrivée se relit passivement. Le démarrage de F06 relève d’une commande distincte de l’hôte.",
+    "scope": "Un acteur, un accès et un parcours fourni après arrêt. Le rejeu s’arrête à la publication d’arrivée et à sa relecture."
+  },
+  "observed": {
+    "execution_modes": [
+      "script",
+      "agent"
+    ],
+    "active_replay_before_arrival": {
+      "f01_tick": 5,
+      "displayed_portion": [
+        4,
+        5
+      ],
+      "drawn_midpoint_xy_m": [
+        4,
+        1
+      ],
+      "timer_active": true,
+      "old_callback_present_in_tcl_queue": true
+    },
+    "on_arrival": {
+      "requested_f01_tick": 8,
+      "reached_f01_tick": 6,
+      "arrived_at_f01_tick": 6,
+      "mode": "arrived",
+      "label": "Arrivé · tic 6",
+      "published_pose_xy_m": [
+        4,
+        4
+      ],
+      "drawn_pose_xy_m": [
+        4,
+        4
+      ],
+      "retained_portion": [
+        5,
+        6
+      ],
+      "timer_active": false,
+      "old_callback_present_in_tcl_queue": false,
+      "f06_mode": "ready"
+    },
+    "after_reread_and_two_playback_durations": {
+      "drawn_pose_xy_m": [
+        4,
+        4
+      ],
+      "timer_active": false,
+      "old_callback_present_in_tcl_queue": false,
+      "tcl_canvas_geometry_preserved": true,
+      "projection_and_owners_preserved_by_reread": true
+    }
+  },
+  "executed_on_archive": {
+    "archive_command": "git archive 116a35af572e365ab6a9e059dab4e2828fc14f82 | tar -xf - -C DIRECTORY",
+    "interpreters": [
+      "CPython 3.12.14",
+      "CPython 3.13.5"
+    ],
+    "targeted": {
+      "command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_x2_route_intake tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+      "passed_per_interpreter": 29
+    },
+    "cross": {
+      "command": "python -S -m unittest discover -s tests/cross -v",
+      "display": "Xvfb local avec Tk et le rendu logiciel C10a",
+      "passed_per_interpreter": 13
+    },
+    "trace": {
+      "file": "trace.json",
+      "sha256": "b77207f1faf7bf47c2255a0f39741dd6a85fa886c8e6ea1077485d594e5f5db3",
+      "interpreter": "CPython 3.13.5, Tk sur Xvfb"
+    },
+    "negative_control": {
+      "change": "Suppression temporaire de l’appel after_cancel dans ProjectionPane sur une copie de l’archive.",
+      "command": "python -S -m unittest -v tests.cross.test_x2_p_interpolation_composition.NativeInterpolationCompositionTests.test_arrival_after_new_route_interrupts_the_active_replay",
+      "observed": "La référence locale au minuteur est effacée, mais l’assertion sur le rappel restant dans la file Tcl/Tk échoue en script et en agent."
+    },
+    "full_suite_followup": {
+      "command": "python -S -m unittest discover -s tests -v",
+      "evidence": "Résultat consigné dans la note de vérification de la PR de rejeu."
+    }
+  }
+}
