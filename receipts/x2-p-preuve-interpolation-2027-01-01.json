@@ -1,0 +1,54 @@
+{
+  "receipt": "x2-p-preuve-interpolation-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-interpolation",
+  "pr_base_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+  "main_at_proof": "dccd4287642ea0a9141cdb0b16ddb0b13542ee53",
+  "partners": {
+    "native_reader_p112": {
+      "head": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+      "tree": "ea89deac9dd8299e02f1449f4b6167c28941b534"
+    },
+    "native_reader_p110": {
+      "head": "3ab8c802bb739094ec5ab8068634d285b343640d",
+      "merge": "f7fd4f05c0619841cda2916643f9d64239629f0a"
+    },
+    "passive_proof_x111": {
+      "head": "643994a7c204fd139ac128957412a36e784442b9",
+      "merge": "dccd4287642ea0a9141cdb0b16ddb0b13542ee53"
+    },
+    "producer_x100": "7d974b0e6cdf3198b9e0493cfc86eba888e33348",
+    "confirmed_result_x108": "3e5c73d432eba871972c0ba15807395e1335cac4",
+    "x_prototype": "6ab2128b005562b51518c9919fcd844d3bb2ca93"
+  },
+  "contract": {
+    "input": "Projection X2 v1 du vrai hôte. at et position forment la pose publiée. portion porte les deux extrémités de la dernière portion mobile contrôlée.",
+    "units_and_clock": "Points dans le même repère XY et la même unité que la pose publiée. Le banc utilise des mètres. start, finish et at appartiennent à la même horloge F01. Les 2,4 secondes de rejeu relèvent de l’horloge de présentation Tk.",
+    "validity": "P anime une nouvelle portion valide seulement en mode travelling, sans échantillonnage au-delà de ses extrémités. La relecture du même document ne relance pas le minuteur.",
+    "publication": "C04c possède la pose exécutée et la révision spatiale. X publie les documents. P anime sa scène locale en lecture seule. L’arrivée, le refus et l’annulation affichent la pose publiée même si le document conserve la portion du dernier trajet.",
+    "errors_and_recovery": "Une portion invalide, absente ou déjà rejouée laisse la pose publiée visible. La lecture animée peut reprendre avec une nouvelle publication éligible sur la même horloge.",
+    "scope": "Fenêtre Tk et flux local de publications ordonnées par l’hôte. Un acteur et un trajet fourni."
+  },
+  "verification": {
+    "interpreters": [
+      {"python": "3.12.14", "tk": "9.0"},
+      {"python": "3.13.5", "tk": "8.6"}
+    ],
+    "display": "Xvfb 21.1.16 sur socket local. Widgets Tk et CanvasRenderer C10a réels. Horloge de présentation injectée pour échantillonner les images de manière reproductible.",
+    "native_command": "xvfb-run -a python -S -m unittest -v tests.cross.test_x2_p_interpolation_composition tests.cross.test_front_p_x2_native",
+    "native_passed_per_interpreter": 5,
+    "new_cross_methods": 2,
+    "headless_command": "python -S -m unittest -v tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "headless_passed_per_interpreter": 24,
+    "cases": [
+      "Le vrai trajet publie (4, 0) m au tic 2. À mi-rejeu Tk dessine (2, 0) m. La pose X et les états de C04c, F06 et V sont préservés.",
+      "Le redimensionnement et la relecture conservent la progression en cours. Après l’échéance visuelle, le rejeu reste à (4, 0) m et ne redémarre pas.",
+      "Une nouvelle portion valide autorise un nouveau rejeu. L’arrivée pendant ce rejeu fige le panneau à la pose publiée (4, 4) m.",
+      "En script et agent, annulation et refus au même tic coupent le rejeu. Dans le cas du refus, le document conserve aussi la révision spatiale et la portion. Les consultations et événements Tk ultérieurs conservent la pose effective."
+    ],
+    "captures": {
+      "x2-p-portion-interpolee.png": "a6a52ae900ca130cb60fe839c307dc9ac58d66bbc3be7c1905c9389e4da8afe4",
+      "x2-p-pose-arretee.png": "574fb2448e94e3e20bd9856cb2d27ea5f5940ad1ce2708b43af6e483d89912e6"
+    }
+  }
+}
