@@ -86,5 +86,44 @@ class PublishedStopPaneTests(TestCase):
             self.assertIs(session.work, work)
             self.assertIs(session.read(), reserve)
             self.assertIsNone(session.pending)
+
+            if mode == "cancelled":
+                return
+
+            boundary = host.advance(CLOCK.instant(4))
+            self.assertEqual(boundary.at, CLOCK.instant(4))
+            self.assertFalse(boundary.arrived)
+            later = host.project_for_scene(access_id=ACCESS_ID)
+            self.assertEqual(later["at"], CLOCK.instant(4).to_wire())
+            self.assertEqual((later["mode"], later["movement_mode"], later["action"]),
+                             ("stopped", "stopped", None))
+            self.assertEqual(later["position"], terminal["position"])
+            self.assertIsNone(later["portion"])
+            self.assertIsNone(later["arrived_at"])
+            self.assertEqual(later["result"], terminal["result"])
+            later_document = dumps(later)
+            spatial = host._movement.state
+            work, reserve = session.work, session.read()
+
+            pane.display(later)
+            root.update()
+            self.assertEqual(pane.title["text"], "Arrêté · tic 4")
+            self.assertEqual(pane._view.scene.get(ACTOR).at, (4, 0, 0))
+            self.assertIsNone(pane._timer)
+            pane.display(later)
+            now_ns += 2 * PLAYBACK_NS
+            root.after(65, root.quit)
+            root.mainloop()
+
+            self.assertIsNone(pane._timer)
+            self.assertEqual(pane._view.scene.get(ACTOR).at, (4, 0, 0))
+            self.assertEqual([canvas.coords(item) for item in canvas.find_withtag("noyau-graphic")],
+                             polygons)
+            self.assertEqual(dumps(later), later_document)
+            self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), later_document)
+            self.assertIs(host._movement.state, spatial)
+            self.assertIs(session.work, work)
+            self.assertIs(session.read(), reserve)
+            self.assertIsNone(session.pending)
         finally:
             root.destroy()
