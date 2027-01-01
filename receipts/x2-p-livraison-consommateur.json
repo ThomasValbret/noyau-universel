@@ -40,6 +40,28 @@
     "limits": "Un acteur, un poste fixe, une configuration locale d’accès et de confirmation. Le trajet est fourni. Le profil de lancement ne fournit pas de navigation générale, de reprise de séance ni de transport."
   },
   "verification": {
+    "tested_source_commit": "e1fd66f41c791472e462038ea738c1107e47688d",
+    "tested_source_tree": "ce7c618ba60aa3ea1488c10c312b655efe0ee6fe",
+    "executables": ["CPython 3.12.14", "CPython 3.13.5"],
+    "targeted_headless_per_python": 16,
+    "cross_per_python_under_xvfb": 15,
+    "doc_relative_links_checked": 1101,
+    "window_replay": {
+      "method": "CLI réelle sous CPython 3.13.5, widgets Tk et affichage Xvfb. Un clic XTest sur l’ordre, et un deuxième clic uniquement pour le scénario d’arrêt. Les tests croisés comparent les publications reçues par Tk et les publications de l’hôte sans rendu.",
+      "nominal": {
+        "result": "Activité terminée au tic F01 8 avec deux portions prélevées, zéro réservée et huit points crédités. Dernière confirmation de quatre points au tic 8 sur x1.activity/1.",
+        "capture_sha256": "54c0ef6a8da6dcd9d630c9126a8d75ea22764e397f289e2fb6b74c74186ad150"
+      },
+      "obstacle": {
+        "result": "Passage refusé au tic F01 2. Pose conservée, aucun prélèvement, réservation ou crédit.",
+        "capture_sha256": "c39e532086f703028c3b4e2cdf43b26946d5fb07d4f2e5f057c89604f6e08a9a"
+      },
+      "stop": {
+        "result": "Arrêt spatial au tic F01 2 après un clic explicite. Pose conservée, aucun prélèvement, réservation ou crédit.",
+        "capture_sha256": "c5dcc0a8824cce0f97c54440c7447f909222fe130ad4057e13b812bd1527921e"
+      }
+    },
+    "full_suite_evidence": "Journaux de la CI et résultat de non-régression intégrale dans la PR unique de livraison. Entre la tête de source éprouvée et le commit de reçu, seul le reçu change.",
     "commands": [
       "python -S -m unittest discover -s tests -q",
       "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
