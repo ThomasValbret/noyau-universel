@@ -326,3 +326,50 @@ class NativeInterpolationCompositionTests(TestCase):
                 self.assertEqual(dumps(arrival), document)
                 self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), document)
                 self.assertEqual(published_state(host), before)
+
+                revision = host.spatial_revision
+                frozen = self.canvas_geometry()
+                self.assertEqual(host.start_work(permitted=False, expected_revision=revision),
+                                 "permission_denied")
+                denied = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(dumps(denied), document)
+                self.pane.display(denied)
+                self.assertEqual(self.pane.title["text"], "Arrivé · tic 6")
+                self.assert_frozen((4, 4, 0))
+                self.assertEqual(published_state(host), before)
+
+                session = host._intake
+                spatial, reserve = host._movement.state, session.read()
+                ready_book = session.work.state.resources
+                self.assertEqual(ready_book.reserved("source"), 0)
+                self.assertEqual(host.start_work(permitted=True, expected_revision=revision),
+                                 "allowed")
+                activity = session.work.activity
+                self.assertEqual((activity.mode, activity.started_at, activity.elapsed),
+                                 ("running", boundary.at, 0))
+                book = session.work.state.resources
+                self.assertEqual(book.stock, ready_book.stock)
+                self.assertEqual(book.reserved("source"), 2)
+                self.assertIs(host._movement.state, spatial)
+                self.assertIs(session.read(), reserve)
+                self.assertIsNone(session.pending)
+
+                working = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual((working["mode"], working["movement_mode"], working["action"]),
+                                 ("working", "arrived", "intake"))
+                for field in ("at", "arrived_at", "position", "portion", "revision", "result"):
+                    self.assertEqual(working[field], arrival[field], field)
+                working_document = dumps(working)
+                running = published_state(host)
+
+                self.assertEqual(self.pane.title["text"], "Arrivé · tic 6")
+                self.pane.display(working)
+                self.assertEqual(self.pane.title["text"], "En activité · tic 6")
+                self.assertEqual(self.pose(), (4, 4, 0))
+                self.assertEqual(self.canvas_geometry(), frozen)
+                self.assertIsNone(self.pane._timer)
+                self.pane.display(host.project_for_scene(access_id=ACCESS_ID))
+                self.assert_frozen((4, 4, 0))
+                self.assertEqual(dumps(working), working_document)
+                self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), working_document)
+                self.assertEqual(published_state(host), running)
