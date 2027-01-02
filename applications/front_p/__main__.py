@@ -17,18 +17,22 @@ def main():
     native = parser.add_mutually_exclusive_group()
     native.add_argument("--x2-order", action="store_true", help="run one user order on the X2 host")
     native.add_argument("--x2-native", action="store_true", help="step through the X2 diagnostic")
-    parser.add_argument("--obstacle", action="store_true", help="block the supplied route in --x2-order")
+    native.add_argument("--x2-transport", action="store_true", help="transport one parcel in the X2 window")
+    parser.add_argument("--obstacle", action="store_true", help="add an obstacle in an X2 order or transport")
     parser.add_argument("--scenario", choices=("complet", "refus", "interruption", "arret"),
                         help="select the scenario for --x2-native")
     options = parser.parse_args()
     if options.scenario is not None and not options.x2_native:
         parser.error("--scenario requires --x2-native")
-    if options.obstacle and not options.x2_order:
-        parser.error("--obstacle requires --x2-order")
-    if options.x2_order or options.x2_native:
+    if options.obstacle and not (options.x2_order or options.x2_transport):
+        parser.error("--obstacle requires --x2-order or --x2-transport")
+    if options.x2_order or options.x2_native or options.x2_transport:
         if options.projection or options.access or options.svg:
             parser.error("an X2 window opens its own live projection")
-        if options.x2_order:
+        if options.x2_transport:
+            from .x2_transport import launch_transport
+            launch_transport(obstacle=options.obstacle)
+        elif options.x2_order:
             from .x2_native import launch_order
             launch_order(obstacle=options.obstacle)
         else:
