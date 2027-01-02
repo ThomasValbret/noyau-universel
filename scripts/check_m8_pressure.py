@@ -27,6 +27,7 @@ def extract_reference(directory):
 def compare():
     from inventaire.f05_reseaux.atmosphere import partial_pressures
     from test_m8_pressure import check_dispatch, proposal, stock
+    from test_m8_pressure_recovery import check_volume_change
 
     class ReferenceTests(unittest.TestCase):
         def test_independent_pressure_values_in_pa(self):
@@ -53,6 +54,14 @@ def compare():
             ):
                 with self.subTest(expected=expected, params=params):
                     check_dispatch(self, partial_pressures, expected, **params)
+
+        def test_volume_change_after_c05m_restore(self):
+            for volume, pressure, status in ((1, 22500, "refused"), (3, 7500, "satisfied")):
+                with self.subTest(volume=volume):
+                    result = partial_pressures({"test-gas": 0.25}, {"test-gas": 300.0},
+                                               volume_m3=volume, temperature_k=300.0)
+                    self.assertTrue(isclose(result["test-gas"], pressure, rel_tol=1e-14), result)
+                    check_volume_change(self, partial_pressures, volume, status)
 
         def test_profile_at_numeric_boundaries(self):
             snapshot = stock(2**53)
