@@ -7,6 +7,7 @@ from examples.x2_local_transport import Carried, PARCEL, Placed, SHELF, TABLE, m
 class NativeTransportTest(unittest.TestCase):
     def setUp(self):
         try:
+            from _tkinter import ALL_EVENTS, DONT_WAIT
             import tkinter as tk
         except ImportError as error:
             self.skipTest(str(error))
@@ -14,6 +15,7 @@ class NativeTransportTest(unittest.TestCase):
             self.root = tk.Tk()
         except tk.TclError as error:
             self.skipTest(str(error))
+        self.event_flags = ALL_EVENTS | DONT_WAIT
         self.addCleanup(self.root.destroy)
 
     def start_scene(self, *, obstacle=False):
@@ -62,7 +64,8 @@ class NativeTransportTest(unittest.TestCase):
     def wait_for(self, outcome):
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
-            self.root.update()
+            # Inspect each host publication even if several Tk timers are ready.
+            self.root.tk.dooneevent(self.event_flags)
             current = self.window.transport.read()
             if current.revision > self.reference.read().revision:
                 actual = self.reference.advance()
