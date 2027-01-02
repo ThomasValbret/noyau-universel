@@ -25,7 +25,7 @@ class NativeTransportTest(unittest.TestCase):
         self.assert_equal_views()
 
     def assert_equal_views(self):
-        from applications.front_p.movement import ACTOR
+        from applications.front_p.movement import ACTOR, ACTOR_SIZE
         from applications.front_p.projection import PARCEL_BRICK, parcel_pose
 
         expected = self.reference.read()
@@ -39,7 +39,9 @@ class NativeTransportTest(unittest.TestCase):
         carried = isinstance(expected.location, Carried)
         coordinates = actor.at[:2] if carried else expected.item_position.coordinates
         self.assertEqual(parcel.at, parcel_pose(coordinates, carried=carried))
-        self.assertEqual(self.window.material["text"].splitlines()[-1],
+        if not carried and expected.item_position == expected.spatial.position:
+            self.assertGreater(parcel.at[0], actor.at[0] + ACTOR_SIZE[0])
+        self.assertEqual(self.window.material["text"].splitlines()[-1].split(" · ")[0],
                          "Colis réservé" if expected.reserved else "Colis libre")
         if not expected.reserved:
             self.assertEqual(actor.at[:2], expected.spatial.position.coordinates)
@@ -74,7 +76,7 @@ class NativeTransportTest(unittest.TestCase):
         self.order(SHELF)
         deposited = self.wait_for("deposited")
         self.assertEqual(deposited.location, Placed(SHELF))
-        self.assertEqual(self.window.result["text"], "Dernier dépôt · Étagère · tic 10")
+        self.assertEqual(self.window.result["text"], "Dernier dépôt · Étagère\nTic 10")
 
         self.order(TABLE)
         self.wait_for("picked_up")
@@ -85,7 +87,7 @@ class NativeTransportTest(unittest.TestCase):
         stopped = self.assert_equal_views()
         self.assertEqual(stopped.item_position, carrying.item_position)
         self.assertEqual(stopped.spatial.mode, "stopped")
-        self.assertEqual(self.window.result["text"], "Dernier dépôt · Étagère · tic 10")
+        self.assertEqual(self.window.result["text"], "Dernier dépôt · Étagère\nTic 10")
         self.root.after(140, self.root.quit)
         self.root.mainloop()
         self.assertEqual(self.assert_equal_views(), stopped)

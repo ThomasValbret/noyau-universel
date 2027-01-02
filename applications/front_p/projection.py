@@ -24,7 +24,10 @@ PARCEL_BRICK = "transport-parcel"
 
 def parcel_pose(coordinates, *, carried):
     x, y = map(float, coordinates)
-    return x + .2, y + .2, ACTOR_SIZE[2] if carried else 0
+    if carried:
+        return x + .2, y + .2, ACTOR_SIZE[2]
+    # Draw beside the site's access point so a present actor cannot hide a deposit.
+    return x + .9, y, 0
 
 
 @dataclass(frozen=True)
@@ -98,6 +101,7 @@ def prepare_projection(record, *, access=None, transport=None):
     if transport is not None:
         from examples.x2_local_transport import Carried
 
+        legend = legend.replace("point d’accès fourni", "destination")
         carried_parcel = isinstance(transport.location, Carried)
         coordinates = transport.item_position.coordinates
         if mode == "working":

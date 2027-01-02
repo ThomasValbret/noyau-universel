@@ -64,9 +64,9 @@ class TransportWindow:
         location = view.location
         where = f"posé · {location.site}" if isinstance(location, Placed) else "porté"
         status = "réservé" if view.reserved else "libre"
-        self.material.configure(text=f"Colis {where} · tic {view.material_at.ticks}\nColis {status}")
+        self.material.configure(text=f"Colis {where}\nColis {status} · tic {view.material_at.ticks}")
         deposit = view.last_deposit
-        self.result.configure(text=f"Dernier dépôt · {deposit.site} · tic {deposit.at.ticks}"
+        self.result.configure(text=f"Dernier dépôt · {deposit.site}\nTic {deposit.at.ticks}"
                               if deposit is not None else "")
         return view
 
