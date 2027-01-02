@@ -41,8 +41,9 @@ class NativeTransportTest(unittest.TestCase):
         self.assertEqual(parcel.at, parcel_pose(coordinates, carried=carried))
         if not carried and expected.item_position == expected.spatial.position:
             self.assertGreater(parcel.at[0], actor.at[0] + ACTOR_SIZE[0])
-        self.assertEqual(self.window.material["text"].splitlines()[-1].split(" · ")[0],
-                         "Colis réservé" if expected.reserved else "Colis libre")
+        _, material_date, reservation = self.window.material["text"].splitlines()
+        self.assertEqual(material_date, f"Depuis le tic {expected.material_at.ticks}")
+        self.assertEqual(reservation, "Réservation active" if expected.reserved else "Aucune réservation")
         if not expected.reserved:
             self.assertEqual(actor.at[:2], expected.spatial.position.coordinates)
             self.assertFalse(self.window.projection._playback.active)

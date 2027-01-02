@@ -63,8 +63,8 @@ class TransportWindow:
             selector.configure(state="disabled" if view.reserved else "readonly")
         location = view.location
         where = f"posé · {location.site}" if isinstance(location, Placed) else "porté"
-        status = "réservé" if view.reserved else "libre"
-        self.material.configure(text=f"Colis {where}\nColis {status} · tic {view.material_at.ticks}")
+        reservation = "Réservation active" if view.reserved else "Aucune réservation"
+        self.material.configure(text=f"Colis {where}\nDepuis le tic {view.material_at.ticks}\n{reservation}")
         deposit = view.last_deposit
         self.result.configure(text=f"Dernier dépôt · {deposit.site}\nTic {deposit.at.ticks}"
                               if deposit is not None else "")
