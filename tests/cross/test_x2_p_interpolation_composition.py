@@ -6,9 +6,10 @@ from unittest import TestCase
 from applications.front_p.movement import ACTOR
 from applications.front_p.x2_animation import PLAYBACK_NS
 from applications.front_p.x2_native import ProjectionPane
-from examples.x2_route_intake import ACCESS_ID, AGENT, CLOCK, RULE, STEPS, make_demo
+from examples.x2_route_intake import ACCESS, ACCESS_ID, AGENT, CLOCK, RULE, STEPS, make_demo
 from noyau.codec import dumps
 from noyau.occupancy import Bounds, Occupant
+from noyau.routes import MoveTo
 
 
 def published_state(host):
@@ -192,4 +193,74 @@ class NativeInterpolationCompositionTests(TestCase):
                 self.pane.display(resumed)
                 self.assert_frozen((4, 2, 0))
                 self.assertEqual(dumps(resumed), resumed_bytes)
+                self.assertEqual(published_state(host), before)
+
+    def test_new_route_after_stop_and_f01_advance_uses_only_the_new_portion(self):
+        for agent in (None, AGENT):
+            with self.subTest(agent=agent):
+                self.open_pane()
+                host = make_demo(agent=agent)
+                host.depart(STEPS, RULE)
+                self.assertEqual(host.advance(CLOCK.instant(2)).at, CLOCK.instant(2))
+                former = host.project_for_scene(access_id=ACCESS_ID)
+                self.pane.display(former)
+                self.render_frames(PLAYBACK_NS // 2)
+                self.assertEqual(self.pose(), (2, 0, 0))
+                self.assertIsNotNone(self.pane._timer)
+
+                host.stop_route(expected_revision=host.spatial_revision)
+                stopped = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(stopped["portion"], former["portion"])
+                self.pane.display(stopped)
+                self.assertEqual(self.pane.title["text"], "Arrêté · tic 2")
+                self.assertEqual(self.pose(), (4, 0, 0))
+                self.assertIsNone(self.pane._timer)
+
+                self.assertEqual(host.advance(CLOCK.instant(4)).at, CLOCK.instant(4))
+                later = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertIsNone(later["portion"])
+                self.pane.display(later)
+                self.assertEqual(self.pane.title["text"], "Arrêté · tic 4")
+                self.assert_frozen((4, 0, 0))
+
+                host.depart_after_stop((MoveTo(ACCESS),), RULE,
+                                       expected_revision=host.spatial_revision)
+                departure = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(departure["at"], later["at"])
+                self.assertIsNone(departure["portion"])
+                self.pane.display(departure)
+                self.assertEqual(self.pane.title["text"], "En déplacement · tic 4")
+                self.assert_frozen((4, 0, 0))
+
+                boundary = host.advance(CLOCK.instant(5))
+                self.assertEqual(boundary.at, CLOCK.instant(5))
+                self.assertFalse(boundary.arrived)
+                fresh = host.project_for_scene(access_id=ACCESS_ID)
+                self.assertEqual(fresh["mode"], "travelling")
+                self.assertEqual(fresh["portion"], {
+                    "start": departure["at"],
+                    "finish": CLOCK.instant(5).to_wire(),
+                    "origin": later["position"],
+                    "destination": fresh["position"],
+                })
+                self.assertNotEqual(fresh["portion"], former["portion"])
+                self.assertEqual(host.project().position.coordinates, (4, 2))
+                before = published_state(host)
+                wire = dumps(fresh)
+
+                self.pane.display(fresh)
+                self.assertEqual(self.pane.title["text"], "En déplacement · tic 5")
+                self.assertEqual(self.pose(), (4, 0, 0))
+                self.assertIsNotNone(self.pane._timer)
+                initial_pixels = self.canvas_geometry()
+                self.render_frames(PLAYBACK_NS // 2)
+                self.assertEqual(self.pose(), (4, 1, 0))
+                self.assertNotEqual(self.canvas_geometry(), initial_pixels)
+                self.pane.display(fresh)
+                self.assertEqual(self.pose(), (4, 1, 0))
+                self.render_frames(PLAYBACK_NS)
+                self.pane.display(fresh)
+                self.assert_frozen((4, 2, 0))
+                self.assertEqual(dumps(fresh), wire)
+                self.assertEqual(dumps(host.project_for_scene(access_id=ACCESS_ID)), wire)
                 self.assertEqual(published_state(host), before)

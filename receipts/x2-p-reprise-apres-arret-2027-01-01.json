@@ -1,0 +1,49 @@
+{
+  "receipt": "x2-p-reprise-apres-arret-2027-01-01",
+  "status": "raccord_natif_eprouve",
+  "branch": "codex/x2-p-preuve-reprise-apres-arret",
+  "base": "ff7be6218f72c827a8789d08ead768c5b5cd0868",
+  "partners": {
+    "proof_x117": "963c29fd96e51da30b01243893c6112cbb9401fb",
+    "main_with_x117": "167885b9b11d5d30ceb118138b250b5047a7203c",
+    "published_stop_p115": "806b134c95d4783460cc881aac681289fbc535a5",
+    "native_reader_p112": "93eec66fec157092fdaa7d8d84a41f7ecae25a61",
+    "proof_x114_after_refusal": "4ab83d1a67e3b5ad405ffe8bd28ad2d8e15e63da",
+    "post_integration_receipt_p119": "3976069d601e852c4cf9a19bfc7a4f9aa0460326",
+    "native_command_revision_m118_independent": "055dcfebdd7f4f1b3bbdf9d61be88669b173790b"
+  },
+  "contract": {
+    "operation": "RouteIntake.depart_after_stop soumet un parcours fourni au même accès depuis le mode stopped. La commande depart reste le premier départ. Le nouveau parcours utilise la pose et le tic courants de C04c.",
+    "authority_and_publication": "C04c.4 possède la pose, le monde et la révision spatiale. X vérifie la destination avant adoption. L’adoption publie le nouveau mode et retire l’ancienne portion au même tic, sans déplacement. advance publie ensuite seulement la portion contrôlée à la date effectivement atteinte. V et F06 restent propriétaires de la réserve, de l’activité et des effets. P possède son dessin et son minuteur.",
+    "input_to_p": "Projection x2.projection v1 et contexte de scène existant. XY dans le repère du banc, en mètres. at, start et finish sont des tics sur l’horloge F01 sans échelle en secondes dans ce profil. Le rejeu Tk a une durée de présentation indépendante.",
+    "validity": "P peut interpoler la nouvelle portion mobile publiée en travelling jusqu’à son extrémité. Une publication sans portion et une relecture du même document ne lancent aucun rejeu. L’avance F01 au tic 5 fournit la portion 4 → 5 depuis (4, 0) m jusqu’à (4, 2) m.",
+    "errors_and_retry": "revision_conflict après une ancienne révision, wrong_destination pour un autre point d’arrivée, pending_intake en présence d’un transit et invalid_transition hors arrêt spatial ou après annulation. Aucun plan refusé n’est adopté. L’hôte peut relire puis soumettre une nouvelle demande explicite sur la révision courante.",
+    "scope": "Flux local ordonné, un acteur, un accès, un seul parcours actif et une tentative de travail. Commandes explicites de l’hôte et client Tk passif."
+  },
+  "verification": {
+    "interpreters": [
+      {
+        "python": "3.12.14",
+        "tk": "9.0"
+      },
+      {
+        "python": "3.13.5",
+        "tk": "8.6"
+      }
+    ],
+    "display": "Tk et CanvasRenderer C10a réels sous Xvfb, avec horloge de présentation injectée.",
+    "cross_command": "xvfb-run -a python -S -m unittest discover -s tests/cross -v",
+    "cross_passed_per_interpreter": 12,
+    "targeted_command": "python -S -m unittest -v tests.test_x2_stop_route_contract tests.test_front_p_x2_animation tests.test_front_p_x2_recipe tests.test_front_p_projection tests.test_front_p tests.test_x2_route_intake tests.test_x2_p_confirmed_credit tests.cross.test_x2_p_confirmed_intake",
+    "targeted_passed_per_interpreter": 29,
+    "cases": [
+      "En script et en agent, la vue cesse de rejouer la portion horizontale au vrai arrêt du tic 2. Au tic 4, la portion a disparu et la pose reste (4, 0) m, même après l’adoption du nouveau parcours.",
+      "Au tic 5, P interpole la nouvelle portion depuis (4, 0) m en passant par (4, 1) m jusqu’à (4, 2) m. La relecture conserve la progression en cours puis la pose finale et les octets publiés. Les propriétaires X, F06 et V restent inchangés pendant la lecture.",
+      "La nouvelle soumission refuse la révision ancienne et la mauvaise destination sans écrire. L’adoption réussie au même tic retire aussi une portion encore conservée. L’annulation ferme la tentative. Avant arrivée, le travail reste refusé et aucun transit n’est publié."
+    ],
+    "negative_controls": [
+      "Sur une archive jetable, conserver la portion lors d’un nouveau départ au tic de l’arrêt fait échouer le test contractuel.",
+      "Sur une archive jetable, rejouer dans Tk la première portion à réception d’une portion fraîche après l’arrêt ramène la pose à (0, 0) m. Le test croisé échoue en script et en agent."
+    ]
+  }
+}

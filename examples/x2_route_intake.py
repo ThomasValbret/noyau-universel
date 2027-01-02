@@ -1,4 +1,4 @@
-"""A headless X2 host for one prescribed route and one intake at its endpoint."""
+"""A headless X2 host for prescribed travel and one intake at its endpoint."""
 from __future__ import annotations
 
 import argparse
@@ -154,10 +154,20 @@ class RouteIntake:
             raise ContractError("pending_intake", "Confirm the current export first")
 
     def depart(self, steps, rule=None, *, expected_revision: int | None = None) -> None:
-        """Submit a prescribed route once, at the current date."""
+        """Submit the initial prescribed route at the current date."""
         self._require_settled()
         if self._cancelled or self._movement.state.execution.mode != "idle":
             raise ContractError("departure_closed", "No further departure in this attempt")
+        self._start_route(steps, rule, expected_revision)
+
+    def depart_after_stop(self, steps, rule=None, *, expected_revision: int | None = None) -> None:
+        """Start a new prescribed route from the stopped pose at the current date."""
+        self._require_settled()
+        if self._cancelled or self._movement.state.execution.mode != "stopped":
+            raise ContractError("invalid_transition", "Only a stopped route allows a new departure")
+        self._start_route(steps, rule, expected_revision)
+
+    def _start_route(self, steps, rule, expected_revision):
         plan = self._movement.prepare_start(steps, rule, expected_revision=expected_revision)
         if not plan.accepted:
             raise ContractError(plan.reason, "Route start refused")
@@ -166,6 +176,8 @@ class RouteIntake:
         if endpoint != self._access:
             raise ContractError("wrong_destination", "The prescribed route must end at the access point")
         self._movement.commit(plan)
+        self._blocked = False
+        self._portion = None
 
     def start_work(self, *, permitted: bool, disclose: bool = True, budget: int = 1,
                    expected_revision: int | None = None) -> str:
