@@ -1,0 +1,178 @@
+{
+  "increment": "X1/read rank 3 after its fresh acknowledgement is published and the writer exits",
+  "date": "2026-12-31",
+  "authority": "LOGICAL_DELEGATION",
+  "profile": "E",
+  "branch": "codex/x1-coupure-acquittement-frais-rang-3",
+  "pull_request": "https://github.com/ThomasValbret/noyau-universel/pull/91",
+  "status": "real_partners_tested_locally_review_and_merge_separate",
+  "contract": "docs/X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_3.md",
+  "base_commit": "b2312ecadf742e26d33fec724a8e461cbfcb6d87",
+  "base_tree": "77b890af443b6cbdd8f07108af5dba52411a2f24",
+  "validated_source_commit": "6a6ffe0b91608b8e82cdadc394e9bcadec88fae7",
+  "validated_source_tree": "1503da5b538da8da2fe1c4f0f3b6b07cb4663e0b",
+  "integrated_partners": {
+    "F06_C05e_F00_F01_resources": "6e9098523bc1e6a8555442a720b3059f8af40c22",
+    "V_F07_1": "4636263b8e8c1434b90a070fcf20605235af02bf",
+    "D_F09_1": "c3d52ecd23c4609c9dc99819ef43653f0e734b05",
+    "X1": "92b5d0907fdb918482187bad8fda9b6f2da0e33b",
+    "D_F09_2": "7a552fceac2317cdf705144630bf808a3cded33c",
+    "X1_followup": "79d41cbea9ae49c6e210583916fc897eb0d8b71e",
+    "D_F09_2b_PR55": "b550a6da4d4382c8806178a35ed108a30ed53015",
+    "X1_recovery_PR56": "5ba57f45fd045150fee834d550f65b43e29d529d",
+    "D_F09_2c_PR58": "90ac74ed63641d3fe6a48dde4a3db515f888a1ef",
+    "X1_host_PR61": "3bc969f975f9dd543e580acaff6c66c0f09356b4",
+    "X1_partial_document_PR63": "1fc85a9199459dca35922525fae03ad219bb36a3",
+    "X1_partial_next_PR66": "6904c58c41a56fb42677ede8eff08ad92b1aff8c",
+    "X1_before_replace_PR69": "bd2fcb5d41aae022d246d47260e2429dadaace0b",
+    "D_F09_2d_PR71": "c1402cade868cfa6378d2b68396843ae2229a745",
+    "X1_after_replace_PR73": "2c48b5ef0028a7d664e15319db24f9384fb28bdf",
+    "D_replay_PR75": "2a93f3b7abab39850e1346bdceb1a6668a9b5f08",
+    "X1_successor_PR76": "b91ddbadd4ce65ffffa31d43f28ff037b3bd25d2",
+    "D_terminal_replay_PR77": "7c2f5da8db1d65a88aa98ae90e6b1d89c201ad9d",
+    "D_adoption_replay_PR83": "8ddfde8f54e7dae957d6023e9a04820a2f4c60b8",
+    "X1_rank_2_fresh_ack_PR82": "a630957659cd687323f35808ff6a695df6ce610e",
+    "D_rank_2_fresh_ack_replay_PR85": "a545d45ff9ab754f3342c0e87945d4d9f5b743bb"
+  },
+  "related_passages": {
+    "PR84_first_published_receipt": "908de8d4ccbdf7397646bdb7395c3f19703d505a",
+    "PR88_recovery_after_adoption": "397e8f990a909d6f365c10ba9495e1fd19e2de12",
+    "role": "The test uses integrated contracts. Open PRs are overlaid only in the additional composition run."
+  },
+  "provided": [
+    "tests/test_intake_restart_after_terminal_ack.py",
+    "Two real process exits followed by two read-only lookups of acknowledged rank 3 with an empty queue"
+  ],
+  "consumed": [
+    "examples.intake_publication.ReportHost",
+    "examples.report_resume.resume_report and main from F09.2d",
+    "noyau.intake_recovery v1",
+    "noyau.report_stream v1",
+    "noyau.report_reference v1",
+    "Native X1/F06/V from the integrated partners",
+    "F00 JSON and F01 local ticks"
+  ],
+  "interpreters": [
+    "CPython 3.12.14",
+    "CPython 3.13.5"
+  ],
+  "executed": [
+    {
+      "kind": "targeted",
+      "assembly": "Clean archive of validated_source_commit",
+      "command": "PYTHONPATH=tests python -S -m unittest tests/test_intake*.py tests/test_intentions*.py tests/test_decisions*.py tests/test_functional_reserve.py tests/test_report*.py",
+      "methods_per_interpreter": 140,
+      "including_new_methods": 1,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "cross_interpreter_runs",
+      "assembly": "Clean archive of validated_source_commit",
+      "command": "Bash reproduction block in the contract",
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "methods_per_sequence": 17,
+      "new_method": "test_terminal_ack_survives_exit_and_repeated_reads_leave_queue_empty",
+      "attempts_per_sequence_for_this_increment": 3,
+      "writer_exits_per_sequence_for_this_increment": 6,
+      "read_only_lookups_per_sequence_for_this_increment": 6,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "additional_composition_with_PR84_and_PR88",
+      "tree": "9a5f418f21ddda5b2a7407a1bb7564a2255074a0",
+      "assembly": "Overlay the files introduced by PR84 and PR88 on validated_source_commit in a private Git index",
+      "modules": [
+        "tests.test_intake_terminal_receipt_after_restart",
+        "tests.test_intake_terminal_awaiting_ack",
+        "tests.test_intake_restart_after_terminal_ack",
+        "tests.test_report_resume"
+      ],
+      "sequences": [
+        "3.12.14 to 3.13.5 to 3.12.14",
+        "3.13.5 to 3.12.14 to 3.13.5"
+      ],
+      "methods_per_sequence": 7,
+      "skipped": 0,
+      "conclusion": "success"
+    },
+    {
+      "kind": "documentation",
+      "command": "python -S scripts/check_doc_examples.py docs/X1_REPRISE_ACQUITTEMENT_FRAIS_RANG_3.md docs/X1_REPRISE_RAPPORT.md docs/X1_PUBLICATION_ACQUITTEMENT.md docs/F09_2B_REPRISE_RAPPORTS.md docs/F09_2C_REFERENCES_RAPPORTS.md docs/F09_2D_REPRISE_PUBLICATION.md",
+      "examples_per_interpreter": 6,
+      "conclusion": "success"
+    }
+  ],
+  "fixture": {
+    "ranks": [
+      "accepted",
+      "running",
+      "terminal"
+    ],
+    "acknowledged_before_first_cut": 2,
+    "first_receipt_tick": 14,
+    "fresh_ack_request_tick": 16,
+    "lookup_ticks": [
+      17,
+      18
+    ],
+    "writer_exit": "os._exit(27) inside the hook after real os.replace publishes the expected current and next is absent",
+    "outcomes": [
+      {
+        "status": "completed",
+        "fact_ticks": [
+          2,
+          2,
+          6
+        ],
+        "points": 8,
+        "cursor": 2,
+        "portions": 2,
+        "reserved": 0
+      },
+      {
+        "status": "cancelled",
+        "fact_ticks": [
+          2,
+          2,
+          3
+        ],
+        "points": 7,
+        "cursor": 1,
+        "portions": 3,
+        "reserved": 0
+      },
+      {
+        "status": "completed",
+        "fact_ticks": [
+          0,
+          0,
+          4
+        ],
+        "points": 12,
+        "cursor": 2,
+        "portions": 2,
+        "reserved": 0,
+        "final_credit": 0,
+        "excess": 8
+      }
+    ],
+    "oracles": [
+      "The original terminal report is latest and alone at the head with awaiting_ack after the first cut.",
+      "The replay at 16 reaches actual acknowledgement with a fresh duplicate answer anchored to the reopened intention and the first receipt at 14.",
+      "The second exit follows the single replacement into the acknowledged witness, before the writer answers.",
+      "Both independent lookups give already_acknowledged, the original fact and first receipt. The audit forbids opening files for writing in the lineage or replacing current.",
+      "After each lookup the files, restored key and knowledge match the uninterrupted witness. No rank is pending or in need of acknowledgement.",
+      "The native V/F06 states and the X1 completion or cancellation are preserved."
+    ]
+  },
+  "limits": [
+    "One closed attempt, one recipient and one serialized local writer after initial publication.",
+    "Real process exits. No claim for power loss, concurrent writers or world restoration.",
+    "Final PR head and remote CI confirmation are recorded on PR91."
+  ]
+}
