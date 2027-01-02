@@ -19,6 +19,12 @@ MODE_LABELS = {
     "paused": "En pause", "arrived": "Arrivé", "stopped": "Arrêté",
     "cancelled": "Annulé", "working": "En activité", "completed": "Activité terminée",
 }
+PARCEL_BRICK = "transport-parcel"
+
+
+def parcel_pose(coordinates, *, carried):
+    x, y = map(float, coordinates)
+    return x + .2, y + .2, ACTOR_SIZE[2] if carried else 0
 
 
 @dataclass(frozen=True)
@@ -31,9 +37,10 @@ class ProjectionView:
     position: Point
     at: Instant
     mode: str
+    carried_parcel: bool = False
 
 
-def prepare_projection(record, *, access=None):
+def prepare_projection(record, *, access=None, transport=None):
     """Build the same read-only scene and labels for each renderer."""
     if (type(record) is not dict or record.get("schema") != "x2.projection"
             or type(record.get("version")) is not int or record["version"] != 1):
@@ -85,15 +92,40 @@ def prepare_projection(record, *, access=None):
         scene.place("access", id="access", at=(ax-.25, ay-.25, -.06))
         legend += "     Vert · point d’accès fourni"
 
-    span = abs(ax - px) + abs(ay - py) + 2
+    xs, ys = [px, ax], [py, ay]
+    label = MODE_LABELS[mode]
+    carried_parcel = False
+    if transport is not None:
+        from examples.x2_local_transport import Carried
+
+        carried_parcel = isinstance(transport.location, Carried)
+        coordinates = transport.item_position.coordinates
+        if mode == "working":
+            label = "Ordre réservé"
+        elif mode == "completed":
+            label = "Transport terminé"
+        scene.catalogue.define(box_brick(PARCEL_BRICK, (.55, .55, .45), "#e8a641"))
+        scene.place(PARCEL_BRICK, parcel_pose(coordinates, carried=carried_parcel), id=PARCEL_BRICK)
+        x, y = map(float, coordinates)
+        xs.append(x)
+        ys.append(y)
+        legend += "     Orange · colis"
+        if transport.obstacle is not None:
+            x, y = map(float, transport.obstacle.coordinates)
+            scene.catalogue.define(box_brick("wall", (1, 1, 1), "#bf5656"))
+            scene.place("wall", (x, y, 0), id="wall")
+            xs.append(x)
+            ys.append(y)
+            legend += "     Rouge · obstacle"
+    span = max(xs) - min(xs) + max(ys) - min(ys) + 2
     scale = min(60, 350 / span)
-    mx, my = (ax + px) / 2, (ay + py) / 2
+    mx, my = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
     result_height = 24 * (len(outcome) + 1) if outcome else 0
     viewport = Viewport(width=700, height=400 + result_height, scale=scale,
                         origin=(350 - (mx - my) * scale, 210 - (mx + my) * scale / 2),
                         background="#f4f6fb")
-    return ProjectionView(scene, viewport, f"{MODE_LABELS[mode]} · tic {at.ticks}", legend,
-                          outcome, position, at, mode)
+    return ProjectionView(scene, viewport, f"{label} · tic {at.ticks}", legend,
+                          outcome, position, at, mode, carried_parcel)
 
 
 def render_projection(record, *, access=None):

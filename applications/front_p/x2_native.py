@@ -9,7 +9,7 @@ from noyau.contracts import ContractError, parse_integer
 from noyau.graphics_view import CanvasRenderer
 
 from .movement import ACTOR
-from .projection import prepare_projection
+from .projection import PARCEL_BRICK, parcel_pose, prepare_projection
 from .x2_animation import PLAYBACK_NS, PortionPlayback
 from .x2_order import make_order
 from .x2_recipe import X2Recipe
@@ -45,9 +45,9 @@ class ProjectionPane:
         self.result.grid(row=3, column=0, sticky="ew")
         self.result.grid_remove()
 
-    def display(self, record):
+    def display(self, record, *, access=None, transport=None):
         try:
-            view = prepare_projection(record)
+            view = prepare_projection(record, access=access, transport=transport)
         except ValueError:
             self._playback.stop()
             self._redraw()
@@ -92,6 +92,8 @@ class ProjectionPane:
                        origin=(x + (width - 700) / 2, y + (height - 400) / 2))
         position = self._playback.position(self._view.position, self._clock())
         self._view.scene.update(ACTOR, at=(*(float(value) for value in position), 0))
+        if self._view.carried_parcel:
+            self._view.scene.update(PARCEL_BRICK, at=parcel_pose(position, carried=True))
         legend = self._view.legend.replace("     ", "   |   ")
         if self._playback.active:
             legend = legend.replace("position publiée", "portion validée en relecture", 1)

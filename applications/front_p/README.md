@@ -5,6 +5,34 @@
 avec un obstacle fixe. Les commandes humaines appellent C04c.3 et C04c.4.
 Le client projette leurs positions avec le moteur logiciel C10a.
 
+## Transporter un colis
+
+Depuis la racine du dépôt, avec Python ≥ 3.12 et Tk.
+
+```bash
+python3 -S -m applications.front_p --x2-transport
+```
+
+Sélectionner le **colis** et un emplacement, puis cliquer sur
+**Transporter le colis**. Le même ordre réserve le colis, rejoint son
+emplacement, le ramasse, rejoint la destination et le dépose. Le panneau
+indique l’état matériel du colis, sa réservation et le dernier dépôt
+acquis avec son tic. On peut enchaîner des ordres dans cette fenêtre.
+
+**Arrêter l’ordre** libère la réservation à la pose publiée. Avant le
+ramassage le colis reste posé. Une fois ramassé il reste porté. Choisir
+une destination et soumettre un nouvel ordre pour l’y déposer.
+Avec `--obstacle`, le trajet vers l’**Étagère** est refusé sur le
+segment bloqué. Depuis la pose atteinte par cet ordre, la **Table**
+permet de poursuivre avec le même colis.
+
+Le profil fournit un acteur, un colis non bloquant et trois points
+préparés. Chaque trajet est direct et soumis au balayage C04c.4.
+Le parcours et la manutention s’exécutent aussi sans Tk via
+`examples.x2_local_transport.make_transport()`. Le
+[contrat de passage](../../docs/X2_P_TRANSPORT_LOCAL.md) décrit les ports,
+les responsabilités et la recette avec et sans rendu.
+
 ## Lancer l’ordre X2 au poste
 
 Depuis la racine du dépôt, avec Python ≥ 3.12 et Tk.

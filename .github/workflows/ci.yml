@@ -40,5 +40,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-tk xvfb xauth
       - name: Exercer les interactions natives sans GPU
         run: xvfb-run -a python3 -m noyau.graphics_tk --smoke
+      - name: Comparer les ordres de transport avec et sans fenêtre
+        run: xvfb-run -a python3 -m unittest tests.cross.test_front_p_x2_transport -v
       - name: Exporter la même scène sans fenêtre
         run: python3 -m noyau.graphics_tk --svg /tmp/noyau-c10a.svg
