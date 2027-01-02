@@ -1,0 +1,75 @@
+{
+  "receipt": "x2-p-transport-local",
+  "authority": "LOGICAL_DELEGATION",
+  "integrator": "Coordination X/P",
+  "branch": "codex/x2-p-transport-local",
+  "base": "9fbb473ede6fcd3e095743feb439ab23c9f4259f",
+  "review": "https://github.com/ThomasValbret/noyau-universel/pull/133",
+  "scope": "Transport local d’un colis vers un emplacement préparé, depuis une fenêtre X2/P conservée entre les ordres.",
+  "contract": "docs/X2_P_TRANSPORT_LOCAL.md",
+  "sources": {
+    "integrated": "X2/P #132 et SpatialRouteExecution C04c.4 à la base de cette livraison.",
+    "lot_07_reference_head": "073fca2c412813e44a0b75c844237a8a6677a09a",
+    "lot_07_qualified_commit": "221a6071108b2efb9f3c98cbb3e02f99791878bc",
+    "decision": "Contrat de comportement examiné. Les droits de réutilisation de embodied_actions.py et du banc passage_transport.py restent ouverts. La composition utilise les propriétaires X2 déjà admis."
+  },
+  "verification": {
+    "local_tested_commit": "fad82ff4e16d766019fa8284428c705a7499bdb3",
+    "matching_github_source_commit": "4865aca4bd4edc0f71b1dae378197d288913ab5f",
+    "tested_source_tree": "254deb5b57f7cb4fcff2400de03b9e22337f11ec",
+    "python_versions": ["3.12.14", "3.13.5"],
+    "headless": {
+      "command": "python3 -B -S -m unittest tests.test_x2_local_transport -v",
+      "passed_per_version": 6,
+      "checks": "Réservation distincte, présence avant manipulation, identité stable, absence de déplacement du colis avant ramassage, arrêt avant et pendant le portage, dépôt acquis, refus sans effet de commande périmée ou inconnue et nouvel ordre."
+    },
+    "cross": {
+      "command": "xvfb-run -a python3 -B -S -m unittest discover -s tests/cross -v",
+      "passed_per_version": 17,
+      "transport_tests": 2,
+      "checks": "Les commandes Tk et sans rendu donnent les mêmes publications à chaque frontière. Une seule instance représente le colis, la charge suit l’acteur y compris en relecture, l’arrêt coupe la relecture et la réservation, le dépôt reste visible au sol et son tic reste lisible."
+    },
+    "window": {
+      "commands": [
+        "python3.13 -B -S -m applications.front_p --x2-transport",
+        "python3.13 -B -S -m applications.front_p --x2-transport --obstacle"
+      ],
+      "method": "Fenêtres natives Tk sous Xvfb. Clics XTest sur les sélecteurs et les boutons de l’application lancée. Libellés observés après les actions, puis vérifiés avec les états du test croisé.",
+      "native_trace_sha256": "2265c6b0b13b9076a97f0b3524b7988cd99a4ba126495dd5f5c32f284c14b121",
+      "observed": [
+        {
+          "case": "Dépôt à l’Étagère",
+          "tick": 10,
+          "result": "Colis posé et libre",
+          "capture_sha256": "96ee13a4c31e93001c3d73077a74461cf88d892140240dbc86af94f14838f332"
+        },
+        {
+          "case": "Arrêt pendant l’ordre suivant vers la Table",
+          "tick": 13,
+          "result": "Colis porté, réservation libérée, dernier dépôt Étagère au tic 10",
+          "capture_sha256": "241ace1d38412985a27928bd97c714f27ac6597400681a92aee19be88fee35e2"
+        },
+        {
+          "case": "Nouvel ordre vers la Table dans la même fenêtre",
+          "tick": 18,
+          "result": "Colis posé et libre à la Table",
+          "capture_sha256": "0dddeb1366b618445a246d07ce6ac07ef44f4cf23afc48652e57dd8b5362596c"
+        },
+        {
+          "case": "Obstacle sur le trajet de l’Étagère",
+          "tick": 5,
+          "result": "blocked_contact à la dernière pose validée, colis conservé porté",
+          "capture_sha256": "676f30cf86a10eb24b042f6b336fe8e03d663aa7c632fcb8ba05ed01e4a4f6ab"
+        },
+        {
+          "case": "Nouvel ordre vers la Table dans la fenêtre avec obstacle",
+          "tick": 10,
+          "result": "Colis posé et libre à la Table",
+          "capture_sha256": "6ed75d1fdaf55197cff0db7a64b0daacc630a743e032c198429040a06624e9fe"
+        }
+      ]
+    },
+    "ci": "La PR porte les tests de contrats sur Python 3.12 et 3.13 et la comparaison native sous Xvfb."
+  },
+  "limits": "Un acteur, un colis non bloquant, trois emplacements et des trajets directs contrôlés. Le monde est conservé en mémoire pendant la fenêtre."
+}

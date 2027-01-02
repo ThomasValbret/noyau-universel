@@ -71,6 +71,6 @@ la direction Étagère après le ramassage. Dans la même fenêtre l’ordre
 vers la Table reste possible à partir de la pose publiée. Le test
 natif compare ces commandes et leurs frontières à une seconde
 exécution sans rendu. Le profil est borné à un acteur et un colis non
-bloquant, avec trois sites et des trajets directs. Le reçu de livraison
-agrège les essais. Les corrections demandées en revue restent dans la PR
-de ce lot.
+bloquant, avec trois sites et des trajets directs. Le
+[reçu de livraison](../receipts/x2-p-transport-local.json) agrège les essais.
+Les corrections demandées en revue restent dans la PR de ce lot.
