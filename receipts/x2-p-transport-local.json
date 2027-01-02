@@ -14,9 +14,9 @@
     "decision": "Contrat de comportement examiné. Les droits de réutilisation de embodied_actions.py et du banc passage_transport.py restent ouverts. La composition utilise les propriétaires X2 déjà admis."
   },
   "verification": {
-    "local_tested_commit": "7e76edf19208eff522519955cd07eb33f0596d93",
-    "matching_github_source_commit": "f48f926e20602f587f0aec7421e3da794e07efbc",
-    "tested_source_tree": "c6b9e2317bc71d96c565c5bac8f1a8b96edc0dbd",
+    "local_tested_commit": "50b500aba6b5266d51a913b7130451af2466acf8",
+    "matching_github_source_commit": "67b3e70c895789ee36f381624032a929622e4eac",
+    "tested_source_tree": "9f6f4275b4f05d45010ba9fbbd1f5967ecc3aecc",
     "python_versions": [
       "3.12.14",
       "3.13.5"
@@ -30,7 +30,8 @@
       "command": "xvfb-run -a python3 -B -S -m unittest discover -s tests/cross -v",
       "passed_per_version": 17,
       "transport_tests": 2,
-      "checks": "Les commandes Tk et sans rendu donnent les mêmes publications à chaque frontière. Une seule instance représente le colis, la charge suit l’acteur y compris en relecture, l’arrêt coupe la relecture et la réservation, le dépôt reste visible au sol et son tic reste lisible. Le tic de l’état matériel est affiché séparément de la réservation."
+      "checks": "Les commandes Tk et sans rendu donnent les mêmes publications à chaque frontière. Une seule instance représente le colis, la charge suit l’acteur y compris en relecture, l’arrêt coupe la relecture et la réservation, le dépôt reste visible au sol et son tic reste lisible. Le tic de l’état matériel est affiché séparément de la réservation.",
+      "repeatability": "Cinq passages ciblés par version après passage à une lecture par événement Tk, sous charge des suites locales."
     },
     "window": {
       "commands": [
@@ -70,7 +71,9 @@
           "result": "Colis posé et libre à la Table",
           "capture_sha256": "15e227bb91e173f1ff256fb8c5bf3bb1b2e1e7f93ebb28111090c34e0fec165d"
         }
-      ]
+      ],
+      "local_tested_commit": "7e76edf19208eff522519955cd07eb33f0596d93",
+      "matching_github_source_commit": "f48f926e20602f587f0aec7421e3da794e07efbc"
     },
     "ci": "La PR porte les tests de contrats sur Python 3.12 et 3.13 et la comparaison native sous Xvfb."
   },
